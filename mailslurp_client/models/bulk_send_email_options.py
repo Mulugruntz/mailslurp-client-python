@@ -48,13 +48,15 @@ class BulkSendEmailOptions(object):
         self._send_email_options = None
         self.discriminator = None
 
-        self.inbox_ids = inbox_ids
+        if inbox_ids is not None:
+            self.inbox_ids = inbox_ids
         self.send_email_options = send_email_options
 
     @property
     def inbox_ids(self):
         """Gets the inbox_ids of this BulkSendEmailOptions.  # noqa: E501
 
+        Inboxes to send from  # noqa: E501
 
         :return: The inbox_ids of this BulkSendEmailOptions.  # noqa: E501
         :rtype: list[str]
@@ -65,12 +67,11 @@ class BulkSendEmailOptions(object):
     def inbox_ids(self, inbox_ids):
         """Sets the inbox_ids of this BulkSendEmailOptions.
 
+        Inboxes to send from  # noqa: E501
 
         :param inbox_ids: The inbox_ids of this BulkSendEmailOptions.  # noqa: E501
         :type: list[str]
         """
-        if inbox_ids is None:
-            raise ValueError("Invalid value for `inbox_ids`, must not be `None`")  # noqa: E501
 
         self._inbox_ids = inbox_ids
 
