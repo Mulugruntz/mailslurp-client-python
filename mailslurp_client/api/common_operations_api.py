@@ -33,13 +33,13 @@ class CommonOperationsApi(object):
             api_client = ApiClient()
         self.api_client = api_client
 
-    def create_new_email_address_using_post(self, **kwargs):  # noqa: E501
+    def create_new_email_address(self, **kwargs):  # noqa: E501
         """Create new email address  # noqa: E501
 
         Returns an Inbox with an `id` and an `emailAddress`  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_new_email_address_using_post(async_req=True)
+        >>> thread = api.create_new_email_address(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -49,18 +49,18 @@ class CommonOperationsApi(object):
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.create_new_email_address_using_post_with_http_info(**kwargs)  # noqa: E501
+            return self.create_new_email_address_with_http_info(**kwargs)  # noqa: E501
         else:
-            (data) = self.create_new_email_address_using_post_with_http_info(**kwargs)  # noqa: E501
+            (data) = self.create_new_email_address_with_http_info(**kwargs)  # noqa: E501
             return data
 
-    def create_new_email_address_using_post_with_http_info(self, **kwargs):  # noqa: E501
+    def create_new_email_address_with_http_info(self, **kwargs):  # noqa: E501
         """Create new email address  # noqa: E501
 
         Returns an Inbox with an `id` and an `emailAddress`  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_new_email_address_using_post_with_http_info(async_req=True)
+        >>> thread = api.create_new_email_address_with_http_info(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -81,7 +81,7 @@ class CommonOperationsApi(object):
             if key not in all_params:
                 raise TypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method create_new_email_address_using_post" % key
+                    " to method create_new_email_address" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
@@ -121,13 +121,109 @@ class CommonOperationsApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def fetch_latest_email_using_get(self, **kwargs):  # noqa: E501
+    def send_email_simple(self, send_email_options, **kwargs):  # noqa: E501
+        """Send an email from a random email address  # noqa: E501
+
+        To specify an email address first create an inbox and use that with the other send email methods  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.send_email_simple(send_email_options, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool
+        :param SendEmailOptions send_email_options: sendEmailOptions (required)
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+        kwargs['_return_http_data_only'] = True
+        if kwargs.get('async_req'):
+            return self.send_email_simple_with_http_info(send_email_options, **kwargs)  # noqa: E501
+        else:
+            (data) = self.send_email_simple_with_http_info(send_email_options, **kwargs)  # noqa: E501
+            return data
+
+    def send_email_simple_with_http_info(self, send_email_options, **kwargs):  # noqa: E501
+        """Send an email from a random email address  # noqa: E501
+
+        To specify an email address first create an inbox and use that with the other send email methods  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.send_email_simple_with_http_info(send_email_options, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool
+        :param SendEmailOptions send_email_options: sendEmailOptions (required)
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+
+        local_var_params = locals()
+
+        all_params = ['send_email_options']  # noqa: E501
+        all_params.append('async_req')
+        all_params.append('_return_http_data_only')
+        all_params.append('_preload_content')
+        all_params.append('_request_timeout')
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise TypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method send_email_simple" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+        # verify the required parameter 'send_email_options' is set
+        if ('send_email_options' not in local_var_params or
+                local_var_params['send_email_options'] is None):
+            raise ValueError("Missing the required parameter `send_email_options` when calling `send_email_simple`")  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if 'send_email_options' in local_var_params:
+            body_params = local_var_params['send_email_options']
+        # HTTP header `Content-Type`
+        header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
+            ['application/json'])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['API_KEY']  # noqa: E501
+
+        return self.api_client.call_api(
+            '/sendEmail', 'POST',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats)
+
+    def wait_for_latest_email(self, **kwargs):  # noqa: E501
         """Fetch inbox's latest email or if empty wait for email to arrive  # noqa: E501
 
         Will return either the last received email or wait for an email to arrive and return that. If you need to wait for an email for a non-empty inbox see the other receive methods.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.fetch_latest_email_using_get(async_req=True)
+        >>> thread = api.wait_for_latest_email(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -139,18 +235,18 @@ class CommonOperationsApi(object):
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.fetch_latest_email_using_get_with_http_info(**kwargs)  # noqa: E501
+            return self.wait_for_latest_email_with_http_info(**kwargs)  # noqa: E501
         else:
-            (data) = self.fetch_latest_email_using_get_with_http_info(**kwargs)  # noqa: E501
+            (data) = self.wait_for_latest_email_with_http_info(**kwargs)  # noqa: E501
             return data
 
-    def fetch_latest_email_using_get_with_http_info(self, **kwargs):  # noqa: E501
+    def wait_for_latest_email_with_http_info(self, **kwargs):  # noqa: E501
         """Fetch inbox's latest email or if empty wait for email to arrive  # noqa: E501
 
         Will return either the last received email or wait for an email to arrive and return that. If you need to wait for an email for a non-empty inbox see the other receive methods.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.fetch_latest_email_using_get_with_http_info(async_req=True)
+        >>> thread = api.wait_for_latest_email_with_http_info(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -173,7 +269,7 @@ class CommonOperationsApi(object):
             if key not in all_params:
                 raise TypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method fetch_latest_email_using_get" % key
+                    " to method wait_for_latest_email" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
@@ -210,102 +306,6 @@ class CommonOperationsApi(object):
             post_params=form_params,
             files=local_var_files,
             response_type='Email',  # noqa: E501
-            auth_settings=auth_settings,
-            async_req=local_var_params.get('async_req'),
-            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
-            _preload_content=local_var_params.get('_preload_content', True),
-            _request_timeout=local_var_params.get('_request_timeout'),
-            collection_formats=collection_formats)
-
-    def send_email_simple_using_post(self, send_email_options, **kwargs):  # noqa: E501
-        """Send an email from a random email address  # noqa: E501
-
-        To specify an email address first create an inbox and use that with the other send email methods  # noqa: E501
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.send_email_simple_using_post(send_email_options, async_req=True)
-        >>> result = thread.get()
-
-        :param async_req bool
-        :param SendEmailOptions send_email_options: sendEmailOptions (required)
-        :return: None
-                 If the method is called asynchronously,
-                 returns the request thread.
-        """
-        kwargs['_return_http_data_only'] = True
-        if kwargs.get('async_req'):
-            return self.send_email_simple_using_post_with_http_info(send_email_options, **kwargs)  # noqa: E501
-        else:
-            (data) = self.send_email_simple_using_post_with_http_info(send_email_options, **kwargs)  # noqa: E501
-            return data
-
-    def send_email_simple_using_post_with_http_info(self, send_email_options, **kwargs):  # noqa: E501
-        """Send an email from a random email address  # noqa: E501
-
-        To specify an email address first create an inbox and use that with the other send email methods  # noqa: E501
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.send_email_simple_using_post_with_http_info(send_email_options, async_req=True)
-        >>> result = thread.get()
-
-        :param async_req bool
-        :param SendEmailOptions send_email_options: sendEmailOptions (required)
-        :return: None
-                 If the method is called asynchronously,
-                 returns the request thread.
-        """
-
-        local_var_params = locals()
-
-        all_params = ['send_email_options']  # noqa: E501
-        all_params.append('async_req')
-        all_params.append('_return_http_data_only')
-        all_params.append('_preload_content')
-        all_params.append('_request_timeout')
-
-        for key, val in six.iteritems(local_var_params['kwargs']):
-            if key not in all_params:
-                raise TypeError(
-                    "Got an unexpected keyword argument '%s'"
-                    " to method send_email_simple_using_post" % key
-                )
-            local_var_params[key] = val
-        del local_var_params['kwargs']
-        # verify the required parameter 'send_email_options' is set
-        if ('send_email_options' not in local_var_params or
-                local_var_params['send_email_options'] is None):
-            raise ValueError("Missing the required parameter `send_email_options` when calling `send_email_simple_using_post`")  # noqa: E501
-
-        collection_formats = {}
-
-        path_params = {}
-
-        query_params = []
-
-        header_params = {}
-
-        form_params = []
-        local_var_files = {}
-
-        body_params = None
-        if 'send_email_options' in local_var_params:
-            body_params = local_var_params['send_email_options']
-        # HTTP header `Content-Type`
-        header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
-            ['application/json'])  # noqa: E501
-
-        # Authentication setting
-        auth_settings = ['API_KEY']  # noqa: E501
-
-        return self.api_client.call_api(
-            '/sendEmail', 'POST',
-            path_params,
-            query_params,
-            header_params,
-            body=body_params,
-            post_params=form_params,
-            files=local_var_files,
-            response_type=None,  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get('async_req'),
             _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501

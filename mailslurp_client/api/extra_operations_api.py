@@ -33,13 +33,13 @@ class ExtraOperationsApi(object):
             api_client = ApiClient()
         self.api_client = api_client
 
-    def bulk_create_inboxes_using_post(self, count, **kwargs):  # noqa: E501
+    def bulk_create_inboxes(self, count, **kwargs):  # noqa: E501
         """Bulk create Inboxes (email addresses)  # noqa: E501
 
         Enterprise Plan Required  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.bulk_create_inboxes_using_post(count, async_req=True)
+        >>> thread = api.bulk_create_inboxes(count, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -50,18 +50,18 @@ class ExtraOperationsApi(object):
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.bulk_create_inboxes_using_post_with_http_info(count, **kwargs)  # noqa: E501
+            return self.bulk_create_inboxes_with_http_info(count, **kwargs)  # noqa: E501
         else:
-            (data) = self.bulk_create_inboxes_using_post_with_http_info(count, **kwargs)  # noqa: E501
+            (data) = self.bulk_create_inboxes_with_http_info(count, **kwargs)  # noqa: E501
             return data
 
-    def bulk_create_inboxes_using_post_with_http_info(self, count, **kwargs):  # noqa: E501
+    def bulk_create_inboxes_with_http_info(self, count, **kwargs):  # noqa: E501
         """Bulk create Inboxes (email addresses)  # noqa: E501
 
         Enterprise Plan Required  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.bulk_create_inboxes_using_post_with_http_info(count, async_req=True)
+        >>> thread = api.bulk_create_inboxes_with_http_info(count, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -83,14 +83,14 @@ class ExtraOperationsApi(object):
             if key not in all_params:
                 raise TypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method bulk_create_inboxes_using_post" % key
+                    " to method bulk_create_inboxes" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
         # verify the required parameter 'count' is set
         if ('count' not in local_var_params or
                 local_var_params['count'] is None):
-            raise ValueError("Missing the required parameter `count` when calling `bulk_create_inboxes_using_post`")  # noqa: E501
+            raise ValueError("Missing the required parameter `count` when calling `bulk_create_inboxes`")  # noqa: E501
 
         collection_formats = {}
 
@@ -129,13 +129,13 @@ class ExtraOperationsApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def bulk_delete_inboxes_using_delete(self, request_body, **kwargs):  # noqa: E501
+    def bulk_delete_inboxes(self, request_body, **kwargs):  # noqa: E501
         """Bulk Delete Inboxes  # noqa: E501
 
         Enterprise Plan Required  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.bulk_delete_inboxes_using_delete(request_body, async_req=True)
+        >>> thread = api.bulk_delete_inboxes(request_body, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -146,18 +146,18 @@ class ExtraOperationsApi(object):
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.bulk_delete_inboxes_using_delete_with_http_info(request_body, **kwargs)  # noqa: E501
+            return self.bulk_delete_inboxes_with_http_info(request_body, **kwargs)  # noqa: E501
         else:
-            (data) = self.bulk_delete_inboxes_using_delete_with_http_info(request_body, **kwargs)  # noqa: E501
+            (data) = self.bulk_delete_inboxes_with_http_info(request_body, **kwargs)  # noqa: E501
             return data
 
-    def bulk_delete_inboxes_using_delete_with_http_info(self, request_body, **kwargs):  # noqa: E501
+    def bulk_delete_inboxes_with_http_info(self, request_body, **kwargs):  # noqa: E501
         """Bulk Delete Inboxes  # noqa: E501
 
         Enterprise Plan Required  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.bulk_delete_inboxes_using_delete_with_http_info(request_body, async_req=True)
+        >>> thread = api.bulk_delete_inboxes_with_http_info(request_body, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -179,14 +179,14 @@ class ExtraOperationsApi(object):
             if key not in all_params:
                 raise TypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method bulk_delete_inboxes_using_delete" % key
+                    " to method bulk_delete_inboxes" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
         # verify the required parameter 'request_body' is set
         if ('request_body' not in local_var_params or
                 local_var_params['request_body'] is None):
-            raise ValueError("Missing the required parameter `request_body` when calling `bulk_delete_inboxes_using_delete`")  # noqa: E501
+            raise ValueError("Missing the required parameter `request_body` when calling `bulk_delete_inboxes`")  # noqa: E501
 
         collection_formats = {}
 
@@ -225,13 +225,13 @@ class ExtraOperationsApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def bulk_send_emails_using_post(self, bulk_send_email_options, **kwargs):  # noqa: E501
+    def bulk_send_emails(self, bulk_send_email_options, **kwargs):  # noqa: E501
         """Bulk Send Emails  # noqa: E501
 
         Enterprise Plan Required  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.bulk_send_emails_using_post(bulk_send_email_options, async_req=True)
+        >>> thread = api.bulk_send_emails(bulk_send_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -242,18 +242,18 @@ class ExtraOperationsApi(object):
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.bulk_send_emails_using_post_with_http_info(bulk_send_email_options, **kwargs)  # noqa: E501
+            return self.bulk_send_emails_with_http_info(bulk_send_email_options, **kwargs)  # noqa: E501
         else:
-            (data) = self.bulk_send_emails_using_post_with_http_info(bulk_send_email_options, **kwargs)  # noqa: E501
+            (data) = self.bulk_send_emails_with_http_info(bulk_send_email_options, **kwargs)  # noqa: E501
             return data
 
-    def bulk_send_emails_using_post_with_http_info(self, bulk_send_email_options, **kwargs):  # noqa: E501
+    def bulk_send_emails_with_http_info(self, bulk_send_email_options, **kwargs):  # noqa: E501
         """Bulk Send Emails  # noqa: E501
 
         Enterprise Plan Required  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.bulk_send_emails_using_post_with_http_info(bulk_send_email_options, async_req=True)
+        >>> thread = api.bulk_send_emails_with_http_info(bulk_send_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -275,14 +275,14 @@ class ExtraOperationsApi(object):
             if key not in all_params:
                 raise TypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method bulk_send_emails_using_post" % key
+                    " to method bulk_send_emails" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
         # verify the required parameter 'bulk_send_email_options' is set
         if ('bulk_send_email_options' not in local_var_params or
                 local_var_params['bulk_send_email_options'] is None):
-            raise ValueError("Missing the required parameter `bulk_send_email_options` when calling `bulk_send_emails_using_post`")  # noqa: E501
+            raise ValueError("Missing the required parameter `bulk_send_email_options` when calling `bulk_send_emails`")  # noqa: E501
 
         collection_formats = {}
 
@@ -321,13 +321,13 @@ class ExtraOperationsApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def create_inbox_using_post(self, **kwargs):  # noqa: E501
+    def create_inbox(self, **kwargs):  # noqa: E501
         """Create an Inbox (email address)  # noqa: E501
 
         Create a new inbox and ephemeral email address to send and receive from. This is a necessary step before sending or receiving emails. The response contains the inbox's ID and its associated email address. It is recommended that you create a new inbox during each test method so that it is unique and empty  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_inbox_using_post(async_req=True)
+        >>> thread = api.create_inbox(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -337,18 +337,18 @@ class ExtraOperationsApi(object):
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.create_inbox_using_post_with_http_info(**kwargs)  # noqa: E501
+            return self.create_inbox_with_http_info(**kwargs)  # noqa: E501
         else:
-            (data) = self.create_inbox_using_post_with_http_info(**kwargs)  # noqa: E501
+            (data) = self.create_inbox_with_http_info(**kwargs)  # noqa: E501
             return data
 
-    def create_inbox_using_post_with_http_info(self, **kwargs):  # noqa: E501
+    def create_inbox_with_http_info(self, **kwargs):  # noqa: E501
         """Create an Inbox (email address)  # noqa: E501
 
         Create a new inbox and ephemeral email address to send and receive from. This is a necessary step before sending or receiving emails. The response contains the inbox's ID and its associated email address. It is recommended that you create a new inbox during each test method so that it is unique and empty  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_inbox_using_post_with_http_info(async_req=True)
+        >>> thread = api.create_inbox_with_http_info(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -369,7 +369,7 @@ class ExtraOperationsApi(object):
             if key not in all_params:
                 raise TypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method create_inbox_using_post" % key
+                    " to method create_inbox" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
@@ -409,13 +409,13 @@ class ExtraOperationsApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def create_inbox_webhook_using_post(self, inbox_id, create_webhook_options, **kwargs):  # noqa: E501
-        """Attach a webhook URL to an inbox  # noqa: E501
+    def create_webhook(self, inbox_id, create_webhook_options, **kwargs):  # noqa: E501
+        """Attach a WebHook URL to an inbox  # noqa: E501
 
-        Get notified whenever an inbox receives an email via a webhook URL. An emailID will be posted to this URL every time an email is received for this inbox. The URL must be publicly reachable by the MailSlurp server. You can provide basicAuth values if you wish to secure this endpoint.  # noqa: E501
+        Get notified whenever an inbox receives an email via a WebHook URL. An emailID will be posted to this URL every time an email is received for this inbox. The URL must be publicly reachable by the MailSlurp server. You can provide basicAuth values if you wish to secure this endpoint.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_inbox_webhook_using_post(inbox_id, create_webhook_options, async_req=True)
+        >>> thread = api.create_webhook(inbox_id, create_webhook_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -427,18 +427,18 @@ class ExtraOperationsApi(object):
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.create_inbox_webhook_using_post_with_http_info(inbox_id, create_webhook_options, **kwargs)  # noqa: E501
+            return self.create_webhook_with_http_info(inbox_id, create_webhook_options, **kwargs)  # noqa: E501
         else:
-            (data) = self.create_inbox_webhook_using_post_with_http_info(inbox_id, create_webhook_options, **kwargs)  # noqa: E501
+            (data) = self.create_webhook_with_http_info(inbox_id, create_webhook_options, **kwargs)  # noqa: E501
             return data
 
-    def create_inbox_webhook_using_post_with_http_info(self, inbox_id, create_webhook_options, **kwargs):  # noqa: E501
-        """Attach a webhook URL to an inbox  # noqa: E501
+    def create_webhook_with_http_info(self, inbox_id, create_webhook_options, **kwargs):  # noqa: E501
+        """Attach a WebHook URL to an inbox  # noqa: E501
 
-        Get notified whenever an inbox receives an email via a webhook URL. An emailID will be posted to this URL every time an email is received for this inbox. The URL must be publicly reachable by the MailSlurp server. You can provide basicAuth values if you wish to secure this endpoint.  # noqa: E501
+        Get notified whenever an inbox receives an email via a WebHook URL. An emailID will be posted to this URL every time an email is received for this inbox. The URL must be publicly reachable by the MailSlurp server. You can provide basicAuth values if you wish to secure this endpoint.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_inbox_webhook_using_post_with_http_info(inbox_id, create_webhook_options, async_req=True)
+        >>> thread = api.create_webhook_with_http_info(inbox_id, create_webhook_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -461,18 +461,18 @@ class ExtraOperationsApi(object):
             if key not in all_params:
                 raise TypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method create_inbox_webhook_using_post" % key
+                    " to method create_webhook" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
         # verify the required parameter 'inbox_id' is set
         if ('inbox_id' not in local_var_params or
                 local_var_params['inbox_id'] is None):
-            raise ValueError("Missing the required parameter `inbox_id` when calling `create_inbox_webhook_using_post`")  # noqa: E501
+            raise ValueError("Missing the required parameter `inbox_id` when calling `create_webhook`")  # noqa: E501
         # verify the required parameter 'create_webhook_options' is set
         if ('create_webhook_options' not in local_var_params or
                 local_var_params['create_webhook_options'] is None):
-            raise ValueError("Missing the required parameter `create_webhook_options` when calling `create_inbox_webhook_using_post`")  # noqa: E501
+            raise ValueError("Missing the required parameter `create_webhook_options` when calling `create_webhook`")  # noqa: E501
 
         collection_formats = {}
 
@@ -517,13 +517,13 @@ class ExtraOperationsApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def delete_email_using_delete(self, email_id, **kwargs):  # noqa: E501
+    def delete_email(self, email_id, **kwargs):  # noqa: E501
         """Delete Email  # noqa: E501
 
         Deletes an email and removes it from the inbox  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.delete_email_using_delete(email_id, async_req=True)
+        >>> thread = api.delete_email(email_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -534,18 +534,18 @@ class ExtraOperationsApi(object):
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.delete_email_using_delete_with_http_info(email_id, **kwargs)  # noqa: E501
+            return self.delete_email_with_http_info(email_id, **kwargs)  # noqa: E501
         else:
-            (data) = self.delete_email_using_delete_with_http_info(email_id, **kwargs)  # noqa: E501
+            (data) = self.delete_email_with_http_info(email_id, **kwargs)  # noqa: E501
             return data
 
-    def delete_email_using_delete_with_http_info(self, email_id, **kwargs):  # noqa: E501
+    def delete_email_with_http_info(self, email_id, **kwargs):  # noqa: E501
         """Delete Email  # noqa: E501
 
         Deletes an email and removes it from the inbox  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.delete_email_using_delete_with_http_info(email_id, async_req=True)
+        >>> thread = api.delete_email_with_http_info(email_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -567,14 +567,14 @@ class ExtraOperationsApi(object):
             if key not in all_params:
                 raise TypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method delete_email_using_delete" % key
+                    " to method delete_email" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
         # verify the required parameter 'email_id' is set
         if ('email_id' not in local_var_params or
                 local_var_params['email_id'] is None):
-            raise ValueError("Missing the required parameter `email_id` when calling `delete_email_using_delete`")  # noqa: E501
+            raise ValueError("Missing the required parameter `email_id` when calling `delete_email`")  # noqa: E501
 
         collection_formats = {}
 
@@ -609,13 +609,13 @@ class ExtraOperationsApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def delete_inbox_using_delete(self, inbox_id, **kwargs):  # noqa: E501
-        """Delete Inbox  # noqa: E501
+    def delete_inbox(self, inbox_id, **kwargs):  # noqa: E501
+        """Delete Inbox / Email Address  # noqa: E501
 
         Permanently delete an inbox and associated email address  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.delete_inbox_using_delete(inbox_id, async_req=True)
+        >>> thread = api.delete_inbox(inbox_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -626,18 +626,18 @@ class ExtraOperationsApi(object):
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.delete_inbox_using_delete_with_http_info(inbox_id, **kwargs)  # noqa: E501
+            return self.delete_inbox_with_http_info(inbox_id, **kwargs)  # noqa: E501
         else:
-            (data) = self.delete_inbox_using_delete_with_http_info(inbox_id, **kwargs)  # noqa: E501
+            (data) = self.delete_inbox_with_http_info(inbox_id, **kwargs)  # noqa: E501
             return data
 
-    def delete_inbox_using_delete_with_http_info(self, inbox_id, **kwargs):  # noqa: E501
-        """Delete Inbox  # noqa: E501
+    def delete_inbox_with_http_info(self, inbox_id, **kwargs):  # noqa: E501
+        """Delete Inbox / Email Address  # noqa: E501
 
         Permanently delete an inbox and associated email address  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.delete_inbox_using_delete_with_http_info(inbox_id, async_req=True)
+        >>> thread = api.delete_inbox_with_http_info(inbox_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -659,14 +659,14 @@ class ExtraOperationsApi(object):
             if key not in all_params:
                 raise TypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method delete_inbox_using_delete" % key
+                    " to method delete_inbox" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
         # verify the required parameter 'inbox_id' is set
         if ('inbox_id' not in local_var_params or
                 local_var_params['inbox_id'] is None):
-            raise ValueError("Missing the required parameter `inbox_id` when calling `delete_inbox_using_delete`")  # noqa: E501
+            raise ValueError("Missing the required parameter `inbox_id` when calling `delete_inbox`")  # noqa: E501
 
         collection_formats = {}
 
@@ -701,13 +701,111 @@ class ExtraOperationsApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def get_email_attachment_using_get(self, attachment_id, email_id, **kwargs):  # noqa: E501
+    def delete_webhook(self, inbox_id, webhook_id, **kwargs):  # noqa: E501
+        """Delete and disable a WebHook for an Inbox  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.delete_webhook(inbox_id, webhook_id, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool
+        :param str inbox_id: inboxId (required)
+        :param str webhook_id: webhookId (required)
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+        kwargs['_return_http_data_only'] = True
+        if kwargs.get('async_req'):
+            return self.delete_webhook_with_http_info(inbox_id, webhook_id, **kwargs)  # noqa: E501
+        else:
+            (data) = self.delete_webhook_with_http_info(inbox_id, webhook_id, **kwargs)  # noqa: E501
+            return data
+
+    def delete_webhook_with_http_info(self, inbox_id, webhook_id, **kwargs):  # noqa: E501
+        """Delete and disable a WebHook for an Inbox  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.delete_webhook_with_http_info(inbox_id, webhook_id, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool
+        :param str inbox_id: inboxId (required)
+        :param str webhook_id: webhookId (required)
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+
+        local_var_params = locals()
+
+        all_params = ['inbox_id', 'webhook_id']  # noqa: E501
+        all_params.append('async_req')
+        all_params.append('_return_http_data_only')
+        all_params.append('_preload_content')
+        all_params.append('_request_timeout')
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise TypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method delete_webhook" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+        # verify the required parameter 'inbox_id' is set
+        if ('inbox_id' not in local_var_params or
+                local_var_params['inbox_id'] is None):
+            raise ValueError("Missing the required parameter `inbox_id` when calling `delete_webhook`")  # noqa: E501
+        # verify the required parameter 'webhook_id' is set
+        if ('webhook_id' not in local_var_params or
+                local_var_params['webhook_id'] is None):
+            raise ValueError("Missing the required parameter `webhook_id` when calling `delete_webhook`")  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if 'inbox_id' in local_var_params:
+            path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
+        if 'webhook_id' in local_var_params:
+            path_params['webhookId'] = local_var_params['webhook_id']  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # Authentication setting
+        auth_settings = ['API_KEY']  # noqa: E501
+
+        return self.api_client.call_api(
+            '/inboxes/{inboxId}/webhooks/{webhookId}', 'DELETE',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats)
+
+    def download_attachment(self, attachment_id, email_id, **kwargs):  # noqa: E501
         """Get email attachment  # noqa: E501
 
         Returns the specified attachment for a given email as a byte stream (file download). Get the attachmentId from the email response. Requires enterprise account.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_email_attachment_using_get(attachment_id, email_id, async_req=True)
+        >>> thread = api.download_attachment(attachment_id, email_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -719,18 +817,18 @@ class ExtraOperationsApi(object):
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.get_email_attachment_using_get_with_http_info(attachment_id, email_id, **kwargs)  # noqa: E501
+            return self.download_attachment_with_http_info(attachment_id, email_id, **kwargs)  # noqa: E501
         else:
-            (data) = self.get_email_attachment_using_get_with_http_info(attachment_id, email_id, **kwargs)  # noqa: E501
+            (data) = self.download_attachment_with_http_info(attachment_id, email_id, **kwargs)  # noqa: E501
             return data
 
-    def get_email_attachment_using_get_with_http_info(self, attachment_id, email_id, **kwargs):  # noqa: E501
+    def download_attachment_with_http_info(self, attachment_id, email_id, **kwargs):  # noqa: E501
         """Get email attachment  # noqa: E501
 
         Returns the specified attachment for a given email as a byte stream (file download). Get the attachmentId from the email response. Requires enterprise account.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_email_attachment_using_get_with_http_info(attachment_id, email_id, async_req=True)
+        >>> thread = api.download_attachment_with_http_info(attachment_id, email_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -753,18 +851,18 @@ class ExtraOperationsApi(object):
             if key not in all_params:
                 raise TypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method get_email_attachment_using_get" % key
+                    " to method download_attachment" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
         # verify the required parameter 'attachment_id' is set
         if ('attachment_id' not in local_var_params or
                 local_var_params['attachment_id'] is None):
-            raise ValueError("Missing the required parameter `attachment_id` when calling `get_email_attachment_using_get`")  # noqa: E501
+            raise ValueError("Missing the required parameter `attachment_id` when calling `download_attachment`")  # noqa: E501
         # verify the required parameter 'email_id' is set
         if ('email_id' not in local_var_params or
                 local_var_params['email_id'] is None):
-            raise ValueError("Missing the required parameter `email_id` when calling `get_email_attachment_using_get`")  # noqa: E501
+            raise ValueError("Missing the required parameter `email_id` when calling `download_attachment`")  # noqa: E501
 
         collection_formats = {}
 
@@ -801,13 +899,13 @@ class ExtraOperationsApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def get_email_using_get(self, email_id, **kwargs):  # noqa: E501
+    def get_email(self, email_id, **kwargs):  # noqa: E501
         """Get Email Content  # noqa: E501
 
         Returns a email summary object with headers and content. To retrieve the raw unparsed email use the getRawMessage endpoint  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_email_using_get(email_id, async_req=True)
+        >>> thread = api.get_email(email_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -818,18 +916,18 @@ class ExtraOperationsApi(object):
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.get_email_using_get_with_http_info(email_id, **kwargs)  # noqa: E501
+            return self.get_email_with_http_info(email_id, **kwargs)  # noqa: E501
         else:
-            (data) = self.get_email_using_get_with_http_info(email_id, **kwargs)  # noqa: E501
+            (data) = self.get_email_with_http_info(email_id, **kwargs)  # noqa: E501
             return data
 
-    def get_email_using_get_with_http_info(self, email_id, **kwargs):  # noqa: E501
+    def get_email_with_http_info(self, email_id, **kwargs):  # noqa: E501
         """Get Email Content  # noqa: E501
 
         Returns a email summary object with headers and content. To retrieve the raw unparsed email use the getRawMessage endpoint  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_email_using_get_with_http_info(email_id, async_req=True)
+        >>> thread = api.get_email_with_http_info(email_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -851,14 +949,14 @@ class ExtraOperationsApi(object):
             if key not in all_params:
                 raise TypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method get_email_using_get" % key
+                    " to method get_email" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
         # verify the required parameter 'email_id' is set
         if ('email_id' not in local_var_params or
                 local_var_params['email_id'] is None):
-            raise ValueError("Missing the required parameter `email_id` when calling `get_email_using_get`")  # noqa: E501
+            raise ValueError("Missing the required parameter `email_id` when calling `get_email`")  # noqa: E501
 
         collection_formats = {}
 
@@ -897,13 +995,13 @@ class ExtraOperationsApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def get_emails_using_get(self, inbox_id, **kwargs):  # noqa: E501
-        """List an Inbox's Emails  # noqa: E501
+    def get_emails(self, inbox_id, **kwargs):  # noqa: E501
+        """List Emails in an Inbox / EmailAddress  # noqa: E501
 
         List emails that an inbox has received. Only emails that are sent to the inbox's email address will appear in the inbox. It may take several seconds for any email you send to an inbox's email address to appear in the inbox. To make this endpoint wait for a minimum number of emails use the `minCount` parameter. The server will retry the inbox database until the `minCount` is satisfied or the `retryTimeout` is reached  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_emails_using_get(inbox_id, async_req=True)
+        >>> thread = api.get_emails(inbox_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -918,18 +1016,18 @@ class ExtraOperationsApi(object):
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.get_emails_using_get_with_http_info(inbox_id, **kwargs)  # noqa: E501
+            return self.get_emails_with_http_info(inbox_id, **kwargs)  # noqa: E501
         else:
-            (data) = self.get_emails_using_get_with_http_info(inbox_id, **kwargs)  # noqa: E501
+            (data) = self.get_emails_with_http_info(inbox_id, **kwargs)  # noqa: E501
             return data
 
-    def get_emails_using_get_with_http_info(self, inbox_id, **kwargs):  # noqa: E501
-        """List an Inbox's Emails  # noqa: E501
+    def get_emails_with_http_info(self, inbox_id, **kwargs):  # noqa: E501
+        """List Emails in an Inbox / EmailAddress  # noqa: E501
 
         List emails that an inbox has received. Only emails that are sent to the inbox's email address will appear in the inbox. It may take several seconds for any email you send to an inbox's email address to appear in the inbox. To make this endpoint wait for a minimum number of emails use the `minCount` parameter. The server will retry the inbox database until the `minCount` is satisfied or the `retryTimeout` is reached  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_emails_using_get_with_http_info(inbox_id, async_req=True)
+        >>> thread = api.get_emails_with_http_info(inbox_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -955,14 +1053,14 @@ class ExtraOperationsApi(object):
             if key not in all_params:
                 raise TypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method get_emails_using_get" % key
+                    " to method get_emails" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
         # verify the required parameter 'inbox_id' is set
         if ('inbox_id' not in local_var_params or
                 local_var_params['inbox_id'] is None):
-            raise ValueError("Missing the required parameter `inbox_id` when calling `get_emails_using_get`")  # noqa: E501
+            raise ValueError("Missing the required parameter `inbox_id` when calling `get_emails`")  # noqa: E501
 
         collection_formats = {}
 
@@ -1009,13 +1107,13 @@ class ExtraOperationsApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def get_inbox_using_get(self, inbox_id, **kwargs):  # noqa: E501
-        """Get Inbox  # noqa: E501
+    def get_inbox(self, inbox_id, **kwargs):  # noqa: E501
+        """Get Inbox / EmailAddress  # noqa: E501
 
-        Returns an inbox's properties, including its email address and ID  # noqa: E501
+        Returns an inbox's properties, including its email address and ID.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_inbox_using_get(inbox_id, async_req=True)
+        >>> thread = api.get_inbox(inbox_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -1026,18 +1124,18 @@ class ExtraOperationsApi(object):
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.get_inbox_using_get_with_http_info(inbox_id, **kwargs)  # noqa: E501
+            return self.get_inbox_with_http_info(inbox_id, **kwargs)  # noqa: E501
         else:
-            (data) = self.get_inbox_using_get_with_http_info(inbox_id, **kwargs)  # noqa: E501
+            (data) = self.get_inbox_with_http_info(inbox_id, **kwargs)  # noqa: E501
             return data
 
-    def get_inbox_using_get_with_http_info(self, inbox_id, **kwargs):  # noqa: E501
-        """Get Inbox  # noqa: E501
+    def get_inbox_with_http_info(self, inbox_id, **kwargs):  # noqa: E501
+        """Get Inbox / EmailAddress  # noqa: E501
 
-        Returns an inbox's properties, including its email address and ID  # noqa: E501
+        Returns an inbox's properties, including its email address and ID.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_inbox_using_get_with_http_info(inbox_id, async_req=True)
+        >>> thread = api.get_inbox_with_http_info(inbox_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -1059,14 +1157,14 @@ class ExtraOperationsApi(object):
             if key not in all_params:
                 raise TypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method get_inbox_using_get" % key
+                    " to method get_inbox" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
         # verify the required parameter 'inbox_id' is set
         if ('inbox_id' not in local_var_params or
                 local_var_params['inbox_id'] is None):
-            raise ValueError("Missing the required parameter `inbox_id` when calling `get_inbox_using_get`")  # noqa: E501
+            raise ValueError("Missing the required parameter `inbox_id` when calling `get_inbox`")  # noqa: E501
 
         collection_formats = {}
 
@@ -1105,205 +1203,13 @@ class ExtraOperationsApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def get_inbox_webhooks_using_delete(self, inbox_id, webhook_id, **kwargs):  # noqa: E501
-        """Delete and disable a webhook for an inbox  # noqa: E501
-
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_inbox_webhooks_using_delete(inbox_id, webhook_id, async_req=True)
-        >>> result = thread.get()
-
-        :param async_req bool
-        :param str inbox_id: inboxId (required)
-        :param str webhook_id: webhookId (required)
-        :return: None
-                 If the method is called asynchronously,
-                 returns the request thread.
-        """
-        kwargs['_return_http_data_only'] = True
-        if kwargs.get('async_req'):
-            return self.get_inbox_webhooks_using_delete_with_http_info(inbox_id, webhook_id, **kwargs)  # noqa: E501
-        else:
-            (data) = self.get_inbox_webhooks_using_delete_with_http_info(inbox_id, webhook_id, **kwargs)  # noqa: E501
-            return data
-
-    def get_inbox_webhooks_using_delete_with_http_info(self, inbox_id, webhook_id, **kwargs):  # noqa: E501
-        """Delete and disable a webhook for an inbox  # noqa: E501
-
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_inbox_webhooks_using_delete_with_http_info(inbox_id, webhook_id, async_req=True)
-        >>> result = thread.get()
-
-        :param async_req bool
-        :param str inbox_id: inboxId (required)
-        :param str webhook_id: webhookId (required)
-        :return: None
-                 If the method is called asynchronously,
-                 returns the request thread.
-        """
-
-        local_var_params = locals()
-
-        all_params = ['inbox_id', 'webhook_id']  # noqa: E501
-        all_params.append('async_req')
-        all_params.append('_return_http_data_only')
-        all_params.append('_preload_content')
-        all_params.append('_request_timeout')
-
-        for key, val in six.iteritems(local_var_params['kwargs']):
-            if key not in all_params:
-                raise TypeError(
-                    "Got an unexpected keyword argument '%s'"
-                    " to method get_inbox_webhooks_using_delete" % key
-                )
-            local_var_params[key] = val
-        del local_var_params['kwargs']
-        # verify the required parameter 'inbox_id' is set
-        if ('inbox_id' not in local_var_params or
-                local_var_params['inbox_id'] is None):
-            raise ValueError("Missing the required parameter `inbox_id` when calling `get_inbox_webhooks_using_delete`")  # noqa: E501
-        # verify the required parameter 'webhook_id' is set
-        if ('webhook_id' not in local_var_params or
-                local_var_params['webhook_id'] is None):
-            raise ValueError("Missing the required parameter `webhook_id` when calling `get_inbox_webhooks_using_delete`")  # noqa: E501
-
-        collection_formats = {}
-
-        path_params = {}
-        if 'inbox_id' in local_var_params:
-            path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
-        if 'webhook_id' in local_var_params:
-            path_params['webhookId'] = local_var_params['webhook_id']  # noqa: E501
-
-        query_params = []
-
-        header_params = {}
-
-        form_params = []
-        local_var_files = {}
-
-        body_params = None
-        # Authentication setting
-        auth_settings = ['API_KEY']  # noqa: E501
-
-        return self.api_client.call_api(
-            '/inboxes/{inboxId}/webhooks/{webhookId}', 'DELETE',
-            path_params,
-            query_params,
-            header_params,
-            body=body_params,
-            post_params=form_params,
-            files=local_var_files,
-            response_type=None,  # noqa: E501
-            auth_settings=auth_settings,
-            async_req=local_var_params.get('async_req'),
-            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
-            _preload_content=local_var_params.get('_preload_content', True),
-            _request_timeout=local_var_params.get('_request_timeout'),
-            collection_formats=collection_formats)
-
-    def get_inbox_webhooks_using_get(self, inbox_id, **kwargs):  # noqa: E501
-        """Get all webhooks for an inbox  # noqa: E501
-
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_inbox_webhooks_using_get(inbox_id, async_req=True)
-        >>> result = thread.get()
-
-        :param async_req bool
-        :param str inbox_id: inboxId (required)
-        :return: list[Webhook]
-                 If the method is called asynchronously,
-                 returns the request thread.
-        """
-        kwargs['_return_http_data_only'] = True
-        if kwargs.get('async_req'):
-            return self.get_inbox_webhooks_using_get_with_http_info(inbox_id, **kwargs)  # noqa: E501
-        else:
-            (data) = self.get_inbox_webhooks_using_get_with_http_info(inbox_id, **kwargs)  # noqa: E501
-            return data
-
-    def get_inbox_webhooks_using_get_with_http_info(self, inbox_id, **kwargs):  # noqa: E501
-        """Get all webhooks for an inbox  # noqa: E501
-
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_inbox_webhooks_using_get_with_http_info(inbox_id, async_req=True)
-        >>> result = thread.get()
-
-        :param async_req bool
-        :param str inbox_id: inboxId (required)
-        :return: list[Webhook]
-                 If the method is called asynchronously,
-                 returns the request thread.
-        """
-
-        local_var_params = locals()
-
-        all_params = ['inbox_id']  # noqa: E501
-        all_params.append('async_req')
-        all_params.append('_return_http_data_only')
-        all_params.append('_preload_content')
-        all_params.append('_request_timeout')
-
-        for key, val in six.iteritems(local_var_params['kwargs']):
-            if key not in all_params:
-                raise TypeError(
-                    "Got an unexpected keyword argument '%s'"
-                    " to method get_inbox_webhooks_using_get" % key
-                )
-            local_var_params[key] = val
-        del local_var_params['kwargs']
-        # verify the required parameter 'inbox_id' is set
-        if ('inbox_id' not in local_var_params or
-                local_var_params['inbox_id'] is None):
-            raise ValueError("Missing the required parameter `inbox_id` when calling `get_inbox_webhooks_using_get`")  # noqa: E501
-
-        collection_formats = {}
-
-        path_params = {}
-        if 'inbox_id' in local_var_params:
-            path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
-
-        query_params = []
-
-        header_params = {}
-
-        form_params = []
-        local_var_files = {}
-
-        body_params = None
-        # HTTP header `Accept`
-        header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
-
-        # Authentication setting
-        auth_settings = ['API_KEY']  # noqa: E501
-
-        return self.api_client.call_api(
-            '/inboxes/{inboxId}/webhooks', 'GET',
-            path_params,
-            query_params,
-            header_params,
-            body=body_params,
-            post_params=form_params,
-            files=local_var_files,
-            response_type='list[Webhook]',  # noqa: E501
-            auth_settings=auth_settings,
-            async_req=local_var_params.get('async_req'),
-            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
-            _preload_content=local_var_params.get('_preload_content', True),
-            _request_timeout=local_var_params.get('_request_timeout'),
-            collection_formats=collection_formats)
-
-    def get_inboxes_using_get(self, **kwargs):  # noqa: E501
-        """List Inboxes  # noqa: E501
+    def get_inboxes(self, **kwargs):  # noqa: E501
+        """List Inboxes / Email Addresses  # noqa: E501
 
         List the inboxes you have created  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_inboxes_using_get(async_req=True)
+        >>> thread = api.get_inboxes(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -1313,18 +1219,18 @@ class ExtraOperationsApi(object):
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.get_inboxes_using_get_with_http_info(**kwargs)  # noqa: E501
+            return self.get_inboxes_with_http_info(**kwargs)  # noqa: E501
         else:
-            (data) = self.get_inboxes_using_get_with_http_info(**kwargs)  # noqa: E501
+            (data) = self.get_inboxes_with_http_info(**kwargs)  # noqa: E501
             return data
 
-    def get_inboxes_using_get_with_http_info(self, **kwargs):  # noqa: E501
-        """List Inboxes  # noqa: E501
+    def get_inboxes_with_http_info(self, **kwargs):  # noqa: E501
+        """List Inboxes / Email Addresses  # noqa: E501
 
         List the inboxes you have created  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_inboxes_using_get_with_http_info(async_req=True)
+        >>> thread = api.get_inboxes_with_http_info(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -1345,7 +1251,7 @@ class ExtraOperationsApi(object):
             if key not in all_params:
                 raise TypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method get_inboxes_using_get" % key
+                    " to method get_inboxes" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
@@ -1385,13 +1291,13 @@ class ExtraOperationsApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def get_raw_email_using_get(self, email_id, **kwargs):  # noqa: E501
+    def get_raw_email_contents(self, email_id, **kwargs):  # noqa: E501
         """Get Raw Email Content  # noqa: E501
 
         Returns a raw, unparsed and unprocessed email  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_raw_email_using_get(email_id, async_req=True)
+        >>> thread = api.get_raw_email_contents(email_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -1402,18 +1308,18 @@ class ExtraOperationsApi(object):
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.get_raw_email_using_get_with_http_info(email_id, **kwargs)  # noqa: E501
+            return self.get_raw_email_contents_with_http_info(email_id, **kwargs)  # noqa: E501
         else:
-            (data) = self.get_raw_email_using_get_with_http_info(email_id, **kwargs)  # noqa: E501
+            (data) = self.get_raw_email_contents_with_http_info(email_id, **kwargs)  # noqa: E501
             return data
 
-    def get_raw_email_using_get_with_http_info(self, email_id, **kwargs):  # noqa: E501
+    def get_raw_email_contents_with_http_info(self, email_id, **kwargs):  # noqa: E501
         """Get Raw Email Content  # noqa: E501
 
         Returns a raw, unparsed and unprocessed email  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_raw_email_using_get_with_http_info(email_id, async_req=True)
+        >>> thread = api.get_raw_email_contents_with_http_info(email_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -1435,14 +1341,14 @@ class ExtraOperationsApi(object):
             if key not in all_params:
                 raise TypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method get_raw_email_using_get" % key
+                    " to method get_raw_email_contents" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
         # verify the required parameter 'email_id' is set
         if ('email_id' not in local_var_params or
                 local_var_params['email_id'] is None):
-            raise ValueError("Missing the required parameter `email_id` when calling `get_raw_email_using_get`")  # noqa: E501
+            raise ValueError("Missing the required parameter `email_id` when calling `get_raw_email_contents`")  # noqa: E501
 
         collection_formats = {}
 
@@ -1481,13 +1387,107 @@ class ExtraOperationsApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def send_email_using_post(self, inbox_id, send_email_options, **kwargs):  # noqa: E501
+    def get_webhooks(self, inbox_id, **kwargs):  # noqa: E501
+        """Get all WebHooks for an Inbox  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.get_webhooks(inbox_id, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool
+        :param str inbox_id: inboxId (required)
+        :return: list[Webhook]
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+        kwargs['_return_http_data_only'] = True
+        if kwargs.get('async_req'):
+            return self.get_webhooks_with_http_info(inbox_id, **kwargs)  # noqa: E501
+        else:
+            (data) = self.get_webhooks_with_http_info(inbox_id, **kwargs)  # noqa: E501
+            return data
+
+    def get_webhooks_with_http_info(self, inbox_id, **kwargs):  # noqa: E501
+        """Get all WebHooks for an Inbox  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.get_webhooks_with_http_info(inbox_id, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool
+        :param str inbox_id: inboxId (required)
+        :return: list[Webhook]
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+
+        local_var_params = locals()
+
+        all_params = ['inbox_id']  # noqa: E501
+        all_params.append('async_req')
+        all_params.append('_return_http_data_only')
+        all_params.append('_preload_content')
+        all_params.append('_request_timeout')
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise TypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method get_webhooks" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+        # verify the required parameter 'inbox_id' is set
+        if ('inbox_id' not in local_var_params or
+                local_var_params['inbox_id'] is None):
+            raise ValueError("Missing the required parameter `inbox_id` when calling `get_webhooks`")  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if 'inbox_id' in local_var_params:
+            path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['API_KEY']  # noqa: E501
+
+        return self.api_client.call_api(
+            '/inboxes/{inboxId}/webhooks', 'GET',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type='list[Webhook]',  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats)
+
+    def send_email(self, inbox_id, send_email_options, **kwargs):  # noqa: E501
         """Send Email  # noqa: E501
 
         Send an email from the inbox's email address. Specify the email recipients and contents in the request body. See the `SendEmailOptions` for more information. Note the `inboxId` refers to the inbox's id NOT its email address  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.send_email_using_post(inbox_id, send_email_options, async_req=True)
+        >>> thread = api.send_email(inbox_id, send_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -1499,18 +1499,18 @@ class ExtraOperationsApi(object):
         """
         kwargs['_return_http_data_only'] = True
         if kwargs.get('async_req'):
-            return self.send_email_using_post_with_http_info(inbox_id, send_email_options, **kwargs)  # noqa: E501
+            return self.send_email_with_http_info(inbox_id, send_email_options, **kwargs)  # noqa: E501
         else:
-            (data) = self.send_email_using_post_with_http_info(inbox_id, send_email_options, **kwargs)  # noqa: E501
+            (data) = self.send_email_with_http_info(inbox_id, send_email_options, **kwargs)  # noqa: E501
             return data
 
-    def send_email_using_post_with_http_info(self, inbox_id, send_email_options, **kwargs):  # noqa: E501
+    def send_email_with_http_info(self, inbox_id, send_email_options, **kwargs):  # noqa: E501
         """Send Email  # noqa: E501
 
         Send an email from the inbox's email address. Specify the email recipients and contents in the request body. See the `SendEmailOptions` for more information. Note the `inboxId` refers to the inbox's id NOT its email address  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.send_email_using_post_with_http_info(inbox_id, send_email_options, async_req=True)
+        >>> thread = api.send_email_with_http_info(inbox_id, send_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool
@@ -1533,18 +1533,18 @@ class ExtraOperationsApi(object):
             if key not in all_params:
                 raise TypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method send_email_using_post" % key
+                    " to method send_email" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
         # verify the required parameter 'inbox_id' is set
         if ('inbox_id' not in local_var_params or
                 local_var_params['inbox_id'] is None):
-            raise ValueError("Missing the required parameter `inbox_id` when calling `send_email_using_post`")  # noqa: E501
+            raise ValueError("Missing the required parameter `inbox_id` when calling `send_email`")  # noqa: E501
         # verify the required parameter 'send_email_options' is set
         if ('send_email_options' not in local_var_params or
                 local_var_params['send_email_options'] is None):
-            raise ValueError("Missing the required parameter `send_email_options` when calling `send_email_using_post`")  # noqa: E501
+            raise ValueError("Missing the required parameter `send_email_options` when calling `send_email`")  # noqa: E501
 
         collection_formats = {}
 

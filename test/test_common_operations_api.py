@@ -29,24 +29,24 @@ class TestCommonOperationsApi(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def test_create_new_email_address_using_post(self):
-        """Test case for create_new_email_address_using_post
+    def test_create_new_email_address(self):
+        """Test case for create_new_email_address
 
         Create new email address  # noqa: E501
         """
         pass
 
-    def test_fetch_latest_email_using_get(self):
-        """Test case for fetch_latest_email_using_get
+    def test_send_email_simple(self):
+        """Test case for send_email_simple
 
-        Fetch inbox's latest email or if empty wait for email to arrive  # noqa: E501
+        Send an email from a random email address  # noqa: E501
         """
         pass
 
-    def test_send_email_simple_using_post(self):
-        """Test case for send_email_simple_using_post
+    def test_wait_for_latest_email(self):
+        """Test case for wait_for_latest_email
 
-        Send an email from a random email address  # noqa: E501
+        Fetch inbox's latest email or if empty wait for email to arrive  # noqa: E501
         """
         pass
 

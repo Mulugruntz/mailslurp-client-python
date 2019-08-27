@@ -29,113 +29,113 @@ class TestExtraOperationsApi(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def test_bulk_create_inboxes_using_post(self):
-        """Test case for bulk_create_inboxes_using_post
+    def test_bulk_create_inboxes(self):
+        """Test case for bulk_create_inboxes
 
         Bulk create Inboxes (email addresses)  # noqa: E501
         """
         pass
 
-    def test_bulk_delete_inboxes_using_delete(self):
-        """Test case for bulk_delete_inboxes_using_delete
+    def test_bulk_delete_inboxes(self):
+        """Test case for bulk_delete_inboxes
 
         Bulk Delete Inboxes  # noqa: E501
         """
         pass
 
-    def test_bulk_send_emails_using_post(self):
-        """Test case for bulk_send_emails_using_post
+    def test_bulk_send_emails(self):
+        """Test case for bulk_send_emails
 
         Bulk Send Emails  # noqa: E501
         """
         pass
 
-    def test_create_inbox_using_post(self):
-        """Test case for create_inbox_using_post
+    def test_create_inbox(self):
+        """Test case for create_inbox
 
         Create an Inbox (email address)  # noqa: E501
         """
         pass
 
-    def test_create_inbox_webhook_using_post(self):
-        """Test case for create_inbox_webhook_using_post
+    def test_create_webhook(self):
+        """Test case for create_webhook
 
-        Attach a webhook URL to an inbox  # noqa: E501
+        Attach a WebHook URL to an inbox  # noqa: E501
         """
         pass
 
-    def test_delete_email_using_delete(self):
-        """Test case for delete_email_using_delete
+    def test_delete_email(self):
+        """Test case for delete_email
 
         Delete Email  # noqa: E501
         """
         pass
 
-    def test_delete_inbox_using_delete(self):
-        """Test case for delete_inbox_using_delete
+    def test_delete_inbox(self):
+        """Test case for delete_inbox
 
-        Delete Inbox  # noqa: E501
+        Delete Inbox / Email Address  # noqa: E501
         """
         pass
 
-    def test_get_email_attachment_using_get(self):
-        """Test case for get_email_attachment_using_get
+    def test_delete_webhook(self):
+        """Test case for delete_webhook
+
+        Delete and disable a WebHook for an Inbox  # noqa: E501
+        """
+        pass
+
+    def test_download_attachment(self):
+        """Test case for download_attachment
 
         Get email attachment  # noqa: E501
         """
         pass
 
-    def test_get_email_using_get(self):
-        """Test case for get_email_using_get
+    def test_get_email(self):
+        """Test case for get_email
 
         Get Email Content  # noqa: E501
         """
         pass
 
-    def test_get_emails_using_get(self):
-        """Test case for get_emails_using_get
+    def test_get_emails(self):
+        """Test case for get_emails
 
-        List an Inbox's Emails  # noqa: E501
+        List Emails in an Inbox / EmailAddress  # noqa: E501
         """
         pass
 
-    def test_get_inbox_using_get(self):
-        """Test case for get_inbox_using_get
+    def test_get_inbox(self):
+        """Test case for get_inbox
 
-        Get Inbox  # noqa: E501
+        Get Inbox / EmailAddress  # noqa: E501
         """
         pass
 
-    def test_get_inbox_webhooks_using_delete(self):
-        """Test case for get_inbox_webhooks_using_delete
+    def test_get_inboxes(self):
+        """Test case for get_inboxes
 
-        Delete and disable a webhook for an inbox  # noqa: E501
+        List Inboxes / Email Addresses  # noqa: E501
         """
         pass
 
-    def test_get_inbox_webhooks_using_get(self):
-        """Test case for get_inbox_webhooks_using_get
-
-        Get all webhooks for an inbox  # noqa: E501
-        """
-        pass
-
-    def test_get_inboxes_using_get(self):
-        """Test case for get_inboxes_using_get
-
-        List Inboxes  # noqa: E501
-        """
-        pass
-
-    def test_get_raw_email_using_get(self):
-        """Test case for get_raw_email_using_get
+    def test_get_raw_email_contents(self):
+        """Test case for get_raw_email_contents
 
         Get Raw Email Content  # noqa: E501
         """
         pass
 
-    def test_send_email_using_post(self):
-        """Test case for send_email_using_post
+    def test_get_webhooks(self):
+        """Test case for get_webhooks
+
+        Get all WebHooks for an Inbox  # noqa: E501
+        """
+        pass
+
+    def test_send_email(self):
+        """Test case for send_email
 
         Send Email  # noqa: E501
         """
