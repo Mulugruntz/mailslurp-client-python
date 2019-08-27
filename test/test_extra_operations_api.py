@@ -57,6 +57,13 @@ class TestExtraOperationsApi(unittest.TestCase):
         """
         pass
 
+    def test_create_inbox_webhook_using_post(self):
+        """Test case for create_inbox_webhook_using_post
+
+        Attach a webhook URL to an inbox  # noqa: E501
+        """
+        pass
+
     def test_delete_email_using_delete(self):
         """Test case for delete_email_using_delete
 
@@ -96,6 +103,20 @@ class TestExtraOperationsApi(unittest.TestCase):
         """Test case for get_inbox_using_get
 
         Get Inbox  # noqa: E501
+        """
+        pass
+
+    def test_get_inbox_webhooks_using_delete(self):
+        """Test case for get_inbox_webhooks_using_delete
+
+        Delete and disable a webhook for an inbox  # noqa: E501
+        """
+        pass
+
+    def test_get_inbox_webhooks_using_get(self):
+        """Test case for get_inbox_webhooks_using_get
+
+        Get all webhooks for an inbox  # noqa: E501
         """
         pass
 
