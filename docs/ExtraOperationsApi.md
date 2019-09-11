@@ -20,6 +20,8 @@ Method | HTTP request | Description
 [**get_raw_email_contents**](ExtraOperationsApi.md#get_raw_email_contents) | **GET** /emails/{emailId}/raw | Get Raw Email Content
 [**get_webhooks**](ExtraOperationsApi.md#get_webhooks) | **GET** /inboxes/{inboxId}/webhooks | Get all WebHooks for an Inbox
 [**send_email**](ExtraOperationsApi.md#send_email) | **POST** /inboxes/{inboxId} | Send Email
+[**upload_attachment**](ExtraOperationsApi.md#upload_attachment) | **POST** /attachments | Upload an attachment for sending
+[**upload_multipart_form**](ExtraOperationsApi.md#upload_multipart_form) | **POST** /attachments/multipart | Upload an attachment for sending using Multipart Form
 
 
 # **bulk_create_inboxes**
@@ -266,7 +268,7 @@ configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
 # create an instance of the API class
 api_instance = mailslurp_client.ExtraOperationsApi(mailslurp_client.ApiClient(configuration))
 inbox_id = 'inbox_id_example' # str | inboxId
-create_webhook_options = mailslurp_client.CreateWebhookOptions() # CreateWebhookOptions | options
+create_webhook_options = mailslurp_client.CreateWebhookOptions() # CreateWebhookOptions | webhookOptions
 
 try:
     # Attach a WebHook URL to an inbox
@@ -281,7 +283,7 @@ except ApiException as e:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inbox_id** | [**str**](.md)| inboxId | 
- **create_webhook_options** | [**CreateWebhookOptions**](CreateWebhookOptions.md)| options | 
+ **create_webhook_options** | [**CreateWebhookOptions**](CreateWebhookOptions.md)| webhookOptions | 
 
 ### Return type
 
@@ -912,6 +914,122 @@ void (empty response body)
 
  - **Content-Type**: application/json
  - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **upload_attachment**
+> str upload_attachment(upload_attachment_options)
+
+Upload an attachment for sending
+
+When sending emails with attachments first upload each attachment with this endpoint. Record the returned attachment IDs. Then use these attachment IDs in the SendEmailOptions when sending an email. This means that attachments can easily be reused.
+
+### Example
+
+* Api Key Authentication (API_KEY): 
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration()
+configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# create an instance of the API class
+api_instance = mailslurp_client.ExtraOperationsApi(mailslurp_client.ApiClient(configuration))
+upload_attachment_options = mailslurp_client.UploadAttachmentOptions() # UploadAttachmentOptions | uploadOptions
+
+try:
+    # Upload an attachment for sending
+    api_response = api_instance.upload_attachment(upload_attachment_options)
+    pprint(api_response)
+except ApiException as e:
+    print("Exception when calling ExtraOperationsApi->upload_attachment: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **upload_attachment_options** | [**UploadAttachmentOptions**](UploadAttachmentOptions.md)| uploadOptions | 
+
+### Return type
+
+**str**
+
+### Authorization
+
+[API_KEY](../README.md#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **upload_multipart_form**
+> str upload_multipart_form(file, content_type=content_type, filename=filename)
+
+Upload an attachment for sending using Multipart Form
+
+When sending emails with attachments first upload each attachment with this endpoint. Record the returned attachment IDs. Then use these attachment IDs in the SendEmailOptions when sending an email. This means that attachments can easily be reused.
+
+### Example
+
+* Api Key Authentication (API_KEY): 
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration()
+configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# create an instance of the API class
+api_instance = mailslurp_client.ExtraOperationsApi(mailslurp_client.ApiClient(configuration))
+file = '/path/to/file' # file | file
+content_type = 'content_type_example' # str | contentType (optional)
+filename = 'filename_example' # str | filename (optional)
+
+try:
+    # Upload an attachment for sending using Multipart Form
+    api_response = api_instance.upload_multipart_form(file, content_type=content_type, filename=filename)
+    pprint(api_response)
+except ApiException as e:
+    print("Exception when calling ExtraOperationsApi->upload_multipart_form: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **file** | **file**| file | 
+ **content_type** | **str**| contentType | [optional] 
+ **filename** | **str**| filename | [optional] 
+
+### Return type
+
+**str**
+
+### Authorization
+
+[API_KEY](../README.md#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: multipart/form-data
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
