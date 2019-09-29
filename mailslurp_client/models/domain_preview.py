@@ -32,24 +32,51 @@ class DomainPreview(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'created_at': 'datetime',
         'domain': 'str',
         'id': 'str'
     }
 
     attribute_map = {
+        'created_at': 'createdAt',
         'domain': 'domain',
         'id': 'id'
     }
 
-    def __init__(self, domain=None, id=None):  # noqa: E501
+    def __init__(self, created_at=None, domain=None, id=None):  # noqa: E501
         """DomainPreview - a model defined in OpenAPI"""  # noqa: E501
 
+        self._created_at = None
         self._domain = None
         self._id = None
         self.discriminator = None
 
+        self.created_at = created_at
         self.domain = domain
         self.id = id
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this DomainPreview.  # noqa: E501
+
+
+        :return: The created_at of this DomainPreview.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this DomainPreview.
+
+
+        :param created_at: The created_at of this DomainPreview.  # noqa: E501
+        :type: datetime
+        """
+        if created_at is None:
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def domain(self):

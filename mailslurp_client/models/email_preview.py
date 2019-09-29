@@ -35,6 +35,7 @@ class EmailPreview(object):
         'bcc': 'list[str]',
         'cc': 'list[str]',
         'created': 'datetime',
+        'created_at': 'datetime',
         'id': 'str',
         'subject': 'str',
         'to': 'list[str]'
@@ -44,17 +45,19 @@ class EmailPreview(object):
         'bcc': 'bcc',
         'cc': 'cc',
         'created': 'created',
+        'created_at': 'createdAt',
         'id': 'id',
         'subject': 'subject',
         'to': 'to'
     }
 
-    def __init__(self, bcc=None, cc=None, created=None, id=None, subject=None, to=None):  # noqa: E501
+    def __init__(self, bcc=None, cc=None, created=None, created_at=None, id=None, subject=None, to=None):  # noqa: E501
         """EmailPreview - a model defined in OpenAPI"""  # noqa: E501
 
         self._bcc = None
         self._cc = None
         self._created = None
+        self._created_at = None
         self._id = None
         self._subject = None
         self._to = None
@@ -65,6 +68,7 @@ class EmailPreview(object):
         if cc is not None:
             self.cc = cc
         self.created = created
+        self.created_at = created_at
         if id is not None:
             self.id = id
         if subject is not None:
@@ -135,6 +139,29 @@ class EmailPreview(object):
             raise ValueError("Invalid value for `created`, must not be `None`")  # noqa: E501
 
         self._created = created
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this EmailPreview.  # noqa: E501
+
+
+        :return: The created_at of this EmailPreview.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this EmailPreview.
+
+
+        :param created_at: The created_at of this EmailPreview.  # noqa: E501
+        :type: datetime
+        """
+        if created_at is None:
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def id(self):
