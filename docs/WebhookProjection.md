@@ -1,5 +1,6 @@
 # WebhookProjection
 
+Representation of a webhook
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
