@@ -36,13 +36,6 @@ class TestCommonOperationsApi(unittest.TestCase):
         """
         pass
 
-    def test_delete_email_address(self):
-        """Test case for delete_email_address
-
-        Delete email address and its emails  # noqa: E501
-        """
-        pass
-
     def test_send_email_simple(self):
         """Test case for send_email_simple
 
@@ -54,13 +47,6 @@ class TestCommonOperationsApi(unittest.TestCase):
         """Test case for wait_for_latest_email
 
         Fetch inbox's latest email or if empty wait for email to arrive  # noqa: E501
-        """
-        pass
-
-    def test_wait_for_nth_email(self):
-        """Test case for wait_for_nth_email
-
-        Wait for or fetch the email with a given index in the inbox specified  # noqa: E501
         """
         pass
 

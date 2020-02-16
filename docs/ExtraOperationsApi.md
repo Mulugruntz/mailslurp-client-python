@@ -7,27 +7,19 @@ Method | HTTP request | Description
 [**bulk_create_inboxes**](ExtraOperationsApi.md#bulk_create_inboxes) | **POST** /bulk/inboxes | Bulk create Inboxes (email addresses)
 [**bulk_delete_inboxes**](ExtraOperationsApi.md#bulk_delete_inboxes) | **DELETE** /bulk/inboxes | Bulk Delete Inboxes
 [**bulk_send_emails**](ExtraOperationsApi.md#bulk_send_emails) | **POST** /bulk/send | Bulk Send Emails
-[**create_domain**](ExtraOperationsApi.md#create_domain) | **POST** /domains | Create Domain
 [**create_inbox**](ExtraOperationsApi.md#create_inbox) | **POST** /inboxes | Create an Inbox (email address)
 [**create_webhook**](ExtraOperationsApi.md#create_webhook) | **POST** /inboxes/{inboxId}/webhooks | Attach a WebHook URL to an inbox
-[**delete_domain**](ExtraOperationsApi.md#delete_domain) | **DELETE** /domains/{id} | Delete a domain
 [**delete_email1**](ExtraOperationsApi.md#delete_email1) | **DELETE** /emails/{emailId} | Delete Email
 [**delete_inbox**](ExtraOperationsApi.md#delete_inbox) | **DELETE** /inboxes/{inboxId} | Delete Inbox / Email Address
 [**delete_webhook**](ExtraOperationsApi.md#delete_webhook) | **DELETE** /inboxes/{inboxId}/webhooks/{webhookId} | Delete and disable a WebHook for an Inbox
 [**download_attachment**](ExtraOperationsApi.md#download_attachment) | **GET** /emails/{emailId}/attachments/{attachmentId} | Get email attachment
-[**forward_email**](ExtraOperationsApi.md#forward_email) | **POST** /emails/{emailId}/forward | Forward Email
-[**get_domain**](ExtraOperationsApi.md#get_domain) | **GET** /domains/{id} | Get a domain
-[**get_domains**](ExtraOperationsApi.md#get_domains) | **GET** /domains | Get domains
 [**get_email**](ExtraOperationsApi.md#get_email) | **GET** /emails/{emailId} | Get Email Content
 [**get_emails**](ExtraOperationsApi.md#get_emails) | **GET** /inboxes/{inboxId}/emails | List Emails in an Inbox / EmailAddress
-[**get_emails_paginated**](ExtraOperationsApi.md#get_emails_paginated) | **GET** /emails | Get all emails
 [**get_inbox**](ExtraOperationsApi.md#get_inbox) | **GET** /inboxes/{inboxId} | Get Inbox / EmailAddress
 [**get_inboxes**](ExtraOperationsApi.md#get_inboxes) | **GET** /inboxes | List Inboxes / Email Addresses
 [**get_raw_email_contents**](ExtraOperationsApi.md#get_raw_email_contents) | **GET** /emails/{emailId}/raw | Get Raw Email Content
 [**get_webhooks**](ExtraOperationsApi.md#get_webhooks) | **GET** /inboxes/{inboxId}/webhooks | Get all WebHooks for an Inbox
 [**send_email**](ExtraOperationsApi.md#send_email) | **POST** /inboxes/{inboxId} | Send Email
-[**upload_attachment**](ExtraOperationsApi.md#upload_attachment) | **POST** /attachments | Upload an attachment for sending
-[**upload_multipart_form**](ExtraOperationsApi.md#upload_multipart_form) | **POST** /attachments/multipart | Upload an attachment for sending using Multipart Form
 
 
 # **bulk_create_inboxes**
@@ -196,68 +188,12 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **create_domain**
-> DomainPlusVerificationRecordsAndStatus create_domain(create_domain_options)
-
-Create Domain
-
-Link a domain that you own with MailSlurp so you can create inboxes with it. Returns DNS records used for validation. You must add these verification records to your host provider's DNS setup to verify the domain.
-
-### Example
-
-* Api Key Authentication (API_KEY): 
-```python
-from __future__ import print_function
-import time
-import mailslurp_client
-from mailslurp_client.rest import ApiException
-from pprint import pprint
-
-# Configure API key authorization: API_KEY
-configuration = mailslurp_client.Configuration()
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['x-api-key'] = 'Bearer'
-
-# create an instance of the API class
-api_instance = mailslurp_client.ExtraOperationsApi(mailslurp_client.ApiClient(configuration))
-create_domain_options = mailslurp_client.CreateDomainOptions() # CreateDomainOptions | domainOptions
-
-try:
-    # Create Domain
-    api_response = api_instance.create_domain(create_domain_options)
-    pprint(api_response)
-except ApiException as e:
-    print("Exception when calling ExtraOperationsApi->create_domain: %s\n" % e)
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **create_domain_options** | [**CreateDomainOptions**](CreateDomainOptions.md)| domainOptions | 
-
-### Return type
-
-[**DomainPlusVerificationRecordsAndStatus**](DomainPlusVerificationRecordsAndStatus.md)
-
-### Authorization
-
-[API_KEY](../README.md#API_KEY)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **create_inbox**
-> Inbox create_inbox(email_address=email_address)
+> Inbox create_inbox()
 
 Create an Inbox (email address)
 
-Create a new inbox and with a ranmdomized email address to send and receive from. Pass emailAddress parameter if you wish to use a specific email address. Creating an inbox is required before sending or receiving emails. If writing tests it is recommended that you create a new inbox during each test method so that it is unique and empty. 
+Create a new inbox and ephemeral email address to send and receive from. This is a necessary step before sending or receiving emails. The response contains the inbox's ID and its associated email address. It is recommended that you create a new inbox during each test method so that it is unique and empty
 
 ### Example
 
@@ -277,21 +213,17 @@ configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
 
 # create an instance of the API class
 api_instance = mailslurp_client.ExtraOperationsApi(mailslurp_client.ApiClient(configuration))
-email_address = 'email_address_example' # str | Optional email address including domain you wish inbox to use (eg: test123@mydomain.com). Only supports domains that you have registered and verified with MailSlurp using dashboard or `createDomain` method. (optional)
 
 try:
     # Create an Inbox (email address)
-    api_response = api_instance.create_inbox(email_address=email_address)
+    api_response = api_instance.create_inbox()
     pprint(api_response)
 except ApiException as e:
     print("Exception when calling ExtraOperationsApi->create_inbox: %s\n" % e)
 ```
 
 ### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **email_address** | **str**| Optional email address including domain you wish inbox to use (eg: test123@mydomain.com). Only supports domains that you have registered and verified with MailSlurp using dashboard or &#x60;createDomain&#x60; method. | [optional] 
+This endpoint does not need any parameter.
 
 ### Return type
 
@@ -334,7 +266,7 @@ configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
 # create an instance of the API class
 api_instance = mailslurp_client.ExtraOperationsApi(mailslurp_client.ApiClient(configuration))
 inbox_id = 'inbox_id_example' # str | inboxId
-create_webhook_options = mailslurp_client.CreateWebhookOptions() # CreateWebhookOptions | webhookOptions
+create_webhook_options = mailslurp_client.CreateWebhookOptions() # CreateWebhookOptions | options
 
 try:
     # Attach a WebHook URL to an inbox
@@ -349,7 +281,7 @@ except ApiException as e:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inbox_id** | [**str**](.md)| inboxId | 
- **create_webhook_options** | [**CreateWebhookOptions**](CreateWebhookOptions.md)| webhookOptions | 
+ **create_webhook_options** | [**CreateWebhookOptions**](CreateWebhookOptions.md)| options | 
 
 ### Return type
 
@@ -363,59 +295,6 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: application/json
  - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **delete_domain**
-> delete_domain(id)
-
-Delete a domain
-
-### Example
-
-* Api Key Authentication (API_KEY): 
-```python
-from __future__ import print_function
-import time
-import mailslurp_client
-from mailslurp_client.rest import ApiException
-from pprint import pprint
-
-# Configure API key authorization: API_KEY
-configuration = mailslurp_client.Configuration()
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['x-api-key'] = 'Bearer'
-
-# create an instance of the API class
-api_instance = mailslurp_client.ExtraOperationsApi(mailslurp_client.ApiClient(configuration))
-id = 'id_example' # str | id
-
-try:
-    # Delete a domain
-    api_instance.delete_domain(id)
-except ApiException as e:
-    print("Exception when calling ExtraOperationsApi->delete_domain: %s\n" % e)
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | [**str**](.md)| id | 
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[API_KEY](../README.md#API_KEY)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -585,7 +464,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **download_attachment**
-> download_attachment(attachment_id, email_id, api_key=api_key)
+> download_attachment(attachment_id, email_id)
 
 Get email attachment
 
@@ -611,11 +490,10 @@ configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
 api_instance = mailslurp_client.ExtraOperationsApi(mailslurp_client.ApiClient(configuration))
 attachment_id = 'attachment_id_example' # str | attachmentId
 email_id = 'email_id_example' # str | emailId
-api_key = 'api_key_example' # str | Can pass apiKey in url for this request if you wish to download the file in a browser (optional)
 
 try:
     # Get email attachment
-    api_instance.download_attachment(attachment_id, email_id, api_key=api_key)
+    api_instance.download_attachment(attachment_id, email_id)
 except ApiException as e:
     print("Exception when calling ExtraOperationsApi->download_attachment: %s\n" % e)
 ```
@@ -626,7 +504,6 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **attachment_id** | **str**| attachmentId | 
  **email_id** | [**str**](.md)| emailId | 
- **api_key** | **str**| Can pass apiKey in url for this request if you wish to download the file in a browser | [optional] 
 
 ### Return type
 
@@ -640,169 +517,6 @@ void (empty response body)
 
  - **Content-Type**: Not defined
  - **Accept**: Not defined
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **forward_email**
-> forward_email(email_id, forward_email_options)
-
-Forward Email
-
-Forward email content to given recipients
-
-### Example
-
-* Api Key Authentication (API_KEY): 
-```python
-from __future__ import print_function
-import time
-import mailslurp_client
-from mailslurp_client.rest import ApiException
-from pprint import pprint
-
-# Configure API key authorization: API_KEY
-configuration = mailslurp_client.Configuration()
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['x-api-key'] = 'Bearer'
-
-# create an instance of the API class
-api_instance = mailslurp_client.ExtraOperationsApi(mailslurp_client.ApiClient(configuration))
-email_id = 'email_id_example' # str | emailId
-forward_email_options = mailslurp_client.ForwardEmailOptions() # ForwardEmailOptions | forwardEmailOptions
-
-try:
-    # Forward Email
-    api_instance.forward_email(email_id, forward_email_options)
-except ApiException as e:
-    print("Exception when calling ExtraOperationsApi->forward_email: %s\n" % e)
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **email_id** | [**str**](.md)| emailId | 
- **forward_email_options** | [**ForwardEmailOptions**](ForwardEmailOptions.md)| forwardEmailOptions | 
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[API_KEY](../README.md#API_KEY)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: Not defined
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **get_domain**
-> DomainPlusVerificationRecordsAndStatus get_domain(id)
-
-Get a domain
-
-Returns domain verification status and tokens
-
-### Example
-
-* Api Key Authentication (API_KEY): 
-```python
-from __future__ import print_function
-import time
-import mailslurp_client
-from mailslurp_client.rest import ApiException
-from pprint import pprint
-
-# Configure API key authorization: API_KEY
-configuration = mailslurp_client.Configuration()
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['x-api-key'] = 'Bearer'
-
-# create an instance of the API class
-api_instance = mailslurp_client.ExtraOperationsApi(mailslurp_client.ApiClient(configuration))
-id = 'id_example' # str | id
-
-try:
-    # Get a domain
-    api_response = api_instance.get_domain(id)
-    pprint(api_response)
-except ApiException as e:
-    print("Exception when calling ExtraOperationsApi->get_domain: %s\n" % e)
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | [**str**](.md)| id | 
-
-### Return type
-
-[**DomainPlusVerificationRecordsAndStatus**](DomainPlusVerificationRecordsAndStatus.md)
-
-### Authorization
-
-[API_KEY](../README.md#API_KEY)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **get_domains**
-> list[DomainPreview] get_domains()
-
-Get domains
-
-### Example
-
-* Api Key Authentication (API_KEY): 
-```python
-from __future__ import print_function
-import time
-import mailslurp_client
-from mailslurp_client.rest import ApiException
-from pprint import pprint
-
-# Configure API key authorization: API_KEY
-configuration = mailslurp_client.Configuration()
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['x-api-key'] = 'Bearer'
-
-# create an instance of the API class
-api_instance = mailslurp_client.ExtraOperationsApi(mailslurp_client.ApiClient(configuration))
-
-try:
-    # Get domains
-    api_response = api_instance.get_domains()
-    pprint(api_response)
-except ApiException as e:
-    print("Exception when calling ExtraOperationsApi->get_domains: %s\n" % e)
-```
-
-### Parameters
-This endpoint does not need any parameter.
-
-### Return type
-
-[**list[DomainPreview]**](DomainPreview.md)
-
-### Authorization
-
-[API_KEY](../README.md#API_KEY)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -914,64 +628,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**list[EmailPreview]**](EmailPreview.md)
-
-### Authorization
-
-[API_KEY](../README.md#API_KEY)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **get_emails_paginated**
-> PageEmailProjection get_emails_paginated(page=page, size=size)
-
-Get all emails
-
-Responses are paginated
-
-### Example
-
-* Api Key Authentication (API_KEY): 
-```python
-from __future__ import print_function
-import time
-import mailslurp_client
-from mailslurp_client.rest import ApiException
-from pprint import pprint
-
-# Configure API key authorization: API_KEY
-configuration = mailslurp_client.Configuration()
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['x-api-key'] = 'Bearer'
-
-# create an instance of the API class
-api_instance = mailslurp_client.ExtraOperationsApi(mailslurp_client.ApiClient(configuration))
-page = 0 # int | Optional page index in email list pagination (optional) (default to 0)
-size = 20 # int | Optional page size in email list pagination (optional) (default to 20)
-
-try:
-    # Get all emails
-    api_response = api_instance.get_emails_paginated(page=page, size=size)
-    pprint(api_response)
-except ApiException as e:
-    print("Exception when calling ExtraOperationsApi->get_emails_paginated: %s\n" % e)
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **page** | **int**| Optional page index in email list pagination | [optional] [default to 0]
- **size** | **int**| Optional page size in email list pagination | [optional] [default to 20]
-
-### Return type
-
-[**PageEmailProjection**](PageEmailProjection.md)
 
 ### Authorization
 
@@ -1144,7 +800,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: text/plain
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1256,122 +912,6 @@ void (empty response body)
 
  - **Content-Type**: application/json
  - **Accept**: Not defined
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **upload_attachment**
-> list[str] upload_attachment(upload_attachment_options)
-
-Upload an attachment for sending
-
-When sending emails with attachments first upload each attachment with this endpoint. Record the returned attachment IDs. Then use these attachment IDs in the SendEmailOptions when sending an email. This means that attachments can easily be reused.
-
-### Example
-
-* Api Key Authentication (API_KEY): 
-```python
-from __future__ import print_function
-import time
-import mailslurp_client
-from mailslurp_client.rest import ApiException
-from pprint import pprint
-
-# Configure API key authorization: API_KEY
-configuration = mailslurp_client.Configuration()
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['x-api-key'] = 'Bearer'
-
-# create an instance of the API class
-api_instance = mailslurp_client.ExtraOperationsApi(mailslurp_client.ApiClient(configuration))
-upload_attachment_options = mailslurp_client.UploadAttachmentOptions() # UploadAttachmentOptions | uploadOptions
-
-try:
-    # Upload an attachment for sending
-    api_response = api_instance.upload_attachment(upload_attachment_options)
-    pprint(api_response)
-except ApiException as e:
-    print("Exception when calling ExtraOperationsApi->upload_attachment: %s\n" % e)
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **upload_attachment_options** | [**UploadAttachmentOptions**](UploadAttachmentOptions.md)| uploadOptions | 
-
-### Return type
-
-**list[str]**
-
-### Authorization
-
-[API_KEY](../README.md#API_KEY)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **upload_multipart_form**
-> list[str] upload_multipart_form(file, content_type=content_type, filename=filename)
-
-Upload an attachment for sending using Multipart Form
-
-When sending emails with attachments first upload each attachment with this endpoint. Record the returned attachment IDs. Then use these attachment IDs in the SendEmailOptions when sending an email. This means that attachments can easily be reused.
-
-### Example
-
-* Api Key Authentication (API_KEY): 
-```python
-from __future__ import print_function
-import time
-import mailslurp_client
-from mailslurp_client.rest import ApiException
-from pprint import pprint
-
-# Configure API key authorization: API_KEY
-configuration = mailslurp_client.Configuration()
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['x-api-key'] = 'Bearer'
-
-# create an instance of the API class
-api_instance = mailslurp_client.ExtraOperationsApi(mailslurp_client.ApiClient(configuration))
-file = '/path/to/file' # file | file
-content_type = 'content_type_example' # str | contentType (optional)
-filename = 'filename_example' # str | filename (optional)
-
-try:
-    # Upload an attachment for sending using Multipart Form
-    api_response = api_instance.upload_multipart_form(file, content_type=content_type, filename=filename)
-    pprint(api_response)
-except ApiException as e:
-    print("Exception when calling ExtraOperationsApi->upload_multipart_form: %s\n" % e)
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **file** | **file**| file | 
- **content_type** | **str**| contentType | [optional] 
- **filename** | **str**| filename | [optional] 
-
-### Return type
-
-**list[str]**
-
-### Authorization
-
-[API_KEY](../README.md#API_KEY)
-
-### HTTP request headers
-
- - **Content-Type**: multipart/form-data
- - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

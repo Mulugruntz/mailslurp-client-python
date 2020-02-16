@@ -1,5 +1,6 @@
 # DomainPreview
 
+Preview object for domain entity
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

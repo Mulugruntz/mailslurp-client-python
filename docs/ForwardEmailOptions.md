@@ -1,5 +1,6 @@
 # ForwardEmailOptions
 
+Options for forwarding an email
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

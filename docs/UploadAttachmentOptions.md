@@ -1,5 +1,6 @@
 # UploadAttachmentOptions
 
+Options for uploading files for attachments
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

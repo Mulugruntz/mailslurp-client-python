@@ -1,5 +1,6 @@
 # EmailAnalysis
 
+Analysis of email
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

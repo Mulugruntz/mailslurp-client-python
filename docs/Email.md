@@ -1,5 +1,6 @@
 # Email
 
+Representation of an email
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
@@ -12,10 +13,11 @@ Name | Type | Description | Notes
 **created_at** | **datetime** |  | 
 **_from** | **str** |  | [optional] 
 **headers** | **dict(str, str)** |  | [optional] 
-**html** | **bool** |  | [optional] 
 **id** | **str** |  | 
 **inbox_id** | **str** |  | 
+**is_html** | **bool** |  | [optional] 
 **raw_url** | **str** |  | [optional] 
+**read** | **bool** | Has the email been viewed ever | [optional] 
 **subject** | **str** |  | [optional] 
 **to** | **list[str]** |  | 
 **updated_at** | **datetime** |  | 
