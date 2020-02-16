@@ -14,7 +14,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "7.0.3"
+__version__ = "7.0.5"
 
 # import apis into sdk package
 from mailslurp_client.api.attachment_controller_api import AttachmentControllerApi

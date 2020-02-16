@@ -13,7 +13,7 @@
 from setuptools import setup, find_packages  # noqa: H301
 
 NAME = "mailslurp-client"
-VERSION = "7.0.3"
+VERSION = "7.0.5"
 # To install the library, run the following
 #
 # python setup.py install
