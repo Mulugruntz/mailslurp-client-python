@@ -2,7 +2,7 @@
 from setuptools import setup, find_packages 
 
 NAME = "mailslurp-client"
-VERSION = "7.0.9"
+VERSION = "7.0.10"
 REQUIRES = ["urllib3 >= 1.15", "six >= 1.10", "certifi", "python-dateutil"]
 
 setup(
