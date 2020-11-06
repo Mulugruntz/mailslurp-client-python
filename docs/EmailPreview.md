@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **bcc** | **list[str]** | List of &#x60;BCC&#x60; recipients email was addressed to | [optional] 
 **cc** | **list[str]** | List of &#x60;CC&#x60; recipients email was addressed to | [optional] 
 **created_at** | **datetime** | When was the email received by MailSlurp | [optional] 
+**_from** | **str** | Who the email was sent from | [optional] 
 **id** | **str** | ID of the email | [optional] 
 **read** | **bool** | Has the email been viewed ever | [optional] 
 **subject** | **str** | The subject line of the email message | [optional] 

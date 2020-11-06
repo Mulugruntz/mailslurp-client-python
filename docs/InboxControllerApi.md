@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**get_emails**](InboxControllerApi.md#get_emails) | **GET** /inboxes/{inboxId}/emails | Get emails in an Inbox
 [**get_inbox**](InboxControllerApi.md#get_inbox) | **GET** /inboxes/{inboxId} | Get Inbox
 [**get_inbox_emails_paginated**](InboxControllerApi.md#get_inbox_emails_paginated) | **GET** /inboxes/{inboxId}/emails/paginated | Get inbox emails paginated
+[**get_inbox_sent_emails**](InboxControllerApi.md#get_inbox_sent_emails) | **GET** /inboxes/{inboxId}/sent | Get Inbox Sent Emails
 [**get_inbox_tags**](InboxControllerApi.md#get_inbox_tags) | **GET** /inboxes/tags | Get inbox tags
 [**get_inboxes**](InboxControllerApi.md#get_inboxes) | **GET** /inboxes | List Inboxes / Email Addresses
 [**send_email**](InboxControllerApi.md#send_email) | **POST** /inboxes/{inboxId} | Send Email
@@ -34,14 +35,27 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-configuration = mailslurp_client.Configuration()
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
 # Configure API key authorization: API_KEY
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
 # Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 # configuration.api_key_prefix['x-api-key'] = 'Bearer'
 
-# Defining host is optional and default to https://api.mailslurp.com
-configuration.host = "https://api.mailslurp.com"
 # Enter a context with an instance of the API client
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
@@ -111,14 +125,27 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-configuration = mailslurp_client.Configuration()
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
 # Configure API key authorization: API_KEY
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
 # Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 # configuration.api_key_prefix['x-api-key'] = 'Bearer'
 
-# Defining host is optional and default to https://api.mailslurp.com
-configuration.host = "https://api.mailslurp.com"
 # Enter a context with an instance of the API client
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
@@ -172,14 +199,27 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-configuration = mailslurp_client.Configuration()
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
 # Configure API key authorization: API_KEY
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
 # Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 # configuration.api_key_prefix['x-api-key'] = 'Bearer'
 
-# Defining host is optional and default to https://api.mailslurp.com
-configuration.host = "https://api.mailslurp.com"
 # Enter a context with an instance of the API client
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
@@ -237,14 +277,27 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-configuration = mailslurp_client.Configuration()
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
 # Configure API key authorization: API_KEY
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
 # Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 # configuration.api_key_prefix['x-api-key'] = 'Bearer'
 
-# Defining host is optional and default to https://api.mailslurp.com
-configuration.host = "https://api.mailslurp.com"
 # Enter a context with an instance of the API client
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
@@ -314,14 +367,27 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-configuration = mailslurp_client.Configuration()
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
 # Configure API key authorization: API_KEY
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
 # Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 # configuration.api_key_prefix['x-api-key'] = 'Bearer'
 
-# Defining host is optional and default to https://api.mailslurp.com
-configuration.host = "https://api.mailslurp.com"
 # Enter a context with an instance of the API client
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
@@ -391,14 +457,27 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-configuration = mailslurp_client.Configuration()
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
 # Configure API key authorization: API_KEY
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
 # Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 # configuration.api_key_prefix['x-api-key'] = 'Bearer'
 
-# Defining host is optional and default to https://api.mailslurp.com
-configuration.host = "https://api.mailslurp.com"
 # Enter a context with an instance of the API client
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
@@ -458,14 +537,27 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-configuration = mailslurp_client.Configuration()
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
 # Configure API key authorization: API_KEY
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
 # Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 # configuration.api_key_prefix['x-api-key'] = 'Bearer'
 
-# Defining host is optional and default to https://api.mailslurp.com
-configuration.host = "https://api.mailslurp.com"
 # Enter a context with an instance of the API client
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
@@ -515,6 +607,92 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **get_inbox_sent_emails**
+> PageSentEmailProjection get_inbox_sent_emails(inbox_id, page=page, size=size, sort=sort)
+
+Get Inbox Sent Emails
+
+Returns an inbox's sent email receipts. Call individual sent email endpoints for more details. Note for privacy reasons the full body of sent emails is never stored. An MD5 hash hex is available for comparison instead.
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.InboxControllerApi(api_client)
+    inbox_id = 'inbox_id_example' # str | inboxId
+page = 0 # int | Optional page index in inbox sent email list pagination (optional) (default to 0)
+size = 20 # int | Optional page size in inbox sent email list pagination (optional) (default to 20)
+sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
+
+    try:
+        # Get Inbox Sent Emails
+        api_response = api_instance.get_inbox_sent_emails(inbox_id, page=page, size=size, sort=sort)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling InboxControllerApi->get_inbox_sent_emails: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inbox_id** | [**str**](.md)| inboxId | 
+ **page** | **int**| Optional page index in inbox sent email list pagination | [optional] [default to 0]
+ **size** | **int**| Optional page size in inbox sent email list pagination | [optional] [default to 20]
+ **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
+
+### Return type
+
+[**PageSentEmailProjection**](PageSentEmailProjection.md)
+
+### Authorization
+
+[API_KEY](../README.md#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_inbox_tags**
 > list[str] get_inbox_tags()
 
@@ -531,14 +709,27 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-configuration = mailslurp_client.Configuration()
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
 # Configure API key authorization: API_KEY
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
 # Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 # configuration.api_key_prefix['x-api-key'] = 'Bearer'
 
-# Defining host is optional and default to https://api.mailslurp.com
-configuration.host = "https://api.mailslurp.com"
 # Enter a context with an instance of the API client
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
@@ -594,14 +785,27 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-configuration = mailslurp_client.Configuration()
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
 # Configure API key authorization: API_KEY
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
 # Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 # configuration.api_key_prefix['x-api-key'] = 'Bearer'
 
-# Defining host is optional and default to https://api.mailslurp.com
-configuration.host = "https://api.mailslurp.com"
 # Enter a context with an instance of the API client
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
@@ -657,14 +861,27 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-configuration = mailslurp_client.Configuration()
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
 # Configure API key authorization: API_KEY
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
 # Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 # configuration.api_key_prefix['x-api-key'] = 'Bearer'
 
-# Defining host is optional and default to https://api.mailslurp.com
-configuration.host = "https://api.mailslurp.com"
 # Enter a context with an instance of the API client
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
@@ -725,14 +942,27 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-configuration = mailslurp_client.Configuration()
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
 # Configure API key authorization: API_KEY
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
 # Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 # configuration.api_key_prefix['x-api-key'] = 'Bearer'
 
-# Defining host is optional and default to https://api.mailslurp.com
-configuration.host = "https://api.mailslurp.com"
 # Enter a context with an instance of the API client
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
@@ -795,14 +1025,27 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-configuration = mailslurp_client.Configuration()
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
 # Configure API key authorization: API_KEY
-configuration.api_key['x-api-key'] = 'YOUR_API_KEY'
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
 # Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
 # configuration.api_key_prefix['x-api-key'] = 'Bearer'
 
-# Defining host is optional and default to https://api.mailslurp.com
-configuration.host = "https://api.mailslurp.com"
 # Enter a context with an instance of the API client
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class

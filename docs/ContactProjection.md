@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 **company** | **str** |  | [optional] 
 **created_at** | **datetime** |  | 
 **first_name** | **str** |  | [optional] 
+**group_id** | **str** |  | [optional] 
 **id** | **str** |  | 
 **last_name** | **str** |  | [optional] 
 **opt_out** | **bool** |  | [optional] 

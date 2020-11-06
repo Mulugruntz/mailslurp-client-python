@@ -5,7 +5,6 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **created_at** | **datetime** |  | 
 **email_address** | **str** |  | [optional] 
-**expires_at** | **datetime** |  | [optional] 
 **favourite** | **bool** |  | [optional] 
 **id** | **str** |  | 
 **name** | **str** |  | [optional] 

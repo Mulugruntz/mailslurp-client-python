@@ -5,7 +5,7 @@ Options for updating inbox properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **description** | **str** | Optional description of an inbox for labelling purposes | [optional] 
-**expires_at** | **datetime** | When, if ever, will the inbox expire and be deleted. If null then this inbox is permanent and the emails in it won&#39;t be deleted. | [optional] 
+**expires_at** | **datetime** | When, if ever, will the inbox expire and be deleted. If null then this inbox is permanent and the emails in it won&#39;t be deleted. Timestamp passed as string. | [optional] 
 **favourite** | **bool** | Is the inbox favourited | [optional] 
 **name** | **str** | Optional name of the inbox. Displayed in the dashboard for easier search | [optional] 
 **tags** | **list[str]** | Tags that inbox has been tagged with | [optional] 
