@@ -1,5 +1,6 @@
 # HTMLValidationResult
 
+HTML Validation Results
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
