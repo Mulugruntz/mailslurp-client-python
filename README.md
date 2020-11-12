@@ -1,3 +1,12 @@
+---
+label: Python
+title: Python Email API
+icon: devicon-python-plain
+featured: true
+meta:
+  - name: description
+    content: Send and receive emails in Python, Django, Flask and more.
+---
 
 # MailSlurp Python Client
 
