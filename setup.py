@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="mailslurp-client",
-    version="8.0.11",
+    version="8.0.12",
     description="Official MailSlurp Python SDK Email API",
     author="MailSlurp",
     author_email="support@mailslurp.zendesk.com",
@@ -12,16 +12,6 @@ setup(
     packages=find_packages(exclude=["test", "tests"]),
     include_package_data=True,
     long_description="""
----
-label: Python
-title: Python Email API
-icon: devicon-python-plain
-featured: true
-meta:
-  - name: description
-    content: Send and receive emails in Python, Django, Flask and more.
----
-
 # MailSlurp Python Client
 
 > Create real email addresses on demand. Send and receive emails and attachments from code and tests using Python.
