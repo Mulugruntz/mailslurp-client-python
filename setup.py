@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="mailslurp-client",
-    version="8.0.19",
+    version="8.0.21",
     description="Official MailSlurp Python SDK Email API",
     author="MailSlurp",
     author_email="support@mailslurp.zendesk.com",
@@ -26,7 +26,7 @@ MailSlurp is an email API service that lets you create real email addresses in c
 
 ## Get started
 
-:::tip
+::: tip
 This section describes how to get up and running with the Python client.
 
 See the [examples page](https://www.mailslurp.com/examples/) for more examples and use with common frameworks such as Django, Flask and Pytest.
@@ -45,6 +45,8 @@ MailSlurp has an official PyPI package called `mailslurp-client`. It supports Py
 ```bash
 pip install mailslurp-client
 ```
+
+On some systems you may need to install `distutils`.
 
 ### Configure
 
@@ -78,6 +80,24 @@ def create_inbox_example():
         assert "mailslurp.com" in inbox.email_address
 ```
 
+### List inboxes
+
+```python
+def test_can_list_inboxes(self):
+    # use the with keyword to create an api client
+    with mailslurp_client.ApiClient(configuration) as api_client:
+        # create an inbox using the inbox controller
+        inbox_controller = mailslurp_client.InboxControllerApi(api_client)
+        inboxes = inbox_controller.get_all_inboxes(page=0)
+
+        # pagination properties
+        assert inboxes.total_pages > 0
+        assert inboxes.total_elements > 0
+
+        # view contents
+        assert len(inboxes.content[0].id) > 0
+```
+
 ### Send emails
 
 ```python
@@ -96,6 +116,28 @@ def send_email_example():
         api_instance.send_email(inbox.id, send_email_options=send_email_options)
 ```
 
+### Use attachments
+To send attachments first use the `AttachmentControllerApi` to upload a file or byte stream. Then use the attachment ID returned with subsequent send calls.
+
+```python
+@staticmethod
+def upload_attachment():
+    with mailslurp_client.ApiClient(configuration) as api_client:
+        import base64
+
+        file_bytes = "Your file's bytes".encode("utf-8")
+        encoded_contents = base64.b64encode(file_bytes)
+        attachment_controller = mailslurp_client.AttachmentControllerApi(api_client)
+
+        upload_options = mailslurp_client.UploadAttachmentOptions(
+            content_type="text/plain",
+            filename="test.txt",
+            base64_contents=str(encoded_contents, 'utf-8')
+        )
+        print("upload_options = {}".format(upload_options))
+        return attachment_controller.upload_attachment(upload_options)
+```
+
 ### Receive emails and extract content
 
 ```python
@@ -111,6 +153,8 @@ def receive_email_and_extract_content_example():
         send_email_options.to = [inbox_2.email_address]
         send_email_options.subject = "Hello inbox 2"
         send_email_options.body = "Your code is: 123"
+        send_email_options.attachments = self.upload_attachment() # see previous section
+
         inbox_controller.send_email(inbox_1.id, send_email_options=send_email_options)
 
         # receive email for inbox 2
@@ -128,9 +172,43 @@ def receive_email_and_extract_content_example():
         assert code == "123"
 ```
 
+### Download attachments
+```python
+
+def receive_email_and_extract_content_example():
+    with mailslurp_client.ApiClient(configuration) as api_client:
+        # wait for email to be received by inbox 2
+        email = wait_controller.wait_for_latest_email(inbox_id=inbox_2.id, timeout=30000, unread_only=True)
+
+        # assert that the message was received
+        assert email.inbox_id == inbox_2.id
+        assert email.subject == "Hello"
+        
+        # attachment ids pressent
+        assert len(email.attachments) == 1
+
+        # download attachment content
+        email_controller = mailslurp_client.EmailControllerApi(api_client)
+        downloaded_bytes = email_controller.download_attachment(email.attachments[0], email.id)
+        assert len(downloaded_bytes) > 0
+```
+
+### Verify email address
+You can verify email addresses with MailSlurp. This will perform SMTP queries for the email address on your behalf.
+
+```python
+def test_validate_email(self):
+    with mailslurp_client.ApiClient(configuration) as api_client:
+        mailserver_controller = mailslurp_client.MailServerControllerApi(api_client)
+        verify_options = mailslurp_client.VerifyEmailAddressOptions(email_address="test@gmail.com")
+        result = mailserver_controller.verify_email_address(verify_options=verify_options)
+        assert result.error is None
+        assert result.is_valid is True
+```
+
 ## SDK Documentation
 
-See the [guides page](/guides/) for examples or the [Method Documentation](./docs) for full usage.    
+See the [guides page](https://www.mailslurp.com/guides/) for examples or the [Method Documentation](./docs) for full usage.    
     """,
     long_description_content_type="text/markdown"
 )
