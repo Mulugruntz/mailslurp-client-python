@@ -67,8 +67,7 @@ class InboxProjection(object):
         self.created_at = created_at
         if email_address is not None:
             self.email_address = email_address
-        if favourite is not None:
-            self.favourite = favourite
+        self.favourite = favourite
         self.id = id
         if name is not None:
             self.name = name
@@ -137,6 +136,8 @@ class InboxProjection(object):
         :param favourite: The favourite of this InboxProjection.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and favourite is None:  # noqa: E501
+            raise ValueError("Invalid value for `favourite`, must not be `None`")  # noqa: E501
 
         self._favourite = favourite
 
