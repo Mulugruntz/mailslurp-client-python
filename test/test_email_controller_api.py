@@ -45,7 +45,14 @@ class TestEmailControllerApi(unittest.TestCase):
     def test_download_attachment(self):
         """Test case for download_attachment
 
-        Get email attachment bytes  # noqa: E501
+        Get email attachment bytes. If you have trouble with byte responses try the `downloadAttachmentBase64` response endpoints.  # noqa: E501
+        """
+        pass
+
+    def test_download_attachment_base64(self):
+        """Test case for download_attachment_base64
+
+        Get email attachment as base64 encoded string (alternative to binary responses)  # noqa: E501
         """
         pass
 

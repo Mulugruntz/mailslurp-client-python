@@ -14,7 +14,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "8.1.1"
+__version__ = "8.2.1"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -59,6 +59,7 @@ from mailslurp_client.models.describe_domain_options import DescribeDomainOption
 from mailslurp_client.models.describe_mail_server_domain_result import DescribeMailServerDomainResult
 from mailslurp_client.models.domain_dto import DomainDto
 from mailslurp_client.models.domain_preview import DomainPreview
+from mailslurp_client.models.download_attachment_dto import DownloadAttachmentDto
 from mailslurp_client.models.email import Email
 from mailslurp_client.models.email_analysis import EmailAnalysis
 from mailslurp_client.models.email_preview import EmailPreview

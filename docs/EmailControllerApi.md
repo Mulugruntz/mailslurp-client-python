@@ -6,7 +6,8 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**delete_all_emails**](EmailControllerApi.md#delete_all_emails) | **DELETE** /emails | Delete all emails
 [**delete_email**](EmailControllerApi.md#delete_email) | **DELETE** /emails/{emailId} | Delete an email
-[**download_attachment**](EmailControllerApi.md#download_attachment) | **GET** /emails/{emailId}/attachments/{attachmentId} | Get email attachment bytes
+[**download_attachment**](EmailControllerApi.md#download_attachment) | **GET** /emails/{emailId}/attachments/{attachmentId} | Get email attachment bytes. If you have trouble with byte responses try the &#x60;downloadAttachmentBase64&#x60; response endpoints.
+[**download_attachment_base64**](EmailControllerApi.md#download_attachment_base64) | **GET** /emails/{emailId}/attachments/{attachmentId}/base64 | Get email attachment as base64 encoded string (alternative to binary responses)
 [**forward_email**](EmailControllerApi.md#forward_email) | **POST** /emails/{emailId}/forward | Forward email
 [**get_attachment_meta_data**](EmailControllerApi.md#get_attachment_meta_data) | **GET** /emails/{emailId}/attachments/{attachmentId}/metadata | Get email attachment metadata
 [**get_attachments**](EmailControllerApi.md#get_attachments) | **GET** /emails/{emailId}/attachments | Get all email attachment metadata
@@ -174,9 +175,9 @@ void (empty response body)
 # **download_attachment**
 > str download_attachment(attachment_id, email_id, api_key=api_key)
 
-Get email attachment bytes
+Get email attachment bytes. If you have trouble with byte responses try the `downloadAttachmentBase64` response endpoints.
 
-Returns the specified attachment for a given email as a byte stream (file download). You can find attachment ids in email responses endpoint responses. The response type is application/octet-stream.
+Returns the specified attachment for a given email as a stream / array of bytes. You can find attachment ids in email responses endpoint responses. The response type is application/octet-stream.
 
 ### Example
 
@@ -214,10 +215,10 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     api_instance = mailslurp_client.EmailControllerApi(api_client)
     attachment_id = 'attachment_id_example' # str | attachmentId
 email_id = 'email_id_example' # str | emailId
-api_key = 'api_key_example' # str | Can pass apiKey in url for this request if you wish to download the file in a browser (optional)
+api_key = 'api_key_example' # str | Can pass apiKey in url for this request if you wish to download the file in a browser. Content type will be set to original content type of the attachment file. This is so that browsers can download the file correctly. (optional)
 
     try:
-        # Get email attachment bytes
+        # Get email attachment bytes. If you have trouble with byte responses try the `downloadAttachmentBase64` response endpoints.
         api_response = api_instance.download_attachment(attachment_id, email_id, api_key=api_key)
         pprint(api_response)
     except ApiException as e:
@@ -230,7 +231,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **attachment_id** | **str**| attachmentId | 
  **email_id** | [**str**](.md)| emailId | 
- **api_key** | **str**| Can pass apiKey in url for this request if you wish to download the file in a browser | [optional] 
+ **api_key** | **str**| Can pass apiKey in url for this request if you wish to download the file in a browser. Content type will be set to original content type of the attachment file. This is so that browsers can download the file correctly. | [optional] 
 
 ### Return type
 
@@ -244,6 +245,88 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: Not defined
  - **Accept**: application/octet-stream
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **download_attachment_base64**
+> DownloadAttachmentDto download_attachment_base64(attachment_id, email_id)
+
+Get email attachment as base64 encoded string (alternative to binary responses)
+
+Returns the specified attachment for a given email as a base 64 encoded string. The response type is application/json. This method is similar to the `downloadAttachment` method but allows some clients to get around issues with binary responses.
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.EmailControllerApi(api_client)
+    attachment_id = 'attachment_id_example' # str | attachmentId
+email_id = 'email_id_example' # str | emailId
+
+    try:
+        # Get email attachment as base64 encoded string (alternative to binary responses)
+        api_response = api_instance.download_attachment_base64(attachment_id, email_id)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling EmailControllerApi->download_attachment_base64: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **attachment_id** | **str**| attachmentId | 
+ **email_id** | [**str**](.md)| emailId | 
+
+### Return type
+
+[**DownloadAttachmentDto**](DownloadAttachmentDto.md)
+
+### Authorization
+
+[API_KEY](../README.md#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
 
 ### HTTP response details
 | Status code | Description | Response headers |

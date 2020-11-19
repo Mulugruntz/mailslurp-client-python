@@ -31,6 +31,7 @@ from mailslurp_client.models.describe_domain_options import DescribeDomainOption
 from mailslurp_client.models.describe_mail_server_domain_result import DescribeMailServerDomainResult
 from mailslurp_client.models.domain_dto import DomainDto
 from mailslurp_client.models.domain_preview import DomainPreview
+from mailslurp_client.models.download_attachment_dto import DownloadAttachmentDto
 from mailslurp_client.models.email import Email
 from mailslurp_client.models.email_analysis import EmailAnalysis
 from mailslurp_client.models.email_preview import EmailPreview
