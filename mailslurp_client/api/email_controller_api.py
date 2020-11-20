@@ -147,7 +147,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: ID of email to delete (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -172,7 +172,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: ID of email to delete (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -257,8 +257,8 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str attachment_id: attachmentId (required)
-        :param str email_id: emailId (required)
+        :param str attachment_id: ID of attachment (required)
+        :param str email_id: ID of email (required)
         :param str api_key: Can pass apiKey in url for this request if you wish to download the file in a browser. Content type will be set to original content type of the attachment file. This is so that browsers can download the file correctly.
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -284,8 +284,8 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str attachment_id: attachmentId (required)
-        :param str email_id: emailId (required)
+        :param str attachment_id: ID of attachment (required)
+        :param str email_id: ID of email (required)
         :param str api_key: Can pass apiKey in url for this request if you wish to download the file in a browser. Content type will be set to original content type of the attachment file. This is so that browsers can download the file correctly.
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -385,8 +385,8 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str attachment_id: attachmentId (required)
-        :param str email_id: emailId (required)
+        :param str attachment_id: ID of attachment (required)
+        :param str email_id: ID of email (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -411,8 +411,8 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str attachment_id: attachmentId (required)
-        :param str email_id: emailId (required)
+        :param str attachment_id: ID of attachment (required)
+        :param str email_id: ID of email (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -508,7 +508,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: ID of email (required)
         :param ForwardEmailOptions forward_email_options: forwardEmailOptions (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -534,7 +534,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: ID of email (required)
         :param ForwardEmailOptions forward_email_options: forwardEmailOptions (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -631,8 +631,8 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str attachment_id: attachmentId (required)
-        :param str email_id: emailId (required)
+        :param str attachment_id: ID of attachment (required)
+        :param str email_id: ID of email (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -657,8 +657,8 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str attachment_id: attachmentId (required)
-        :param str email_id: emailId (required)
+        :param str attachment_id: ID of attachment (required)
+        :param str email_id: ID of email (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -754,7 +754,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: ID of email (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -779,7 +779,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: ID of email (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1237,7 +1237,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: ID of email (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1262,7 +1262,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: ID of email (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1351,7 +1351,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: ID of email (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1376,7 +1376,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: ID of email (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1570,7 +1570,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: ID of email (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1595,7 +1595,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: ID of email (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will

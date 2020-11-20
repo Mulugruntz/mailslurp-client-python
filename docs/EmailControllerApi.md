@@ -135,7 +135,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.EmailControllerApi(api_client)
-    email_id = 'email_id_example' # str | emailId
+    email_id = 'email_id_example' # str | ID of email to delete
 
     try:
         # Delete an email
@@ -148,7 +148,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **email_id** | [**str**](.md)| emailId | 
+ **email_id** | [**str**](.md)| ID of email to delete | 
 
 ### Return type
 
@@ -213,8 +213,8 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.EmailControllerApi(api_client)
-    attachment_id = 'attachment_id_example' # str | attachmentId
-email_id = 'email_id_example' # str | emailId
+    attachment_id = 'attachment_id_example' # str | ID of attachment
+email_id = 'email_id_example' # str | ID of email
 api_key = 'api_key_example' # str | Can pass apiKey in url for this request if you wish to download the file in a browser. Content type will be set to original content type of the attachment file. This is so that browsers can download the file correctly. (optional)
 
     try:
@@ -229,8 +229,8 @@ api_key = 'api_key_example' # str | Can pass apiKey in url for this request if y
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **attachment_id** | **str**| attachmentId | 
- **email_id** | [**str**](.md)| emailId | 
+ **attachment_id** | **str**| ID of attachment | 
+ **email_id** | [**str**](.md)| ID of email | 
  **api_key** | **str**| Can pass apiKey in url for this request if you wish to download the file in a browser. Content type will be set to original content type of the attachment file. This is so that browsers can download the file correctly. | [optional] 
 
 ### Return type
@@ -297,8 +297,8 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.EmailControllerApi(api_client)
-    attachment_id = 'attachment_id_example' # str | attachmentId
-email_id = 'email_id_example' # str | emailId
+    attachment_id = 'attachment_id_example' # str | ID of attachment
+email_id = 'email_id_example' # str | ID of email
 
     try:
         # Get email attachment as base64 encoded string (alternative to binary responses)
@@ -312,8 +312,8 @@ email_id = 'email_id_example' # str | emailId
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **attachment_id** | **str**| attachmentId | 
- **email_id** | [**str**](.md)| emailId | 
+ **attachment_id** | **str**| ID of attachment | 
+ **email_id** | [**str**](.md)| ID of email | 
 
 ### Return type
 
@@ -379,7 +379,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.EmailControllerApi(api_client)
-    email_id = 'email_id_example' # str | emailId
+    email_id = 'email_id_example' # str | ID of email
 forward_email_options = mailslurp_client.ForwardEmailOptions() # ForwardEmailOptions | forwardEmailOptions
 
     try:
@@ -393,7 +393,7 @@ forward_email_options = mailslurp_client.ForwardEmailOptions() # ForwardEmailOpt
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **email_id** | [**str**](.md)| emailId | 
+ **email_id** | [**str**](.md)| ID of email | 
  **forward_email_options** | [**ForwardEmailOptions**](ForwardEmailOptions.md)| forwardEmailOptions | 
 
 ### Return type
@@ -460,8 +460,8 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.EmailControllerApi(api_client)
-    attachment_id = 'attachment_id_example' # str | attachmentId
-email_id = 'email_id_example' # str | emailId
+    attachment_id = 'attachment_id_example' # str | ID of attachment
+email_id = 'email_id_example' # str | ID of email
 
     try:
         # Get email attachment metadata
@@ -475,8 +475,8 @@ email_id = 'email_id_example' # str | emailId
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **attachment_id** | **str**| attachmentId | 
- **email_id** | [**str**](.md)| emailId | 
+ **attachment_id** | **str**| ID of attachment | 
+ **email_id** | [**str**](.md)| ID of email | 
 
 ### Return type
 
@@ -542,7 +542,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.EmailControllerApi(api_client)
-    email_id = 'email_id_example' # str | emailId
+    email_id = 'email_id_example' # str | ID of email
 
     try:
         # Get all email attachment metadata
@@ -556,7 +556,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **email_id** | [**str**](.md)| emailId | 
+ **email_id** | [**str**](.md)| ID of email | 
 
 ### Return type
 
@@ -874,7 +874,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.EmailControllerApi(api_client)
-    email_id = 'email_id_example' # str | emailId
+    email_id = 'email_id_example' # str | ID of email
 
     try:
         # Get raw email string
@@ -888,7 +888,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **email_id** | [**str**](.md)| emailId | 
+ **email_id** | [**str**](.md)| ID of email | 
 
 ### Return type
 
@@ -954,7 +954,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.EmailControllerApi(api_client)
-    email_id = 'email_id_example' # str | emailId
+    email_id = 'email_id_example' # str | ID of email
 
     try:
         # Get raw email in JSON
@@ -968,7 +968,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **email_id** | [**str**](.md)| emailId | 
+ **email_id** | [**str**](.md)| ID of email | 
 
 ### Return type
 
@@ -1110,7 +1110,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.EmailControllerApi(api_client)
-    email_id = 'email_id_example' # str | emailId
+    email_id = 'email_id_example' # str | ID of email
 
     try:
         # Validate email
@@ -1124,7 +1124,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **email_id** | [**str**](.md)| emailId | 
+ **email_id** | [**str**](.md)| ID of email | 
 
 ### Return type
 

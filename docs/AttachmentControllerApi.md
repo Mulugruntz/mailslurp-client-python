@@ -4,17 +4,17 @@ All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**upload_attachment**](AttachmentControllerApi.md#upload_attachment) | **POST** /attachments | Upload an attachment for sending using base64 file encoding
-[**upload_attachment_bytes**](AttachmentControllerApi.md#upload_attachment_bytes) | **POST** /attachments/bytes | Upload an attachment for sending using file byte stream input octet stream
-[**upload_multipart_form**](AttachmentControllerApi.md#upload_multipart_form) | **POST** /attachments/multipart | Upload an attachment for sending using Multipart Form
+[**upload_attachment**](AttachmentControllerApi.md#upload_attachment) | **POST** /attachments | Upload an attachment for sending using base64 file encoding. Returns an array whose first element is the ID of the uploaded attachment.
+[**upload_attachment_bytes**](AttachmentControllerApi.md#upload_attachment_bytes) | **POST** /attachments/bytes | Upload an attachment for sending using file byte stream input octet stream. Returns an array whose first element is the ID of the uploaded attachment.
+[**upload_multipart_form**](AttachmentControllerApi.md#upload_multipart_form) | **POST** /attachments/multipart | Upload an attachment for sending using a Multipart Form request. Returns an array whose first element is the ID of the uploaded attachment.
 
 
 # **upload_attachment**
 > list[str] upload_attachment(upload_options)
 
-Upload an attachment for sending using base64 file encoding
+Upload an attachment for sending using base64 file encoding. Returns an array whose first element is the ID of the uploaded attachment.
 
-When sending emails with attachments first upload each attachment with this endpoint. Record the returned attachment IDs. Then use these attachment IDs in the SendEmailOptions when sending an email. This means that attachments can easily be reused.
+When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment IDs. For legacy reasons the ID is returned in an array. Only a single ID is ever returned at one time. To send the attachments pass a list of attachment IDs with SendEmailOptions when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.
 
 ### Example
 
@@ -53,7 +53,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     upload_options = mailslurp_client.UploadAttachmentOptions() # UploadAttachmentOptions | uploadOptions
 
     try:
-        # Upload an attachment for sending using base64 file encoding
+        # Upload an attachment for sending using base64 file encoding. Returns an array whose first element is the ID of the uploaded attachment.
         api_response = api_instance.upload_attachment(upload_options)
         pprint(api_response)
     except ApiException as e:
@@ -90,11 +90,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **upload_attachment_bytes**
-> list[str] upload_attachment_bytes(filename=filename)
+> list[str] upload_attachment_bytes(string=string, filename=filename, byte_array=byte_array)
 
-Upload an attachment for sending using file byte stream input octet stream
+Upload an attachment for sending using file byte stream input octet stream. Returns an array whose first element is the ID of the uploaded attachment.
 
-When sending emails with attachments first upload each attachment with this endpoint. Record the returned attachment IDs. Then use these attachment IDs in the SendEmailOptions when sending an email. This means that attachments can easily be reused.
+When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment IDs. For legacy reasons the ID is returned in an array. Only a single ID is ever returned at one time. To send the attachments pass a list of attachment IDs with SendEmailOptions when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.
 
 ### Example
 
@@ -130,11 +130,13 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.AttachmentControllerApi(api_client)
-    filename = 'filename_example' # str | Optional filename to save upload with (optional)
+    string = 'string_example' # str | Optional contentType for file. For instance `application/pdf` (optional)
+filename = 'filename_example' # str | Optional filename to save upload with (optional)
+byte_array = 'byte_array_example' # str | Byte array request body (optional)
 
     try:
-        # Upload an attachment for sending using file byte stream input octet stream
-        api_response = api_instance.upload_attachment_bytes(filename=filename)
+        # Upload an attachment for sending using file byte stream input octet stream. Returns an array whose first element is the ID of the uploaded attachment.
+        api_response = api_instance.upload_attachment_bytes(string=string, filename=filename, byte_array=byte_array)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling AttachmentControllerApi->upload_attachment_bytes: %s\n" % e)
@@ -144,7 +146,9 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **string** | **str**| Optional contentType for file. For instance &#x60;application/pdf&#x60; | [optional] 
  **filename** | **str**| Optional filename to save upload with | [optional] 
+ **byte_array** | **str**| Byte array request body | [optional] 
 
 ### Return type
 
@@ -172,9 +176,9 @@ Name | Type | Description  | Notes
 # **upload_multipart_form**
 > list[str] upload_multipart_form(file, content_type=content_type, filename=filename, x_filename=x_filename)
 
-Upload an attachment for sending using Multipart Form
+Upload an attachment for sending using a Multipart Form request. Returns an array whose first element is the ID of the uploaded attachment.
 
-When sending emails with attachments first upload each attachment with this endpoint. Record the returned attachment IDs. Then use these attachment IDs in the SendEmailOptions when sending an email. This means that attachments can easily be reused.
+When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment IDs. For legacy reasons the ID is returned in an array. Only a single ID is ever returned at one time. To send the attachments pass a list of attachment IDs with SendEmailOptions when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.
 
 ### Example
 
@@ -211,12 +215,12 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.AttachmentControllerApi(api_client)
     file = '/path/to/file' # file | file
-content_type = 'content_type_example' # str | contentType (optional)
-filename = 'filename_example' # str | filename (optional)
-x_filename = 'x_filename_example' # str | x-filename (optional)
+content_type = 'content_type_example' # str | Optional content type of attachment (optional)
+filename = 'filename_example' # str | Optional name of file (optional)
+x_filename = 'x_filename_example' # str | Optional content type header of attachment (optional)
 
     try:
-        # Upload an attachment for sending using Multipart Form
+        # Upload an attachment for sending using a Multipart Form request. Returns an array whose first element is the ID of the uploaded attachment.
         api_response = api_instance.upload_multipart_form(file, content_type=content_type, filename=filename, x_filename=x_filename)
         pprint(api_response)
     except ApiException as e:
@@ -228,9 +232,9 @@ x_filename = 'x_filename_example' # str | x-filename (optional)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **file** | **file**| file | 
- **content_type** | **str**| contentType | [optional] 
- **filename** | **str**| filename | [optional] 
- **x_filename** | **str**| x-filename | [optional] 
+ **content_type** | **str**| Optional content type of attachment | [optional] 
+ **filename** | **str**| Optional name of file | [optional] 
+ **x_filename** | **str**| Optional content type header of attachment | [optional] 
 
 ### Return type
 

@@ -31,21 +31,21 @@ class TestAttachmentControllerApi(unittest.TestCase):
     def test_upload_attachment(self):
         """Test case for upload_attachment
 
-        Upload an attachment for sending using base64 file encoding  # noqa: E501
+        Upload an attachment for sending using base64 file encoding. Returns an array whose first element is the ID of the uploaded attachment.  # noqa: E501
         """
         pass
 
     def test_upload_attachment_bytes(self):
         """Test case for upload_attachment_bytes
 
-        Upload an attachment for sending using file byte stream input octet stream  # noqa: E501
+        Upload an attachment for sending using file byte stream input octet stream. Returns an array whose first element is the ID of the uploaded attachment.  # noqa: E501
         """
         pass
 
     def test_upload_multipart_form(self):
         """Test case for upload_multipart_form
 
-        Upload an attachment for sending using Multipart Form  # noqa: E501
+        Upload an attachment for sending using a Multipart Form request. Returns an array whose first element is the ID of the uploaded attachment.  # noqa: E501
         """
         pass
 

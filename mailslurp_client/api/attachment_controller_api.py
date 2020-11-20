@@ -37,9 +37,9 @@ class AttachmentControllerApi(object):
         self.api_client = api_client
 
     def upload_attachment(self, upload_options, **kwargs):  # noqa: E501
-        """Upload an attachment for sending using base64 file encoding  # noqa: E501
+        """Upload an attachment for sending using base64 file encoding. Returns an array whose first element is the ID of the uploaded attachment.  # noqa: E501
 
-        When sending emails with attachments first upload each attachment with this endpoint. Record the returned attachment IDs. Then use these attachment IDs in the SendEmailOptions when sending an email. This means that attachments can easily be reused.  # noqa: E501
+        When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment IDs. For legacy reasons the ID is returned in an array. Only a single ID is ever returned at one time. To send the attachments pass a list of attachment IDs with SendEmailOptions when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.upload_attachment(upload_options, async_req=True)
@@ -62,9 +62,9 @@ class AttachmentControllerApi(object):
         return self.upload_attachment_with_http_info(upload_options, **kwargs)  # noqa: E501
 
     def upload_attachment_with_http_info(self, upload_options, **kwargs):  # noqa: E501
-        """Upload an attachment for sending using base64 file encoding  # noqa: E501
+        """Upload an attachment for sending using base64 file encoding. Returns an array whose first element is the ID of the uploaded attachment.  # noqa: E501
 
-        When sending emails with attachments first upload each attachment with this endpoint. Record the returned attachment IDs. Then use these attachment IDs in the SendEmailOptions when sending an email. This means that attachments can easily be reused.  # noqa: E501
+        When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment IDs. For legacy reasons the ID is returned in an array. Only a single ID is ever returned at one time. To send the attachments pass a list of attachment IDs with SendEmailOptions when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.upload_attachment_with_http_info(upload_options, async_req=True)
@@ -155,16 +155,18 @@ class AttachmentControllerApi(object):
             collection_formats=collection_formats)
 
     def upload_attachment_bytes(self, **kwargs):  # noqa: E501
-        """Upload an attachment for sending using file byte stream input octet stream  # noqa: E501
+        """Upload an attachment for sending using file byte stream input octet stream. Returns an array whose first element is the ID of the uploaded attachment.  # noqa: E501
 
-        When sending emails with attachments first upload each attachment with this endpoint. Record the returned attachment IDs. Then use these attachment IDs in the SendEmailOptions when sending an email. This means that attachments can easily be reused.  # noqa: E501
+        When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment IDs. For legacy reasons the ID is returned in an array. Only a single ID is ever returned at one time. To send the attachments pass a list of attachment IDs with SendEmailOptions when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.upload_attachment_bytes(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str string: Optional contentType for file. For instance `application/pdf`
         :param str filename: Optional filename to save upload with
+        :param str byte_array: Byte array request body
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -180,16 +182,18 @@ class AttachmentControllerApi(object):
         return self.upload_attachment_bytes_with_http_info(**kwargs)  # noqa: E501
 
     def upload_attachment_bytes_with_http_info(self, **kwargs):  # noqa: E501
-        """Upload an attachment for sending using file byte stream input octet stream  # noqa: E501
+        """Upload an attachment for sending using file byte stream input octet stream. Returns an array whose first element is the ID of the uploaded attachment.  # noqa: E501
 
-        When sending emails with attachments first upload each attachment with this endpoint. Record the returned attachment IDs. Then use these attachment IDs in the SendEmailOptions when sending an email. This means that attachments can easily be reused.  # noqa: E501
+        When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment IDs. For legacy reasons the ID is returned in an array. Only a single ID is ever returned at one time. To send the attachments pass a list of attachment IDs with SendEmailOptions when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.upload_attachment_bytes_with_http_info(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str string: Optional contentType for file. For instance `application/pdf`
         :param str filename: Optional filename to save upload with
+        :param str byte_array: Byte array request body
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -207,7 +211,9 @@ class AttachmentControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'filename'
+            'string',
+            'filename',
+            'byte_array'
         ]
         all_params.extend(
             [
@@ -232,6 +238,10 @@ class AttachmentControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'string' in local_var_params and local_var_params['string'] is not None:  # noqa: E501
+            query_params.append(('String', local_var_params['string']))  # noqa: E501
+        if 'filename' in local_var_params and local_var_params['filename'] is not None:  # noqa: E501
+            query_params.append(('filename', local_var_params['filename']))  # noqa: E501
 
         header_params = {}
 
@@ -239,8 +249,8 @@ class AttachmentControllerApi(object):
         local_var_files = {}
 
         body_params = None
-        if 'filename' in local_var_params:
-            body_params = local_var_params['filename']
+        if 'byte_array' in local_var_params:
+            body_params = local_var_params['byte_array']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
             ['application/json'])  # noqa: E501
@@ -269,9 +279,9 @@ class AttachmentControllerApi(object):
             collection_formats=collection_formats)
 
     def upload_multipart_form(self, file, **kwargs):  # noqa: E501
-        """Upload an attachment for sending using Multipart Form  # noqa: E501
+        """Upload an attachment for sending using a Multipart Form request. Returns an array whose first element is the ID of the uploaded attachment.  # noqa: E501
 
-        When sending emails with attachments first upload each attachment with this endpoint. Record the returned attachment IDs. Then use these attachment IDs in the SendEmailOptions when sending an email. This means that attachments can easily be reused.  # noqa: E501
+        When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment IDs. For legacy reasons the ID is returned in an array. Only a single ID is ever returned at one time. To send the attachments pass a list of attachment IDs with SendEmailOptions when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.upload_multipart_form(file, async_req=True)
@@ -279,9 +289,9 @@ class AttachmentControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param file file: file (required)
-        :param str content_type: contentType
-        :param str filename: filename
-        :param str x_filename: x-filename
+        :param str content_type: Optional content type of attachment
+        :param str filename: Optional name of file
+        :param str x_filename: Optional content type header of attachment
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -297,9 +307,9 @@ class AttachmentControllerApi(object):
         return self.upload_multipart_form_with_http_info(file, **kwargs)  # noqa: E501
 
     def upload_multipart_form_with_http_info(self, file, **kwargs):  # noqa: E501
-        """Upload an attachment for sending using Multipart Form  # noqa: E501
+        """Upload an attachment for sending using a Multipart Form request. Returns an array whose first element is the ID of the uploaded attachment.  # noqa: E501
 
-        When sending emails with attachments first upload each attachment with this endpoint. Record the returned attachment IDs. Then use these attachment IDs in the SendEmailOptions when sending an email. This means that attachments can easily be reused.  # noqa: E501
+        When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment IDs. For legacy reasons the ID is returned in an array. Only a single ID is ever returned at one time. To send the attachments pass a list of attachment IDs with SendEmailOptions when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.upload_multipart_form_with_http_info(file, async_req=True)
@@ -307,9 +317,9 @@ class AttachmentControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param file file: file (required)
-        :param str content_type: contentType
-        :param str filename: filename
-        :param str x_filename: x-filename
+        :param str content_type: Optional content type of attachment
+        :param str filename: Optional name of file
+        :param str x_filename: Optional content type header of attachment
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
