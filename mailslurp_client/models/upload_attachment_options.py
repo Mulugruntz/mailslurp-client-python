@@ -66,7 +66,7 @@ class UploadAttachmentOptions(object):
     def base64_contents(self):
         """Gets the base64_contents of this UploadAttachmentOptions.  # noqa: E501
 
-        Base64 encoded string of file contents  # noqa: E501
+        Base64 encoded string of file contents. Typically this means reading the bytes or string content of a file and then converting that to a base64 encoded string.  # noqa: E501
 
         :return: The base64_contents of this UploadAttachmentOptions.  # noqa: E501
         :rtype: str
@@ -77,7 +77,7 @@ class UploadAttachmentOptions(object):
     def base64_contents(self, base64_contents):
         """Sets the base64_contents of this UploadAttachmentOptions.
 
-        Base64 encoded string of file contents  # noqa: E501
+        Base64 encoded string of file contents. Typically this means reading the bytes or string content of a file and then converting that to a base64 encoded string.  # noqa: E501
 
         :param base64_contents: The base64_contents of this UploadAttachmentOptions.  # noqa: E501
         :type: str
