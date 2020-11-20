@@ -31,7 +31,14 @@ class TestAttachmentControllerApi(unittest.TestCase):
     def test_upload_attachment(self):
         """Test case for upload_attachment
 
-        Upload an attachment for sending  # noqa: E501
+        Upload an attachment for sending using base64 file encoding  # noqa: E501
+        """
+        pass
+
+    def test_upload_attachment_bytes(self):
+        """Test case for upload_attachment_bytes
+
+        Upload an attachment for sending using file byte stream input octet stream  # noqa: E501
         """
         pass
 
