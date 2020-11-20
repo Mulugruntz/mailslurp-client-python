@@ -179,6 +179,15 @@ def receive_email_and_extract_content_example():
         email_controller = mailslurp_client.EmailControllerApi(api_client)
         downloaded_bytes = email_controller.download_attachment(email.attachments[0], email.id)
         assert len(downloaded_bytes) > 0
+
+        # alternatively download as base64 string with more meta data
+        email_controller = mailslurp_client.EmailControllerApi(api_client)
+        downloaded_attachment = email_controller.download_attachment_base64(email.attachments[0], email.id)
+        assert downloaded_attachment.content_type == "text/plain"
+        base64_contents = downloaded_attachment.base64_file_contents
+        import base64
+        attachment_bytes = base64.b64decode(base64_contents)
+        assert len(attachment_bytes) > 0
 ```
 
 ### Verify email address
@@ -196,4 +205,4 @@ def test_validate_email(self):
 
 ## SDK Documentation
 
-See the [guides page](https://www.mailslurp.com/guides/) for examples or the [Method Documentation](./docs) for full usage.
+See the [guides page](https://www.mailslurp.com/guides/) or [the examples](https://www.github.com/mailslurp/examples) or the [Method Documentation](./docs) for full usage.
