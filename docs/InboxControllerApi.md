@@ -15,6 +15,7 @@ Method | HTTP request | Description
 [**get_inbox_tags**](InboxControllerApi.md#get_inbox_tags) | **GET** /inboxes/tags | Get inbox tags
 [**get_inboxes**](InboxControllerApi.md#get_inboxes) | **GET** /inboxes | List Inboxes / Email Addresses
 [**send_email**](InboxControllerApi.md#send_email) | **POST** /inboxes/{inboxId} | Send Email
+[**send_email_and_confirm**](InboxControllerApi.md#send_email_and_confirm) | **POST** /inboxes/{inboxId}/confirm | Send email and return sent confirmation
 [**set_inbox_favourited**](InboxControllerApi.md#set_inbox_favourited) | **PUT** /inboxes/{inboxId}/favourite | Set inbox favourited state
 [**update_inbox**](InboxControllerApi.md#update_inbox) | **PATCH** /inboxes/{inboxId} | Update Inbox
 
@@ -850,7 +851,7 @@ This endpoint does not need any parameter.
 
 Send Email
 
-Send an email from an inbox's email address.  The request body should contain the `SendEmailOptions` that include recipients, attachments, body etc. See `SendEmailOptions` for all available properties. Note the `inboxId` refers to the inbox's id not the inbox's email address. See https://www.mailslurp.com/guides/ for more information on how to send emails.
+Send an email from an inbox's email address.  The request body should contain the `SendEmailOptions` that include recipients, attachments, body etc. See `SendEmailOptions` for all available properties. Note the `inboxId` refers to the inbox's id not the inbox's email address. See https://www.mailslurp.com/guides/ for more information on how to send emails. This method does not return a sent email entity due to legacy reasons. To send and get a sent email as returned response use the sister method `sendEmailAndConfirm`.
 
 ### Example
 
@@ -915,6 +916,88 @@ void (empty response body)
 
  - **Content-Type**: application/json
  - **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Created |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **send_email_and_confirm**
+> SentEmail send_email_and_confirm(inbox_id, send_email_options=send_email_options)
+
+Send email and return sent confirmation
+
+Sister method for standard `sendEmail` method with the benefit of returning a `SentEmail` entity confirming the successful sending of the email with link the the sent object created for it.
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.InboxControllerApi(api_client)
+    inbox_id = 'inbox_id_example' # str | ID of the inbox you want to send the email from
+send_email_options = mailslurp_client.SendEmailOptions() # SendEmailOptions | Options for the email (optional)
+
+    try:
+        # Send email and return sent confirmation
+        api_response = api_instance.send_email_and_confirm(inbox_id, send_email_options=send_email_options)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling InboxControllerApi->send_email_and_confirm: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inbox_id** | [**str**](.md)| ID of the inbox you want to send the email from | 
+ **send_email_options** | [**SendEmailOptions**](SendEmailOptions.md)| Options for the email | [optional] 
+
+### Return type
+
+[**SentEmail**](SentEmail.md)
+
+### Authorization
+
+[API_KEY](../README.md#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
 
 ### HTTP response details
 | Status code | Description | Response headers |

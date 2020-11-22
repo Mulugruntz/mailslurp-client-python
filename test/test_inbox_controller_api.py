@@ -105,6 +105,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_send_email_and_confirm(self):
+        """Test case for send_email_and_confirm
+
+        Send email and return sent confirmation  # noqa: E501
+        """
+        pass
+
     def test_set_inbox_favourited(self):
         """Test case for set_inbox_favourited
 

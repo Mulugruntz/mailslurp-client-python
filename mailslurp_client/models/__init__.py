@@ -20,6 +20,7 @@ from mailslurp_client.models.basic_auth_options import BasicAuthOptions
 from mailslurp_client.models.bulk_send_email_options import BulkSendEmailOptions
 from mailslurp_client.models.contact_dto import ContactDto
 from mailslurp_client.models.contact_projection import ContactProjection
+from mailslurp_client.models.content_match_options import ContentMatchOptions
 from mailslurp_client.models.create_anonymous_alias_options import CreateAnonymousAliasOptions
 from mailslurp_client.models.create_contact_options import CreateContactOptions
 from mailslurp_client.models.create_domain_options import CreateDomainOptions
@@ -34,6 +35,7 @@ from mailslurp_client.models.domain_preview import DomainPreview
 from mailslurp_client.models.download_attachment_dto import DownloadAttachmentDto
 from mailslurp_client.models.email import Email
 from mailslurp_client.models.email_analysis import EmailAnalysis
+from mailslurp_client.models.email_content_match_result import EmailContentMatchResult
 from mailslurp_client.models.email_preview import EmailPreview
 from mailslurp_client.models.email_projection import EmailProjection
 from mailslurp_client.models.email_verification_result import EmailVerificationResult
@@ -59,6 +61,7 @@ from mailslurp_client.models.page_webhook_projection import PageWebhookProjectio
 from mailslurp_client.models.pageable import Pageable
 from mailslurp_client.models.raw_email_json import RawEmailJson
 from mailslurp_client.models.send_email_options import SendEmailOptions
+from mailslurp_client.models.sent_email import SentEmail
 from mailslurp_client.models.sent_email_dto import SentEmailDto
 from mailslurp_client.models.sent_email_projection import SentEmailProjection
 from mailslurp_client.models.set_inbox_favourited_options import SetInboxFavouritedOptions

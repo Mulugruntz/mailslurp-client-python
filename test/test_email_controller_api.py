@@ -84,6 +84,13 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_email_content_match(self):
+        """Test case for get_email_content_match
+
+        Get email content regex pattern match results. Runs regex against email body and returns match groups.  # noqa: E501
+        """
+        pass
+
     def test_get_email_html(self):
         """Test case for get_email_html
 
