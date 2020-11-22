@@ -1089,7 +1089,7 @@ class EmailControllerApi(object):
         auth_settings = ['API_KEY']  # noqa: E501
 
         return self.api_client.call_api(
-            '/emails/{emailId}/contentMatch', 'GET',
+            '/emails/{emailId}/contentMatch', 'POST',
             path_params,
             query_params,
             header_params,
