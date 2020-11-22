@@ -61,7 +61,6 @@ from mailslurp_client.models.page_webhook_projection import PageWebhookProjectio
 from mailslurp_client.models.pageable import Pageable
 from mailslurp_client.models.raw_email_json import RawEmailJson
 from mailslurp_client.models.send_email_options import SendEmailOptions
-from mailslurp_client.models.sent_email import SentEmail
 from mailslurp_client.models.sent_email_dto import SentEmailDto
 from mailslurp_client.models.sent_email_projection import SentEmailProjection
 from mailslurp_client.models.set_inbox_favourited_options import SetInboxFavouritedOptions

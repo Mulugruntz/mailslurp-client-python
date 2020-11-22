@@ -102,8 +102,10 @@ class SentEmailDto(object):
             self.charset = charset
         if _from is not None:
             self._from = _from
-        self.id = id
-        self.inbox_id = inbox_id
+        if id is not None:
+            self.id = id
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
         if is_html is not None:
             self.is_html = is_html
         self.sent_at = sent_at
@@ -111,12 +113,14 @@ class SentEmailDto(object):
             self.subject = subject
         if to is not None:
             self.to = to
-        self.user_id = user_id
+        if user_id is not None:
+            self.user_id = user_id
 
     @property
     def attachments(self):
         """Gets the attachments of this SentEmailDto.  # noqa: E501
 
+        Array of IDs of attachments that were sent with this email  # noqa: E501
 
         :return: The attachments of this SentEmailDto.  # noqa: E501
         :rtype: list[str]
@@ -127,6 +131,7 @@ class SentEmailDto(object):
     def attachments(self, attachments):
         """Sets the attachments of this SentEmailDto.
 
+        Array of IDs of attachments that were sent with this email  # noqa: E501
 
         :param attachments: The attachments of this SentEmailDto.  # noqa: E501
         :type: list[str]
@@ -180,6 +185,7 @@ class SentEmailDto(object):
     def body_md5_hash(self):
         """Gets the body_md5_hash of this SentEmailDto.  # noqa: E501
 
+        MD5 Hash  # noqa: E501
 
         :return: The body_md5_hash of this SentEmailDto.  # noqa: E501
         :rtype: str
@@ -190,6 +196,7 @@ class SentEmailDto(object):
     def body_md5_hash(self, body_md5_hash):
         """Sets the body_md5_hash of this SentEmailDto.
 
+        MD5 Hash  # noqa: E501
 
         :param body_md5_hash: The body_md5_hash of this SentEmailDto.  # noqa: E501
         :type: str
@@ -264,6 +271,7 @@ class SentEmailDto(object):
     def id(self):
         """Gets the id of this SentEmailDto.  # noqa: E501
 
+        ID of sent email  # noqa: E501
 
         :return: The id of this SentEmailDto.  # noqa: E501
         :rtype: str
@@ -274,12 +282,11 @@ class SentEmailDto(object):
     def id(self, id):
         """Sets the id of this SentEmailDto.
 
+        ID of sent email  # noqa: E501
 
         :param id: The id of this SentEmailDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
-            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -287,6 +294,7 @@ class SentEmailDto(object):
     def inbox_id(self):
         """Gets the inbox_id of this SentEmailDto.  # noqa: E501
 
+        Inbox ID email was sent from  # noqa: E501
 
         :return: The inbox_id of this SentEmailDto.  # noqa: E501
         :rtype: str
@@ -297,12 +305,11 @@ class SentEmailDto(object):
     def inbox_id(self, inbox_id):
         """Sets the inbox_id of this SentEmailDto.
 
+        Inbox ID email was sent from  # noqa: E501
 
         :param inbox_id: The inbox_id of this SentEmailDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -375,6 +382,7 @@ class SentEmailDto(object):
     def to(self):
         """Gets the to of this SentEmailDto.  # noqa: E501
 
+        Recipients email was sent to  # noqa: E501
 
         :return: The to of this SentEmailDto.  # noqa: E501
         :rtype: list[str]
@@ -385,6 +393,7 @@ class SentEmailDto(object):
     def to(self, to):
         """Sets the to of this SentEmailDto.
 
+        Recipients email was sent to  # noqa: E501
 
         :param to: The to of this SentEmailDto.  # noqa: E501
         :type: list[str]
@@ -396,6 +405,7 @@ class SentEmailDto(object):
     def user_id(self):
         """Gets the user_id of this SentEmailDto.  # noqa: E501
 
+        User ID  # noqa: E501
 
         :return: The user_id of this SentEmailDto.  # noqa: E501
         :rtype: str
@@ -406,12 +416,11 @@ class SentEmailDto(object):
     def user_id(self, user_id):
         """Sets the user_id of this SentEmailDto.
 
+        User ID  # noqa: E501
 
         :param user_id: The user_id of this SentEmailDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
 

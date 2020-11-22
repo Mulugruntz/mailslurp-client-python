@@ -112,7 +112,7 @@ class UploadAttachmentOptions(object):
     def filename(self):
         """Gets the filename of this UploadAttachmentOptions.  # noqa: E501
 
-        Optional filename to save upload with  # noqa: E501
+        Optional filename to save upload with. Will be the name that is shown in email clients  # noqa: E501
 
         :return: The filename of this UploadAttachmentOptions.  # noqa: E501
         :rtype: str
@@ -123,7 +123,7 @@ class UploadAttachmentOptions(object):
     def filename(self, filename):
         """Sets the filename of this UploadAttachmentOptions.
 
-        Optional filename to save upload with  # noqa: E501
+        Optional filename to save upload with. Will be the name that is shown in email clients  # noqa: E501
 
         :param filename: The filename of this UploadAttachmentOptions.  # noqa: E501
         :type: str
