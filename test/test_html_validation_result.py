@@ -50,17 +50,6 @@ class TestHTMLValidationResult(unittest.TestCase):
             )
         else :
             return HTMLValidationResult(
-                errors = [
-                    mailslurp_client.models.validation_message.ValidationMessage(
-                        line_number = 56, 
-                        message = '0', )
-                    ],
-                is_valid = True,
-                warnings = [
-                    mailslurp_client.models.validation_message.ValidationMessage(
-                        line_number = 56, 
-                        message = '0', )
-                    ],
         )
 
     def testHTMLValidationResult(self):

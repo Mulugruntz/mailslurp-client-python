@@ -96,7 +96,7 @@ class Inbox(object):
     def created_at(self):
         """Gets the created_at of this Inbox.  # noqa: E501
 
-        When was the inbox created  # noqa: E501
+        When was the inbox created. Time stamps are in ISO DateTime Format `yyyy-MM-dd'T'HH:mm:ss.SSSXXX` e.g. `2000-10-31T01:30:00.000-05:00`.  # noqa: E501
 
         :return: The created_at of this Inbox.  # noqa: E501
         :rtype: datetime
@@ -107,7 +107,7 @@ class Inbox(object):
     def created_at(self, created_at):
         """Sets the created_at of this Inbox.
 
-        When was the inbox created  # noqa: E501
+        When was the inbox created. Time stamps are in ISO DateTime Format `yyyy-MM-dd'T'HH:mm:ss.SSSXXX` e.g. `2000-10-31T01:30:00.000-05:00`.  # noqa: E501
 
         :param created_at: The created_at of this Inbox.  # noqa: E501
         :type: datetime
@@ -142,7 +142,7 @@ class Inbox(object):
     def email_address(self):
         """Gets the email_address of this Inbox.  # noqa: E501
 
-        The inbox's email address. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints.  # noqa: E501
+        The inbox's email address. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
 
         :return: The email_address of this Inbox.  # noqa: E501
         :rtype: str
@@ -153,7 +153,7 @@ class Inbox(object):
     def email_address(self, email_address):
         """Sets the email_address of this Inbox.
 
-        The inbox's email address. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints.  # noqa: E501
+        The inbox's email address. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
 
         :param email_address: The email_address of this Inbox.  # noqa: E501
         :type: str
@@ -188,7 +188,7 @@ class Inbox(object):
     def favourite(self):
         """Gets the favourite of this Inbox.  # noqa: E501
 
-        Is the inbox favourited  # noqa: E501
+        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access  # noqa: E501
 
         :return: The favourite of this Inbox.  # noqa: E501
         :rtype: bool
@@ -199,7 +199,7 @@ class Inbox(object):
     def favourite(self, favourite):
         """Sets the favourite of this Inbox.
 
-        Is the inbox favourited  # noqa: E501
+        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access  # noqa: E501
 
         :param favourite: The favourite of this Inbox.  # noqa: E501
         :type: bool
@@ -211,7 +211,7 @@ class Inbox(object):
     def id(self):
         """Gets the id of this Inbox.  # noqa: E501
 
-        ID of the inbox  # noqa: E501
+        ID of the inbox. The ID is a UUID-V4 string. See the emailAddress property for the email address.  # noqa: E501
 
         :return: The id of this Inbox.  # noqa: E501
         :rtype: str
@@ -222,7 +222,7 @@ class Inbox(object):
     def id(self, id):
         """Sets the id of this Inbox.
 
-        ID of the inbox  # noqa: E501
+        ID of the inbox. The ID is a UUID-V4 string. See the emailAddress property for the email address.  # noqa: E501
 
         :param id: The id of this Inbox.  # noqa: E501
         :type: str
@@ -257,7 +257,7 @@ class Inbox(object):
     def tags(self):
         """Gets the tags of this Inbox.  # noqa: E501
 
-        Tags that inbox has been tagged with  # noqa: E501
+        Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI.  # noqa: E501
 
         :return: The tags of this Inbox.  # noqa: E501
         :rtype: list[str]
@@ -268,7 +268,7 @@ class Inbox(object):
     def tags(self, tags):
         """Sets the tags of this Inbox.
 
-        Tags that inbox has been tagged with  # noqa: E501
+        Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI.  # noqa: E501
 
         :param tags: The tags of this Inbox.  # noqa: E501
         :type: list[str]

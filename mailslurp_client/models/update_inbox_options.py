@@ -122,7 +122,7 @@ class UpdateInboxOptions(object):
     def favourite(self):
         """Gets the favourite of this UpdateInboxOptions.  # noqa: E501
 
-        Is the inbox favourited  # noqa: E501
+        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access  # noqa: E501
 
         :return: The favourite of this UpdateInboxOptions.  # noqa: E501
         :rtype: bool
@@ -133,7 +133,7 @@ class UpdateInboxOptions(object):
     def favourite(self, favourite):
         """Sets the favourite of this UpdateInboxOptions.
 
-        Is the inbox favourited  # noqa: E501
+        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access  # noqa: E501
 
         :param favourite: The favourite of this UpdateInboxOptions.  # noqa: E501
         :type: bool
@@ -168,7 +168,7 @@ class UpdateInboxOptions(object):
     def tags(self):
         """Gets the tags of this UpdateInboxOptions.  # noqa: E501
 
-        Tags that inbox has been tagged with  # noqa: E501
+        Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI.  # noqa: E501
 
         :return: The tags of this UpdateInboxOptions.  # noqa: E501
         :rtype: list[str]
@@ -179,7 +179,7 @@ class UpdateInboxOptions(object):
     def tags(self, tags):
         """Sets the tags of this UpdateInboxOptions.
 
-        Tags that inbox has been tagged with  # noqa: E501
+        Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI.  # noqa: E501
 
         :param tags: The tags of this UpdateInboxOptions.  # noqa: E501
         :type: list[str]

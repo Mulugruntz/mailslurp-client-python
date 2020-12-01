@@ -384,9 +384,9 @@ class InboxControllerApi(object):
             collection_formats=collection_formats)
 
     def get_all_inboxes(self, **kwargs):  # noqa: E501
-        """List Inboxes Paginated  # noqa: E501
+        """List All Inboxes Paginated  # noqa: E501
 
-        List inboxes in paginated form. Allows for page index, page size, and sort direction. Can also filter by favourited or email address like pattern.  # noqa: E501
+        List inboxes in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return(, and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_all_inboxes(async_req=True)
@@ -414,9 +414,9 @@ class InboxControllerApi(object):
         return self.get_all_inboxes_with_http_info(**kwargs)  # noqa: E501
 
     def get_all_inboxes_with_http_info(self, **kwargs):  # noqa: E501
-        """List Inboxes Paginated  # noqa: E501
+        """List All Inboxes Paginated  # noqa: E501
 
-        List inboxes in paginated form. Allows for page index, page size, and sort direction. Can also filter by favourited or email address like pattern.  # noqa: E501
+        List inboxes in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return(, and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_all_inboxes_with_http_info(async_req=True)
@@ -519,7 +519,7 @@ class InboxControllerApi(object):
             collection_formats=collection_formats)
 
     def get_emails(self, inbox_id, **kwargs):  # noqa: E501
-        """Get emails in an Inbox  # noqa: E501
+        """Get emails in an Inbox. This method is not idempotent as it allows retries and waits if you want certain conditions to be met before returning. For simple listing and sorting of known emails use the email controller instead.  # noqa: E501
 
         List emails that an inbox has received. Only emails that are sent to the inbox's email address will appear in the inbox. It may take several seconds for any email you send to an inbox's email address to appear in the inbox. To make this endpoint wait for a minimum number of emails use the `minCount` parameter. The server will retry the inbox database until the `minCount` is satisfied or the `retryTimeout` is reached  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -529,10 +529,11 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: Id of inbox that emails belongs to (required)
-        :param int limit: Limit the result set, ordered by received date time sort direction
+        :param int limit: Limit the result set, ordered by received date time sort direction. Maximum 100. For more listing options see the email controller
         :param int min_count: Minimum acceptable email count. Will cause request to hang (and retry) until minCount is satisfied or retryTimeout is reached.
         :param int retry_timeout: Maximum milliseconds to spend retrying inbox database until minCount emails are returned
         :param datetime since: Exclude emails received before this ISO 8601 date time
+        :param int size: Alias for limit. Assessed first before assessing any passed limit.
         :param str sort: Sort the results by received date and direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -549,7 +550,7 @@ class InboxControllerApi(object):
         return self.get_emails_with_http_info(inbox_id, **kwargs)  # noqa: E501
 
     def get_emails_with_http_info(self, inbox_id, **kwargs):  # noqa: E501
-        """Get emails in an Inbox  # noqa: E501
+        """Get emails in an Inbox. This method is not idempotent as it allows retries and waits if you want certain conditions to be met before returning. For simple listing and sorting of known emails use the email controller instead.  # noqa: E501
 
         List emails that an inbox has received. Only emails that are sent to the inbox's email address will appear in the inbox. It may take several seconds for any email you send to an inbox's email address to appear in the inbox. To make this endpoint wait for a minimum number of emails use the `minCount` parameter. The server will retry the inbox database until the `minCount` is satisfied or the `retryTimeout` is reached  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -559,10 +560,11 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: Id of inbox that emails belongs to (required)
-        :param int limit: Limit the result set, ordered by received date time sort direction
+        :param int limit: Limit the result set, ordered by received date time sort direction. Maximum 100. For more listing options see the email controller
         :param int min_count: Minimum acceptable email count. Will cause request to hang (and retry) until minCount is satisfied or retryTimeout is reached.
         :param int retry_timeout: Maximum milliseconds to spend retrying inbox database until minCount emails are returned
         :param datetime since: Exclude emails received before this ISO 8601 date time
+        :param int size: Alias for limit. Assessed first before assessing any passed limit.
         :param str sort: Sort the results by received date and direction ASC or DESC
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -586,6 +588,7 @@ class InboxControllerApi(object):
             'min_count',
             'retry_timeout',
             'since',
+            'size',
             'sort'
         ]
         all_params.extend(
@@ -625,6 +628,8 @@ class InboxControllerApi(object):
             query_params.append(('retryTimeout', local_var_params['retry_timeout']))  # noqa: E501
         if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
             query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
+            query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
 
@@ -1137,13 +1142,15 @@ class InboxControllerApi(object):
     def get_inboxes(self, **kwargs):  # noqa: E501
         """List Inboxes / Email Addresses  # noqa: E501
 
-        List the inboxes you have created  # noqa: E501
+        List the inboxes you have created. Note use of the more advanced `getAllEmails` is recommended. You can provide a limit and sort parameter.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_inboxes(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param int size: Optional result size limit. Note an automatic limit of 100 results is applied. See the paginated `getAllEmails` for larger queries.
+        :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1161,13 +1168,15 @@ class InboxControllerApi(object):
     def get_inboxes_with_http_info(self, **kwargs):  # noqa: E501
         """List Inboxes / Email Addresses  # noqa: E501
 
-        List the inboxes you have created  # noqa: E501
+        List the inboxes you have created. Note use of the more advanced `getAllEmails` is recommended. You can provide a limit and sort parameter.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_inboxes_with_http_info(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param int size: Optional result size limit. Note an automatic limit of 100 results is applied. See the paginated `getAllEmails` for larger queries.
+        :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1185,6 +1194,8 @@ class InboxControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'size',
+            'sort'
         ]
         all_params.extend(
             [
@@ -1209,6 +1220,10 @@ class InboxControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
+            query_params.append(('size', local_var_params['size']))  # noqa: E501
+        if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
+            query_params.append(('sort', local_var_params['sort']))  # noqa: E501
 
         header_params = {}
 

@@ -28,6 +28,9 @@ from mailslurp_client.models.create_group_options import CreateGroupOptions
 from mailslurp_client.models.create_owned_alias_options import CreateOwnedAliasOptions
 from mailslurp_client.models.create_template_options import CreateTemplateOptions
 from mailslurp_client.models.create_webhook_options import CreateWebhookOptions
+from mailslurp_client.models.dns_lookup_options import DNSLookupOptions
+from mailslurp_client.models.dns_lookup_result import DNSLookupResult
+from mailslurp_client.models.dns_lookup_results import DNSLookupResults
 from mailslurp_client.models.describe_domain_options import DescribeDomainOptions
 from mailslurp_client.models.describe_mail_server_domain_result import DescribeMailServerDomainResult
 from mailslurp_client.models.domain_dto import DomainDto
@@ -44,6 +47,7 @@ from mailslurp_client.models.group_contacts_dto import GroupContactsDto
 from mailslurp_client.models.group_dto import GroupDto
 from mailslurp_client.models.group_projection import GroupProjection
 from mailslurp_client.models.html_validation_result import HTMLValidationResult
+from mailslurp_client.models.ip_address_result import IPAddressResult
 from mailslurp_client.models.inbox import Inbox
 from mailslurp_client.models.inbox_projection import InboxProjection
 from mailslurp_client.models.match_option import MatchOption

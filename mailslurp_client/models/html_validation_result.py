@@ -55,14 +55,18 @@ class HTMLValidationResult(object):
         self._warnings = None
         self.discriminator = None
 
-        self.errors = errors
-        self.is_valid = is_valid
-        self.warnings = warnings
+        if errors is not None:
+            self.errors = errors
+        if is_valid is not None:
+            self.is_valid = is_valid
+        if warnings is not None:
+            self.warnings = warnings
 
     @property
     def errors(self):
         """Gets the errors of this HTMLValidationResult.  # noqa: E501
 
+        Optional errors resulting from HTML validation  # noqa: E501
 
         :return: The errors of this HTMLValidationResult.  # noqa: E501
         :rtype: list[ValidationMessage]
@@ -73,12 +77,11 @@ class HTMLValidationResult(object):
     def errors(self, errors):
         """Sets the errors of this HTMLValidationResult.
 
+        Optional errors resulting from HTML validation  # noqa: E501
 
         :param errors: The errors of this HTMLValidationResult.  # noqa: E501
         :type: list[ValidationMessage]
         """
-        if self.local_vars_configuration.client_side_validation and errors is None:  # noqa: E501
-            raise ValueError("Invalid value for `errors`, must not be `None`")  # noqa: E501
 
         self._errors = errors
 
@@ -86,6 +89,7 @@ class HTMLValidationResult(object):
     def is_valid(self):
         """Gets the is_valid of this HTMLValidationResult.  # noqa: E501
 
+        Is HTML validation result valid  # noqa: E501
 
         :return: The is_valid of this HTMLValidationResult.  # noqa: E501
         :rtype: bool
@@ -96,12 +100,11 @@ class HTMLValidationResult(object):
     def is_valid(self, is_valid):
         """Sets the is_valid of this HTMLValidationResult.
 
+        Is HTML validation result valid  # noqa: E501
 
         :param is_valid: The is_valid of this HTMLValidationResult.  # noqa: E501
         :type: bool
         """
-        if self.local_vars_configuration.client_side_validation and is_valid is None:  # noqa: E501
-            raise ValueError("Invalid value for `is_valid`, must not be `None`")  # noqa: E501
 
         self._is_valid = is_valid
 
@@ -109,6 +112,7 @@ class HTMLValidationResult(object):
     def warnings(self):
         """Gets the warnings of this HTMLValidationResult.  # noqa: E501
 
+        Optional warnings resulting from HTML validation  # noqa: E501
 
         :return: The warnings of this HTMLValidationResult.  # noqa: E501
         :rtype: list[ValidationMessage]
@@ -119,12 +123,11 @@ class HTMLValidationResult(object):
     def warnings(self, warnings):
         """Sets the warnings of this HTMLValidationResult.
 
+        Optional warnings resulting from HTML validation  # noqa: E501
 
         :param warnings: The warnings of this HTMLValidationResult.  # noqa: E501
         :type: list[ValidationMessage]
         """
-        if self.local_vars_configuration.client_side_validation and warnings is None:  # noqa: E501
-            raise ValueError("Invalid value for `warnings`, must not be `None`")  # noqa: E501
 
         self._warnings = warnings
 

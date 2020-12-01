@@ -872,7 +872,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     api_instance = mailslurp_client.EmailControllerApi(api_client)
     inbox_id = ['inbox_id_example'] # list[str] | Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account. (optional)
 page = 0 # int | Optional page index in email list pagination (optional) (default to 0)
-size = 20 # int | Optional page size in email list pagination (optional) (default to 20)
+size = 20 # int | Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 unread_only = False # bool | Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly (optional) (default to False)
 
@@ -890,7 +890,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inbox_id** | [**list[str]**](str.md)| Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account. | [optional] 
  **page** | **int**| Optional page index in email list pagination | [optional] [default to 0]
- **size** | **int**| Optional page size in email list pagination | [optional] [default to 20]
+ **size** | **int**| Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
  **unread_only** | **bool**| Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly | [optional] [default to False]
 

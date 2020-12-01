@@ -35,6 +35,20 @@ class TestMailServerControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_dns_lookup(self):
+        """Test case for get_dns_lookup
+
+        Lookup DNS records for a domain  # noqa: E501
+        """
+        pass
+
+    def test_get_ip_address(self):
+        """Test case for get_ip_address
+
+        Get IP address for a domain  # noqa: E501
+        """
+        pass
+
     def test_verify_email_address(self):
         """Test case for verify_email_address
 

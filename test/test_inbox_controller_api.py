@@ -52,14 +52,14 @@ class TestInboxControllerApi(unittest.TestCase):
     def test_get_all_inboxes(self):
         """Test case for get_all_inboxes
 
-        List Inboxes Paginated  # noqa: E501
+        List All Inboxes Paginated  # noqa: E501
         """
         pass
 
     def test_get_emails(self):
         """Test case for get_emails
 
-        Get emails in an Inbox  # noqa: E501
+        Get emails in an Inbox. This method is not idempotent as it allows retries and waits if you want certain conditions to be met before returning. For simple listing and sorting of known emails use the email controller instead.  # noqa: E501
         """
         pass
 

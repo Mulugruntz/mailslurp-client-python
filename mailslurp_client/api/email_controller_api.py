@@ -1235,7 +1235,7 @@ class EmailControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param list[str] inbox_id: Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account.
         :param int page: Optional page index in email list pagination
-        :param int size: Optional page size in email list pagination
+        :param int size: Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param bool unread_only: Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1264,7 +1264,7 @@ class EmailControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param list[str] inbox_id: Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account.
         :param int page: Optional page index in email list pagination
-        :param int size: Optional page size in email list pagination
+        :param int size: Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param bool unread_only: Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly
         :param _return_http_data_only: response data without head status code
