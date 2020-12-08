@@ -35,6 +35,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_create_inbox_with_options(self):
+        """Test case for create_inbox_with_options
+
+        Create an inbox with additional options  # noqa: E501
+        """
+        pass
+
     def test_delete_all_inboxes(self):
         """Test case for delete_all_inboxes
 

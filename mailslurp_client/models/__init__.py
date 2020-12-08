@@ -25,6 +25,7 @@ from mailslurp_client.models.create_anonymous_alias_options import CreateAnonymo
 from mailslurp_client.models.create_contact_options import CreateContactOptions
 from mailslurp_client.models.create_domain_options import CreateDomainOptions
 from mailslurp_client.models.create_group_options import CreateGroupOptions
+from mailslurp_client.models.create_inbox_dto import CreateInboxDto
 from mailslurp_client.models.create_owned_alias_options import CreateOwnedAliasOptions
 from mailslurp_client.models.create_template_options import CreateTemplateOptions
 from mailslurp_client.models.create_webhook_options import CreateWebhookOptions

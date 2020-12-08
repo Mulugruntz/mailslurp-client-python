@@ -34,6 +34,7 @@ class DomainDto(object):
     """
     openapi_types = {
         'created_at': 'datetime',
+        'dkim_tokens': 'list[str]',
         'domain': 'str',
         'id': 'str',
         'is_verified': 'bool',
@@ -44,6 +45,7 @@ class DomainDto(object):
 
     attribute_map = {
         'created_at': 'createdAt',
+        'dkim_tokens': 'dkimTokens',
         'domain': 'domain',
         'id': 'id',
         'is_verified': 'isVerified',
@@ -52,13 +54,14 @@ class DomainDto(object):
         'verification_token': 'verificationToken'
     }
 
-    def __init__(self, created_at=None, domain=None, id=None, is_verified=None, updated_at=None, user_id=None, verification_token=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, dkim_tokens=None, domain=None, id=None, is_verified=None, updated_at=None, user_id=None, verification_token=None, local_vars_configuration=None):  # noqa: E501
         """DomainDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._created_at = None
+        self._dkim_tokens = None
         self._domain = None
         self._id = None
         self._is_verified = None
@@ -68,12 +71,17 @@ class DomainDto(object):
         self.discriminator = None
 
         self.created_at = created_at
-        self.domain = domain
+        if dkim_tokens is not None:
+            self.dkim_tokens = dkim_tokens
+        if domain is not None:
+            self.domain = domain
         self.id = id
-        self.is_verified = is_verified
+        if is_verified is not None:
+            self.is_verified = is_verified
         self.updated_at = updated_at
         self.user_id = user_id
-        self.verification_token = verification_token
+        if verification_token is not None:
+            self.verification_token = verification_token
 
     @property
     def created_at(self):
@@ -99,9 +107,33 @@ class DomainDto(object):
         self._created_at = created_at
 
     @property
+    def dkim_tokens(self):
+        """Gets the dkim_tokens of this DomainDto.  # noqa: E501
+
+        DNS records for DKIM approval  # noqa: E501
+
+        :return: The dkim_tokens of this DomainDto.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._dkim_tokens
+
+    @dkim_tokens.setter
+    def dkim_tokens(self, dkim_tokens):
+        """Sets the dkim_tokens of this DomainDto.
+
+        DNS records for DKIM approval  # noqa: E501
+
+        :param dkim_tokens: The dkim_tokens of this DomainDto.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._dkim_tokens = dkim_tokens
+
+    @property
     def domain(self):
         """Gets the domain of this DomainDto.  # noqa: E501
 
+        Custom domain name  # noqa: E501
 
         :return: The domain of this DomainDto.  # noqa: E501
         :rtype: str
@@ -112,12 +144,11 @@ class DomainDto(object):
     def domain(self, domain):
         """Sets the domain of this DomainDto.
 
+        Custom domain name  # noqa: E501
 
         :param domain: The domain of this DomainDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and domain is None:  # noqa: E501
-            raise ValueError("Invalid value for `domain`, must not be `None`")  # noqa: E501
 
         self._domain = domain
 
@@ -148,6 +179,7 @@ class DomainDto(object):
     def is_verified(self):
         """Gets the is_verified of this DomainDto.  # noqa: E501
 
+        Whether domain has been verified or not. If the domain is not verified after 72 hours there is most likely an issue with the domains DNS records.  # noqa: E501
 
         :return: The is_verified of this DomainDto.  # noqa: E501
         :rtype: bool
@@ -158,12 +190,11 @@ class DomainDto(object):
     def is_verified(self, is_verified):
         """Sets the is_verified of this DomainDto.
 
+        Whether domain has been verified or not. If the domain is not verified after 72 hours there is most likely an issue with the domains DNS records.  # noqa: E501
 
         :param is_verified: The is_verified of this DomainDto.  # noqa: E501
         :type: bool
         """
-        if self.local_vars_configuration.client_side_validation and is_verified is None:  # noqa: E501
-            raise ValueError("Invalid value for `is_verified`, must not be `None`")  # noqa: E501
 
         self._is_verified = is_verified
 
@@ -217,6 +248,7 @@ class DomainDto(object):
     def verification_token(self):
         """Gets the verification_token of this DomainDto.  # noqa: E501
 
+        A TXT record that you must place in the DNS settings of the domain to complete domain verification  # noqa: E501
 
         :return: The verification_token of this DomainDto.  # noqa: E501
         :rtype: str
@@ -227,12 +259,11 @@ class DomainDto(object):
     def verification_token(self, verification_token):
         """Sets the verification_token of this DomainDto.
 
+        A TXT record that you must place in the DNS settings of the domain to complete domain verification  # noqa: E501
 
         :param verification_token: The verification_token of this DomainDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and verification_token is None:  # noqa: E501
-            raise ValueError("Invalid value for `verification_token`, must not be `None`")  # noqa: E501
 
         self._verification_token = verification_token
 

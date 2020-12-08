@@ -91,7 +91,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **delete_domain**
-> delete_domain(id)
+> list[str] delete_domain(id)
 
 Delete a domain
 
@@ -135,7 +135,8 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
     try:
         # Delete a domain
-        api_instance.delete_domain(id)
+        api_response = api_instance.delete_domain(id)
+        pprint(api_response)
     except ApiException as e:
         print("Exception when calling DomainControllerApi->delete_domain: %s\n" % e)
 ```
@@ -148,7 +149,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+**list[str]**
 
 ### Authorization
 
@@ -157,7 +158,7 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 ### HTTP response details
 | Status code | Description | Response headers |
@@ -165,7 +166,6 @@ void (empty response body)
 **204** | No Content |  -  |
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
-**410** | Gone |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

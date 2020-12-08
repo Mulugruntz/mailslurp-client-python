@@ -37,6 +37,9 @@ class TestDomainDto(unittest.TestCase):
         if include_optional :
             return DomainDto(
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                dkim_tokens = [
+                    '0'
+                    ], 
                 domain = '0', 
                 id = '0', 
                 is_verified = True, 
@@ -47,12 +50,9 @@ class TestDomainDto(unittest.TestCase):
         else :
             return DomainDto(
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                domain = '0',
                 id = '0',
-                is_verified = True,
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 user_id = '0',
-                verification_token = '0',
         )
 
     def testDomainDto(self):
