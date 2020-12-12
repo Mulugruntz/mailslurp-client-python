@@ -49,13 +49,6 @@ class TestAliasControllerApi(unittest.TestCase):
         """
         pass
 
-    def test_get_alias_verification(self):
-        """Test case for get_alias_verification
-
-        Get validation result from alias verification  # noqa: E501
-        """
-        pass
-
     def test_get_aliases(self):
         """Test case for get_aliases
 
