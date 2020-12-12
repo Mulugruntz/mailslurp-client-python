@@ -36,18 +36,21 @@ class TestAliasDto(unittest.TestCase):
         # model = mailslurp_client.models.alias_dto.AliasDto()  # noqa: E501
         if include_optional :
             return AliasDto(
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                email_address = '0', 
                 id = '0', 
                 inbox_id = '0', 
+                is_verified = True, 
                 name = '0', 
-                pending_email_address = '0', 
+                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 use_threads = True, 
-                user_id = '0', 
-                verified_email_address = '0'
+                user_id = '0'
             )
         else :
             return AliasDto(
                 id = '0',
                 inbox_id = '0',
+                is_verified = True,
                 user_id = '0',
         )
 

@@ -1,5 +1,6 @@
 # ReplyToEmailOptions
 
+Options for replying to email with API
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
