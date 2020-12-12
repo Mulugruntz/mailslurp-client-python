@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **inbox_id** | **str** | ID of the inbox that received the email | [optional] 
 **is_html** | **bool** | Was HTML sent in the email body | [optional] 
 **read** | **bool** | Has the email been viewed ever | [optional] 
+**reply_to** | **str** | The replyTo field on the received email | [optional] 
 **subject** | **str** | The subject line of the email message | [optional] 
 **to** | **list[str]** | List of &#x60;To&#x60; recipients email was addressed to | [optional] 
 **updated_at** | **datetime** | When was the email last updated | [optional] 

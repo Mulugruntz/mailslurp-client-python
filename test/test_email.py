@@ -63,6 +63,7 @@ class TestEmail(unittest.TestCase):
                 inbox_id = '0', 
                 is_html = True, 
                 read = True, 
+                reply_to = '0', 
                 subject = '0', 
                 to = [
                     '0'

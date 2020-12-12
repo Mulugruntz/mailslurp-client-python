@@ -33,7 +33,7 @@ class PageAlias(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'content': 'list[Alias]',
+        'content': 'list[AliasProjection]',
         'empty': 'bool',
         'first': 'bool',
         'last': 'bool',
@@ -108,7 +108,7 @@ class PageAlias(object):
 
 
         :return: The content of this PageAlias.  # noqa: E501
-        :rtype: list[Alias]
+        :rtype: list[AliasProjection]
         """
         return self._content
 
@@ -118,7 +118,7 @@ class PageAlias(object):
 
 
         :param content: The content of this PageAlias.  # noqa: E501
-        :type: list[Alias]
+        :type: list[AliasProjection]
         """
 
         self._content = content

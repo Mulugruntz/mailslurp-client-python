@@ -31,21 +31,14 @@ class TestAliasControllerApi(unittest.TestCase):
     def test_create_alias(self):
         """Test case for create_alias
 
-        Create an email alias  # noqa: E501
-        """
-        pass
-
-    def test_create_anonymous_alias(self):
-        """Test case for create_anonymous_alias
-
-        Create an anonymous email alias  # noqa: E501
+        Create an email alias. Must be verified by clicking link inside verification email that will be sent to the address. Once verified the alias will be active.  # noqa: E501
         """
         pass
 
     def test_delete_alias(self):
         """Test case for delete_alias
 
-        Delete an owned alias  # noqa: E501
+        Delete an email alias  # noqa: E501
         """
         pass
 
@@ -56,17 +49,24 @@ class TestAliasControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_alias_verification(self):
+        """Test case for get_alias_verification
+
+        Get validation result from alias verification  # noqa: E501
+        """
+        pass
+
     def test_get_aliases(self):
         """Test case for get_aliases
 
-        Get all email aliases  # noqa: E501
+        Get all email aliases you have created  # noqa: E501
         """
         pass
 
     def test_update_alias(self):
         """Test case for update_alias
 
-        Update an owned alias  # noqa: E501
+        Update an email alias  # noqa: E501
         """
         pass
 

@@ -126,6 +126,13 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_reply_to_email(self):
+        """Test case for reply_to_email
+
+        Reply to an email  # noqa: E501
+        """
+        pass
+
     def test_validate_email(self):
         """Test case for validate_email
 

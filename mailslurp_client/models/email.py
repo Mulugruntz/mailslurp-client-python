@@ -47,6 +47,7 @@ class Email(object):
         'inbox_id': 'str',
         'is_html': 'bool',
         'read': 'bool',
+        'reply_to': 'str',
         'subject': 'str',
         'to': 'list[str]',
         'updated_at': 'datetime',
@@ -68,13 +69,14 @@ class Email(object):
         'inbox_id': 'inboxId',
         'is_html': 'isHTML',
         'read': 'read',
+        'reply_to': 'replyTo',
         'subject': 'subject',
         'to': 'to',
         'updated_at': 'updatedAt',
         'user_id': 'userId'
     }
 
-    def __init__(self, analysis=None, attachments=None, bcc=None, body=None, body_md5_hash=None, cc=None, charset=None, created_at=None, _from=None, headers=None, id=None, inbox_id=None, is_html=None, read=None, subject=None, to=None, updated_at=None, user_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, analysis=None, attachments=None, bcc=None, body=None, body_md5_hash=None, cc=None, charset=None, created_at=None, _from=None, headers=None, id=None, inbox_id=None, is_html=None, read=None, reply_to=None, subject=None, to=None, updated_at=None, user_id=None, local_vars_configuration=None):  # noqa: E501
         """Email - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -94,6 +96,7 @@ class Email(object):
         self._inbox_id = None
         self._is_html = None
         self._read = None
+        self._reply_to = None
         self._subject = None
         self._to = None
         self._updated_at = None
@@ -128,6 +131,8 @@ class Email(object):
             self.is_html = is_html
         if read is not None:
             self.read = read
+        if reply_to is not None:
+            self.reply_to = reply_to
         if subject is not None:
             self.subject = subject
         if to is not None:
@@ -454,6 +459,29 @@ class Email(object):
         """
 
         self._read = read
+
+    @property
+    def reply_to(self):
+        """Gets the reply_to of this Email.  # noqa: E501
+
+        The replyTo field on the received email  # noqa: E501
+
+        :return: The reply_to of this Email.  # noqa: E501
+        :rtype: str
+        """
+        return self._reply_to
+
+    @reply_to.setter
+    def reply_to(self, reply_to):
+        """Sets the reply_to of this Email.
+
+        The replyTo field on the received email  # noqa: E501
+
+        :param reply_to: The reply_to of this Email.  # noqa: E501
+        :type: str
+        """
+
+        self._reply_to = reply_to
 
     @property
     def subject(self):

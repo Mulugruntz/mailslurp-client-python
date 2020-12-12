@@ -36,17 +36,17 @@ class AliasControllerApi(object):
             api_client = ApiClient()
         self.api_client = api_client
 
-    def create_alias(self, create_owned_alias_options, **kwargs):  # noqa: E501
-        """Create an email alias  # noqa: E501
+    def create_alias(self, create_alias_options, **kwargs):  # noqa: E501
+        """Create an email alias. Must be verified by clicking link inside verification email that will be sent to the address. Once verified the alias will be active.  # noqa: E501
 
-        Create an email alias belonging to a user ID. To create anonymous aliases use the `createAnonymousAlias` method.  # noqa: E501
+        Email aliases use a MailSlurp randomly generated email address (or a custom domain inbox that you provide) to mask or proxy a real email address. Emails sent to the alias address will be forwarded to the hidden email address it was created for. If you want to send a reply use the threadId attached  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_alias(create_owned_alias_options, async_req=True)
+        >>> thread = api.create_alias(create_alias_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param CreateOwnedAliasOptions create_owned_alias_options: createOwnedAliasOptions (required)
+        :param CreateAliasOptions create_alias_options: createAliasOptions (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -54,24 +54,24 @@ class AliasControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: None
+        :return: Alias
                  If the method is called asynchronously,
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.create_alias_with_http_info(create_owned_alias_options, **kwargs)  # noqa: E501
+        return self.create_alias_with_http_info(create_alias_options, **kwargs)  # noqa: E501
 
-    def create_alias_with_http_info(self, create_owned_alias_options, **kwargs):  # noqa: E501
-        """Create an email alias  # noqa: E501
+    def create_alias_with_http_info(self, create_alias_options, **kwargs):  # noqa: E501
+        """Create an email alias. Must be verified by clicking link inside verification email that will be sent to the address. Once verified the alias will be active.  # noqa: E501
 
-        Create an email alias belonging to a user ID. To create anonymous aliases use the `createAnonymousAlias` method.  # noqa: E501
+        Email aliases use a MailSlurp randomly generated email address (or a custom domain inbox that you provide) to mask or proxy a real email address. Emails sent to the alias address will be forwarded to the hidden email address it was created for. If you want to send a reply use the threadId attached  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_alias_with_http_info(create_owned_alias_options, async_req=True)
+        >>> thread = api.create_alias_with_http_info(create_alias_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param CreateOwnedAliasOptions create_owned_alias_options: createOwnedAliasOptions (required)
+        :param CreateAliasOptions create_alias_options: createAliasOptions (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -81,7 +81,7 @@ class AliasControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: None
+        :return: tuple(Alias, status_code(int), headers(HTTPHeaderDict))
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -89,7 +89,7 @@ class AliasControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'create_owned_alias_options'
+            'create_alias_options'
         ]
         all_params.extend(
             [
@@ -108,10 +108,10 @@ class AliasControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'create_owned_alias_options' is set
-        if self.api_client.client_side_validation and ('create_owned_alias_options' not in local_var_params or  # noqa: E501
-                                                        local_var_params['create_owned_alias_options'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `create_owned_alias_options` when calling `create_alias`")  # noqa: E501
+        # verify the required parameter 'create_alias_options' is set
+        if self.api_client.client_side_validation and ('create_alias_options' not in local_var_params or  # noqa: E501
+                                                        local_var_params['create_alias_options'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `create_alias_options` when calling `create_alias`")  # noqa: E501
 
         collection_formats = {}
 
@@ -125,8 +125,8 @@ class AliasControllerApi(object):
         local_var_files = {}
 
         body_params = None
-        if 'create_owned_alias_options' in local_var_params:
-            body_params = local_var_params['create_owned_alias_options']
+        if 'create_alias_options' in local_var_params:
+            body_params = local_var_params['create_alias_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
             ['application/json'])  # noqa: E501
@@ -146,122 +146,6 @@ class AliasControllerApi(object):
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type=None,  # noqa: E501
-            auth_settings=auth_settings,
-            async_req=local_var_params.get('async_req'),
-            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
-            _preload_content=local_var_params.get('_preload_content', True),
-            _request_timeout=local_var_params.get('_request_timeout'),
-            collection_formats=collection_formats)
-
-    def create_anonymous_alias(self, create_anonymous_alias_options, **kwargs):  # noqa: E501
-        """Create an anonymous email alias  # noqa: E501
-
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_anonymous_alias(create_anonymous_alias_options, async_req=True)
-        >>> result = thread.get()
-
-        :param async_req bool: execute request asynchronously
-        :param CreateAnonymousAliasOptions create_anonymous_alias_options: createAnonymousAliasOptions (required)
-        :param _preload_content: if False, the urllib3.HTTPResponse object will
-                                 be returned without reading/decoding response
-                                 data. Default is True.
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :return: Alias
-                 If the method is called asynchronously,
-                 returns the request thread.
-        """
-        kwargs['_return_http_data_only'] = True
-        return self.create_anonymous_alias_with_http_info(create_anonymous_alias_options, **kwargs)  # noqa: E501
-
-    def create_anonymous_alias_with_http_info(self, create_anonymous_alias_options, **kwargs):  # noqa: E501
-        """Create an anonymous email alias  # noqa: E501
-
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_anonymous_alias_with_http_info(create_anonymous_alias_options, async_req=True)
-        >>> result = thread.get()
-
-        :param async_req bool: execute request asynchronously
-        :param CreateAnonymousAliasOptions create_anonymous_alias_options: createAnonymousAliasOptions (required)
-        :param _return_http_data_only: response data without head status code
-                                       and headers
-        :param _preload_content: if False, the urllib3.HTTPResponse object will
-                                 be returned without reading/decoding response
-                                 data. Default is True.
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :return: tuple(Alias, status_code(int), headers(HTTPHeaderDict))
-                 If the method is called asynchronously,
-                 returns the request thread.
-        """
-
-        local_var_params = locals()
-
-        all_params = [
-            'create_anonymous_alias_options'
-        ]
-        all_params.extend(
-            [
-                'async_req',
-                '_return_http_data_only',
-                '_preload_content',
-                '_request_timeout'
-            ]
-        )
-
-        for key, val in six.iteritems(local_var_params['kwargs']):
-            if key not in all_params:
-                raise ApiTypeError(
-                    "Got an unexpected keyword argument '%s'"
-                    " to method create_anonymous_alias" % key
-                )
-            local_var_params[key] = val
-        del local_var_params['kwargs']
-        # verify the required parameter 'create_anonymous_alias_options' is set
-        if self.api_client.client_side_validation and ('create_anonymous_alias_options' not in local_var_params or  # noqa: E501
-                                                        local_var_params['create_anonymous_alias_options'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `create_anonymous_alias_options` when calling `create_anonymous_alias`")  # noqa: E501
-
-        collection_formats = {}
-
-        path_params = {}
-
-        query_params = []
-
-        header_params = {}
-
-        form_params = []
-        local_var_files = {}
-
-        body_params = None
-        if 'create_anonymous_alias_options' in local_var_params:
-            body_params = local_var_params['create_anonymous_alias_options']
-        # HTTP header `Accept`
-        header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
-
-        # HTTP header `Content-Type`
-        header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
-            ['application/json'])  # noqa: E501
-
-        # Authentication setting
-        auth_settings = ['API_KEY']  # noqa: E501
-
-        return self.api_client.call_api(
-            '/aliases/anonymous', 'POST',
-            path_params,
-            query_params,
-            header_params,
-            body=body_params,
-            post_params=form_params,
-            files=local_var_files,
             response_type='Alias',  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get('async_req'),
@@ -271,7 +155,7 @@ class AliasControllerApi(object):
             collection_formats=collection_formats)
 
     def delete_alias(self, alias_id, **kwargs):  # noqa: E501
-        """Delete an owned alias  # noqa: E501
+        """Delete an email alias  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -295,7 +179,7 @@ class AliasControllerApi(object):
         return self.delete_alias_with_http_info(alias_id, **kwargs)  # noqa: E501
 
     def delete_alias_with_http_info(self, alias_id, **kwargs):  # noqa: E501
-        """Delete an owned alias  # noqa: E501
+        """Delete an email alias  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -396,7 +280,7 @@ class AliasControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: Alias
+        :return: AliasDto
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -423,7 +307,7 @@ class AliasControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: tuple(Alias, status_code(int), headers(HTTPHeaderDict))
+        :return: tuple(AliasDto, status_code(int), headers(HTTPHeaderDict))
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -484,7 +368,139 @@ class AliasControllerApi(object):
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type='Alias',  # noqa: E501
+            response_type='AliasDto',  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats)
+
+    def get_alias_verification(self, alias_id, email_address, verification_token, **kwargs):  # noqa: E501
+        """Get validation result from alias verification  # noqa: E501
+
+        Verify an email alias email address with the verification token that was emailed to the address  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.get_alias_verification(alias_id, email_address, verification_token, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str alias_id: aliasId (required)
+        :param str email_address: emailAddress (required)
+        :param str verification_token: verificationToken (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: AliasVerificationResult
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+        kwargs['_return_http_data_only'] = True
+        return self.get_alias_verification_with_http_info(alias_id, email_address, verification_token, **kwargs)  # noqa: E501
+
+    def get_alias_verification_with_http_info(self, alias_id, email_address, verification_token, **kwargs):  # noqa: E501
+        """Get validation result from alias verification  # noqa: E501
+
+        Verify an email alias email address with the verification token that was emailed to the address  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.get_alias_verification_with_http_info(alias_id, email_address, verification_token, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str alias_id: aliasId (required)
+        :param str email_address: emailAddress (required)
+        :param str verification_token: verificationToken (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(AliasVerificationResult, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+
+        local_var_params = locals()
+
+        all_params = [
+            'alias_id',
+            'email_address',
+            'verification_token'
+        ]
+        all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout'
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method get_alias_verification" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+        # verify the required parameter 'alias_id' is set
+        if self.api_client.client_side_validation and ('alias_id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['alias_id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `alias_id` when calling `get_alias_verification`")  # noqa: E501
+        # verify the required parameter 'email_address' is set
+        if self.api_client.client_side_validation and ('email_address' not in local_var_params or  # noqa: E501
+                                                        local_var_params['email_address'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `email_address` when calling `get_alias_verification`")  # noqa: E501
+        # verify the required parameter 'verification_token' is set
+        if self.api_client.client_side_validation and ('verification_token' not in local_var_params or  # noqa: E501
+                                                        local_var_params['verification_token'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `verification_token` when calling `get_alias_verification`")  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if 'alias_id' in local_var_params:
+            path_params['aliasId'] = local_var_params['alias_id']  # noqa: E501
+
+        query_params = []
+        if 'email_address' in local_var_params and local_var_params['email_address'] is not None:  # noqa: E501
+            query_params.append(('emailAddress', local_var_params['email_address']))  # noqa: E501
+        if 'verification_token' in local_var_params and local_var_params['verification_token'] is not None:  # noqa: E501
+            query_params.append(('verificationToken', local_var_params['verification_token']))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['API_KEY']  # noqa: E501
+
+        return self.api_client.call_api(
+            '/aliases/{aliasId}/verification', 'GET',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type='AliasVerificationResult',  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get('async_req'),
             _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
@@ -493,7 +509,7 @@ class AliasControllerApi(object):
             collection_formats=collection_formats)
 
     def get_aliases(self, **kwargs):  # noqa: E501
-        """Get all email aliases  # noqa: E501
+        """Get all email aliases you have created  # noqa: E501
 
         Get all email aliases in paginated form  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -520,7 +536,7 @@ class AliasControllerApi(object):
         return self.get_aliases_with_http_info(**kwargs)  # noqa: E501
 
     def get_aliases_with_http_info(self, **kwargs):  # noqa: E501
-        """Get all email aliases  # noqa: E501
+        """Get all email aliases you have created  # noqa: E501
 
         Get all email aliases in paginated form  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -612,17 +628,17 @@ class AliasControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def update_alias(self, alias_id, create_owned_alias_options, **kwargs):  # noqa: E501
-        """Update an owned alias  # noqa: E501
+    def update_alias(self, alias_id, update_alias_options, **kwargs):  # noqa: E501
+        """Update an email alias  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.update_alias(alias_id, create_owned_alias_options, async_req=True)
+        >>> thread = api.update_alias(alias_id, update_alias_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
         :param str alias_id: aliasId (required)
-        :param CreateOwnedAliasOptions create_owned_alias_options: createOwnedAliasOptions (required)
+        :param UpdateAliasOptions update_alias_options: updateAliasOptions (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -635,19 +651,19 @@ class AliasControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.update_alias_with_http_info(alias_id, create_owned_alias_options, **kwargs)  # noqa: E501
+        return self.update_alias_with_http_info(alias_id, update_alias_options, **kwargs)  # noqa: E501
 
-    def update_alias_with_http_info(self, alias_id, create_owned_alias_options, **kwargs):  # noqa: E501
-        """Update an owned alias  # noqa: E501
+    def update_alias_with_http_info(self, alias_id, update_alias_options, **kwargs):  # noqa: E501
+        """Update an email alias  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.update_alias_with_http_info(alias_id, create_owned_alias_options, async_req=True)
+        >>> thread = api.update_alias_with_http_info(alias_id, update_alias_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
         :param str alias_id: aliasId (required)
-        :param CreateOwnedAliasOptions create_owned_alias_options: createOwnedAliasOptions (required)
+        :param UpdateAliasOptions update_alias_options: updateAliasOptions (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -666,7 +682,7 @@ class AliasControllerApi(object):
 
         all_params = [
             'alias_id',
-            'create_owned_alias_options'
+            'update_alias_options'
         ]
         all_params.extend(
             [
@@ -689,10 +705,10 @@ class AliasControllerApi(object):
         if self.api_client.client_side_validation and ('alias_id' not in local_var_params or  # noqa: E501
                                                         local_var_params['alias_id'] is None):  # noqa: E501
             raise ApiValueError("Missing the required parameter `alias_id` when calling `update_alias`")  # noqa: E501
-        # verify the required parameter 'create_owned_alias_options' is set
-        if self.api_client.client_side_validation and ('create_owned_alias_options' not in local_var_params or  # noqa: E501
-                                                        local_var_params['create_owned_alias_options'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `create_owned_alias_options` when calling `update_alias`")  # noqa: E501
+        # verify the required parameter 'update_alias_options' is set
+        if self.api_client.client_side_validation and ('update_alias_options' not in local_var_params or  # noqa: E501
+                                                        local_var_params['update_alias_options'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `update_alias_options` when calling `update_alias`")  # noqa: E501
 
         collection_formats = {}
 
@@ -708,8 +724,8 @@ class AliasControllerApi(object):
         local_var_files = {}
 
         body_params = None
-        if 'create_owned_alias_options' in local_var_params:
-            body_params = local_var_params['create_owned_alias_options']
+        if 'update_alias_options' in local_var_params:
+            body_params = local_var_params['update_alias_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
             ['application/json'])  # noqa: E501

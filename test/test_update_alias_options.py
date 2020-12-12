@@ -16,11 +16,11 @@ import unittest
 import datetime
 
 import mailslurp_client
-from mailslurp_client.models.create_anonymous_alias_options import CreateAnonymousAliasOptions  # noqa: E501
+from mailslurp_client.models.update_alias_options import UpdateAliasOptions  # noqa: E501
 from mailslurp_client.rest import ApiException
 
-class TestCreateAnonymousAliasOptions(unittest.TestCase):
-    """CreateAnonymousAliasOptions unit test stubs"""
+class TestUpdateAliasOptions(unittest.TestCase):
+    """UpdateAliasOptions unit test stubs"""
 
     def setUp(self):
         pass
@@ -29,21 +29,21 @@ class TestCreateAnonymousAliasOptions(unittest.TestCase):
         pass
 
     def make_instance(self, include_optional):
-        """Test CreateAnonymousAliasOptions
+        """Test UpdateAliasOptions
             include_option is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # model = mailslurp_client.models.create_anonymous_alias_options.CreateAnonymousAliasOptions()  # noqa: E501
+        # model = mailslurp_client.models.update_alias_options.UpdateAliasOptions()  # noqa: E501
         if include_optional :
-            return CreateAnonymousAliasOptions(
-                email_address = '0'
+            return UpdateAliasOptions(
+                name = '0'
             )
         else :
-            return CreateAnonymousAliasOptions(
+            return UpdateAliasOptions(
         )
 
-    def testCreateAnonymousAliasOptions(self):
-        """Test CreateAnonymousAliasOptions"""
+    def testUpdateAliasOptions(self):
+        """Test UpdateAliasOptions"""
         inst_req_only = self.make_instance(include_optional=False)
         inst_req_and_optional = self.make_instance(include_optional=True)
 

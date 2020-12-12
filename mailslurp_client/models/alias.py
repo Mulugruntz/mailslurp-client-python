@@ -34,55 +34,59 @@ class Alias(object):
     """
     openapi_types = {
         'created_at': 'datetime',
-        'email_address': 'str',
         'id': 'str',
         'inbox_id': 'str',
         'name': 'str',
-        'proxied': 'bool',
+        'pending_email_address': 'str',
         'updated_at': 'datetime',
-        'user_id': 'str'
+        'use_threads': 'bool',
+        'user_id': 'str',
+        'verified_email_address': 'str'
     }
 
     attribute_map = {
         'created_at': 'createdAt',
-        'email_address': 'emailAddress',
         'id': 'id',
         'inbox_id': 'inboxId',
         'name': 'name',
-        'proxied': 'proxied',
+        'pending_email_address': 'pendingEmailAddress',
         'updated_at': 'updatedAt',
-        'user_id': 'userId'
+        'use_threads': 'useThreads',
+        'user_id': 'userId',
+        'verified_email_address': 'verifiedEmailAddress'
     }
 
-    def __init__(self, created_at=None, email_address=None, id=None, inbox_id=None, name=None, proxied=None, updated_at=None, user_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, id=None, inbox_id=None, name=None, pending_email_address=None, updated_at=None, use_threads=None, user_id=None, verified_email_address=None, local_vars_configuration=None):  # noqa: E501
         """Alias - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._created_at = None
-        self._email_address = None
         self._id = None
         self._inbox_id = None
         self._name = None
-        self._proxied = None
+        self._pending_email_address = None
         self._updated_at = None
+        self._use_threads = None
         self._user_id = None
+        self._verified_email_address = None
         self.discriminator = None
 
         self.created_at = created_at
-        self.email_address = email_address
         if id is not None:
             self.id = id
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
+        self.inbox_id = inbox_id
         if name is not None:
             self.name = name
-        if proxied is not None:
-            self.proxied = proxied
+        if pending_email_address is not None:
+            self.pending_email_address = pending_email_address
         self.updated_at = updated_at
-        if user_id is not None:
-            self.user_id = user_id
+        if use_threads is not None:
+            self.use_threads = use_threads
+        self.user_id = user_id
+        if verified_email_address is not None:
+            self.verified_email_address = verified_email_address
 
     @property
     def created_at(self):
@@ -106,29 +110,6 @@ class Alias(object):
             raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
-
-    @property
-    def email_address(self):
-        """Gets the email_address of this Alias.  # noqa: E501
-
-
-        :return: The email_address of this Alias.  # noqa: E501
-        :rtype: str
-        """
-        return self._email_address
-
-    @email_address.setter
-    def email_address(self, email_address):
-        """Sets the email_address of this Alias.
-
-
-        :param email_address: The email_address of this Alias.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and email_address is None:  # noqa: E501
-            raise ValueError("Invalid value for `email_address`, must not be `None`")  # noqa: E501
-
-        self._email_address = email_address
 
     @property
     def id(self):
@@ -169,6 +150,8 @@ class Alias(object):
         :param inbox_id: The inbox_id of this Alias.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -194,25 +177,25 @@ class Alias(object):
         self._name = name
 
     @property
-    def proxied(self):
-        """Gets the proxied of this Alias.  # noqa: E501
+    def pending_email_address(self):
+        """Gets the pending_email_address of this Alias.  # noqa: E501
 
 
-        :return: The proxied of this Alias.  # noqa: E501
-        :rtype: bool
+        :return: The pending_email_address of this Alias.  # noqa: E501
+        :rtype: str
         """
-        return self._proxied
+        return self._pending_email_address
 
-    @proxied.setter
-    def proxied(self, proxied):
-        """Sets the proxied of this Alias.
+    @pending_email_address.setter
+    def pending_email_address(self, pending_email_address):
+        """Sets the pending_email_address of this Alias.
 
 
-        :param proxied: The proxied of this Alias.  # noqa: E501
-        :type: bool
+        :param pending_email_address: The pending_email_address of this Alias.  # noqa: E501
+        :type: str
         """
 
-        self._proxied = proxied
+        self._pending_email_address = pending_email_address
 
     @property
     def updated_at(self):
@@ -238,6 +221,27 @@ class Alias(object):
         self._updated_at = updated_at
 
     @property
+    def use_threads(self):
+        """Gets the use_threads of this Alias.  # noqa: E501
+
+
+        :return: The use_threads of this Alias.  # noqa: E501
+        :rtype: bool
+        """
+        return self._use_threads
+
+    @use_threads.setter
+    def use_threads(self, use_threads):
+        """Sets the use_threads of this Alias.
+
+
+        :param use_threads: The use_threads of this Alias.  # noqa: E501
+        :type: bool
+        """
+
+        self._use_threads = use_threads
+
+    @property
     def user_id(self):
         """Gets the user_id of this Alias.  # noqa: E501
 
@@ -255,8 +259,31 @@ class Alias(object):
         :param user_id: The user_id of this Alias.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
+
+    @property
+    def verified_email_address(self):
+        """Gets the verified_email_address of this Alias.  # noqa: E501
+
+
+        :return: The verified_email_address of this Alias.  # noqa: E501
+        :rtype: str
+        """
+        return self._verified_email_address
+
+    @verified_email_address.setter
+    def verified_email_address(self, verified_email_address):
+        """Sets the verified_email_address of this Alias.
+
+
+        :param verified_email_address: The verified_email_address of this Alias.  # noqa: E501
+        :type: str
+        """
+
+        self._verified_email_address = verified_email_address
 
     def to_dict(self):
         """Returns the model properties as a dict"""

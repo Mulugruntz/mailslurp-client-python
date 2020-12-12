@@ -37,19 +37,21 @@ class TestAlias(unittest.TestCase):
         if include_optional :
             return Alias(
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                email_address = '0', 
                 id = '0', 
                 inbox_id = '0', 
                 name = '0', 
-                proxied = True, 
+                pending_email_address = '0', 
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                user_id = '0'
+                use_threads = True, 
+                user_id = '0', 
+                verified_email_address = '0'
             )
         else :
             return Alias(
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                email_address = '0',
+                inbox_id = '0',
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                user_id = '0',
         )
 
     def testAlias(self):

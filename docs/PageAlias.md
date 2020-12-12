@@ -4,7 +4,7 @@ Paginated email alias results. Page index starts at zero. Projection results may
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**content** | [**list[Alias]**](Alias.md) |  | [optional] 
+**content** | [**list[AliasProjection]**](AliasProjection.md) |  | [optional] 
 **empty** | **bool** |  | [optional] 
 **first** | **bool** |  | [optional] 
 **last** | **bool** |  | [optional] 

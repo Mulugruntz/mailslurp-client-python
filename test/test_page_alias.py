@@ -37,15 +37,14 @@ class TestPageAlias(unittest.TestCase):
         if include_optional :
             return PageAlias(
                 content = [
-                    mailslurp_client.models.alias.Alias(
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        email_address = '0', 
+                    mailslurp_client.models.alias_projection.AliasProjection(
                         id = '0', 
                         inbox_id = '0', 
                         name = '0', 
-                        proxied = True, 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        user_id = '0', )
+                        pending_email_address = '0', 
+                        use_threads = True, 
+                        user_id = '0', 
+                        verified_email_address = '0', )
                     ], 
                 empty = True, 
                 first = True, 
