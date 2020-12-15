@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 
 # **create_alias**
-> Alias create_alias(create_alias_options)
+> AliasDto create_alias(create_alias_options)
 
 Create an email alias. Must be verified by clicking link inside verification email that will be sent to the address. Once verified the alias will be active.
 
@@ -70,7 +70,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Alias**](Alias.md)
+[**AliasDto**](AliasDto.md)
 
 ### Authorization
 

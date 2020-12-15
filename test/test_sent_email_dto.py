@@ -52,6 +52,7 @@ class TestSentEmailDto(unittest.TestCase):
                 id = '0', 
                 inbox_id = '0', 
                 is_html = True, 
+                reply_to = '0', 
                 sent_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 subject = '0', 
                 to = [

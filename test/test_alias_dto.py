@@ -41,6 +41,7 @@ class TestAliasDto(unittest.TestCase):
                 id = '0', 
                 inbox_id = '0', 
                 is_verified = True, 
+                masked_email_address = '0', 
                 name = '0', 
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 use_threads = True, 
@@ -49,8 +50,6 @@ class TestAliasDto(unittest.TestCase):
         else :
             return AliasDto(
                 id = '0',
-                inbox_id = '0',
-                is_verified = True,
                 user_id = '0',
         )
 

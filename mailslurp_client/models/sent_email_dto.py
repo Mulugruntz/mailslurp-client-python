@@ -43,6 +43,7 @@ class SentEmailDto(object):
         'id': 'str',
         'inbox_id': 'str',
         'is_html': 'bool',
+        'reply_to': 'str',
         'sent_at': 'datetime',
         'subject': 'str',
         'to': 'list[str]',
@@ -60,13 +61,14 @@ class SentEmailDto(object):
         'id': 'id',
         'inbox_id': 'inboxId',
         'is_html': 'isHTML',
+        'reply_to': 'replyTo',
         'sent_at': 'sentAt',
         'subject': 'subject',
         'to': 'to',
         'user_id': 'userId'
     }
 
-    def __init__(self, attachments=None, bcc=None, body=None, body_md5_hash=None, cc=None, charset=None, _from=None, id=None, inbox_id=None, is_html=None, sent_at=None, subject=None, to=None, user_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, attachments=None, bcc=None, body=None, body_md5_hash=None, cc=None, charset=None, _from=None, id=None, inbox_id=None, is_html=None, reply_to=None, sent_at=None, subject=None, to=None, user_id=None, local_vars_configuration=None):  # noqa: E501
         """SentEmailDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -82,6 +84,7 @@ class SentEmailDto(object):
         self._id = None
         self._inbox_id = None
         self._is_html = None
+        self._reply_to = None
         self._sent_at = None
         self._subject = None
         self._to = None
@@ -108,6 +111,8 @@ class SentEmailDto(object):
             self.inbox_id = inbox_id
         if is_html is not None:
             self.is_html = is_html
+        if reply_to is not None:
+            self.reply_to = reply_to
         self.sent_at = sent_at
         if subject is not None:
             self.subject = subject
@@ -333,6 +338,27 @@ class SentEmailDto(object):
         """
 
         self._is_html = is_html
+
+    @property
+    def reply_to(self):
+        """Gets the reply_to of this SentEmailDto.  # noqa: E501
+
+
+        :return: The reply_to of this SentEmailDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._reply_to
+
+    @reply_to.setter
+    def reply_to(self, reply_to):
+        """Sets the reply_to of this SentEmailDto.
+
+
+        :param reply_to: The reply_to of this SentEmailDto.  # noqa: E501
+        :type: str
+        """
+
+        self._reply_to = reply_to
 
     @property
     def sent_at(self):
