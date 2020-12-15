@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**wait_for_email_count**](WaitForControllerApi.md#wait_for_email_count) | **GET** /waitForEmailCount | Wait for and return count number of emails 
 [**wait_for_latest_email**](WaitForControllerApi.md#wait_for_latest_email) | **GET** /waitForLatestEmail | Fetch inbox&#39;s latest email or if empty wait for an email to arrive
 [**wait_for_matching_email**](WaitForControllerApi.md#wait_for_matching_email) | **POST** /waitForMatchingEmails | Wait or return list of emails that match simple matching patterns
+[**wait_for_matching_first_email**](WaitForControllerApi.md#wait_for_matching_first_email) | **POST** /waitForMatchingFirstEmail | Wait for or return the first email that matches proved MatchOptions array
 [**wait_for_nth_email**](WaitForControllerApi.md#wait_for_nth_email) | **GET** /waitForNthEmail | Wait for or fetch the email with a given index in the inbox specified
 
 
@@ -330,6 +331,93 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**list[EmailPreview]**](EmailPreview.md)
+
+### Authorization
+
+[API_KEY](../README.md#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**201** | Created |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **wait_for_matching_first_email**
+> Email wait_for_matching_first_email(match_options, inbox_id=inbox_id, timeout=timeout, unread_only=unread_only)
+
+Wait for or return the first email that matches proved MatchOptions array
+
+Perform a search of emails in an inbox with the given patterns. If a result if found then return or else retry the search until a result is found or timeout is reached. Match options allow simple CONTAINS or EQUALS filtering on SUBJECT, TO, BCC, CC, and FROM. See the `MatchOptions` object for options. An example payload is `{ matches: [{field: 'SUBJECT',should:'CONTAIN',value:'needle'}] }`. You can use an array of matches and they will be applied sequentially to filter out emails. If you want to perform matches and extractions of content using Regex patterns see the EmailController `getEmailContentMatch` method.
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.WaitForControllerApi(api_client)
+    match_options = mailslurp_client.MatchOptions() # MatchOptions | matchOptions
+inbox_id = 'inbox_id_example' # str | Id of the inbox we are matching an email for (optional)
+timeout = 56 # int | Max milliseconds to wait (optional)
+unread_only = False # bool | Optional filter for unread only (optional) (default to False)
+
+    try:
+        # Wait for or return the first email that matches proved MatchOptions array
+        api_response = api_instance.wait_for_matching_first_email(match_options, inbox_id=inbox_id, timeout=timeout, unread_only=unread_only)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling WaitForControllerApi->wait_for_matching_first_email: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **match_options** | [**MatchOptions**](MatchOptions.md)| matchOptions | 
+ **inbox_id** | [**str**](.md)| Id of the inbox we are matching an email for | [optional] 
+ **timeout** | **int**| Max milliseconds to wait | [optional] 
+ **unread_only** | **bool**| Optional filter for unread only | [optional] [default to False]
+
+### Return type
+
+[**Email**](Email.md)
 
 ### Authorization
 

@@ -56,6 +56,13 @@ class TestWaitForControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_wait_for_matching_first_email(self):
+        """Test case for wait_for_matching_first_email
+
+        Wait for or return the first email that matches proved MatchOptions array  # noqa: E501
+        """
+        pass
+
     def test_wait_for_nth_email(self):
         """Test case for wait_for_nth_email
 
