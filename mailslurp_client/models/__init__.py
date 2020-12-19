@@ -63,6 +63,7 @@ from mailslurp_client.models.page_group_projection import PageGroupProjection
 from mailslurp_client.models.page_inbox_projection import PageInboxProjection
 from mailslurp_client.models.page_sent_email_projection import PageSentEmailProjection
 from mailslurp_client.models.page_template_projection import PageTemplateProjection
+from mailslurp_client.models.page_thread_projection import PageThreadProjection
 from mailslurp_client.models.page_webhook_projection import PageWebhookProjection
 from mailslurp_client.models.pageable import Pageable
 from mailslurp_client.models.raw_email_json import RawEmailJson
@@ -76,6 +77,7 @@ from mailslurp_client.models.sort import Sort
 from mailslurp_client.models.template_dto import TemplateDto
 from mailslurp_client.models.template_projection import TemplateProjection
 from mailslurp_client.models.template_variable import TemplateVariable
+from mailslurp_client.models.thread_projection import ThreadProjection
 from mailslurp_client.models.unread_count import UnreadCount
 from mailslurp_client.models.update_alias_options import UpdateAliasOptions
 from mailslurp_client.models.update_group_contacts import UpdateGroupContacts

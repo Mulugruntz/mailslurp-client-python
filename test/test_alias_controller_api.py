@@ -49,6 +49,13 @@ class TestAliasControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_alias_threads(self):
+        """Test case for get_alias_threads
+
+        Get threads created for an alias  # noqa: E501
+        """
+        pass
+
     def test_get_aliases(self):
         """Test case for get_aliases
 
