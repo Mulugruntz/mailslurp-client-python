@@ -18,7 +18,7 @@ Method | HTTP request | Description
 [**get_raw_email_contents**](EmailControllerApi.md#get_raw_email_contents) | **GET** /emails/{emailId}/raw | Get raw email string
 [**get_raw_email_json**](EmailControllerApi.md#get_raw_email_json) | **GET** /emails/{emailId}/raw/json | Get raw email in JSON
 [**get_unread_email_count**](EmailControllerApi.md#get_unread_email_count) | **GET** /emails/unreadCount | Get unread email count
-[**reply_to_email1**](EmailControllerApi.md#reply_to_email1) | **PUT** /emails/{emailId} | Reply to an email
+[**reply_to_email**](EmailControllerApi.md#reply_to_email) | **PUT** /emails/{emailId} | Reply to an email
 [**validate_email**](EmailControllerApi.md#validate_email) | **POST** /emails/{emailId}/validate | Validate email
 
 
@@ -1154,8 +1154,8 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **reply_to_email1**
-> SentEmailDto reply_to_email1(email_id, reply_to_email_options)
+# **reply_to_email**
+> SentEmailDto reply_to_email(email_id, reply_to_email_options)
 
 Reply to an email
 
@@ -1200,10 +1200,10 @@ reply_to_email_options = mailslurp_client.ReplyToEmailOptions() # ReplyToEmailOp
 
     try:
         # Reply to an email
-        api_response = api_instance.reply_to_email1(email_id, reply_to_email_options)
+        api_response = api_instance.reply_to_email(email_id, reply_to_email_options)
         pprint(api_response)
     except ApiException as e:
-        print("Exception when calling EmailControllerApi->reply_to_email1: %s\n" % e)
+        print("Exception when calling EmailControllerApi->reply_to_email: %s\n" % e)
 ```
 
 ### Parameters

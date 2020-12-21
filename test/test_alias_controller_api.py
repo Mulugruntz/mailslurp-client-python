@@ -70,8 +70,8 @@ class TestAliasControllerApi(unittest.TestCase):
         """
         pass
 
-    def test_reply_to_email(self):
-        """Test case for reply_to_email
+    def test_reply_to_alias_email(self):
+        """Test case for reply_to_alias_email
 
         Reply to an email  # noqa: E501
         """

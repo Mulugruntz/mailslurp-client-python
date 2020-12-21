@@ -754,13 +754,13 @@ class AliasControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def reply_to_email(self, alias_id, email_id, reply_to_alias_email_options, **kwargs):  # noqa: E501
+    def reply_to_alias_email(self, alias_id, email_id, reply_to_alias_email_options, **kwargs):  # noqa: E501
         """Reply to an email  # noqa: E501
 
         Send the reply to the email sender or reply-to and include same subject cc bcc etc. Reply to an email and the contents will be sent with the existing subject to the emails `to`, `cc`, and `bcc`.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.reply_to_email(alias_id, email_id, reply_to_alias_email_options, async_req=True)
+        >>> thread = api.reply_to_alias_email(alias_id, email_id, reply_to_alias_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
@@ -779,15 +779,15 @@ class AliasControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.reply_to_email_with_http_info(alias_id, email_id, reply_to_alias_email_options, **kwargs)  # noqa: E501
+        return self.reply_to_alias_email_with_http_info(alias_id, email_id, reply_to_alias_email_options, **kwargs)  # noqa: E501
 
-    def reply_to_email_with_http_info(self, alias_id, email_id, reply_to_alias_email_options, **kwargs):  # noqa: E501
+    def reply_to_alias_email_with_http_info(self, alias_id, email_id, reply_to_alias_email_options, **kwargs):  # noqa: E501
         """Reply to an email  # noqa: E501
 
         Send the reply to the email sender or reply-to and include same subject cc bcc etc. Reply to an email and the contents will be sent with the existing subject to the emails `to`, `cc`, and `bcc`.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.reply_to_email_with_http_info(alias_id, email_id, reply_to_alias_email_options, async_req=True)
+        >>> thread = api.reply_to_alias_email_with_http_info(alias_id, email_id, reply_to_alias_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
@@ -828,22 +828,22 @@ class AliasControllerApi(object):
             if key not in all_params:
                 raise ApiTypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method reply_to_email" % key
+                    " to method reply_to_alias_email" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
         # verify the required parameter 'alias_id' is set
         if self.api_client.client_side_validation and ('alias_id' not in local_var_params or  # noqa: E501
                                                         local_var_params['alias_id'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `alias_id` when calling `reply_to_email`")  # noqa: E501
+            raise ApiValueError("Missing the required parameter `alias_id` when calling `reply_to_alias_email`")  # noqa: E501
         # verify the required parameter 'email_id' is set
         if self.api_client.client_side_validation and ('email_id' not in local_var_params or  # noqa: E501
                                                         local_var_params['email_id'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `email_id` when calling `reply_to_email`")  # noqa: E501
+            raise ApiValueError("Missing the required parameter `email_id` when calling `reply_to_alias_email`")  # noqa: E501
         # verify the required parameter 'reply_to_alias_email_options' is set
         if self.api_client.client_side_validation and ('reply_to_alias_email_options' not in local_var_params or  # noqa: E501
                                                         local_var_params['reply_to_alias_email_options'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `reply_to_alias_email_options` when calling `reply_to_email`")  # noqa: E501
+            raise ApiValueError("Missing the required parameter `reply_to_alias_email_options` when calling `reply_to_alias_email`")  # noqa: E501
 
         collection_formats = {}
 

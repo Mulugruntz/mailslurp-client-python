@@ -10,7 +10,7 @@ Method | HTTP request | Description
 [**get_alias_emails**](AliasControllerApi.md#get_alias_emails) | **GET** /aliases/{aliasId}/emails | Get emails for an alias
 [**get_alias_threads**](AliasControllerApi.md#get_alias_threads) | **GET** /aliases/{aliasId}/threads | Get threads created for an alias
 [**get_aliases**](AliasControllerApi.md#get_aliases) | **GET** /aliases | Get all email aliases you have created
-[**reply_to_email**](AliasControllerApi.md#reply_to_email) | **PUT** /aliases/{aliasId}/emails/{emailId} | Reply to an email
+[**reply_to_alias_email**](AliasControllerApi.md#reply_to_alias_email) | **PUT** /aliases/{aliasId}/emails/{emailId} | Reply to an email
 [**send_alias_email**](AliasControllerApi.md#send_alias_email) | **POST** /aliases/{aliasId}/emails | Send an email from an alias inbox
 [**update_alias**](AliasControllerApi.md#update_alias) | **PUT** /aliases/{aliasId} | Update an email alias
 
@@ -507,8 +507,8 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **reply_to_email**
-> SentEmailDto reply_to_email(alias_id, email_id, reply_to_alias_email_options)
+# **reply_to_alias_email**
+> SentEmailDto reply_to_alias_email(alias_id, email_id, reply_to_alias_email_options)
 
 Reply to an email
 
@@ -554,10 +554,10 @@ reply_to_alias_email_options = mailslurp_client.ReplyToAliasEmailOptions() # Rep
 
     try:
         # Reply to an email
-        api_response = api_instance.reply_to_email(alias_id, email_id, reply_to_alias_email_options)
+        api_response = api_instance.reply_to_alias_email(alias_id, email_id, reply_to_alias_email_options)
         pprint(api_response)
     except ApiException as e:
-        print("Exception when calling AliasControllerApi->reply_to_email: %s\n" % e)
+        print("Exception when calling AliasControllerApi->reply_to_alias_email: %s\n" % e)
 ```
 
 ### Parameters
