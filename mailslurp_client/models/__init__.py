@@ -67,6 +67,7 @@ from mailslurp_client.models.page_thread_projection import PageThreadProjection
 from mailslurp_client.models.page_webhook_projection import PageWebhookProjection
 from mailslurp_client.models.pageable import Pageable
 from mailslurp_client.models.raw_email_json import RawEmailJson
+from mailslurp_client.models.reply_to_alias_email_options import ReplyToAliasEmailOptions
 from mailslurp_client.models.reply_to_email_options import ReplyToEmailOptions
 from mailslurp_client.models.send_email_options import SendEmailOptions
 from mailslurp_client.models.sent_email_dto import SentEmailDto

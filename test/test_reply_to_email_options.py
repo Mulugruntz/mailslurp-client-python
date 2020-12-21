@@ -41,6 +41,7 @@ class TestReplyToEmailOptions(unittest.TestCase):
                     ], 
                 body = '0', 
                 charset = '0', 
+                _from = '0', 
                 is_html = True, 
                 reply_to = '0', 
                 send_strategy = 'SINGLE_MESSAGE', 

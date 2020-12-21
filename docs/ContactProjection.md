@@ -5,6 +5,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **company** | **str** |  | [optional] 
 **created_at** | **datetime** |  | 
+**email_addresses** | **list[str]** |  | [optional] 
 **first_name** | **str** |  | [optional] 
 **group_id** | **str** |  | [optional] 
 **id** | **str** |  | 

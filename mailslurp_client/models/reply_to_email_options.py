@@ -36,6 +36,7 @@ class ReplyToEmailOptions(object):
         'attachments': 'list[str]',
         'body': 'str',
         'charset': 'str',
+        '_from': 'str',
         'is_html': 'bool',
         'reply_to': 'str',
         'send_strategy': 'str',
@@ -47,6 +48,7 @@ class ReplyToEmailOptions(object):
         'attachments': 'attachments',
         'body': 'body',
         'charset': 'charset',
+        '_from': 'from',
         'is_html': 'isHTML',
         'reply_to': 'replyTo',
         'send_strategy': 'sendStrategy',
@@ -54,7 +56,7 @@ class ReplyToEmailOptions(object):
         'template_variables': 'templateVariables'
     }
 
-    def __init__(self, attachments=None, body=None, charset=None, is_html=None, reply_to=None, send_strategy=None, template=None, template_variables=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, attachments=None, body=None, charset=None, _from=None, is_html=None, reply_to=None, send_strategy=None, template=None, template_variables=None, local_vars_configuration=None):  # noqa: E501
         """ReplyToEmailOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -63,6 +65,7 @@ class ReplyToEmailOptions(object):
         self._attachments = None
         self._body = None
         self._charset = None
+        self.__from = None
         self._is_html = None
         self._reply_to = None
         self._send_strategy = None
@@ -76,6 +79,8 @@ class ReplyToEmailOptions(object):
             self.body = body
         if charset is not None:
             self.charset = charset
+        if _from is not None:
+            self._from = _from
         if is_html is not None:
             self.is_html = is_html
         if reply_to is not None:
@@ -155,6 +160,29 @@ class ReplyToEmailOptions(object):
         """
 
         self._charset = charset
+
+    @property
+    def _from(self):
+        """Gets the _from of this ReplyToEmailOptions.  # noqa: E501
+
+        The from header that should be used. Optional  # noqa: E501
+
+        :return: The _from of this ReplyToEmailOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self.__from
+
+    @_from.setter
+    def _from(self, _from):
+        """Sets the _from of this ReplyToEmailOptions.
+
+        The from header that should be used. Optional  # noqa: E501
+
+        :param _from: The _from of this ReplyToEmailOptions.  # noqa: E501
+        :type: str
+        """
+
+        self.__from = _from
 
     @property
     def is_html(self):

@@ -1687,17 +1687,17 @@ class EmailControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def reply_to_email(self, email_id, reply_to_email_options, **kwargs):  # noqa: E501
+    def reply_to_email1(self, email_id, reply_to_email_options, **kwargs):  # noqa: E501
         """Reply to an email  # noqa: E501
 
         Send the reply to the email sender or reply-to and include same subject cc bcc etc. Reply to an email and the contents will be sent with the existing subject to the emails `to`, `cc`, and `bcc`.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.reply_to_email(email_id, reply_to_email_options, async_req=True)
+        >>> thread = api.reply_to_email1(email_id, reply_to_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: ID of the email that should be replied to (required)
         :param ReplyToEmailOptions reply_to_email_options: replyToEmailOptions (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -1711,19 +1711,19 @@ class EmailControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.reply_to_email_with_http_info(email_id, reply_to_email_options, **kwargs)  # noqa: E501
+        return self.reply_to_email1_with_http_info(email_id, reply_to_email_options, **kwargs)  # noqa: E501
 
-    def reply_to_email_with_http_info(self, email_id, reply_to_email_options, **kwargs):  # noqa: E501
+    def reply_to_email1_with_http_info(self, email_id, reply_to_email_options, **kwargs):  # noqa: E501
         """Reply to an email  # noqa: E501
 
         Send the reply to the email sender or reply-to and include same subject cc bcc etc. Reply to an email and the contents will be sent with the existing subject to the emails `to`, `cc`, and `bcc`.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.reply_to_email_with_http_info(email_id, reply_to_email_options, async_req=True)
+        >>> thread = api.reply_to_email1_with_http_info(email_id, reply_to_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: ID of the email that should be replied to (required)
         :param ReplyToEmailOptions reply_to_email_options: replyToEmailOptions (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -1758,18 +1758,18 @@ class EmailControllerApi(object):
             if key not in all_params:
                 raise ApiTypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method reply_to_email" % key
+                    " to method reply_to_email1" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
         # verify the required parameter 'email_id' is set
         if self.api_client.client_side_validation and ('email_id' not in local_var_params or  # noqa: E501
                                                         local_var_params['email_id'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `email_id` when calling `reply_to_email`")  # noqa: E501
+            raise ApiValueError("Missing the required parameter `email_id` when calling `reply_to_email1`")  # noqa: E501
         # verify the required parameter 'reply_to_email_options' is set
         if self.api_client.client_side_validation and ('reply_to_email_options' not in local_var_params or  # noqa: E501
                                                         local_var_params['reply_to_email_options'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `reply_to_email_options` when calling `reply_to_email`")  # noqa: E501
+            raise ApiValueError("Missing the required parameter `reply_to_email_options` when calling `reply_to_email1`")  # noqa: E501
 
         collection_formats = {}
 

@@ -38,6 +38,9 @@ class TestContactProjection(unittest.TestCase):
             return ContactProjection(
                 company = '0', 
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                email_addresses = [
+                    '0'
+                    ], 
                 first_name = '0', 
                 group_id = '0', 
                 id = '0', 

@@ -35,6 +35,7 @@ class ContactProjection(object):
     openapi_types = {
         'company': 'str',
         'created_at': 'datetime',
+        'email_addresses': 'list[str]',
         'first_name': 'str',
         'group_id': 'str',
         'id': 'str',
@@ -45,6 +46,7 @@ class ContactProjection(object):
     attribute_map = {
         'company': 'company',
         'created_at': 'createdAt',
+        'email_addresses': 'emailAddresses',
         'first_name': 'firstName',
         'group_id': 'groupId',
         'id': 'id',
@@ -52,7 +54,7 @@ class ContactProjection(object):
         'opt_out': 'optOut'
     }
 
-    def __init__(self, company=None, created_at=None, first_name=None, group_id=None, id=None, last_name=None, opt_out=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, company=None, created_at=None, email_addresses=None, first_name=None, group_id=None, id=None, last_name=None, opt_out=None, local_vars_configuration=None):  # noqa: E501
         """ContactProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -60,6 +62,7 @@ class ContactProjection(object):
 
         self._company = None
         self._created_at = None
+        self._email_addresses = None
         self._first_name = None
         self._group_id = None
         self._id = None
@@ -70,6 +73,8 @@ class ContactProjection(object):
         if company is not None:
             self.company = company
         self.created_at = created_at
+        if email_addresses is not None:
+            self.email_addresses = email_addresses
         if first_name is not None:
             self.first_name = first_name
         if group_id is not None:
@@ -123,6 +128,27 @@ class ContactProjection(object):
             raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
+
+    @property
+    def email_addresses(self):
+        """Gets the email_addresses of this ContactProjection.  # noqa: E501
+
+
+        :return: The email_addresses of this ContactProjection.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._email_addresses
+
+    @email_addresses.setter
+    def email_addresses(self, email_addresses):
+        """Sets the email_addresses of this ContactProjection.
+
+
+        :param email_addresses: The email_addresses of this ContactProjection.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._email_addresses = email_addresses
 
     @property
     def first_name(self):

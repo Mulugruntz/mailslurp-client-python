@@ -49,6 +49,13 @@ class TestAliasControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_alias_emails(self):
+        """Test case for get_alias_emails
+
+        Get emails for an alias  # noqa: E501
+        """
+        pass
+
     def test_get_alias_threads(self):
         """Test case for get_alias_threads
 
@@ -60,6 +67,20 @@ class TestAliasControllerApi(unittest.TestCase):
         """Test case for get_aliases
 
         Get all email aliases you have created  # noqa: E501
+        """
+        pass
+
+    def test_reply_to_email(self):
+        """Test case for reply_to_email
+
+        Reply to an email  # noqa: E501
+        """
+        pass
+
+    def test_send_alias_email(self):
+        """Test case for send_alias_email
+
+        Send an email from an alias inbox  # noqa: E501
         """
         pass
 
