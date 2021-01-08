@@ -893,7 +893,7 @@ class AliasControllerApi(object):
     def send_alias_email(self, alias_id, **kwargs):  # noqa: E501
         """Send an email from an alias inbox  # noqa: E501
 
-        Send an email from an alias. Replies to the email will be forwared to the alias masked email address  # noqa: E501
+        Send an email from an alias. Replies to the email will be forwarded to the alias masked email address  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.send_alias_email(alias_id, async_req=True)
@@ -919,7 +919,7 @@ class AliasControllerApi(object):
     def send_alias_email_with_http_info(self, alias_id, **kwargs):  # noqa: E501
         """Send an email from an alias inbox  # noqa: E501
 
-        Send an email from an alias. Replies to the email will be forwared to the alias masked email address  # noqa: E501
+        Send an email from an alias. Replies to the email will be forwarded to the alias masked email address  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.send_alias_email_with_http_info(alias_id, async_req=True)

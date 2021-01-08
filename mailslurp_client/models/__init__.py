@@ -36,6 +36,7 @@ from mailslurp_client.models.dns_lookup_results import DNSLookupResults
 from mailslurp_client.models.describe_domain_options import DescribeDomainOptions
 from mailslurp_client.models.describe_mail_server_domain_result import DescribeMailServerDomainResult
 from mailslurp_client.models.domain_dto import DomainDto
+from mailslurp_client.models.domain_name_record import DomainNameRecord
 from mailslurp_client.models.domain_preview import DomainPreview
 from mailslurp_client.models.download_attachment_dto import DownloadAttachmentDto
 from mailslurp_client.models.email import Email
@@ -44,6 +45,8 @@ from mailslurp_client.models.email_content_match_result import EmailContentMatch
 from mailslurp_client.models.email_preview import EmailPreview
 from mailslurp_client.models.email_projection import EmailProjection
 from mailslurp_client.models.email_verification_result import EmailVerificationResult
+from mailslurp_client.models.expired_inbox_dto import ExpiredInboxDto
+from mailslurp_client.models.expired_inbox_record_projection import ExpiredInboxRecordProjection
 from mailslurp_client.models.forward_email_options import ForwardEmailOptions
 from mailslurp_client.models.group_contacts_dto import GroupContactsDto
 from mailslurp_client.models.group_dto import GroupDto
@@ -59,6 +62,7 @@ from mailslurp_client.models.page_alias import PageAlias
 from mailslurp_client.models.page_contact_projection import PageContactProjection
 from mailslurp_client.models.page_email_preview import PageEmailPreview
 from mailslurp_client.models.page_email_projection import PageEmailProjection
+from mailslurp_client.models.page_expired_inbox_record_projection import PageExpiredInboxRecordProjection
 from mailslurp_client.models.page_group_projection import PageGroupProjection
 from mailslurp_client.models.page_inbox_projection import PageInboxProjection
 from mailslurp_client.models.page_sent_email_projection import PageSentEmailProjection

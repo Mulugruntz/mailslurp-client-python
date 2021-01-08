@@ -70,6 +70,27 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_expired_inbox_record_by_id(self):
+        """Test case for get_expired_inbox_record_by_id
+
+        Get an expired inbox record  # noqa: E501
+        """
+        pass
+
+    def test_get_expired_inbox_record_by_inbox_id(self):
+        """Test case for get_expired_inbox_record_by_inbox_id
+
+        Get expired inbox record for a previously existing inbox  # noqa: E501
+        """
+        pass
+
+    def test_get_expired_inbox_records(self):
+        """Test case for get_expired_inbox_records
+
+        List records of expired inboxes  # noqa: E501
+        """
+        pass
+
     def test_get_inbox(self):
         """Test case for get_inbox
 

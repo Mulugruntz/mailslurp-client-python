@@ -76,7 +76,7 @@ class UpdateInboxOptions(object):
     def description(self):
         """Gets the description of this UpdateInboxOptions.  # noqa: E501
 
-        Optional description of an inbox for labelling purposes  # noqa: E501
+        Description of an inbox for labelling and searching purposes  # noqa: E501
 
         :return: The description of this UpdateInboxOptions.  # noqa: E501
         :rtype: str
@@ -87,7 +87,7 @@ class UpdateInboxOptions(object):
     def description(self, description):
         """Sets the description of this UpdateInboxOptions.
 
-        Optional description of an inbox for labelling purposes  # noqa: E501
+        Description of an inbox for labelling and searching purposes  # noqa: E501
 
         :param description: The description of this UpdateInboxOptions.  # noqa: E501
         :type: str
@@ -99,7 +99,7 @@ class UpdateInboxOptions(object):
     def expires_at(self):
         """Gets the expires_at of this UpdateInboxOptions.  # noqa: E501
 
-        When, if ever, will the inbox expire and be deleted. If null then this inbox is permanent and the emails in it won't be deleted. Timestamp passed as string.  # noqa: E501
+        Inbox expiration time. When, if ever, the inbox should expire and be deleted. If null then this inbox is permanent and the emails in it won't be deleted. This is the default behavior unless expiration date is set. If an expiration date is set and the time is reached MailSlurp will expire the inbox and move it to an expired inbox entity. You can still access the emails belonging to it but it can no longer send or receive email.  # noqa: E501
 
         :return: The expires_at of this UpdateInboxOptions.  # noqa: E501
         :rtype: datetime
@@ -110,7 +110,7 @@ class UpdateInboxOptions(object):
     def expires_at(self, expires_at):
         """Sets the expires_at of this UpdateInboxOptions.
 
-        When, if ever, will the inbox expire and be deleted. If null then this inbox is permanent and the emails in it won't be deleted. Timestamp passed as string.  # noqa: E501
+        Inbox expiration time. When, if ever, the inbox should expire and be deleted. If null then this inbox is permanent and the emails in it won't be deleted. This is the default behavior unless expiration date is set. If an expiration date is set and the time is reached MailSlurp will expire the inbox and move it to an expired inbox entity. You can still access the emails belonging to it but it can no longer send or receive email.  # noqa: E501
 
         :param expires_at: The expires_at of this UpdateInboxOptions.  # noqa: E501
         :type: datetime
@@ -122,7 +122,7 @@ class UpdateInboxOptions(object):
     def favourite(self):
         """Gets the favourite of this UpdateInboxOptions.  # noqa: E501
 
-        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access  # noqa: E501
+        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering  # noqa: E501
 
         :return: The favourite of this UpdateInboxOptions.  # noqa: E501
         :rtype: bool
@@ -133,7 +133,7 @@ class UpdateInboxOptions(object):
     def favourite(self, favourite):
         """Sets the favourite of this UpdateInboxOptions.
 
-        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access  # noqa: E501
+        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering  # noqa: E501
 
         :param favourite: The favourite of this UpdateInboxOptions.  # noqa: E501
         :type: bool
@@ -145,7 +145,7 @@ class UpdateInboxOptions(object):
     def name(self):
         """Gets the name of this UpdateInboxOptions.  # noqa: E501
 
-        Optional name of the inbox. Displayed in the dashboard for easier search  # noqa: E501
+        Name of the inbox. Displayed in the dashboard for easier search  # noqa: E501
 
         :return: The name of this UpdateInboxOptions.  # noqa: E501
         :rtype: str
@@ -156,7 +156,7 @@ class UpdateInboxOptions(object):
     def name(self, name):
         """Sets the name of this UpdateInboxOptions.
 
-        Optional name of the inbox. Displayed in the dashboard for easier search  # noqa: E501
+        Name of the inbox. Displayed in the dashboard for easier search  # noqa: E501
 
         :param name: The name of this UpdateInboxOptions.  # noqa: E501
         :type: str

@@ -38,7 +38,8 @@ class CreateInboxDto(object):
         'expires_at': 'datetime',
         'favourite': 'bool',
         'name': 'str',
-        'tags': 'list[str]'
+        'tags': 'list[str]',
+        'use_domain_pool': 'bool'
     }
 
     attribute_map = {
@@ -47,10 +48,11 @@ class CreateInboxDto(object):
         'expires_at': 'expiresAt',
         'favourite': 'favourite',
         'name': 'name',
-        'tags': 'tags'
+        'tags': 'tags',
+        'use_domain_pool': 'useDomainPool'
     }
 
-    def __init__(self, description=None, email_address=None, expires_at=None, favourite=None, name=None, tags=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, description=None, email_address=None, expires_at=None, favourite=None, name=None, tags=None, use_domain_pool=None, local_vars_configuration=None):  # noqa: E501
         """CreateInboxDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -62,6 +64,7 @@ class CreateInboxDto(object):
         self._favourite = None
         self._name = None
         self._tags = None
+        self._use_domain_pool = None
         self.discriminator = None
 
         if description is not None:
@@ -76,12 +79,14 @@ class CreateInboxDto(object):
             self.name = name
         if tags is not None:
             self.tags = tags
+        if use_domain_pool is not None:
+            self.use_domain_pool = use_domain_pool
 
     @property
     def description(self):
         """Gets the description of this CreateInboxDto.  # noqa: E501
 
-        Optional description of an inbox for labelling purposes  # noqa: E501
+        Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with  # noqa: E501
 
         :return: The description of this CreateInboxDto.  # noqa: E501
         :rtype: str
@@ -92,7 +97,7 @@ class CreateInboxDto(object):
     def description(self, description):
         """Sets the description of this CreateInboxDto.
 
-        Optional description of an inbox for labelling purposes  # noqa: E501
+        Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with  # noqa: E501
 
         :param description: The description of this CreateInboxDto.  # noqa: E501
         :type: str
@@ -104,7 +109,7 @@ class CreateInboxDto(object):
     def email_address(self):
         """Gets the email_address of this CreateInboxDto.  # noqa: E501
 
-        Optionally specify an email address you want the inbox to have. When left blank an email address will be randomly assigned to the inbox usually ending in `@mailslurp.com`. Custom email addresses must include your own custom domain that you have configured in MailSlurp. So if your domain is `mysite.com` you can created any email address ending in `@mysite.com`. All email addresses are transformed to lowercase!  # noqa: E501
+        A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as `123@mailslurp.com`. If you use the `useDomainPool` option when the email address is null it will generate an email address with a more varied domain ending such as `123@mailslurp.info` or `123@mailslurp.biz`. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
 
         :return: The email_address of this CreateInboxDto.  # noqa: E501
         :rtype: str
@@ -115,7 +120,7 @@ class CreateInboxDto(object):
     def email_address(self, email_address):
         """Sets the email_address of this CreateInboxDto.
 
-        Optionally specify an email address you want the inbox to have. When left blank an email address will be randomly assigned to the inbox usually ending in `@mailslurp.com`. Custom email addresses must include your own custom domain that you have configured in MailSlurp. So if your domain is `mysite.com` you can created any email address ending in `@mysite.com`. All email addresses are transformed to lowercase!  # noqa: E501
+        A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as `123@mailslurp.com`. If you use the `useDomainPool` option when the email address is null it will generate an email address with a more varied domain ending such as `123@mailslurp.info` or `123@mailslurp.biz`. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
 
         :param email_address: The email_address of this CreateInboxDto.  # noqa: E501
         :type: str
@@ -127,7 +132,7 @@ class CreateInboxDto(object):
     def expires_at(self):
         """Gets the expires_at of this CreateInboxDto.  # noqa: E501
 
-        When, if ever, will the inbox expire and be deleted. If null then this inbox is permanent and the emails in it won't be deleted. Timestamp passed as string.  # noqa: E501
+        Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX.  # noqa: E501
 
         :return: The expires_at of this CreateInboxDto.  # noqa: E501
         :rtype: datetime
@@ -138,7 +143,7 @@ class CreateInboxDto(object):
     def expires_at(self, expires_at):
         """Sets the expires_at of this CreateInboxDto.
 
-        When, if ever, will the inbox expire and be deleted. If null then this inbox is permanent and the emails in it won't be deleted. Timestamp passed as string.  # noqa: E501
+        Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX.  # noqa: E501
 
         :param expires_at: The expires_at of this CreateInboxDto.  # noqa: E501
         :type: datetime
@@ -150,7 +155,7 @@ class CreateInboxDto(object):
     def favourite(self):
         """Gets the favourite of this CreateInboxDto.  # noqa: E501
 
-        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access  # noqa: E501
+        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering  # noqa: E501
 
         :return: The favourite of this CreateInboxDto.  # noqa: E501
         :rtype: bool
@@ -161,7 +166,7 @@ class CreateInboxDto(object):
     def favourite(self, favourite):
         """Sets the favourite of this CreateInboxDto.
 
-        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access  # noqa: E501
+        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering  # noqa: E501
 
         :param favourite: The favourite of this CreateInboxDto.  # noqa: E501
         :type: bool
@@ -214,6 +219,29 @@ class CreateInboxDto(object):
         """
 
         self._tags = tags
+
+    @property
+    def use_domain_pool(self):
+        """Gets the use_domain_pool of this CreateInboxDto.  # noqa: E501
+
+        Use the MailSlurp domain name pool with this inbox when creating the email address. Defaults to null. If enabled the inbox will be an email address with a domain randomly chosen from a list of the MailSlurp domains. This is useful when the default `@mailslurp.com` email addresses used with inboxes are blocked or considered spam by a provider or receiving service. When domain pool is enabled an email address will be generated ending in `@mailslurp.{world,info,xyz,...}` . This means a TLD is randomly selecting from a list of `.biz`, `.info`, `.xyz` etc to add variance to the generated email addresses. When null or false MailSlurp uses the default behavior of `@mailslurp.com` or custom email address provided by the emailAddress field.  # noqa: E501
+
+        :return: The use_domain_pool of this CreateInboxDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._use_domain_pool
+
+    @use_domain_pool.setter
+    def use_domain_pool(self, use_domain_pool):
+        """Sets the use_domain_pool of this CreateInboxDto.
+
+        Use the MailSlurp domain name pool with this inbox when creating the email address. Defaults to null. If enabled the inbox will be an email address with a domain randomly chosen from a list of the MailSlurp domains. This is useful when the default `@mailslurp.com` email addresses used with inboxes are blocked or considered spam by a provider or receiving service. When domain pool is enabled an email address will be generated ending in `@mailslurp.{world,info,xyz,...}` . This means a TLD is randomly selecting from a list of `.biz`, `.info`, `.xyz` etc to add variance to the generated email addresses. When null or false MailSlurp uses the default behavior of `@mailslurp.com` or custom email address provided by the emailAddress field.  # noqa: E501
+
+        :param use_domain_pool: The use_domain_pool of this CreateInboxDto.  # noqa: E501
+        :type: bool
+        """
+
+        self._use_domain_pool = use_domain_pool
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -41,6 +41,15 @@ class TestDomainDto(unittest.TestCase):
                     '0'
                     ], 
                 domain = '0', 
+                domain_name_records = [
+                    mailslurp_client.models.domain_name_record.DomainNameRecord(
+                        name = '0', 
+                        record_entries = [
+                            '0'
+                            ], 
+                        record_type = 'A', 
+                        ttl = 56, )
+                    ], 
                 id = '0', 
                 is_verified = True, 
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 

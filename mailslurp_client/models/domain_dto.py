@@ -36,6 +36,7 @@ class DomainDto(object):
         'created_at': 'datetime',
         'dkim_tokens': 'list[str]',
         'domain': 'str',
+        'domain_name_records': 'list[DomainNameRecord]',
         'id': 'str',
         'is_verified': 'bool',
         'updated_at': 'datetime',
@@ -47,6 +48,7 @@ class DomainDto(object):
         'created_at': 'createdAt',
         'dkim_tokens': 'dkimTokens',
         'domain': 'domain',
+        'domain_name_records': 'domainNameRecords',
         'id': 'id',
         'is_verified': 'isVerified',
         'updated_at': 'updatedAt',
@@ -54,7 +56,7 @@ class DomainDto(object):
         'verification_token': 'verificationToken'
     }
 
-    def __init__(self, created_at=None, dkim_tokens=None, domain=None, id=None, is_verified=None, updated_at=None, user_id=None, verification_token=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, dkim_tokens=None, domain=None, domain_name_records=None, id=None, is_verified=None, updated_at=None, user_id=None, verification_token=None, local_vars_configuration=None):  # noqa: E501
         """DomainDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -63,6 +65,7 @@ class DomainDto(object):
         self._created_at = None
         self._dkim_tokens = None
         self._domain = None
+        self._domain_name_records = None
         self._id = None
         self._is_verified = None
         self._updated_at = None
@@ -75,6 +78,8 @@ class DomainDto(object):
             self.dkim_tokens = dkim_tokens
         if domain is not None:
             self.domain = domain
+        if domain_name_records is not None:
+            self.domain_name_records = domain_name_records
         self.id = id
         if is_verified is not None:
             self.is_verified = is_verified
@@ -110,7 +115,7 @@ class DomainDto(object):
     def dkim_tokens(self):
         """Gets the dkim_tokens of this DomainDto.  # noqa: E501
 
-        DNS records for DKIM approval  # noqa: E501
+        Unique token DKIM tokens  # noqa: E501
 
         :return: The dkim_tokens of this DomainDto.  # noqa: E501
         :rtype: list[str]
@@ -121,7 +126,7 @@ class DomainDto(object):
     def dkim_tokens(self, dkim_tokens):
         """Sets the dkim_tokens of this DomainDto.
 
-        DNS records for DKIM approval  # noqa: E501
+        Unique token DKIM tokens  # noqa: E501
 
         :param dkim_tokens: The dkim_tokens of this DomainDto.  # noqa: E501
         :type: list[str]
@@ -151,6 +156,29 @@ class DomainDto(object):
         """
 
         self._domain = domain
+
+    @property
+    def domain_name_records(self):
+        """Gets the domain_name_records of this DomainDto.  # noqa: E501
+
+        List of DNS domain name records (C, MX, TXT) etc that you must add to the DNS server associated with your domain provider.  # noqa: E501
+
+        :return: The domain_name_records of this DomainDto.  # noqa: E501
+        :rtype: list[DomainNameRecord]
+        """
+        return self._domain_name_records
+
+    @domain_name_records.setter
+    def domain_name_records(self, domain_name_records):
+        """Sets the domain_name_records of this DomainDto.
+
+        List of DNS domain name records (C, MX, TXT) etc that you must add to the DNS server associated with your domain provider.  # noqa: E501
+
+        :param domain_name_records: The domain_name_records of this DomainDto.  # noqa: E501
+        :type: list[DomainNameRecord]
+        """
+
+        self._domain_name_records = domain_name_records
 
     @property
     def id(self):
@@ -248,7 +276,7 @@ class DomainDto(object):
     def verification_token(self):
         """Gets the verification_token of this DomainDto.  # noqa: E501
 
-        A TXT record that you must place in the DNS settings of the domain to complete domain verification  # noqa: E501
+        Verification tokens  # noqa: E501
 
         :return: The verification_token of this DomainDto.  # noqa: E501
         :rtype: str
@@ -259,7 +287,7 @@ class DomainDto(object):
     def verification_token(self, verification_token):
         """Sets the verification_token of this DomainDto.
 
-        A TXT record that you must place in the DNS settings of the domain to complete domain verification  # noqa: E501
+        Verification tokens  # noqa: E501
 
         :param verification_token: The verification_token of this DomainDto.  # noqa: E501
         :type: str

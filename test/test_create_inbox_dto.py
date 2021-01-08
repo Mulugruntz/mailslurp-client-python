@@ -43,7 +43,8 @@ class TestCreateInboxDto(unittest.TestCase):
                 name = '0', 
                 tags = [
                     '0'
-                    ]
+                    ], 
+                use_domain_pool = True
             )
         else :
             return CreateInboxDto(

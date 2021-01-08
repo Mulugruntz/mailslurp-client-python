@@ -94,7 +94,7 @@ class SimpleSendEmailOptions(object):
     def sender_id(self):
         """Gets the sender_id of this SimpleSendEmailOptions.  # noqa: E501
 
-        ID of inbox to send from  # noqa: E501
+        ID of inbox to send from. If null an inbox will be created for sending  # noqa: E501
 
         :return: The sender_id of this SimpleSendEmailOptions.  # noqa: E501
         :rtype: str
@@ -105,7 +105,7 @@ class SimpleSendEmailOptions(object):
     def sender_id(self, sender_id):
         """Sets the sender_id of this SimpleSendEmailOptions.
 
-        ID of inbox to send from  # noqa: E501
+        ID of inbox to send from. If null an inbox will be created for sending  # noqa: E501
 
         :param sender_id: The sender_id of this SimpleSendEmailOptions.  # noqa: E501
         :type: str

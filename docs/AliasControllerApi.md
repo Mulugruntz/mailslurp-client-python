@@ -597,7 +597,7 @@ Name | Type | Description  | Notes
 
 Send an email from an alias inbox
 
-Send an email from an alias. Replies to the email will be forwared to the alias masked email address
+Send an email from an alias. Replies to the email will be forwarded to the alias masked email address
 
 ### Example
 

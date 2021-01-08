@@ -96,7 +96,7 @@ class Inbox(object):
     def created_at(self):
         """Gets the created_at of this Inbox.  # noqa: E501
 
-        When was the inbox created. Time stamps are in ISO DateTime Format `yyyy-MM-dd'T'HH:mm:ss.SSSXXX` e.g. `2000-10-31T01:30:00.000-05:00`.  # noqa: E501
+        When the inbox was created. Time stamps are in ISO DateTime Format `yyyy-MM-dd'T'HH:mm:ss.SSSXXX` e.g. `2000-10-31T01:30:00.000-05:00`.  # noqa: E501
 
         :return: The created_at of this Inbox.  # noqa: E501
         :rtype: datetime
@@ -107,7 +107,7 @@ class Inbox(object):
     def created_at(self, created_at):
         """Sets the created_at of this Inbox.
 
-        When was the inbox created. Time stamps are in ISO DateTime Format `yyyy-MM-dd'T'HH:mm:ss.SSSXXX` e.g. `2000-10-31T01:30:00.000-05:00`.  # noqa: E501
+        When the inbox was created. Time stamps are in ISO DateTime Format `yyyy-MM-dd'T'HH:mm:ss.SSSXXX` e.g. `2000-10-31T01:30:00.000-05:00`.  # noqa: E501
 
         :param created_at: The created_at of this Inbox.  # noqa: E501
         :type: datetime
@@ -119,7 +119,7 @@ class Inbox(object):
     def description(self):
         """Gets the description of this Inbox.  # noqa: E501
 
-        Optional description of an inbox for labelling purposes  # noqa: E501
+        Description of an inbox for labelling and searching purposes  # noqa: E501
 
         :return: The description of this Inbox.  # noqa: E501
         :rtype: str
@@ -130,7 +130,7 @@ class Inbox(object):
     def description(self, description):
         """Sets the description of this Inbox.
 
-        Optional description of an inbox for labelling purposes  # noqa: E501
+        Description of an inbox for labelling and searching purposes  # noqa: E501
 
         :param description: The description of this Inbox.  # noqa: E501
         :type: str
@@ -142,7 +142,7 @@ class Inbox(object):
     def email_address(self):
         """Gets the email_address of this Inbox.  # noqa: E501
 
-        The inbox's email address. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
+        The inbox's email address. Send an email to this address and the inbox will receive and store it for you. Note the email address in MailSlurp match characters exactly and are case sensitive so `+123` additions are considered different addresses. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
 
         :return: The email_address of this Inbox.  # noqa: E501
         :rtype: str
@@ -153,7 +153,7 @@ class Inbox(object):
     def email_address(self, email_address):
         """Sets the email_address of this Inbox.
 
-        The inbox's email address. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
+        The inbox's email address. Send an email to this address and the inbox will receive and store it for you. Note the email address in MailSlurp match characters exactly and are case sensitive so `+123` additions are considered different addresses. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
 
         :param email_address: The email_address of this Inbox.  # noqa: E501
         :type: str
@@ -165,7 +165,7 @@ class Inbox(object):
     def expires_at(self):
         """Gets the expires_at of this Inbox.  # noqa: E501
 
-        When, if ever, will the inbox expire and be deleted. If null then this inbox is permanent and the emails in it won't be deleted. Timestamp passed as string.  # noqa: E501
+        Inbox expiration time. When, if ever, the inbox should expire and be deleted. If null then this inbox is permanent and the emails in it won't be deleted. This is the default behavior unless expiration date is set. If an expiration date is set and the time is reached MailSlurp will expire the inbox and move it to an expired inbox entity. You can still access the emails belonging to it but it can no longer send or receive email.  # noqa: E501
 
         :return: The expires_at of this Inbox.  # noqa: E501
         :rtype: str
@@ -176,7 +176,7 @@ class Inbox(object):
     def expires_at(self, expires_at):
         """Sets the expires_at of this Inbox.
 
-        When, if ever, will the inbox expire and be deleted. If null then this inbox is permanent and the emails in it won't be deleted. Timestamp passed as string.  # noqa: E501
+        Inbox expiration time. When, if ever, the inbox should expire and be deleted. If null then this inbox is permanent and the emails in it won't be deleted. This is the default behavior unless expiration date is set. If an expiration date is set and the time is reached MailSlurp will expire the inbox and move it to an expired inbox entity. You can still access the emails belonging to it but it can no longer send or receive email.  # noqa: E501
 
         :param expires_at: The expires_at of this Inbox.  # noqa: E501
         :type: str
@@ -188,7 +188,7 @@ class Inbox(object):
     def favourite(self):
         """Gets the favourite of this Inbox.  # noqa: E501
 
-        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access  # noqa: E501
+        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering  # noqa: E501
 
         :return: The favourite of this Inbox.  # noqa: E501
         :rtype: bool
@@ -199,7 +199,7 @@ class Inbox(object):
     def favourite(self, favourite):
         """Sets the favourite of this Inbox.
 
-        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access  # noqa: E501
+        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering  # noqa: E501
 
         :param favourite: The favourite of this Inbox.  # noqa: E501
         :type: bool
@@ -211,7 +211,7 @@ class Inbox(object):
     def id(self):
         """Gets the id of this Inbox.  # noqa: E501
 
-        ID of the inbox. The ID is a UUID-V4 string. See the emailAddress property for the email address.  # noqa: E501
+        ID of the inbox. The ID is a UUID-V4 format string. Use the inboxId for calls to Inbox and Email Controller endpoints. See the emailAddress property for the email address or the inbox. To get emails in an inbox use the WaitFor and Inbox Controller methods `waitForLatestEmail` and `getEmails` methods respectively. Inboxes can be used with aliases to forward emails automatically.  # noqa: E501
 
         :return: The id of this Inbox.  # noqa: E501
         :rtype: str
@@ -222,7 +222,7 @@ class Inbox(object):
     def id(self, id):
         """Sets the id of this Inbox.
 
-        ID of the inbox. The ID is a UUID-V4 string. See the emailAddress property for the email address.  # noqa: E501
+        ID of the inbox. The ID is a UUID-V4 format string. Use the inboxId for calls to Inbox and Email Controller endpoints. See the emailAddress property for the email address or the inbox. To get emails in an inbox use the WaitFor and Inbox Controller methods `waitForLatestEmail` and `getEmails` methods respectively. Inboxes can be used with aliases to forward emails automatically.  # noqa: E501
 
         :param id: The id of this Inbox.  # noqa: E501
         :type: str
@@ -234,7 +234,7 @@ class Inbox(object):
     def name(self):
         """Gets the name of this Inbox.  # noqa: E501
 
-        Optional name of the inbox. Displayed in the dashboard for easier search  # noqa: E501
+        Name of the inbox. Displayed in the dashboard for easier search  # noqa: E501
 
         :return: The name of this Inbox.  # noqa: E501
         :rtype: str
@@ -245,7 +245,7 @@ class Inbox(object):
     def name(self, name):
         """Sets the name of this Inbox.
 
-        Optional name of the inbox. Displayed in the dashboard for easier search  # noqa: E501
+        Name of the inbox. Displayed in the dashboard for easier search  # noqa: E501
 
         :param name: The name of this Inbox.  # noqa: E501
         :type: str
