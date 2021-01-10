@@ -49,6 +49,7 @@ class InboxControllerApi(object):
         :param str description: Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with
         :param str email_address: A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as `123@mailslurp.com`. If you use the `useDomainPool` option when the email address is null it will generate an email address with a more varied domain ending such as `123@mailslurp.info` or `123@mailslurp.biz`. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.
         :param datetime expires_at: Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX.
+        :param int expires_in: Number of milliseconds that inbox should exist for
         :param bool favourite: Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering
         :param str name: Optional name of the inbox. Displayed in the dashboard for easier search
         :param list[str] tags: Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI.
@@ -80,6 +81,7 @@ class InboxControllerApi(object):
         :param str description: Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with
         :param str email_address: A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as `123@mailslurp.com`. If you use the `useDomainPool` option when the email address is null it will generate an email address with a more varied domain ending such as `123@mailslurp.info` or `123@mailslurp.biz`. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.
         :param datetime expires_at: Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX.
+        :param int expires_in: Number of milliseconds that inbox should exist for
         :param bool favourite: Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering
         :param str name: Optional name of the inbox. Displayed in the dashboard for easier search
         :param list[str] tags: Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI.
@@ -104,6 +106,7 @@ class InboxControllerApi(object):
             'description',
             'email_address',
             'expires_at',
+            'expires_in',
             'favourite',
             'name',
             'tags',
@@ -138,6 +141,8 @@ class InboxControllerApi(object):
             query_params.append(('emailAddress', local_var_params['email_address']))  # noqa: E501
         if 'expires_at' in local_var_params and local_var_params['expires_at'] is not None:  # noqa: E501
             query_params.append(('expiresAt', local_var_params['expires_at']))  # noqa: E501
+        if 'expires_in' in local_var_params and local_var_params['expires_in'] is not None:  # noqa: E501
+            query_params.append(('expiresIn', local_var_params['expires_in']))  # noqa: E501
         if 'favourite' in local_var_params and local_var_params['favourite'] is not None:  # noqa: E501
             query_params.append(('favourite', local_var_params['favourite']))  # noqa: E501
         if 'name' in local_var_params and local_var_params['name'] is not None:  # noqa: E501

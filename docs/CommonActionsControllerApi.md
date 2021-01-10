@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 
 # **create_new_email_address**
-> Inbox create_new_email_address(use_domain_pool)
+> Inbox create_new_email_address(expires_at=expires_at, expires_in=expires_in, use_domain_pool=use_domain_pool)
 
 Create new random inbox
 
@@ -51,11 +51,13 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.CommonActionsControllerApi(api_client)
-    use_domain_pool = True # bool | useDomainPool
+    expires_at = '2013-10-20T19:20:30+01:00' # datetime | expiresAt (optional)
+expires_in = 56 # int | expiresIn (optional)
+use_domain_pool = True # bool | useDomainPool (optional)
 
     try:
         # Create new random inbox
-        api_response = api_instance.create_new_email_address(use_domain_pool)
+        api_response = api_instance.create_new_email_address(expires_at=expires_at, expires_in=expires_in, use_domain_pool=use_domain_pool)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling CommonActionsControllerApi->create_new_email_address: %s\n" % e)
@@ -65,7 +67,9 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **use_domain_pool** | **bool**| useDomainPool | 
+ **expires_at** | **datetime**| expiresAt | [optional] 
+ **expires_in** | **int**| expiresIn | [optional] 
+ **use_domain_pool** | **bool**| useDomainPool | [optional] 
 
 ### Return type
 
@@ -91,7 +95,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_new_email_address1**
-> Inbox create_new_email_address1(use_domain_pool)
+> Inbox create_new_email_address1(expires_at=expires_at, expires_in=expires_in, use_domain_pool=use_domain_pool)
 
 Create new random inbox
 
@@ -131,11 +135,13 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.CommonActionsControllerApi(api_client)
-    use_domain_pool = True # bool | useDomainPool
+    expires_at = '2013-10-20T19:20:30+01:00' # datetime | expiresAt (optional)
+expires_in = 56 # int | expiresIn (optional)
+use_domain_pool = True # bool | useDomainPool (optional)
 
     try:
         # Create new random inbox
-        api_response = api_instance.create_new_email_address1(use_domain_pool)
+        api_response = api_instance.create_new_email_address1(expires_at=expires_at, expires_in=expires_in, use_domain_pool=use_domain_pool)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling CommonActionsControllerApi->create_new_email_address1: %s\n" % e)
@@ -145,7 +151,9 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **use_domain_pool** | **bool**| useDomainPool | 
+ **expires_at** | **datetime**| expiresAt | [optional] 
+ **expires_in** | **int**| expiresIn | [optional] 
+ **use_domain_pool** | **bool**| useDomainPool | [optional] 
 
 ### Return type
 

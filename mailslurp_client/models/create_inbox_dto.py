@@ -36,6 +36,7 @@ class CreateInboxDto(object):
         'description': 'str',
         'email_address': 'str',
         'expires_at': 'datetime',
+        'expires_in': 'int',
         'favourite': 'bool',
         'name': 'str',
         'tags': 'list[str]',
@@ -46,13 +47,14 @@ class CreateInboxDto(object):
         'description': 'description',
         'email_address': 'emailAddress',
         'expires_at': 'expiresAt',
+        'expires_in': 'expiresIn',
         'favourite': 'favourite',
         'name': 'name',
         'tags': 'tags',
         'use_domain_pool': 'useDomainPool'
     }
 
-    def __init__(self, description=None, email_address=None, expires_at=None, favourite=None, name=None, tags=None, use_domain_pool=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, description=None, email_address=None, expires_at=None, expires_in=None, favourite=None, name=None, tags=None, use_domain_pool=None, local_vars_configuration=None):  # noqa: E501
         """CreateInboxDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -61,6 +63,7 @@ class CreateInboxDto(object):
         self._description = None
         self._email_address = None
         self._expires_at = None
+        self._expires_in = None
         self._favourite = None
         self._name = None
         self._tags = None
@@ -73,6 +76,8 @@ class CreateInboxDto(object):
             self.email_address = email_address
         if expires_at is not None:
             self.expires_at = expires_at
+        if expires_in is not None:
+            self.expires_in = expires_in
         if favourite is not None:
             self.favourite = favourite
         if name is not None:
@@ -150,6 +155,29 @@ class CreateInboxDto(object):
         """
 
         self._expires_at = expires_at
+
+    @property
+    def expires_in(self):
+        """Gets the expires_in of this CreateInboxDto.  # noqa: E501
+
+        Number of milliseconds that inbox should exist for  # noqa: E501
+
+        :return: The expires_in of this CreateInboxDto.  # noqa: E501
+        :rtype: int
+        """
+        return self._expires_in
+
+    @expires_in.setter
+    def expires_in(self, expires_in):
+        """Sets the expires_in of this CreateInboxDto.
+
+        Number of milliseconds that inbox should exist for  # noqa: E501
+
+        :param expires_in: The expires_in of this CreateInboxDto.  # noqa: E501
+        :type: int
+        """
+
+        self._expires_in = expires_in
 
     @property
     def favourite(self):

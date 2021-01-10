@@ -36,17 +36,19 @@ class CommonActionsControllerApi(object):
             api_client = ApiClient()
         self.api_client = api_client
 
-    def create_new_email_address(self, use_domain_pool, **kwargs):  # noqa: E501
+    def create_new_email_address(self, **kwargs):  # noqa: E501
         """Create new random inbox  # noqa: E501
 
         Returns an Inbox with an `id` and an `emailAddress`  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_new_email_address(use_domain_pool, async_req=True)
+        >>> thread = api.create_new_email_address(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param bool use_domain_pool: useDomainPool (required)
+        :param datetime expires_at: expiresAt
+        :param int expires_in: expiresIn
+        :param bool use_domain_pool: useDomainPool
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -59,19 +61,21 @@ class CommonActionsControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.create_new_email_address_with_http_info(use_domain_pool, **kwargs)  # noqa: E501
+        return self.create_new_email_address_with_http_info(**kwargs)  # noqa: E501
 
-    def create_new_email_address_with_http_info(self, use_domain_pool, **kwargs):  # noqa: E501
+    def create_new_email_address_with_http_info(self, **kwargs):  # noqa: E501
         """Create new random inbox  # noqa: E501
 
         Returns an Inbox with an `id` and an `emailAddress`  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_new_email_address_with_http_info(use_domain_pool, async_req=True)
+        >>> thread = api.create_new_email_address_with_http_info(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param bool use_domain_pool: useDomainPool (required)
+        :param datetime expires_at: expiresAt
+        :param int expires_in: expiresIn
+        :param bool use_domain_pool: useDomainPool
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -89,6 +93,8 @@ class CommonActionsControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'expires_at',
+            'expires_in',
             'use_domain_pool'
         ]
         all_params.extend(
@@ -108,16 +114,16 @@ class CommonActionsControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'use_domain_pool' is set
-        if self.api_client.client_side_validation and ('use_domain_pool' not in local_var_params or  # noqa: E501
-                                                        local_var_params['use_domain_pool'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `use_domain_pool` when calling `create_new_email_address`")  # noqa: E501
 
         collection_formats = {}
 
         path_params = {}
 
         query_params = []
+        if 'expires_at' in local_var_params and local_var_params['expires_at'] is not None:  # noqa: E501
+            query_params.append(('expiresAt', local_var_params['expires_at']))  # noqa: E501
+        if 'expires_in' in local_var_params and local_var_params['expires_in'] is not None:  # noqa: E501
+            query_params.append(('expiresIn', local_var_params['expires_in']))  # noqa: E501
         if 'use_domain_pool' in local_var_params and local_var_params['use_domain_pool'] is not None:  # noqa: E501
             query_params.append(('useDomainPool', local_var_params['use_domain_pool']))  # noqa: E501
 
@@ -150,17 +156,19 @@ class CommonActionsControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def create_new_email_address1(self, use_domain_pool, **kwargs):  # noqa: E501
+    def create_new_email_address1(self, **kwargs):  # noqa: E501
         """Create new random inbox  # noqa: E501
 
         Returns an Inbox with an `id` and an `emailAddress`  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_new_email_address1(use_domain_pool, async_req=True)
+        >>> thread = api.create_new_email_address1(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param bool use_domain_pool: useDomainPool (required)
+        :param datetime expires_at: expiresAt
+        :param int expires_in: expiresIn
+        :param bool use_domain_pool: useDomainPool
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -173,19 +181,21 @@ class CommonActionsControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.create_new_email_address1_with_http_info(use_domain_pool, **kwargs)  # noqa: E501
+        return self.create_new_email_address1_with_http_info(**kwargs)  # noqa: E501
 
-    def create_new_email_address1_with_http_info(self, use_domain_pool, **kwargs):  # noqa: E501
+    def create_new_email_address1_with_http_info(self, **kwargs):  # noqa: E501
         """Create new random inbox  # noqa: E501
 
         Returns an Inbox with an `id` and an `emailAddress`  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_new_email_address1_with_http_info(use_domain_pool, async_req=True)
+        >>> thread = api.create_new_email_address1_with_http_info(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param bool use_domain_pool: useDomainPool (required)
+        :param datetime expires_at: expiresAt
+        :param int expires_in: expiresIn
+        :param bool use_domain_pool: useDomainPool
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -203,6 +213,8 @@ class CommonActionsControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'expires_at',
+            'expires_in',
             'use_domain_pool'
         ]
         all_params.extend(
@@ -222,16 +234,16 @@ class CommonActionsControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'use_domain_pool' is set
-        if self.api_client.client_side_validation and ('use_domain_pool' not in local_var_params or  # noqa: E501
-                                                        local_var_params['use_domain_pool'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `use_domain_pool` when calling `create_new_email_address1`")  # noqa: E501
 
         collection_formats = {}
 
         path_params = {}
 
         query_params = []
+        if 'expires_at' in local_var_params and local_var_params['expires_at'] is not None:  # noqa: E501
+            query_params.append(('expiresAt', local_var_params['expires_at']))  # noqa: E501
+        if 'expires_in' in local_var_params and local_var_params['expires_in'] is not None:  # noqa: E501
+            query_params.append(('expiresIn', local_var_params['expires_in']))  # noqa: E501
         if 'use_domain_pool' in local_var_params and local_var_params['use_domain_pool'] is not None:  # noqa: E501
             query_params.append(('useDomainPool', local_var_params['use_domain_pool']))  # noqa: E501
 

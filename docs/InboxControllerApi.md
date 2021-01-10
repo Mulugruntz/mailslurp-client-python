@@ -25,7 +25,7 @@ Method | HTTP request | Description
 
 
 # **create_inbox**
-> Inbox create_inbox(description=description, email_address=email_address, expires_at=expires_at, favourite=favourite, name=name, tags=tags, use_domain_pool=use_domain_pool)
+> Inbox create_inbox(description=description, email_address=email_address, expires_at=expires_at, expires_in=expires_in, favourite=favourite, name=name, tags=tags, use_domain_pool=use_domain_pool)
 
 Create an Inbox (email address)
 
@@ -68,6 +68,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     description = 'description_example' # str | Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with (optional)
 email_address = 'email_address_example' # str | A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as `123@mailslurp.com`. If you use the `useDomainPool` option when the email address is null it will generate an email address with a more varied domain ending such as `123@mailslurp.info` or `123@mailslurp.biz`. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID. (optional)
 expires_at = '2013-10-20T19:20:30+01:00' # datetime | Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX. (optional)
+expires_in = 56 # int | Number of milliseconds that inbox should exist for (optional)
 favourite = True # bool | Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering (optional)
 name = 'name_example' # str | Optional name of the inbox. Displayed in the dashboard for easier search (optional)
 tags = ['tags_example'] # list[str] | Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI. (optional)
@@ -75,7 +76,7 @@ use_domain_pool = True # bool | Use the MailSlurp domain name pool with this inb
 
     try:
         # Create an Inbox (email address)
-        api_response = api_instance.create_inbox(description=description, email_address=email_address, expires_at=expires_at, favourite=favourite, name=name, tags=tags, use_domain_pool=use_domain_pool)
+        api_response = api_instance.create_inbox(description=description, email_address=email_address, expires_at=expires_at, expires_in=expires_in, favourite=favourite, name=name, tags=tags, use_domain_pool=use_domain_pool)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->create_inbox: %s\n" % e)
@@ -88,6 +89,7 @@ Name | Type | Description  | Notes
  **description** | **str**| Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with | [optional] 
  **email_address** | **str**| A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as &#x60;123@mailslurp.com&#x60;. If you use the &#x60;useDomainPool&#x60; option when the email address is null it will generate an email address with a more varied domain ending such as &#x60;123@mailslurp.info&#x60; or &#x60;123@mailslurp.biz&#x60;. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID. | [optional] 
  **expires_at** | **datetime**| Optional inbox expiration date. If null then this inbox is permanent and the emails in it won&#39;t be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSXXX. | [optional] 
+ **expires_in** | **int**| Number of milliseconds that inbox should exist for | [optional] 
  **favourite** | **bool**| Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering | [optional] 
  **name** | **str**| Optional name of the inbox. Displayed in the dashboard for easier search | [optional] 
  **tags** | [**list[str]**](str.md)| Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI. | [optional] 
