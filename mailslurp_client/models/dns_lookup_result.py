@@ -33,58 +33,81 @@ class DNSLookupResult(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'data': 'str',
+        'name': 'str',
+        'record_entries': 'list[str]',
         'record_type': 'str',
-        'ttl': 'int',
-        'value': 'str'
+        'ttl': 'int'
     }
 
     attribute_map = {
-        'data': 'data',
+        'name': 'name',
+        'record_entries': 'recordEntries',
         'record_type': 'recordType',
-        'ttl': 'ttl',
-        'value': 'value'
+        'ttl': 'ttl'
     }
 
-    def __init__(self, data=None, record_type=None, ttl=None, value=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, record_entries=None, record_type=None, ttl=None, local_vars_configuration=None):  # noqa: E501
         """DNSLookupResult - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._data = None
+        self._name = None
+        self._record_entries = None
         self._record_type = None
         self._ttl = None
-        self._value = None
         self.discriminator = None
 
-        self.data = data
+        self.name = name
+        self.record_entries = record_entries
         self.record_type = record_type
         self.ttl = ttl
-        self.value = value
 
     @property
-    def data(self):
-        """Gets the data of this DNSLookupResult.  # noqa: E501
+    def name(self):
+        """Gets the name of this DNSLookupResult.  # noqa: E501
 
 
-        :return: The data of this DNSLookupResult.  # noqa: E501
+        :return: The name of this DNSLookupResult.  # noqa: E501
         :rtype: str
         """
-        return self._data
+        return self._name
 
-    @data.setter
-    def data(self, data):
-        """Sets the data of this DNSLookupResult.
+    @name.setter
+    def name(self, name):
+        """Sets the name of this DNSLookupResult.
 
 
-        :param data: The data of this DNSLookupResult.  # noqa: E501
+        :param name: The name of this DNSLookupResult.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and data is None:  # noqa: E501
-            raise ValueError("Invalid value for `data`, must not be `None`")  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and name is None:  # noqa: E501
+            raise ValueError("Invalid value for `name`, must not be `None`")  # noqa: E501
 
-        self._data = data
+        self._name = name
+
+    @property
+    def record_entries(self):
+        """Gets the record_entries of this DNSLookupResult.  # noqa: E501
+
+
+        :return: The record_entries of this DNSLookupResult.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._record_entries
+
+    @record_entries.setter
+    def record_entries(self, record_entries):
+        """Sets the record_entries of this DNSLookupResult.
+
+
+        :param record_entries: The record_entries of this DNSLookupResult.  # noqa: E501
+        :type: list[str]
+        """
+        if self.local_vars_configuration.client_side_validation and record_entries is None:  # noqa: E501
+            raise ValueError("Invalid value for `record_entries`, must not be `None`")  # noqa: E501
+
+        self._record_entries = record_entries
 
     @property
     def record_type(self):
@@ -137,29 +160,6 @@ class DNSLookupResult(object):
             raise ValueError("Invalid value for `ttl`, must not be `None`")  # noqa: E501
 
         self._ttl = ttl
-
-    @property
-    def value(self):
-        """Gets the value of this DNSLookupResult.  # noqa: E501
-
-
-        :return: The value of this DNSLookupResult.  # noqa: E501
-        :rtype: str
-        """
-        return self._value
-
-    @value.setter
-    def value(self, value):
-        """Sets the value of this DNSLookupResult.
-
-
-        :param value: The value of this DNSLookupResult.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and value is None:  # noqa: E501
-            raise ValueError("Invalid value for `value`, must not be `None`")  # noqa: E501
-
-        self._value = value
 
     def to_dict(self):
         """Returns the model properties as a dict"""

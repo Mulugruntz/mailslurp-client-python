@@ -36,17 +36,21 @@ class TestDNSLookupResult(unittest.TestCase):
         # model = mailslurp_client.models.dns_lookup_result.DNSLookupResult()  # noqa: E501
         if include_optional :
             return DNSLookupResult(
-                data = '0', 
+                name = '0', 
+                record_entries = [
+                    '0'
+                    ], 
                 record_type = 'A', 
-                ttl = 56, 
-                value = '0'
+                ttl = 56
             )
         else :
             return DNSLookupResult(
-                data = '0',
+                name = '0',
+                record_entries = [
+                    '0'
+                    ],
                 record_type = 'A',
                 ttl = 56,
-                value = '0',
         )
 
     def testDNSLookupResult(self):

@@ -38,20 +38,24 @@ class TestDNSLookupResults(unittest.TestCase):
             return DNSLookupResults(
                 results = [
                     mailslurp_client.models.dns_lookup_result.DNSLookupResult(
-                        data = '0', 
+                        name = '0', 
+                        record_entries = [
+                            '0'
+                            ], 
                         record_type = 'A', 
-                        ttl = 56, 
-                        value = '0', )
+                        ttl = 56, )
                     ]
             )
         else :
             return DNSLookupResults(
                 results = [
                     mailslurp_client.models.dns_lookup_result.DNSLookupResult(
-                        data = '0', 
+                        name = '0', 
+                        record_entries = [
+                            '0'
+                            ], 
                         record_type = 'A', 
-                        ttl = 56, 
-                        value = '0', )
+                        ttl = 56, )
                     ],
         )
 
