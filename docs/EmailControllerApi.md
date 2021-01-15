@@ -833,7 +833,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_email_html_query**
-> EmailTextLinesResult get_email_html_query(email_id, html_selector)
+> EmailTextLinesResult get_email_html_query(email_id, html_selector=html_selector)
 
 Parse and return text from an email, stripping HTML and decoding encoded characters
 
@@ -874,11 +874,11 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.EmailControllerApi(api_client)
     email_id = 'email_id_example' # str | ID of email to perform HTML query on
-html_selector = 'html_selector_example' # str | HTML selector to search for. Uses JQuery/JSoup/CSS style selector like '.my-div' to match content. See https://jsoup.org/apidocs/org/jsoup/select/Selector.html for more information.
+html_selector = 'html_selector_example' # str | HTML selector to search for. Uses JQuery/JSoup/CSS style selector like '.my-div' to match content. See https://jsoup.org/apidocs/org/jsoup/select/Selector.html for more information. (optional)
 
     try:
         # Parse and return text from an email, stripping HTML and decoding encoded characters
-        api_response = api_instance.get_email_html_query(email_id, html_selector)
+        api_response = api_instance.get_email_html_query(email_id, html_selector=html_selector)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling EmailControllerApi->get_email_html_query: %s\n" % e)
@@ -889,7 +889,7 @@ html_selector = 'html_selector_example' # str | HTML selector to search for. Use
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **email_id** | [**str**](.md)| ID of email to perform HTML query on | 
- **html_selector** | **str**| HTML selector to search for. Uses JQuery/JSoup/CSS style selector like &#39;.my-div&#39; to match content. See https://jsoup.org/apidocs/org/jsoup/select/Selector.html for more information. | 
+ **html_selector** | **str**| HTML selector to search for. Uses JQuery/JSoup/CSS style selector like &#39;.my-div&#39; to match content. See https://jsoup.org/apidocs/org/jsoup/select/Selector.html for more information. | [optional] 
 
 ### Return type
 
@@ -916,7 +916,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_email_text_lines**
-> EmailTextLinesResult get_email_text_lines(decode_html_entities, email_id)
+> EmailTextLinesResult get_email_text_lines(email_id, decode_html_entities=decode_html_entities)
 
 Parse and return text from an email, stripping HTML and decoding encoded characters
 
@@ -956,12 +956,12 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.EmailControllerApi(api_client)
-    decode_html_entities = True # bool | Decode HTML entities
-email_id = 'email_id_example' # str | ID of email to fetch text for
+    email_id = 'email_id_example' # str | ID of email to fetch text for
+decode_html_entities = True # bool | Decode HTML entities (optional)
 
     try:
         # Parse and return text from an email, stripping HTML and decoding encoded characters
-        api_response = api_instance.get_email_text_lines(decode_html_entities, email_id)
+        api_response = api_instance.get_email_text_lines(email_id, decode_html_entities=decode_html_entities)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling EmailControllerApi->get_email_text_lines: %s\n" % e)
@@ -971,8 +971,8 @@ email_id = 'email_id_example' # str | ID of email to fetch text for
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **decode_html_entities** | **bool**| Decode HTML entities | 
  **email_id** | [**str**](.md)| ID of email to fetch text for | 
+ **decode_html_entities** | **bool**| Decode HTML entities | [optional] 
 
 ### Return type
 
