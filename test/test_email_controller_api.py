@@ -98,6 +98,20 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_email_html_query(self):
+        """Test case for get_email_html_query
+
+        Parse and return text from an email, stripping HTML and decoding encoded characters  # noqa: E501
+        """
+        pass
+
+    def test_get_email_text_lines(self):
+        """Test case for get_email_text_lines
+
+        Parse and return text from an email, stripping HTML and decoding encoded characters  # noqa: E501
+        """
+        pass
+
     def test_get_emails_paginated(self):
         """Test case for get_emails_paginated
 
