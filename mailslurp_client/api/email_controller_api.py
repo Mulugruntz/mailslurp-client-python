@@ -1327,7 +1327,7 @@ class EmailControllerApi(object):
         auth_settings = ['API_KEY']  # noqa: E501
 
         return self.api_client.call_api(
-            '/emails/{emailId}/html-query', 'POST',
+            '/emails/{emailId}/htmlQuery', 'GET',
             path_params,
             query_params,
             header_params,
@@ -1354,6 +1354,7 @@ class EmailControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param str email_id: ID of email to fetch text for (required)
         :param bool decode_html_entities: Decode HTML entities
+        :param str line_separator: Line separator character
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1380,6 +1381,7 @@ class EmailControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param str email_id: ID of email to fetch text for (required)
         :param bool decode_html_entities: Decode HTML entities
+        :param str line_separator: Line separator character
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1398,7 +1400,8 @@ class EmailControllerApi(object):
 
         all_params = [
             'email_id',
-            'decode_html_entities'
+            'decode_html_entities',
+            'line_separator'
         ]
         all_params.extend(
             [
@@ -1431,6 +1434,8 @@ class EmailControllerApi(object):
         query_params = []
         if 'decode_html_entities' in local_var_params and local_var_params['decode_html_entities'] is not None:  # noqa: E501
             query_params.append(('decodeHtmlEntities', local_var_params['decode_html_entities']))  # noqa: E501
+        if 'line_separator' in local_var_params and local_var_params['line_separator'] is not None:  # noqa: E501
+            query_params.append(('lineSeparator', local_var_params['line_separator']))  # noqa: E501
 
         header_params = {}
 
@@ -1446,7 +1451,7 @@ class EmailControllerApi(object):
         auth_settings = ['API_KEY']  # noqa: E501
 
         return self.api_client.call_api(
-            '/emails/{emailId}/text', 'POST',
+            '/emails/{emailId}/textLines', 'GET',
             path_params,
             query_params,
             header_params,

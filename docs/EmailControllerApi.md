@@ -14,8 +14,8 @@ Method | HTTP request | Description
 [**get_email**](EmailControllerApi.md#get_email) | **GET** /emails/{emailId} | Get email content
 [**get_email_content_match**](EmailControllerApi.md#get_email_content_match) | **POST** /emails/{emailId}/contentMatch | Get email content regex pattern match results. Runs regex against email body and returns match groups.
 [**get_email_html**](EmailControllerApi.md#get_email_html) | **GET** /emails/{emailId}/html | Get email content as HTML
-[**get_email_html_query**](EmailControllerApi.md#get_email_html_query) | **POST** /emails/{emailId}/html-query | Parse and return text from an email, stripping HTML and decoding encoded characters
-[**get_email_text_lines**](EmailControllerApi.md#get_email_text_lines) | **POST** /emails/{emailId}/text | Parse and return text from an email, stripping HTML and decoding encoded characters
+[**get_email_html_query**](EmailControllerApi.md#get_email_html_query) | **GET** /emails/{emailId}/htmlQuery | Parse and return text from an email, stripping HTML and decoding encoded characters
+[**get_email_text_lines**](EmailControllerApi.md#get_email_text_lines) | **GET** /emails/{emailId}/textLines | Parse and return text from an email, stripping HTML and decoding encoded characters
 [**get_emails_paginated**](EmailControllerApi.md#get_emails_paginated) | **GET** /emails | Get all emails
 [**get_raw_email_contents**](EmailControllerApi.md#get_raw_email_contents) | **GET** /emails/{emailId}/raw | Get raw email string
 [**get_raw_email_json**](EmailControllerApi.md#get_raw_email_json) | **GET** /emails/{emailId}/raw/json | Get raw email in JSON
@@ -908,7 +908,6 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**201** | Created |  -  |
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
@@ -916,7 +915,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_email_text_lines**
-> EmailTextLinesResult get_email_text_lines(email_id, decode_html_entities=decode_html_entities)
+> EmailTextLinesResult get_email_text_lines(email_id, decode_html_entities=decode_html_entities, line_separator=line_separator)
 
 Parse and return text from an email, stripping HTML and decoding encoded characters
 
@@ -958,10 +957,11 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     api_instance = mailslurp_client.EmailControllerApi(api_client)
     email_id = 'email_id_example' # str | ID of email to fetch text for
 decode_html_entities = True # bool | Decode HTML entities (optional)
+line_separator = 'line_separator_example' # str | Line separator character (optional)
 
     try:
         # Parse and return text from an email, stripping HTML and decoding encoded characters
-        api_response = api_instance.get_email_text_lines(email_id, decode_html_entities=decode_html_entities)
+        api_response = api_instance.get_email_text_lines(email_id, decode_html_entities=decode_html_entities, line_separator=line_separator)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling EmailControllerApi->get_email_text_lines: %s\n" % e)
@@ -973,6 +973,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **email_id** | [**str**](.md)| ID of email to fetch text for | 
  **decode_html_entities** | **bool**| Decode HTML entities | [optional] 
+ **line_separator** | **str**| Line separator character | [optional] 
 
 ### Return type
 
@@ -991,7 +992,6 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**201** | Created |  -  |
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
