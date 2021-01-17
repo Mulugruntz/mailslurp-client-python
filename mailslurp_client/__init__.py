@@ -14,7 +14,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "11.2.0"
+__version__ = "11.3.0"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -24,6 +24,7 @@ from mailslurp_client.api.common_actions_controller_api import CommonActionsCont
 from mailslurp_client.api.contact_controller_api import ContactControllerApi
 from mailslurp_client.api.domain_controller_api import DomainControllerApi
 from mailslurp_client.api.email_controller_api import EmailControllerApi
+from mailslurp_client.api.expired_controller_api import ExpiredControllerApi
 from mailslurp_client.api.form_controller_api import FormControllerApi
 from mailslurp_client.api.group_controller_api import GroupControllerApi
 from mailslurp_client.api.inbox_controller_api import InboxControllerApi
