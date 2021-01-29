@@ -36,6 +36,8 @@ class TestCreateDomainOptions(unittest.TestCase):
         # model = mailslurp_client.models.create_domain_options.CreateDomainOptions()  # noqa: E501
         if include_optional :
             return CreateDomainOptions(
+                created_catch_all_inbox = True, 
+                description = '0', 
                 domain = '0'
             )
         else :

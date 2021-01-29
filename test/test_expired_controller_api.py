@@ -28,6 +28,13 @@ class TestExpiredControllerApi(unittest.TestCase):
     def tearDown(self):
         pass
 
+    def test_get_expiration_defaults(self):
+        """Test case for get_expiration_defaults
+
+        Get default expiration settings  # noqa: E501
+        """
+        pass
+
     def test_get_expired_inbox_by_inbox_id(self):
         """Test case for get_expired_inbox_by_inbox_id
 

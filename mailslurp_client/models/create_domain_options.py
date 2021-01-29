@@ -33,30 +33,86 @@ class CreateDomainOptions(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'created_catch_all_inbox': 'bool',
+        'description': 'str',
         'domain': 'str'
     }
 
     attribute_map = {
+        'created_catch_all_inbox': 'createdCatchAllInbox',
+        'description': 'description',
         'domain': 'domain'
     }
 
-    def __init__(self, domain=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_catch_all_inbox=None, description=None, domain=None, local_vars_configuration=None):  # noqa: E501
         """CreateDomainOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._created_catch_all_inbox = None
+        self._description = None
         self._domain = None
         self.discriminator = None
 
+        if created_catch_all_inbox is not None:
+            self.created_catch_all_inbox = created_catch_all_inbox
+        if description is not None:
+            self.description = description
         if domain is not None:
             self.domain = domain
+
+    @property
+    def created_catch_all_inbox(self):
+        """Gets the created_catch_all_inbox of this CreateDomainOptions.  # noqa: E501
+
+        Whether to create a catch all inbox for the domain. Any email sent to an address using your domain that cannot be matched to an existing inbox you created with the domain will be routed to the created catch all inbox. You can access emails using the regular methods on this inbox ID.  # noqa: E501
+
+        :return: The created_catch_all_inbox of this CreateDomainOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._created_catch_all_inbox
+
+    @created_catch_all_inbox.setter
+    def created_catch_all_inbox(self, created_catch_all_inbox):
+        """Sets the created_catch_all_inbox of this CreateDomainOptions.
+
+        Whether to create a catch all inbox for the domain. Any email sent to an address using your domain that cannot be matched to an existing inbox you created with the domain will be routed to the created catch all inbox. You can access emails using the regular methods on this inbox ID.  # noqa: E501
+
+        :param created_catch_all_inbox: The created_catch_all_inbox of this CreateDomainOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._created_catch_all_inbox = created_catch_all_inbox
+
+    @property
+    def description(self):
+        """Gets the description of this CreateDomainOptions.  # noqa: E501
+
+        Optional description of the domain.  # noqa: E501
+
+        :return: The description of this CreateDomainOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self._description
+
+    @description.setter
+    def description(self, description):
+        """Sets the description of this CreateDomainOptions.
+
+        Optional description of the domain.  # noqa: E501
+
+        :param description: The description of this CreateDomainOptions.  # noqa: E501
+        :type: str
+        """
+
+        self._description = description
 
     @property
     def domain(self):
         """Gets the domain of this CreateDomainOptions.  # noqa: E501
 
-        The top level domain you wish to use with MailSlurp  # noqa: E501
+        The top level domain you wish to use with MailSlurp. Do not specify subdomain just the top level. So `test.com` covers all subdomains such as `mail.test.com`. Don't include a protocol such as `http://`. Once added you must complete the verification steps by adding the returned records to your domain.  # noqa: E501
 
         :return: The domain of this CreateDomainOptions.  # noqa: E501
         :rtype: str
@@ -67,7 +123,7 @@ class CreateDomainOptions(object):
     def domain(self, domain):
         """Sets the domain of this CreateDomainOptions.
 
-        The top level domain you wish to use with MailSlurp  # noqa: E501
+        The top level domain you wish to use with MailSlurp. Do not specify subdomain just the top level. So `test.com` covers all subdomains such as `mail.test.com`. Don't include a protocol such as `http://`. Once added you must complete the verification steps by adding the returned records to your domain.  # noqa: E501
 
         :param domain: The domain of this CreateDomainOptions.  # noqa: E501
         :type: str

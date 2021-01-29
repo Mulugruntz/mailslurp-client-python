@@ -33,6 +33,7 @@ class DomainDto(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'catch_all_inbox_id': 'str',
         'created_at': 'datetime',
         'dkim_tokens': 'list[str]',
         'domain': 'str',
@@ -45,6 +46,7 @@ class DomainDto(object):
     }
 
     attribute_map = {
+        'catch_all_inbox_id': 'catchAllInboxId',
         'created_at': 'createdAt',
         'dkim_tokens': 'dkimTokens',
         'domain': 'domain',
@@ -56,12 +58,13 @@ class DomainDto(object):
         'verification_token': 'verificationToken'
     }
 
-    def __init__(self, created_at=None, dkim_tokens=None, domain=None, domain_name_records=None, id=None, is_verified=None, updated_at=None, user_id=None, verification_token=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, catch_all_inbox_id=None, created_at=None, dkim_tokens=None, domain=None, domain_name_records=None, id=None, is_verified=None, updated_at=None, user_id=None, verification_token=None, local_vars_configuration=None):  # noqa: E501
         """DomainDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._catch_all_inbox_id = None
         self._created_at = None
         self._dkim_tokens = None
         self._domain = None
@@ -73,6 +76,8 @@ class DomainDto(object):
         self._verification_token = None
         self.discriminator = None
 
+        if catch_all_inbox_id is not None:
+            self.catch_all_inbox_id = catch_all_inbox_id
         self.created_at = created_at
         if dkim_tokens is not None:
             self.dkim_tokens = dkim_tokens
@@ -87,6 +92,29 @@ class DomainDto(object):
         self.user_id = user_id
         if verification_token is not None:
             self.verification_token = verification_token
+
+    @property
+    def catch_all_inbox_id(self):
+        """Gets the catch_all_inbox_id of this DomainDto.  # noqa: E501
+
+        The optional catch all inbox that will receive emails sent to the domain that cannot be matched.  # noqa: E501
+
+        :return: The catch_all_inbox_id of this DomainDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._catch_all_inbox_id
+
+    @catch_all_inbox_id.setter
+    def catch_all_inbox_id(self, catch_all_inbox_id):
+        """Sets the catch_all_inbox_id of this DomainDto.
+
+        The optional catch all inbox that will receive emails sent to the domain that cannot be matched.  # noqa: E501
+
+        :param catch_all_inbox_id: The catch_all_inbox_id of this DomainDto.  # noqa: E501
+        :type: str
+        """
+
+        self._catch_all_inbox_id = catch_all_inbox_id
 
     @property
     def created_at(self):

@@ -33,31 +33,57 @@ class DomainPreview(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'catch_all_inbox_id': 'str',
         'created_at': 'datetime',
         'domain': 'str',
         'id': 'str'
     }
 
     attribute_map = {
+        'catch_all_inbox_id': 'catchAllInboxId',
         'created_at': 'createdAt',
         'domain': 'domain',
         'id': 'id'
     }
 
-    def __init__(self, created_at=None, domain=None, id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, catch_all_inbox_id=None, created_at=None, domain=None, id=None, local_vars_configuration=None):  # noqa: E501
         """DomainPreview - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._catch_all_inbox_id = None
         self._created_at = None
         self._domain = None
         self._id = None
         self.discriminator = None
 
+        if catch_all_inbox_id is not None:
+            self.catch_all_inbox_id = catch_all_inbox_id
         self.created_at = created_at
         self.domain = domain
         self.id = id
+
+    @property
+    def catch_all_inbox_id(self):
+        """Gets the catch_all_inbox_id of this DomainPreview.  # noqa: E501
+
+
+        :return: The catch_all_inbox_id of this DomainPreview.  # noqa: E501
+        :rtype: str
+        """
+        return self._catch_all_inbox_id
+
+    @catch_all_inbox_id.setter
+    def catch_all_inbox_id(self, catch_all_inbox_id):
+        """Sets the catch_all_inbox_id of this DomainPreview.
+
+
+        :param catch_all_inbox_id: The catch_all_inbox_id of this DomainPreview.  # noqa: E501
+        :type: str
+        """
+
+        self._catch_all_inbox_id = catch_all_inbox_id
 
     @property
     def created_at(self):

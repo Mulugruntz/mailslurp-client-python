@@ -28,6 +28,13 @@ class TestDomainControllerApi(unittest.TestCase):
     def tearDown(self):
         pass
 
+    def test_add_domain_wildcard_catch_all(self):
+        """Test case for add_domain_wildcard_catch_all
+
+        Add catch all wild card inbox to domain  # noqa: E501
+        """
+        pass
+
     def test_create_domain(self):
         """Test case for create_domain
 
@@ -53,6 +60,13 @@ class TestDomainControllerApi(unittest.TestCase):
         """Test case for get_domains
 
         Get domains  # noqa: E501
+        """
+        pass
+
+    def test_update_domain(self):
+        """Test case for update_domain
+
+        Update a domain  # noqa: E501
         """
         pass
 

@@ -4,6 +4,7 @@ Domain plus verification records and status
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**catch_all_inbox_id** | **str** | The optional catch all inbox that will receive emails sent to the domain that cannot be matched. | [optional] 
 **created_at** | **datetime** |  | 
 **dkim_tokens** | **list[str]** | Unique token DKIM tokens | [optional] 
 **domain** | **str** | Custom domain name | [optional] 

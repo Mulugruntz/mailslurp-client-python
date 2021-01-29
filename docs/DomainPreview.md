@@ -4,6 +4,7 @@ Preview object for domain entity
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**catch_all_inbox_id** | **str** |  | [optional] 
 **created_at** | **datetime** |  | 
 **domain** | **str** |  | 
 **id** | **str** |  | 

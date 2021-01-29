@@ -119,6 +119,20 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_latest_email(self):
+        """Test case for get_latest_email
+
+        Get latest email  # noqa: E501
+        """
+        pass
+
+    def test_get_latest_email_in_inbox(self):
+        """Test case for get_latest_email_in_inbox
+
+        Get latest email  # noqa: E501
+        """
+        pass
+
     def test_get_raw_email_contents(self):
         """Test case for get_raw_email_contents
 
