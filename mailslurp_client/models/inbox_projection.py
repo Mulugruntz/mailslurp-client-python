@@ -38,7 +38,8 @@ class InboxProjection(object):
         'favourite': 'bool',
         'id': 'str',
         'name': 'str',
-        'tags': 'list[str]'
+        'tags': 'list[str]',
+        'team_access': 'bool'
     }
 
     attribute_map = {
@@ -47,10 +48,11 @@ class InboxProjection(object):
         'favourite': 'favourite',
         'id': 'id',
         'name': 'name',
-        'tags': 'tags'
+        'tags': 'tags',
+        'team_access': 'teamAccess'
     }
 
-    def __init__(self, created_at=None, email_address=None, favourite=None, id=None, name=None, tags=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, email_address=None, favourite=None, id=None, name=None, tags=None, team_access=None, local_vars_configuration=None):  # noqa: E501
         """InboxProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -62,6 +64,7 @@ class InboxProjection(object):
         self._id = None
         self._name = None
         self._tags = None
+        self._team_access = None
         self.discriminator = None
 
         self.created_at = created_at
@@ -73,6 +76,8 @@ class InboxProjection(object):
             self.name = name
         if tags is not None:
             self.tags = tags
+        if team_access is not None:
+            self.team_access = team_access
 
     @property
     def created_at(self):
@@ -205,6 +210,27 @@ class InboxProjection(object):
         """
 
         self._tags = tags
+
+    @property
+    def team_access(self):
+        """Gets the team_access of this InboxProjection.  # noqa: E501
+
+
+        :return: The team_access of this InboxProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._team_access
+
+    @team_access.setter
+    def team_access(self, team_access):
+        """Sets the team_access of this InboxProjection.
+
+
+        :param team_access: The team_access of this InboxProjection.  # noqa: E501
+        :type: bool
+        """
+
+        self._team_access = team_access
 
     def to_dict(self):
         """Returns the model properties as a dict"""

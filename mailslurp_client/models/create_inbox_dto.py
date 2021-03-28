@@ -33,6 +33,7 @@ class CreateInboxDto(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'allow_team_access': 'bool',
         'description': 'str',
         'email_address': 'str',
         'expires_at': 'datetime',
@@ -44,6 +45,7 @@ class CreateInboxDto(object):
     }
 
     attribute_map = {
+        'allow_team_access': 'allowTeamAccess',
         'description': 'description',
         'email_address': 'emailAddress',
         'expires_at': 'expiresAt',
@@ -54,12 +56,13 @@ class CreateInboxDto(object):
         'use_domain_pool': 'useDomainPool'
     }
 
-    def __init__(self, description=None, email_address=None, expires_at=None, expires_in=None, favourite=None, name=None, tags=None, use_domain_pool=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, allow_team_access=None, description=None, email_address=None, expires_at=None, expires_in=None, favourite=None, name=None, tags=None, use_domain_pool=None, local_vars_configuration=None):  # noqa: E501
         """CreateInboxDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._allow_team_access = None
         self._description = None
         self._email_address = None
         self._expires_at = None
@@ -70,6 +73,8 @@ class CreateInboxDto(object):
         self._use_domain_pool = None
         self.discriminator = None
 
+        if allow_team_access is not None:
+            self.allow_team_access = allow_team_access
         if description is not None:
             self.description = description
         if email_address is not None:
@@ -86,6 +91,29 @@ class CreateInboxDto(object):
             self.tags = tags
         if use_domain_pool is not None:
             self.use_domain_pool = use_domain_pool
+
+    @property
+    def allow_team_access(self):
+        """Gets the allow_team_access of this CreateInboxDto.  # noqa: E501
+
+        Grant team access to this inbox and the emails that belong to it for team members of your organization.  # noqa: E501
+
+        :return: The allow_team_access of this CreateInboxDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._allow_team_access
+
+    @allow_team_access.setter
+    def allow_team_access(self, allow_team_access):
+        """Sets the allow_team_access of this CreateInboxDto.
+
+        Grant team access to this inbox and the emails that belong to it for team members of your organization.  # noqa: E501
+
+        :param allow_team_access: The allow_team_access of this CreateInboxDto.  # noqa: E501
+        :type: bool
+        """
+
+        self._allow_team_access = allow_team_access
 
     @property
     def description(self):

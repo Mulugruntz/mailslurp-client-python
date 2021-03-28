@@ -133,6 +133,13 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_organization_emails_paginated(self):
+        """Test case for get_organization_emails_paginated
+
+        Get all organization emails  # noqa: E501
+        """
+        pass
+
     def test_get_raw_email_contents(self):
         """Test case for get_raw_email_contents
 

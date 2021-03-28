@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **created_at** | **datetime** | When was the email received by MailSlurp | [optional] 
 **_from** | **str** | Who the email was sent from | [optional] 
 **id** | **str** | ID of the email | [optional] 
-**read** | **bool** | Has the email been viewed ever | [optional] 
+**read** | **bool** | Has the email been viewed ever. This means viewed in the dashboard or requested via the full email entity endpoints | [optional] 
 **subject** | **str** | The subject line of the email message | [optional] 
 **to** | **list[str]** | List of &#x60;To&#x60; recipients email was addressed to | [optional] 
 

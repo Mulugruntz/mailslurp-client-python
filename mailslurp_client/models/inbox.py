@@ -40,7 +40,9 @@ class Inbox(object):
         'favourite': 'bool',
         'id': 'str',
         'name': 'str',
+        'read_only': 'bool',
         'tags': 'list[str]',
+        'team_access': 'bool',
         'user_id': 'str'
     }
 
@@ -52,11 +54,13 @@ class Inbox(object):
         'favourite': 'favourite',
         'id': 'id',
         'name': 'name',
+        'read_only': 'readOnly',
         'tags': 'tags',
+        'team_access': 'teamAccess',
         'user_id': 'userId'
     }
 
-    def __init__(self, created_at=None, description=None, email_address=None, expires_at=None, favourite=None, id=None, name=None, tags=None, user_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, description=None, email_address=None, expires_at=None, favourite=None, id=None, name=None, read_only=None, tags=None, team_access=None, user_id=None, local_vars_configuration=None):  # noqa: E501
         """Inbox - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -69,7 +73,9 @@ class Inbox(object):
         self._favourite = None
         self._id = None
         self._name = None
+        self._read_only = None
         self._tags = None
+        self._team_access = None
         self._user_id = None
         self.discriminator = None
 
@@ -87,8 +93,12 @@ class Inbox(object):
             self.id = id
         if name is not None:
             self.name = name
+        if read_only is not None:
+            self.read_only = read_only
         if tags is not None:
             self.tags = tags
+        if team_access is not None:
+            self.team_access = team_access
         if user_id is not None:
             self.user_id = user_id
 
@@ -142,7 +152,7 @@ class Inbox(object):
     def email_address(self):
         """Gets the email_address of this Inbox.  # noqa: E501
 
-        The inbox's email address. Send an email to this address and the inbox will receive and store it for you. Note the email address in MailSlurp match characters exactly and are case sensitive so `+123` additions are considered different addresses. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
+        The inbox's email address. Inbox projections and previews may not include the email address. To view the email address fetch the inbox entity directly. Send an email to this address and the inbox will receive and store it for you. Note the email address in MailSlurp match characters exactly and are case sensitive so `+123` additions are considered different addresses. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
 
         :return: The email_address of this Inbox.  # noqa: E501
         :rtype: str
@@ -153,7 +163,7 @@ class Inbox(object):
     def email_address(self, email_address):
         """Sets the email_address of this Inbox.
 
-        The inbox's email address. Send an email to this address and the inbox will receive and store it for you. Note the email address in MailSlurp match characters exactly and are case sensitive so `+123` additions are considered different addresses. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
+        The inbox's email address. Inbox projections and previews may not include the email address. To view the email address fetch the inbox entity directly. Send an email to this address and the inbox will receive and store it for you. Note the email address in MailSlurp match characters exactly and are case sensitive so `+123` additions are considered different addresses. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
 
         :param email_address: The email_address of this Inbox.  # noqa: E501
         :type: str
@@ -254,6 +264,29 @@ class Inbox(object):
         self._name = name
 
     @property
+    def read_only(self):
+        """Gets the read_only of this Inbox.  # noqa: E501
+
+        Is the inbox readOnly for the caller. Read only means can not be deleted or modified.  # noqa: E501
+
+        :return: The read_only of this Inbox.  # noqa: E501
+        :rtype: bool
+        """
+        return self._read_only
+
+    @read_only.setter
+    def read_only(self, read_only):
+        """Sets the read_only of this Inbox.
+
+        Is the inbox readOnly for the caller. Read only means can not be deleted or modified.  # noqa: E501
+
+        :param read_only: The read_only of this Inbox.  # noqa: E501
+        :type: bool
+        """
+
+        self._read_only = read_only
+
+    @property
     def tags(self):
         """Gets the tags of this Inbox.  # noqa: E501
 
@@ -275,6 +308,29 @@ class Inbox(object):
         """
 
         self._tags = tags
+
+    @property
+    def team_access(self):
+        """Gets the team_access of this Inbox.  # noqa: E501
+
+        Does inbox permit team access for organization team members. If so team users can use inbox and emails associated with it.  # noqa: E501
+
+        :return: The team_access of this Inbox.  # noqa: E501
+        :rtype: bool
+        """
+        return self._team_access
+
+    @team_access.setter
+    def team_access(self, team_access):
+        """Sets the team_access of this Inbox.
+
+        Does inbox permit team access for organization team members. If so team users can use inbox and emails associated with it.  # noqa: E501
+
+        :param team_access: The team_access of this Inbox.  # noqa: E501
+        :type: bool
+        """
+
+        self._team_access = team_access
 
     @property
     def user_id(self):

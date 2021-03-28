@@ -15,6 +15,7 @@ Method | HTTP request | Description
 [**get_inbox_sent_emails**](InboxControllerApi.md#get_inbox_sent_emails) | **GET** /inboxes/{inboxId}/sent | Get Inbox Sent Emails
 [**get_inbox_tags**](InboxControllerApi.md#get_inbox_tags) | **GET** /inboxes/tags | Get inbox tags
 [**get_inboxes**](InboxControllerApi.md#get_inboxes) | **GET** /inboxes | List Inboxes / Email Addresses
+[**get_organization_inboxes**](InboxControllerApi.md#get_organization_inboxes) | **GET** /inboxes/organization | List Organization Inboxes Paginated
 [**send_email**](InboxControllerApi.md#send_email) | **POST** /inboxes/{inboxId} | Send Email
 [**send_email_and_confirm**](InboxControllerApi.md#send_email_and_confirm) | **POST** /inboxes/{inboxId}/confirm | Send email and return sent confirmation
 [**set_inbox_favourited**](InboxControllerApi.md#set_inbox_favourited) | **PUT** /inboxes/{inboxId}/favourite | Set inbox favourited state
@@ -22,7 +23,7 @@ Method | HTTP request | Description
 
 
 # **create_inbox**
-> Inbox create_inbox(description=description, email_address=email_address, expires_at=expires_at, expires_in=expires_in, favourite=favourite, name=name, tags=tags, use_domain_pool=use_domain_pool)
+> Inbox create_inbox(allow_team_access=allow_team_access, description=description, email_address=email_address, expires_at=expires_at, expires_in=expires_in, favourite=favourite, name=name, tags=tags, use_domain_pool=use_domain_pool)
 
 Create an Inbox (email address)
 
@@ -62,7 +63,8 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
-    description = 'description_example' # str | Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with (optional)
+    allow_team_access = True # bool | Grant team access to this inbox and the emails that belong to it for team members of your organization. (optional)
+description = 'description_example' # str | Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with (optional)
 email_address = 'email_address_example' # str | A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as `123@mailslurp.com`. If you use the `useDomainPool` option when the email address is null it will generate an email address with a more varied domain ending such as `123@mailslurp.info` or `123@mailslurp.biz`. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID. (optional)
 expires_at = '2013-10-20T19:20:30+01:00' # datetime | Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX. (optional)
 expires_in = 56 # int | Number of milliseconds that inbox should exist for (optional)
@@ -73,7 +75,7 @@ use_domain_pool = True # bool | Use the MailSlurp domain name pool with this inb
 
     try:
         # Create an Inbox (email address)
-        api_response = api_instance.create_inbox(description=description, email_address=email_address, expires_at=expires_at, expires_in=expires_in, favourite=favourite, name=name, tags=tags, use_domain_pool=use_domain_pool)
+        api_response = api_instance.create_inbox(allow_team_access=allow_team_access, description=description, email_address=email_address, expires_at=expires_at, expires_in=expires_in, favourite=favourite, name=name, tags=tags, use_domain_pool=use_domain_pool)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->create_inbox: %s\n" % e)
@@ -83,6 +85,7 @@ use_domain_pool = True # bool | Use the MailSlurp domain name pool with this inb
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **allow_team_access** | **bool**| Grant team access to this inbox and the emails that belong to it for team members of your organization. | [optional] 
  **description** | **str**| Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with | [optional] 
  **email_address** | **str**| A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as &#x60;123@mailslurp.com&#x60;. If you use the &#x60;useDomainPool&#x60; option when the email address is null it will generate an email address with a more varied domain ending such as &#x60;123@mailslurp.info&#x60; or &#x60;123@mailslurp.biz&#x60;. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID. | [optional] 
  **expires_at** | **datetime**| Optional inbox expiration date. If null then this inbox is permanent and the emails in it won&#39;t be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSXXX. | [optional] 
@@ -348,11 +351,11 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_all_inboxes**
-> PageInboxProjection get_all_inboxes(favourite=favourite, page=page, search=search, size=size, sort=sort, tag=tag)
+> PageInboxProjection get_all_inboxes(favourite=favourite, page=page, search=search, size=size, sort=sort, tag=tag, team_access=team_access)
 
 List All Inboxes Paginated
 
-List inboxes in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return(, and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.
+List inboxes in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results. Results do not include team access inboxes by default. Use organization method to list team inboxes or set `teamAccess` to true.
 
 ### Example
 
@@ -393,11 +396,12 @@ page = 0 # int | Optional page index in inbox list pagination (optional) (defaul
 search = 'search_example' # str | Optionally filter by search words partial matching ID, tags, name, and email address (optional)
 size = 20 # int | Optional page size in inbox list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
-tag = 'tag_example' # str | Optionally filter by tags (optional)
+tag = 'tag_example' # str | Optionally filter by tags. Will return inboxes that include given tags (optional)
+team_access = False # bool | Optionally filter by team access. Defaults to false so organization inboxes are not included (optional) (default to False)
 
     try:
         # List All Inboxes Paginated
-        api_response = api_instance.get_all_inboxes(favourite=favourite, page=page, search=search, size=size, sort=sort, tag=tag)
+        api_response = api_instance.get_all_inboxes(favourite=favourite, page=page, search=search, size=size, sort=sort, tag=tag, team_access=team_access)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->get_all_inboxes: %s\n" % e)
@@ -412,7 +416,8 @@ Name | Type | Description  | Notes
  **search** | **str**| Optionally filter by search words partial matching ID, tags, name, and email address | [optional] 
  **size** | **int**| Optional page size in inbox list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
- **tag** | **str**| Optionally filter by tags | [optional] 
+ **tag** | **str**| Optionally filter by tags. Will return inboxes that include given tags | [optional] 
+ **team_access** | **bool**| Optionally filter by team access. Defaults to false so organization inboxes are not included | [optional] [default to False]
 
 ### Return type
 
@@ -919,6 +924,90 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**list[Inbox]**](Inbox.md)
+
+### Authorization
+
+[API_KEY](../README.md#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_organization_inboxes**
+> PageOrganizationInboxProjection get_organization_inboxes(page=page, size=size, sort=sort)
+
+List Organization Inboxes Paginated
+
+List organization inboxes in paginated form. These are inboxes created with `allowTeamAccess` flag enabled. Organization inboxes are `readOnly` for non-admin users. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). 
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.InboxControllerApi(api_client)
+    page = 0 # int | Optional page index in inbox list pagination (optional) (default to 0)
+size = 20 # int | Optional page size in inbox list pagination (optional) (default to 20)
+sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
+
+    try:
+        # List Organization Inboxes Paginated
+        api_response = api_instance.get_organization_inboxes(page=page, size=size, sort=sort)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling InboxControllerApi->get_organization_inboxes: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **int**| Optional page index in inbox list pagination | [optional] [default to 0]
+ **size** | **int**| Optional page size in inbox list pagination | [optional] [default to 20]
+ **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
+
+### Return type
+
+[**PageOrganizationInboxProjection**](PageOrganizationInboxProjection.md)
 
 ### Authorization
 

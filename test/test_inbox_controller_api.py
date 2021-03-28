@@ -105,6 +105,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_organization_inboxes(self):
+        """Test case for get_organization_inboxes
+
+        List Organization Inboxes Paginated  # noqa: E501
+        """
+        pass
+
     def test_send_email(self):
         """Test case for send_email
 

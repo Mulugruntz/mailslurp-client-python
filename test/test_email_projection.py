@@ -52,6 +52,7 @@ class TestEmailProjection(unittest.TestCase):
                 inbox_id = '0', 
                 read = True, 
                 subject = '0', 
+                team_access = True, 
                 to = [
                     '0'
                     ]

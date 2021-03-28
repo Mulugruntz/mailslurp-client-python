@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **inbox_id** | **str** |  | 
 **read** | **bool** |  | [optional] 
 **subject** | **str** |  | [optional] 
+**team_access** | **bool** |  | [optional] 
 **to** | **list[str]** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

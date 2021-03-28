@@ -46,6 +46,7 @@ class CommonActionsControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param bool allow_team_access: allowTeamAccess
         :param datetime expires_at: expiresAt
         :param int expires_in: expiresIn
         :param bool use_domain_pool: useDomainPool
@@ -73,6 +74,7 @@ class CommonActionsControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param bool allow_team_access: allowTeamAccess
         :param datetime expires_at: expiresAt
         :param int expires_in: expiresIn
         :param bool use_domain_pool: useDomainPool
@@ -93,6 +95,7 @@ class CommonActionsControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'allow_team_access',
             'expires_at',
             'expires_in',
             'use_domain_pool'
@@ -120,6 +123,8 @@ class CommonActionsControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'allow_team_access' in local_var_params and local_var_params['allow_team_access'] is not None:  # noqa: E501
+            query_params.append(('allowTeamAccess', local_var_params['allow_team_access']))  # noqa: E501
         if 'expires_at' in local_var_params and local_var_params['expires_at'] is not None:  # noqa: E501
             query_params.append(('expiresAt', local_var_params['expires_at']))  # noqa: E501
         if 'expires_in' in local_var_params and local_var_params['expires_in'] is not None:  # noqa: E501
@@ -166,6 +171,7 @@ class CommonActionsControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param bool allow_team_access: allowTeamAccess
         :param datetime expires_at: expiresAt
         :param int expires_in: expiresIn
         :param bool use_domain_pool: useDomainPool
@@ -193,6 +199,7 @@ class CommonActionsControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param bool allow_team_access: allowTeamAccess
         :param datetime expires_at: expiresAt
         :param int expires_in: expiresIn
         :param bool use_domain_pool: useDomainPool
@@ -213,6 +220,7 @@ class CommonActionsControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'allow_team_access',
             'expires_at',
             'expires_in',
             'use_domain_pool'
@@ -240,6 +248,8 @@ class CommonActionsControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'allow_team_access' in local_var_params and local_var_params['allow_team_access'] is not None:  # noqa: E501
+            query_params.append(('allowTeamAccess', local_var_params['allow_team_access']))  # noqa: E501
         if 'expires_at' in local_var_params and local_var_params['expires_at'] is not None:  # noqa: E501
             query_params.append(('expiresAt', local_var_params['expires_at']))  # noqa: E501
         if 'expires_in' in local_var_params and local_var_params['expires_in'] is not None:  # noqa: E501

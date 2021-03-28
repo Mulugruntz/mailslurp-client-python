@@ -43,9 +43,11 @@ class TestInbox(unittest.TestCase):
                 favourite = True, 
                 id = '0', 
                 name = '0', 
+                read_only = True, 
                 tags = [
                     '0'
                     ], 
+                team_access = True, 
                 user_id = '0'
             )
         else :

@@ -49,6 +49,7 @@ class Email(object):
         'read': 'bool',
         'reply_to': 'str',
         'subject': 'str',
+        'team_access': 'bool',
         'to': 'list[str]',
         'updated_at': 'datetime',
         'user_id': 'str'
@@ -71,12 +72,13 @@ class Email(object):
         'read': 'read',
         'reply_to': 'replyTo',
         'subject': 'subject',
+        'team_access': 'teamAccess',
         'to': 'to',
         'updated_at': 'updatedAt',
         'user_id': 'userId'
     }
 
-    def __init__(self, analysis=None, attachments=None, bcc=None, body=None, body_md5_hash=None, cc=None, charset=None, created_at=None, _from=None, headers=None, id=None, inbox_id=None, is_html=None, read=None, reply_to=None, subject=None, to=None, updated_at=None, user_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, analysis=None, attachments=None, bcc=None, body=None, body_md5_hash=None, cc=None, charset=None, created_at=None, _from=None, headers=None, id=None, inbox_id=None, is_html=None, read=None, reply_to=None, subject=None, team_access=None, to=None, updated_at=None, user_id=None, local_vars_configuration=None):  # noqa: E501
         """Email - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -98,6 +100,7 @@ class Email(object):
         self._read = None
         self._reply_to = None
         self._subject = None
+        self._team_access = None
         self._to = None
         self._updated_at = None
         self._user_id = None
@@ -135,6 +138,8 @@ class Email(object):
             self.reply_to = reply_to
         if subject is not None:
             self.subject = subject
+        if team_access is not None:
+            self.team_access = team_access
         if to is not None:
             self.to = to
         if updated_at is not None:
@@ -441,7 +446,7 @@ class Email(object):
     def read(self):
         """Gets the read of this Email.  # noqa: E501
 
-        Has the email been viewed ever  # noqa: E501
+        Has the email been viewed ever. This means viewed in the dashboard or requested via the full email entity endpoints  # noqa: E501
 
         :return: The read of this Email.  # noqa: E501
         :rtype: bool
@@ -452,7 +457,7 @@ class Email(object):
     def read(self, read):
         """Sets the read of this Email.
 
-        Has the email been viewed ever  # noqa: E501
+        Has the email been viewed ever. This means viewed in the dashboard or requested via the full email entity endpoints  # noqa: E501
 
         :param read: The read of this Email.  # noqa: E501
         :type: bool
@@ -505,6 +510,29 @@ class Email(object):
         """
 
         self._subject = subject
+
+    @property
+    def team_access(self):
+        """Gets the team_access of this Email.  # noqa: E501
+
+        Can the email be accessed by organization team members  # noqa: E501
+
+        :return: The team_access of this Email.  # noqa: E501
+        :rtype: bool
+        """
+        return self._team_access
+
+    @team_access.setter
+    def team_access(self, team_access):
+        """Sets the team_access of this Email.
+
+        Can the email be accessed by organization team members  # noqa: E501
+
+        :param team_access: The team_access of this Email.  # noqa: E501
+        :type: bool
+        """
+
+        self._team_access = team_access
 
     @property
     def to(self):

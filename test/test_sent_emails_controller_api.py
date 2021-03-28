@@ -42,6 +42,13 @@ class TestSentEmailsControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_sent_organization_emails(self):
+        """Test case for get_sent_organization_emails
+
+        Get all sent organization emails in paginated form  # noqa: E501
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

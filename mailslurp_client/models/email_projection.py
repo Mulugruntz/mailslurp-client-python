@@ -43,6 +43,7 @@ class EmailProjection(object):
         'inbox_id': 'str',
         'read': 'bool',
         'subject': 'str',
+        'team_access': 'bool',
         'to': 'list[str]'
     }
 
@@ -57,10 +58,11 @@ class EmailProjection(object):
         'inbox_id': 'inboxId',
         'read': 'read',
         'subject': 'subject',
+        'team_access': 'teamAccess',
         'to': 'to'
     }
 
-    def __init__(self, attachments=None, bcc=None, body_md5_hash=None, cc=None, created_at=None, _from=None, id=None, inbox_id=None, read=None, subject=None, to=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, attachments=None, bcc=None, body_md5_hash=None, cc=None, created_at=None, _from=None, id=None, inbox_id=None, read=None, subject=None, team_access=None, to=None, local_vars_configuration=None):  # noqa: E501
         """EmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -76,6 +78,7 @@ class EmailProjection(object):
         self._inbox_id = None
         self._read = None
         self._subject = None
+        self._team_access = None
         self._to = None
         self.discriminator = None
 
@@ -96,6 +99,8 @@ class EmailProjection(object):
             self.read = read
         if subject is not None:
             self.subject = subject
+        if team_access is not None:
+            self.team_access = team_access
         self.to = to
 
     @property
@@ -313,6 +318,27 @@ class EmailProjection(object):
         """
 
         self._subject = subject
+
+    @property
+    def team_access(self):
+        """Gets the team_access of this EmailProjection.  # noqa: E501
+
+
+        :return: The team_access of this EmailProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._team_access
+
+    @team_access.setter
+    def team_access(self, team_access):
+        """Sets the team_access of this EmailProjection.
+
+
+        :param team_access: The team_access of this EmailProjection.  # noqa: E501
+        :type: bool
+        """
+
+        self._team_access = team_access
 
     @property
     def to(self):

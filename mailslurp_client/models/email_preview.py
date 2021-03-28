@@ -234,7 +234,7 @@ class EmailPreview(object):
     def read(self):
         """Gets the read of this EmailPreview.  # noqa: E501
 
-        Has the email been viewed ever  # noqa: E501
+        Has the email been viewed ever. This means viewed in the dashboard or requested via the full email entity endpoints  # noqa: E501
 
         :return: The read of this EmailPreview.  # noqa: E501
         :rtype: bool
@@ -245,7 +245,7 @@ class EmailPreview(object):
     def read(self, read):
         """Sets the read of this EmailPreview.
 
-        Has the email been viewed ever  # noqa: E501
+        Has the email been viewed ever. This means viewed in the dashboard or requested via the full email entity endpoints  # noqa: E501
 
         :param read: The read of this EmailPreview.  # noqa: E501
         :type: bool

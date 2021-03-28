@@ -65,6 +65,7 @@ class TestEmail(unittest.TestCase):
                 read = True, 
                 reply_to = '0', 
                 subject = '0', 
+                team_access = True, 
                 to = [
                     '0'
                     ], 

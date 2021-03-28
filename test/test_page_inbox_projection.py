@@ -45,7 +45,8 @@ class TestPageInboxProjection(unittest.TestCase):
                         name = '0', 
                         tags = [
                             '0'
-                            ], )
+                            ], 
+                        team_access = True, )
                     ], 
                 empty = True, 
                 first = True, 
