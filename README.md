@@ -12,15 +12,11 @@ MailSlurp is an email API service that lets you create real email addresses in c
 
 ## Get started
 
-::: tip
-
 This section describes how to get up and running with the Python client.
 
 See the [examples page](https://www.mailslurp.com/examples/) for more examples and use with common frameworks such as Django, Flask and Pytest.
 
 See the method documentation for a [list of all functions](./docs)
-
-:::
 
 ### Create API Key
 
