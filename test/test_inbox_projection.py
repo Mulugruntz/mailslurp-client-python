@@ -51,6 +51,7 @@ class TestInboxProjection(unittest.TestCase):
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 favourite = True,
                 id = '0',
+                team_access = True,
         )
 
     def testInboxProjection(self):

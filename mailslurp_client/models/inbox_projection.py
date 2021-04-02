@@ -76,8 +76,7 @@ class InboxProjection(object):
             self.name = name
         if tags is not None:
             self.tags = tags
-        if team_access is not None:
-            self.team_access = team_access
+        self.team_access = team_access
 
     @property
     def created_at(self):
@@ -229,6 +228,8 @@ class InboxProjection(object):
         :param team_access: The team_access of this InboxProjection.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and team_access is None:  # noqa: E501
+            raise ValueError("Invalid value for `team_access`, must not be `None`")  # noqa: E501
 
         self._team_access = team_access
 
