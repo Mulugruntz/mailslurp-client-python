@@ -8,6 +8,6 @@ Name | Type | Description | Notes
 **content_type** | **str** | Optional contentType for file. For instance &#x60;application/pdf&#x60; | [optional] 
 **filename** | **str** | Optional filename to save upload with. Will be the name that is shown in email clients | [optional] 
 
-[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+[[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 
 

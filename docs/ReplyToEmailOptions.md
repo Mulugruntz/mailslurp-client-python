@@ -12,8 +12,8 @@ Name | Type | Description | Notes
 **reply_to** | **str** | The replyTo header that should be used. Optional | [optional] 
 **send_strategy** | **str** | When to send the email. Typically immediately | [optional] 
 **template** | **str** | Template ID to use instead of body. Will use template variable map to fill defined variable slots. | [optional] 
-**template_variables** | [**object**](.md) | Template variables if using a template | [optional] 
+**template_variables** | [**object**]() | Template variables if using a template | [optional] 
 
-[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+[[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 
 

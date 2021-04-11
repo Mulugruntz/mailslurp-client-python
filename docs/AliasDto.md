@@ -15,6 +15,6 @@ Name | Type | Description | Notes
 **use_threads** | **bool** | If alias will generate response threads or not when email are received by it | [optional] 
 **user_id** | **str** |  | 
 
-[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+[[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 
 

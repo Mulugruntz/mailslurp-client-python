@@ -8,6 +8,6 @@ Name | Type | Description | Notes
 **content_type** | **str** | Content type of attachment | [optional] 
 **size_bytes** | **int** | Size in bytes of attachment | [optional] 
 
-[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+[[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 
 

@@ -4,12 +4,12 @@ All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**create_webhook**](WebhookControllerApi.md#create_webhook) | **POST** /inboxes/{inboxId}/webhooks | Attach a WebHook URL to an inbox
-[**delete_webhook**](WebhookControllerApi.md#delete_webhook) | **DELETE** /inboxes/{inboxId}/webhooks/{webhookId} | Delete and disable a Webhook for an Inbox
-[**get_all_webhooks**](WebhookControllerApi.md#get_all_webhooks) | **GET** /webhooks/paginated | List Webhooks Paginated
-[**get_webhook**](WebhookControllerApi.md#get_webhook) | **GET** /webhooks/{webhookId} | Get a webhook for an Inbox
-[**get_webhooks**](WebhookControllerApi.md#get_webhooks) | **GET** /inboxes/{inboxId}/webhooks | Get all Webhooks for an Inbox
-[**send_test_data**](WebhookControllerApi.md#send_test_data) | **POST** /webhooks/{webhookId}/test | Send webhook test data
+[**create_webhook**](WebhookControllerApi#create_webhook) | **POST** /inboxes/{inboxId}/webhooks | Attach a WebHook URL to an inbox
+[**delete_webhook**](WebhookControllerApi#delete_webhook) | **DELETE** /inboxes/{inboxId}/webhooks/{webhookId} | Delete and disable a Webhook for an Inbox
+[**get_all_webhooks**](WebhookControllerApi#get_all_webhooks) | **GET** /webhooks/paginated | List Webhooks Paginated
+[**get_webhook**](WebhookControllerApi#get_webhook) | **GET** /webhooks/{webhookId} | Get a webhook for an Inbox
+[**get_webhooks**](WebhookControllerApi#get_webhooks) | **GET** /inboxes/{inboxId}/webhooks | Get all Webhooks for an Inbox
+[**send_test_data**](WebhookControllerApi#send_test_data) | **POST** /webhooks/{webhookId}/test | Send webhook test data
 
 
 # **create_webhook**
@@ -68,16 +68,16 @@ webhook_options = mailslurp_client.CreateWebhookOptions() # CreateWebhookOptions
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**](.md)| inboxId | 
- **webhook_options** | [**CreateWebhookOptions**](CreateWebhookOptions.md)| webhookOptions | 
+ **inbox_id** | [**str**]()| inboxId | 
+ **webhook_options** | [**CreateWebhookOptions**](CreateWebhookOptions)| webhookOptions | 
 
 ### Return type
 
-[**WebhookDto**](WebhookDto.md)
+[**WebhookDto**](WebhookDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -92,7 +92,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **delete_webhook**
 > delete_webhook(inbox_id, webhook_id)
@@ -147,8 +147,8 @@ webhook_id = 'webhook_id_example' # str | webhookId
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**](.md)| inboxId | 
- **webhook_id** | [**str**](.md)| webhookId | 
+ **inbox_id** | [**str**]()| inboxId | 
+ **webhook_id** | [**str**]()| webhookId | 
 
 ### Return type
 
@@ -156,7 +156,7 @@ void (empty response body)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -170,7 +170,7 @@ void (empty response body)
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_all_webhooks**
 > PageWebhookProjection get_all_webhooks(page=page, size=size, sort=sort)
@@ -235,11 +235,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PageWebhookProjection**](PageWebhookProjection.md)
+[**PageWebhookProjection**](PageWebhookProjection)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -254,7 +254,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_webhook**
 > WebhookDto get_webhook(webhook_id)
@@ -309,15 +309,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_id** | [**str**](.md)| webhookId | 
+ **webhook_id** | [**str**]()| webhookId | 
 
 ### Return type
 
-[**WebhookDto**](WebhookDto.md)
+[**WebhookDto**](WebhookDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -332,7 +332,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_webhooks**
 > list[WebhookDto] get_webhooks(inbox_id)
@@ -387,15 +387,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**](.md)| inboxId | 
+ **inbox_id** | [**str**]()| inboxId | 
 
 ### Return type
 
-[**list[WebhookDto]**](WebhookDto.md)
+[**list[WebhookDto]**](WebhookDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -410,7 +410,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **send_test_data**
 > WebhookTestResult send_test_data(webhook_id)
@@ -465,15 +465,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_id** | [**str**](.md)| webhookId | 
+ **webhook_id** | [**str**]()| webhookId | 
 
 ### Return type
 
-[**WebhookTestResult**](WebhookTestResult.md)
+[**WebhookTestResult**](WebhookTestResult)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -488,5 +488,5 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

@@ -4,9 +4,9 @@ All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**bulk_create_inboxes**](BulkActionsControllerApi.md#bulk_create_inboxes) | **POST** /bulk/inboxes | Bulk create Inboxes (email addresses)
-[**bulk_delete_inboxes**](BulkActionsControllerApi.md#bulk_delete_inboxes) | **DELETE** /bulk/inboxes | Bulk Delete Inboxes
-[**bulk_send_emails**](BulkActionsControllerApi.md#bulk_send_emails) | **POST** /bulk/send | Bulk Send Emails
+[**bulk_create_inboxes**](BulkActionsControllerApi#bulk_create_inboxes) | **POST** /bulk/inboxes | Bulk create Inboxes (email addresses)
+[**bulk_delete_inboxes**](BulkActionsControllerApi#bulk_delete_inboxes) | **DELETE** /bulk/inboxes | Bulk Delete Inboxes
+[**bulk_send_emails**](BulkActionsControllerApi#bulk_send_emails) | **POST** /bulk/send | Bulk Send Emails
 
 
 # **bulk_create_inboxes**
@@ -66,11 +66,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**list[Inbox]**](Inbox.md)
+[**list[Inbox]**](Inbox)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -85,7 +85,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **bulk_delete_inboxes**
 > bulk_delete_inboxes(ids)
@@ -139,7 +139,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **ids** | [**list[str]**](str.md)| ids | 
+ **ids** | [**list[str]**](str)| ids | 
 
 ### Return type
 
@@ -147,7 +147,7 @@ void (empty response body)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -161,7 +161,7 @@ void (empty response body)
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **bulk_send_emails**
 > bulk_send_emails(bulk_send_email_options)
@@ -215,7 +215,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **bulk_send_email_options** | [**BulkSendEmailOptions**](BulkSendEmailOptions.md)| bulkSendEmailOptions | 
+ **bulk_send_email_options** | [**BulkSendEmailOptions**](BulkSendEmailOptions)| bulkSendEmailOptions | 
 
 ### Return type
 
@@ -223,7 +223,7 @@ void (empty response body)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -238,5 +238,5 @@ void (empty response body)
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

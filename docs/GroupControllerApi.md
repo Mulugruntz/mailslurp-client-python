@@ -4,15 +4,15 @@ All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**add_contacts_to_group**](GroupControllerApi.md#add_contacts_to_group) | **PUT** /groups/{groupId}/contacts | Add contacts to a group
-[**create_group**](GroupControllerApi.md#create_group) | **POST** /groups | Create a group
-[**delete_group**](GroupControllerApi.md#delete_group) | **DELETE** /groups/{groupId} | Delete group
-[**get_all_groups**](GroupControllerApi.md#get_all_groups) | **GET** /groups/paginated | Get all Contact Groups in paginated format
-[**get_group**](GroupControllerApi.md#get_group) | **GET** /groups/{groupId} | Get group
-[**get_group_with_contacts**](GroupControllerApi.md#get_group_with_contacts) | **GET** /groups/{groupId}/contacts | Get group and contacts belonging to it
-[**get_group_with_contacts_paginated**](GroupControllerApi.md#get_group_with_contacts_paginated) | **GET** /groups/{groupId}/contacts-paginated | Get group and paginated contacts belonging to it
-[**get_groups**](GroupControllerApi.md#get_groups) | **GET** /groups | Get all groups
-[**remove_contacts_from_group**](GroupControllerApi.md#remove_contacts_from_group) | **DELETE** /groups/{groupId}/contacts | Remove contacts from a group
+[**add_contacts_to_group**](GroupControllerApi#add_contacts_to_group) | **PUT** /groups/{groupId}/contacts | Add contacts to a group
+[**create_group**](GroupControllerApi#create_group) | **POST** /groups | Create a group
+[**delete_group**](GroupControllerApi#delete_group) | **DELETE** /groups/{groupId} | Delete group
+[**get_all_groups**](GroupControllerApi#get_all_groups) | **GET** /groups/paginated | Get all Contact Groups in paginated format
+[**get_group**](GroupControllerApi#get_group) | **GET** /groups/{groupId} | Get group
+[**get_group_with_contacts**](GroupControllerApi#get_group_with_contacts) | **GET** /groups/{groupId}/contacts | Get group and contacts belonging to it
+[**get_group_with_contacts_paginated**](GroupControllerApi#get_group_with_contacts_paginated) | **GET** /groups/{groupId}/contacts-paginated | Get group and paginated contacts belonging to it
+[**get_groups**](GroupControllerApi#get_groups) | **GET** /groups | Get all groups
+[**remove_contacts_from_group**](GroupControllerApi#remove_contacts_from_group) | **DELETE** /groups/{groupId}/contacts | Remove contacts from a group
 
 
 # **add_contacts_to_group**
@@ -69,16 +69,16 @@ update_group_contacts_option = mailslurp_client.UpdateGroupContacts() # UpdateGr
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **group_id** | [**str**](.md)| groupId | 
- **update_group_contacts_option** | [**UpdateGroupContacts**](UpdateGroupContacts.md)| updateGroupContactsOption | 
+ **group_id** | [**str**]()| groupId | 
+ **update_group_contacts_option** | [**UpdateGroupContacts**](UpdateGroupContacts)| updateGroupContactsOption | 
 
 ### Return type
 
-[**GroupContactsDto**](GroupContactsDto.md)
+[**GroupContactsDto**](GroupContactsDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -94,7 +94,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **create_group**
 > GroupDto create_group(create_group_options)
@@ -149,15 +149,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **create_group_options** | [**CreateGroupOptions**](CreateGroupOptions.md)| createGroupOptions | 
+ **create_group_options** | [**CreateGroupOptions**](CreateGroupOptions)| createGroupOptions | 
 
 ### Return type
 
-[**GroupDto**](GroupDto.md)
+[**GroupDto**](GroupDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -172,7 +172,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **delete_group**
 > delete_group(group_id)
@@ -226,7 +226,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **group_id** | [**str**](.md)| groupId | 
+ **group_id** | [**str**]()| groupId | 
 
 ### Return type
 
@@ -234,7 +234,7 @@ void (empty response body)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -248,7 +248,7 @@ void (empty response body)
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_all_groups**
 > PageGroupProjection get_all_groups(page=page, size=size, sort=sort)
@@ -311,11 +311,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PageGroupProjection**](PageGroupProjection.md)
+[**PageGroupProjection**](PageGroupProjection)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -330,7 +330,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_group**
 > GroupDto get_group(group_id)
@@ -385,15 +385,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **group_id** | [**str**](.md)| groupId | 
+ **group_id** | [**str**]()| groupId | 
 
 ### Return type
 
-[**GroupDto**](GroupDto.md)
+[**GroupDto**](GroupDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -408,7 +408,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_group_with_contacts**
 > GroupContactsDto get_group_with_contacts(group_id)
@@ -463,15 +463,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **group_id** | [**str**](.md)| groupId | 
+ **group_id** | [**str**]()| groupId | 
 
 ### Return type
 
-[**GroupContactsDto**](GroupContactsDto.md)
+[**GroupContactsDto**](GroupContactsDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -486,7 +486,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_group_with_contacts_paginated**
 > PageContactProjection get_group_with_contacts_paginated(group_id, page=page, size=size, sort=sort)
@@ -544,18 +544,18 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **group_id** | [**str**](.md)| groupId | 
+ **group_id** | [**str**]()| groupId | 
  **page** | **int**| Optional page index in group contact pagination | [optional] [default to 0]
  **size** | **int**| Optional page size in group contact pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
 ### Return type
 
-[**PageContactProjection**](PageContactProjection.md)
+[**PageContactProjection**](PageContactProjection)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -570,7 +570,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_groups**
 > list[GroupProjection] get_groups()
@@ -625,11 +625,11 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**list[GroupProjection]**](GroupProjection.md)
+[**list[GroupProjection]**](GroupProjection)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -644,7 +644,7 @@ This endpoint does not need any parameter.
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **remove_contacts_from_group**
 > GroupContactsDto remove_contacts_from_group(group_id, update_group_contacts_option)
@@ -700,16 +700,16 @@ update_group_contacts_option = mailslurp_client.UpdateGroupContacts() # UpdateGr
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **group_id** | [**str**](.md)| groupId | 
- **update_group_contacts_option** | [**UpdateGroupContacts**](UpdateGroupContacts.md)| updateGroupContactsOption | 
+ **group_id** | [**str**]()| groupId | 
+ **update_group_contacts_option** | [**UpdateGroupContacts**](UpdateGroupContacts)| updateGroupContactsOption | 
 
 ### Return type
 
-[**GroupContactsDto**](GroupContactsDto.md)
+[**GroupContactsDto**](GroupContactsDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -724,5 +724,5 @@ Name | Type | Description  | Notes
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

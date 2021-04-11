@@ -14,6 +14,6 @@ Name | Type | Description | Notes
 **subject** | **str** | The subject line of the email message | [optional] 
 **to** | **list[str]** | List of &#x60;To&#x60; recipients email was addressed to | [optional] 
 
-[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+[[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 
 

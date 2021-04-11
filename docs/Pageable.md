@@ -7,9 +7,9 @@ Name | Type | Description | Notes
 **page_number** | **int** |  | [optional] 
 **page_size** | **int** |  | [optional] 
 **paged** | **bool** |  | [optional] 
-**sort** | [**Sort**](Sort.md) |  | [optional] 
+**sort** | [**Sort**](Sort) |  | [optional] 
 **unpaged** | **bool** |  | [optional] 
 
-[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+[[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 
 

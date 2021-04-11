@@ -4,9 +4,9 @@ All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**get_sent_email**](SentEmailsControllerApi.md#get_sent_email) | **GET** /sent/{id} | Get sent email receipt
-[**get_sent_emails**](SentEmailsControllerApi.md#get_sent_emails) | **GET** /sent | Get all sent emails in paginated form
-[**get_sent_organization_emails**](SentEmailsControllerApi.md#get_sent_organization_emails) | **GET** /sent/organization | Get all sent organization emails in paginated form
+[**get_sent_email**](SentEmailsControllerApi#get_sent_email) | **GET** /sent/{id} | Get sent email receipt
+[**get_sent_emails**](SentEmailsControllerApi#get_sent_emails) | **GET** /sent | Get all sent emails in paginated form
+[**get_sent_organization_emails**](SentEmailsControllerApi#get_sent_organization_emails) | **GET** /sent/organization | Get all sent organization emails in paginated form
 
 
 # **get_sent_email**
@@ -62,15 +62,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**str**](.md)| id | 
+ **id** | [**str**]()| id | 
 
 ### Return type
 
-[**SentEmailDto**](SentEmailDto.md)
+[**SentEmailDto**](SentEmailDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -85,7 +85,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_sent_emails**
 > PageSentEmailProjection get_sent_emails(inbox_id=inbox_id, page=page, size=size, sort=sort)
@@ -143,18 +143,18 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**](.md)| Optional inboxId to filter sender of sent emails by | [optional] 
+ **inbox_id** | [**str**]()| Optional inboxId to filter sender of sent emails by | [optional] 
  **page** | **int**| Optional page index in inbox sent email list pagination | [optional] [default to 0]
  **size** | **int**| Optional page size in inbox sent email list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
 ### Return type
 
-[**PageSentEmailProjection**](PageSentEmailProjection.md)
+[**PageSentEmailProjection**](PageSentEmailProjection)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -169,7 +169,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_sent_organization_emails**
 > PageSentEmailProjection get_sent_organization_emails(inbox_id=inbox_id, page=page, size=size, sort=sort)
@@ -227,18 +227,18 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**](.md)| Optional inboxId to filter sender of sent emails by | [optional] 
+ **inbox_id** | [**str**]()| Optional inboxId to filter sender of sent emails by | [optional] 
  **page** | **int**| Optional page index in inbox sent email list pagination | [optional] [default to 0]
  **size** | **int**| Optional page size in inbox sent email list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
 ### Return type
 
-[**PageSentEmailProjection**](PageSentEmailProjection.md)
+[**PageSentEmailProjection**](PageSentEmailProjection)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -253,5 +253,5 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

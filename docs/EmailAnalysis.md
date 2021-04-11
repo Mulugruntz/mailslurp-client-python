@@ -10,6 +10,6 @@ Name | Type | Description | Notes
 **spf_verdict** | **str** | Verdict of Send Policy Framework record spoofing analysis | [optional] 
 **virus_verdict** | **str** | Verdict of virus scan analysis | [optional] 
 
-[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+[[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 
 

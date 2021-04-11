@@ -4,7 +4,7 @@ Email model (also referred to as EmailDto). Represents an email that was receive
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**analysis** | [**EmailAnalysis**](EmailAnalysis.md) |  | [optional] 
+**analysis** | [**EmailAnalysis**](EmailAnalysis) |  | [optional] 
 **attachments** | **list[str]** | List of IDs of attachments found in the email. Use these IDs with the Inbox and Email Controllers to download attachments and attachment meta data such as filesize, name, extension. | [optional] 
 **bcc** | **list[str]** | List of &#x60;BCC&#x60; recipients email was addressed to | [optional] 
 **body** | **str** | The body of the email message | [optional] 
@@ -25,6 +25,6 @@ Name | Type | Description | Notes
 **updated_at** | **datetime** | When was the email last updated | [optional] 
 **user_id** | **str** | ID of user that email belongs | [optional] 
 
-[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+[[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 
 

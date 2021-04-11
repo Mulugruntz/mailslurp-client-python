@@ -9,6 +9,6 @@ Name | Type | Description | Notes
 **id** | **str** | ID of attachment | [optional] 
 **name** | **str** | Name of attachment | [optional] 
 
-[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+[[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 
 

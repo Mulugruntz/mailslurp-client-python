@@ -4,22 +4,22 @@ All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**create_inbox**](InboxControllerApi.md#create_inbox) | **POST** /inboxes | Create an Inbox (email address)
-[**create_inbox_with_options**](InboxControllerApi.md#create_inbox_with_options) | **POST** /inboxes/withOptions | Create an inbox with additional options
-[**delete_all_inboxes**](InboxControllerApi.md#delete_all_inboxes) | **DELETE** /inboxes | Delete all inboxes
-[**delete_inbox**](InboxControllerApi.md#delete_inbox) | **DELETE** /inboxes/{inboxId} | Delete inbox
-[**get_all_inboxes**](InboxControllerApi.md#get_all_inboxes) | **GET** /inboxes/paginated | List All Inboxes Paginated
-[**get_emails**](InboxControllerApi.md#get_emails) | **GET** /inboxes/{inboxId}/emails | Get emails in an Inbox. This method is not idempotent as it allows retries and waits if you want certain conditions to be met before returning. For simple listing and sorting of known emails use the email controller instead.
-[**get_inbox**](InboxControllerApi.md#get_inbox) | **GET** /inboxes/{inboxId} | Get Inbox
-[**get_inbox_emails_paginated**](InboxControllerApi.md#get_inbox_emails_paginated) | **GET** /inboxes/{inboxId}/emails/paginated | Get inbox emails paginated
-[**get_inbox_sent_emails**](InboxControllerApi.md#get_inbox_sent_emails) | **GET** /inboxes/{inboxId}/sent | Get Inbox Sent Emails
-[**get_inbox_tags**](InboxControllerApi.md#get_inbox_tags) | **GET** /inboxes/tags | Get inbox tags
-[**get_inboxes**](InboxControllerApi.md#get_inboxes) | **GET** /inboxes | List Inboxes / Email Addresses
-[**get_organization_inboxes**](InboxControllerApi.md#get_organization_inboxes) | **GET** /inboxes/organization | List Organization Inboxes Paginated
-[**send_email**](InboxControllerApi.md#send_email) | **POST** /inboxes/{inboxId} | Send Email
-[**send_email_and_confirm**](InboxControllerApi.md#send_email_and_confirm) | **POST** /inboxes/{inboxId}/confirm | Send email and return sent confirmation
-[**set_inbox_favourited**](InboxControllerApi.md#set_inbox_favourited) | **PUT** /inboxes/{inboxId}/favourite | Set inbox favourited state
-[**update_inbox**](InboxControllerApi.md#update_inbox) | **PATCH** /inboxes/{inboxId} | Update Inbox
+[**create_inbox**](InboxControllerApi#create_inbox) | **POST** /inboxes | Create an Inbox (email address)
+[**create_inbox_with_options**](InboxControllerApi#create_inbox_with_options) | **POST** /inboxes/withOptions | Create an inbox with additional options
+[**delete_all_inboxes**](InboxControllerApi#delete_all_inboxes) | **DELETE** /inboxes | Delete all inboxes
+[**delete_inbox**](InboxControllerApi#delete_inbox) | **DELETE** /inboxes/{inboxId} | Delete inbox
+[**get_all_inboxes**](InboxControllerApi#get_all_inboxes) | **GET** /inboxes/paginated | List All Inboxes Paginated
+[**get_emails**](InboxControllerApi#get_emails) | **GET** /inboxes/{inboxId}/emails | Get emails in an Inbox. This method is not idempotent as it allows retries and waits if you want certain conditions to be met before returning. For simple listing and sorting of known emails use the email controller instead.
+[**get_inbox**](InboxControllerApi#get_inbox) | **GET** /inboxes/{inboxId} | Get Inbox
+[**get_inbox_emails_paginated**](InboxControllerApi#get_inbox_emails_paginated) | **GET** /inboxes/{inboxId}/emails/paginated | Get inbox emails paginated
+[**get_inbox_sent_emails**](InboxControllerApi#get_inbox_sent_emails) | **GET** /inboxes/{inboxId}/sent | Get Inbox Sent Emails
+[**get_inbox_tags**](InboxControllerApi#get_inbox_tags) | **GET** /inboxes/tags | Get inbox tags
+[**get_inboxes**](InboxControllerApi#get_inboxes) | **GET** /inboxes | List Inboxes / Email Addresses
+[**get_organization_inboxes**](InboxControllerApi#get_organization_inboxes) | **GET** /inboxes/organization | List Organization Inboxes Paginated
+[**send_email**](InboxControllerApi#send_email) | **POST** /inboxes/{inboxId} | Send Email
+[**send_email_and_confirm**](InboxControllerApi#send_email_and_confirm) | **POST** /inboxes/{inboxId}/confirm | Send email and return sent confirmation
+[**set_inbox_favourited**](InboxControllerApi#set_inbox_favourited) | **PUT** /inboxes/{inboxId}/favourite | Set inbox favourited state
+[**update_inbox**](InboxControllerApi#update_inbox) | **PATCH** /inboxes/{inboxId} | Update Inbox
 
 
 # **create_inbox**
@@ -92,16 +92,16 @@ Name | Type | Description  | Notes
  **expires_in** | **int**| Number of milliseconds that inbox should exist for | [optional] 
  **favourite** | **bool**| Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering | [optional] 
  **name** | **str**| Optional name of the inbox. Displayed in the dashboard for easier search | [optional] 
- **tags** | [**list[str]**](str.md)| Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI. | [optional] 
+ **tags** | [**list[str]**](str)| Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI. | [optional] 
  **use_domain_pool** | **bool**| Use the MailSlurp domain name pool with this inbox when creating the email address. Defaults to null. If enabled the inbox will be an email address with a domain randomly chosen from a list of the MailSlurp domains. This is useful when the default &#x60;@mailslurp.com&#x60; email addresses used with inboxes are blocked or considered spam by a provider or receiving service. When domain pool is enabled an email address will be generated ending in &#x60;@mailslurp.{world,info,xyz,...}&#x60; . This means a TLD is randomly selecting from a list of &#x60;.biz&#x60;, &#x60;.info&#x60;, &#x60;.xyz&#x60; etc to add variance to the generated email addresses. When null or false MailSlurp uses the default behavior of &#x60;@mailslurp.com&#x60; or custom email address provided by the emailAddress field. | [optional] 
 
 ### Return type
 
-[**Inbox**](Inbox.md)
+[**Inbox**](Inbox)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -116,7 +116,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **create_inbox_with_options**
 > Inbox create_inbox_with_options(create_inbox_dto)
@@ -173,15 +173,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **create_inbox_dto** | [**CreateInboxDto**](CreateInboxDto.md)| createInboxDto | 
+ **create_inbox_dto** | [**CreateInboxDto**](CreateInboxDto)| createInboxDto | 
 
 ### Return type
 
-[**Inbox**](Inbox.md)
+[**Inbox**](Inbox)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -196,7 +196,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **delete_all_inboxes**
 > delete_all_inboxes()
@@ -256,7 +256,7 @@ void (empty response body)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -270,7 +270,7 @@ void (empty response body)
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **delete_inbox**
 > delete_inbox(inbox_id)
@@ -326,7 +326,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**](.md)| inboxId | 
+ **inbox_id** | [**str**]()| inboxId | 
 
 ### Return type
 
@@ -334,7 +334,7 @@ void (empty response body)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -348,7 +348,7 @@ void (empty response body)
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_all_inboxes**
 > PageInboxProjection get_all_inboxes(favourite=favourite, page=page, search=search, size=size, sort=sort, tag=tag, team_access=team_access)
@@ -421,11 +421,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PageInboxProjection**](PageInboxProjection.md)
+[**PageInboxProjection**](PageInboxProjection)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -440,7 +440,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_emails**
 > list[EmailPreview] get_emails(inbox_id, limit=limit, min_count=min_count, retry_timeout=retry_timeout, since=since, size=size, sort=sort)
@@ -503,7 +503,7 @@ sort = 'sort_example' # str | Sort the results by received date and direction AS
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**](.md)| Id of inbox that emails belongs to | 
+ **inbox_id** | [**str**]()| Id of inbox that emails belongs to | 
  **limit** | **int**| Limit the result set, ordered by received date time sort direction. Maximum 100. For more listing options see the email controller | [optional] 
  **min_count** | **int**| Minimum acceptable email count. Will cause request to hang (and retry) until minCount is satisfied or retryTimeout is reached. | [optional] 
  **retry_timeout** | **int**| Maximum milliseconds to spend retrying inbox database until minCount emails are returned | [optional] 
@@ -513,11 +513,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**list[EmailPreview]**](EmailPreview.md)
+[**list[EmailPreview]**](EmailPreview)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -532,7 +532,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_inbox**
 > Inbox get_inbox(inbox_id)
@@ -589,15 +589,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**](.md)| inboxId | 
+ **inbox_id** | [**str**]()| inboxId | 
 
 ### Return type
 
-[**Inbox**](Inbox.md)
+[**Inbox**](Inbox)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -612,7 +612,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_inbox_emails_paginated**
 > PageEmailPreview get_inbox_emails_paginated(inbox_id, page=page, size=size, sort=sort)
@@ -672,18 +672,18 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**](.md)| Id of inbox that emails belongs to | 
+ **inbox_id** | [**str**]()| Id of inbox that emails belongs to | 
  **page** | **int**| Optional page index in inbox emails list pagination | [optional] [default to 0]
  **size** | **int**| Optional page size in inbox emails list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
 ### Return type
 
-[**PageEmailPreview**](PageEmailPreview.md)
+[**PageEmailPreview**](PageEmailPreview)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -698,7 +698,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_inbox_sent_emails**
 > PageSentEmailProjection get_inbox_sent_emails(inbox_id, page=page, size=size, sort=sort)
@@ -758,18 +758,18 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**](.md)| inboxId | 
+ **inbox_id** | [**str**]()| inboxId | 
  **page** | **int**| Optional page index in inbox sent email list pagination | [optional] [default to 0]
  **size** | **int**| Optional page size in inbox sent email list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
 ### Return type
 
-[**PageSentEmailProjection**](PageSentEmailProjection.md)
+[**PageSentEmailProjection**](PageSentEmailProjection)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -784,7 +784,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_inbox_tags**
 > list[str] get_inbox_tags()
@@ -845,7 +845,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -860,7 +860,7 @@ This endpoint does not need any parameter.
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_inboxes**
 > list[Inbox] get_inboxes(size=size, sort=sort)
@@ -923,11 +923,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**list[Inbox]**](Inbox.md)
+[**list[Inbox]**](Inbox)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -942,7 +942,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_organization_inboxes**
 > PageOrganizationInboxProjection get_organization_inboxes(page=page, size=size, sort=sort)
@@ -1007,11 +1007,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PageOrganizationInboxProjection**](PageOrganizationInboxProjection.md)
+[**PageOrganizationInboxProjection**](PageOrganizationInboxProjection)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -1026,7 +1026,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **send_email**
 > send_email(inbox_id, send_email_options=send_email_options)
@@ -1083,8 +1083,8 @@ send_email_options = mailslurp_client.SendEmailOptions() # SendEmailOptions | Op
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**](.md)| ID of the inbox you want to send the email from | 
- **send_email_options** | [**SendEmailOptions**](SendEmailOptions.md)| Options for the email | [optional] 
+ **inbox_id** | [**str**]()| ID of the inbox you want to send the email from | 
+ **send_email_options** | [**SendEmailOptions**](SendEmailOptions)| Options for the email | [optional] 
 
 ### Return type
 
@@ -1092,7 +1092,7 @@ void (empty response body)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -1107,7 +1107,7 @@ void (empty response body)
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **send_email_and_confirm**
 > SentEmailDto send_email_and_confirm(inbox_id, send_email_options=send_email_options)
@@ -1165,16 +1165,16 @@ send_email_options = mailslurp_client.SendEmailOptions() # SendEmailOptions | Op
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**](.md)| ID of the inbox you want to send the email from | 
- **send_email_options** | [**SendEmailOptions**](SendEmailOptions.md)| Options for the email | [optional] 
+ **inbox_id** | [**str**]()| ID of the inbox you want to send the email from | 
+ **send_email_options** | [**SendEmailOptions**](SendEmailOptions)| Options for the email | [optional] 
 
 ### Return type
 
-[**SentEmailDto**](SentEmailDto.md)
+[**SentEmailDto**](SentEmailDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -1189,7 +1189,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **set_inbox_favourited**
 > Inbox set_inbox_favourited(inbox_id, set_inbox_favourited_options)
@@ -1247,16 +1247,16 @@ set_inbox_favourited_options = mailslurp_client.SetInboxFavouritedOptions() # Se
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**](.md)| inboxId | 
- **set_inbox_favourited_options** | [**SetInboxFavouritedOptions**](SetInboxFavouritedOptions.md)| setInboxFavouritedOptions | 
+ **inbox_id** | [**str**]()| inboxId | 
+ **set_inbox_favourited_options** | [**SetInboxFavouritedOptions**](SetInboxFavouritedOptions)| setInboxFavouritedOptions | 
 
 ### Return type
 
-[**Inbox**](Inbox.md)
+[**Inbox**](Inbox)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -1272,7 +1272,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **update_inbox**
 > Inbox update_inbox(inbox_id, update_inbox_options)
@@ -1330,16 +1330,16 @@ update_inbox_options = mailslurp_client.UpdateInboxOptions() # UpdateInboxOption
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**](.md)| inboxId | 
- **update_inbox_options** | [**UpdateInboxOptions**](UpdateInboxOptions.md)| updateInboxOptions | 
+ **inbox_id** | [**str**]()| inboxId | 
+ **update_inbox_options** | [**UpdateInboxOptions**](UpdateInboxOptions)| updateInboxOptions | 
 
 ### Return type
 
-[**Inbox**](Inbox.md)
+[**Inbox**](Inbox)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -1354,5 +1354,5 @@ Name | Type | Description  | Notes
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

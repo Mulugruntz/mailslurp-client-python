@@ -4,11 +4,11 @@ All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**create_contact**](ContactControllerApi.md#create_contact) | **POST** /contacts | Create a contact
-[**delete_contact**](ContactControllerApi.md#delete_contact) | **DELETE** /contacts/{contactId} | Delete contact
-[**get_all_contacts**](ContactControllerApi.md#get_all_contacts) | **GET** /contacts/paginated | Get all contacts
-[**get_contact**](ContactControllerApi.md#get_contact) | **GET** /contacts/{contactId} | Get contact
-[**get_contacts**](ContactControllerApi.md#get_contacts) | **GET** /contacts | Get all contacts
+[**create_contact**](ContactControllerApi#create_contact) | **POST** /contacts | Create a contact
+[**delete_contact**](ContactControllerApi#delete_contact) | **DELETE** /contacts/{contactId} | Delete contact
+[**get_all_contacts**](ContactControllerApi#get_all_contacts) | **GET** /contacts/paginated | Get all contacts
+[**get_contact**](ContactControllerApi#get_contact) | **GET** /contacts/{contactId} | Get contact
+[**get_contacts**](ContactControllerApi#get_contacts) | **GET** /contacts | Get all contacts
 
 
 # **create_contact**
@@ -64,15 +64,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **create_contact_options** | [**CreateContactOptions**](CreateContactOptions.md)| createContactOptions | 
+ **create_contact_options** | [**CreateContactOptions**](CreateContactOptions)| createContactOptions | 
 
 ### Return type
 
-[**ContactDto**](ContactDto.md)
+[**ContactDto**](ContactDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -87,7 +87,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **delete_contact**
 > delete_contact(contact_id)
@@ -141,7 +141,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **contact_id** | [**str**](.md)| contactId | 
+ **contact_id** | [**str**]()| contactId | 
 
 ### Return type
 
@@ -149,7 +149,7 @@ void (empty response body)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -163,7 +163,7 @@ void (empty response body)
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_all_contacts**
 > PageContactProjection get_all_contacts(page=page, size=size, sort=sort)
@@ -226,11 +226,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PageContactProjection**](PageContactProjection.md)
+[**PageContactProjection**](PageContactProjection)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -245,7 +245,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_contact**
 > ContactDto get_contact(contact_id)
@@ -300,15 +300,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **contact_id** | [**str**](.md)| contactId | 
+ **contact_id** | [**str**]()| contactId | 
 
 ### Return type
 
-[**ContactDto**](ContactDto.md)
+[**ContactDto**](ContactDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -323,7 +323,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_contacts**
 > list[ContactProjection] get_contacts()
@@ -378,11 +378,11 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**list[ContactProjection]**](ContactProjection.md)
+[**list[ContactProjection]**](ContactProjection)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -397,5 +397,5 @@ This endpoint does not need any parameter.
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

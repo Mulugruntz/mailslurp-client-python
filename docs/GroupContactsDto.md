@@ -3,9 +3,9 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**contacts** | [**list[ContactDto]**](ContactDto.md) |  | 
-**group** | [**GroupDto**](GroupDto.md) |  | 
+**contacts** | [**list[ContactDto]**](ContactDto) |  | 
+**group** | [**GroupDto**](GroupDto) |  | 
 
-[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+[[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 
 

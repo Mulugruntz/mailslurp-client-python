@@ -4,12 +4,12 @@ All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**add_domain_wildcard_catch_all**](DomainControllerApi.md#add_domain_wildcard_catch_all) | **POST** /domains/{id}/wildcard | Add catch all wild card inbox to domain
-[**create_domain**](DomainControllerApi.md#create_domain) | **POST** /domains | Create Domain
-[**delete_domain**](DomainControllerApi.md#delete_domain) | **DELETE** /domains/{id} | Delete a domain
-[**get_domain**](DomainControllerApi.md#get_domain) | **GET** /domains/{id} | Get a domain
-[**get_domains**](DomainControllerApi.md#get_domains) | **GET** /domains | Get domains
-[**update_domain**](DomainControllerApi.md#update_domain) | **PUT** /domains/{id} | Update a domain
+[**add_domain_wildcard_catch_all**](DomainControllerApi#add_domain_wildcard_catch_all) | **POST** /domains/{id}/wildcard | Add catch all wild card inbox to domain
+[**create_domain**](DomainControllerApi#create_domain) | **POST** /domains | Create Domain
+[**delete_domain**](DomainControllerApi#delete_domain) | **DELETE** /domains/{id} | Delete a domain
+[**get_domain**](DomainControllerApi#get_domain) | **GET** /domains/{id} | Get a domain
+[**get_domains**](DomainControllerApi#get_domains) | **GET** /domains | Get domains
+[**update_domain**](DomainControllerApi#update_domain) | **PUT** /domains/{id} | Update a domain
 
 
 # **add_domain_wildcard_catch_all**
@@ -67,15 +67,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**str**](.md)| id | 
+ **id** | [**str**]()| id | 
 
 ### Return type
 
-[**DomainDto**](DomainDto.md)
+[**DomainDto**](DomainDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -91,7 +91,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **create_domain**
 > DomainDto create_domain(domain_options)
@@ -148,15 +148,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **domain_options** | [**CreateDomainOptions**](CreateDomainOptions.md)| domainOptions | 
+ **domain_options** | [**CreateDomainOptions**](CreateDomainOptions)| domainOptions | 
 
 ### Return type
 
-[**DomainDto**](DomainDto.md)
+[**DomainDto**](DomainDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -171,7 +171,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **delete_domain**
 > list[str] delete_domain(id)
@@ -228,7 +228,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**str**](.md)| id | 
+ **id** | [**str**]()| id | 
 
 ### Return type
 
@@ -236,7 +236,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -250,7 +250,7 @@ Name | Type | Description  | Notes
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_domain**
 > DomainDto get_domain(id)
@@ -307,15 +307,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**str**](.md)| id | 
+ **id** | [**str**]()| id | 
 
 ### Return type
 
-[**DomainDto**](DomainDto.md)
+[**DomainDto**](DomainDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -330,7 +330,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_domains**
 > list[DomainPreview] get_domains()
@@ -387,11 +387,11 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**list[DomainPreview]**](DomainPreview.md)
+[**list[DomainPreview]**](DomainPreview)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -406,7 +406,7 @@ This endpoint does not need any parameter.
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **update_domain**
 > DomainDto update_domain(id, update_domain_dto)
@@ -464,16 +464,16 @@ update_domain_dto = mailslurp_client.UpdateDomainOptions() # UpdateDomainOptions
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**str**](.md)| id | 
- **update_domain_dto** | [**UpdateDomainOptions**](UpdateDomainOptions.md)| updateDomainDto | 
+ **id** | [**str**]()| id | 
+ **update_domain_dto** | [**UpdateDomainOptions**](UpdateDomainOptions)| updateDomainDto | 
 
 ### Return type
 
-[**DomainDto**](DomainDto.md)
+[**DomainDto**](DomainDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -489,5 +489,5 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

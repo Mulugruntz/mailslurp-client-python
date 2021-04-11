@@ -4,11 +4,11 @@ All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**create_template**](TemplateControllerApi.md#create_template) | **POST** /templates | Create a Template
-[**delete_template**](TemplateControllerApi.md#delete_template) | **DELETE** /templates/{TemplateId} | Delete Template
-[**get_all_templates**](TemplateControllerApi.md#get_all_templates) | **GET** /templates/paginated | Get all Templates in paginated format
-[**get_template**](TemplateControllerApi.md#get_template) | **GET** /templates/{TemplateId} | Get Template
-[**get_templates**](TemplateControllerApi.md#get_templates) | **GET** /templates | Get all Templates
+[**create_template**](TemplateControllerApi#create_template) | **POST** /templates | Create a Template
+[**delete_template**](TemplateControllerApi#delete_template) | **DELETE** /templates/{TemplateId} | Delete Template
+[**get_all_templates**](TemplateControllerApi#get_all_templates) | **GET** /templates/paginated | Get all Templates in paginated format
+[**get_template**](TemplateControllerApi#get_template) | **GET** /templates/{TemplateId} | Get Template
+[**get_templates**](TemplateControllerApi#get_templates) | **GET** /templates | Get all Templates
 
 
 # **create_template**
@@ -64,15 +64,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **create_template_options** | [**CreateTemplateOptions**](CreateTemplateOptions.md)| createTemplateOptions | 
+ **create_template_options** | [**CreateTemplateOptions**](CreateTemplateOptions)| createTemplateOptions | 
 
 ### Return type
 
-[**TemplateDto**](TemplateDto.md)
+[**TemplateDto**](TemplateDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -87,7 +87,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **delete_template**
 > delete_template(template_id)
@@ -141,7 +141,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **template_id** | [**str**](.md)| TemplateId | 
+ **template_id** | [**str**]()| TemplateId | 
 
 ### Return type
 
@@ -149,7 +149,7 @@ void (empty response body)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -163,7 +163,7 @@ void (empty response body)
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_all_templates**
 > PageTemplateProjection get_all_templates(page=page, size=size, sort=sort)
@@ -226,11 +226,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PageTemplateProjection**](PageTemplateProjection.md)
+[**PageTemplateProjection**](PageTemplateProjection)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -245,7 +245,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_template**
 > TemplateDto get_template(template_id)
@@ -300,15 +300,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **template_id** | [**str**](.md)| TemplateId | 
+ **template_id** | [**str**]()| TemplateId | 
 
 ### Return type
 
-[**TemplateDto**](TemplateDto.md)
+[**TemplateDto**](TemplateDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -323,7 +323,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_templates**
 > list[TemplateProjection] get_templates()
@@ -378,11 +378,11 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**list[TemplateProjection]**](TemplateProjection.md)
+[**list[TemplateProjection]**](TemplateProjection)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -397,5 +397,5 @@ This endpoint does not need any parameter.
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

@@ -4,10 +4,10 @@ All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**describe_mail_server_domain**](MailServerControllerApi.md#describe_mail_server_domain) | **POST** /mail-server/describe/domain | Get DNS Mail Server records for a domain
-[**get_dns_lookup**](MailServerControllerApi.md#get_dns_lookup) | **POST** /mail-server/describe/dns-lookup | Lookup DNS records for a domain
-[**get_ip_address**](MailServerControllerApi.md#get_ip_address) | **POST** /mail-server/describe/ip-address | Get IP address for a domain
-[**verify_email_address**](MailServerControllerApi.md#verify_email_address) | **POST** /mail-server/verify/email-address | Verify the existence of an email address at a given mail server.
+[**describe_mail_server_domain**](MailServerControllerApi#describe_mail_server_domain) | **POST** /mail-server/describe/domain | Get DNS Mail Server records for a domain
+[**get_dns_lookup**](MailServerControllerApi#get_dns_lookup) | **POST** /mail-server/describe/dns-lookup | Lookup DNS records for a domain
+[**get_ip_address**](MailServerControllerApi#get_ip_address) | **POST** /mail-server/describe/ip-address | Get IP address for a domain
+[**verify_email_address**](MailServerControllerApi#verify_email_address) | **POST** /mail-server/verify/email-address | Verify the existence of an email address at a given mail server.
 
 
 # **describe_mail_server_domain**
@@ -63,15 +63,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **describe_options** | [**DescribeDomainOptions**](DescribeDomainOptions.md)| describeOptions | 
+ **describe_options** | [**DescribeDomainOptions**](DescribeDomainOptions)| describeOptions | 
 
 ### Return type
 
-[**DescribeMailServerDomainResult**](DescribeMailServerDomainResult.md)
+[**DescribeMailServerDomainResult**](DescribeMailServerDomainResult)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -87,7 +87,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_dns_lookup**
 > DNSLookupResults get_dns_lookup(dns_lookup_options)
@@ -142,15 +142,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **dns_lookup_options** | [**DNSLookupOptions**](DNSLookupOptions.md)| dnsLookupOptions | 
+ **dns_lookup_options** | [**DNSLookupOptions**](DNSLookupOptions)| dnsLookupOptions | 
 
 ### Return type
 
-[**DNSLookupResults**](DNSLookupResults.md)
+[**DNSLookupResults**](DNSLookupResults)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -166,7 +166,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_ip_address**
 > IPAddressResult get_ip_address(name)
@@ -225,11 +225,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**IPAddressResult**](IPAddressResult.md)
+[**IPAddressResult**](IPAddressResult)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -245,7 +245,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **verify_email_address**
 > EmailVerificationResult verify_email_address(verify_options)
@@ -300,15 +300,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **verify_options** | [**VerifyEmailAddressOptions**](VerifyEmailAddressOptions.md)| verifyOptions | 
+ **verify_options** | [**VerifyEmailAddressOptions**](VerifyEmailAddressOptions)| verifyOptions | 
 
 ### Return type
 
-[**EmailVerificationResult**](EmailVerificationResult.md)
+[**EmailVerificationResult**](EmailVerificationResult)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -324,5 +324,5 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

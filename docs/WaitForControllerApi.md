@@ -4,12 +4,12 @@ All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**wait_for**](WaitForControllerApi.md#wait_for) | **POST** /waitFor | Wait for conditions to be met
-[**wait_for_email_count**](WaitForControllerApi.md#wait_for_email_count) | **GET** /waitForEmailCount | Wait for and return count number of emails 
-[**wait_for_latest_email**](WaitForControllerApi.md#wait_for_latest_email) | **GET** /waitForLatestEmail | Fetch inbox&#39;s latest email or if empty wait for an email to arrive
-[**wait_for_matching_email**](WaitForControllerApi.md#wait_for_matching_email) | **POST** /waitForMatchingEmails | Wait or return list of emails that match simple matching patterns
-[**wait_for_matching_first_email**](WaitForControllerApi.md#wait_for_matching_first_email) | **POST** /waitForMatchingFirstEmail | Wait for or return the first email that matches proved MatchOptions array
-[**wait_for_nth_email**](WaitForControllerApi.md#wait_for_nth_email) | **GET** /waitForNthEmail | Wait for or fetch the email with a given index in the inbox specified
+[**wait_for**](WaitForControllerApi#wait_for) | **POST** /waitFor | Wait for conditions to be met
+[**wait_for_email_count**](WaitForControllerApi#wait_for_email_count) | **GET** /waitForEmailCount | Wait for and return count number of emails 
+[**wait_for_latest_email**](WaitForControllerApi#wait_for_latest_email) | **GET** /waitForLatestEmail | Fetch inbox&#39;s latest email or if empty wait for an email to arrive
+[**wait_for_matching_email**](WaitForControllerApi#wait_for_matching_email) | **POST** /waitForMatchingEmails | Wait or return list of emails that match simple matching patterns
+[**wait_for_matching_first_email**](WaitForControllerApi#wait_for_matching_first_email) | **POST** /waitForMatchingFirstEmail | Wait for or return the first email that matches proved MatchOptions array
+[**wait_for_nth_email**](WaitForControllerApi#wait_for_nth_email) | **GET** /waitForNthEmail | Wait for or fetch the email with a given index in the inbox specified
 
 
 # **wait_for**
@@ -67,15 +67,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **wait_for_conditions** | [**WaitForConditions**](WaitForConditions.md)| Conditions to wait for | [optional] 
+ **wait_for_conditions** | [**WaitForConditions**](WaitForConditions)| Conditions to wait for | [optional] 
 
 ### Return type
 
-[**list[EmailPreview]**](EmailPreview.md)
+[**list[EmailPreview]**](EmailPreview)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -91,7 +91,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **wait_for_email_count**
 > list[EmailPreview] wait_for_email_count(count=count, inbox_id=inbox_id, timeout=timeout, unread_only=unread_only)
@@ -152,17 +152,17 @@ unread_only = False # bool | Optional filter for unread only (optional) (default
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **count** | **int**| Number of emails to wait for. Must be greater that 1 | [optional] 
- **inbox_id** | [**str**](.md)| Id of the inbox we are fetching emails from | [optional] 
+ **inbox_id** | [**str**]()| Id of the inbox we are fetching emails from | [optional] 
  **timeout** | **int**| Max milliseconds to wait | [optional] 
  **unread_only** | **bool**| Optional filter for unread only | [optional] [default to False]
 
 ### Return type
 
-[**list[EmailPreview]**](EmailPreview.md)
+[**list[EmailPreview]**](EmailPreview)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -177,7 +177,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **wait_for_latest_email**
 > Email wait_for_latest_email(inbox_id=inbox_id, timeout=timeout, unread_only=unread_only)
@@ -236,17 +236,17 @@ unread_only = False # bool | Optional filter for unread only. (optional) (defaul
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**](.md)| Id of the inbox we are fetching emails from | [optional] 
+ **inbox_id** | [**str**]()| Id of the inbox we are fetching emails from | [optional] 
  **timeout** | **int**| Max milliseconds to wait | [optional] 
  **unread_only** | **bool**| Optional filter for unread only. | [optional] [default to False]
 
 ### Return type
 
-[**Email**](Email.md)
+[**Email**](Email)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -261,7 +261,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **wait_for_matching_email**
 > list[EmailPreview] wait_for_matching_email(match_options, count=count, inbox_id=inbox_id, timeout=timeout, unread_only=unread_only)
@@ -322,19 +322,19 @@ unread_only = False # bool | Optional filter for unread only (optional) (default
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **match_options** | [**MatchOptions**](MatchOptions.md)| matchOptions | 
+ **match_options** | [**MatchOptions**](MatchOptions)| matchOptions | 
  **count** | **int**| Number of emails to wait for. Must be greater that 1 | [optional] 
- **inbox_id** | [**str**](.md)| Id of the inbox we are fetching emails from | [optional] 
+ **inbox_id** | [**str**]()| Id of the inbox we are fetching emails from | [optional] 
  **timeout** | **int**| Max milliseconds to wait | [optional] 
  **unread_only** | **bool**| Optional filter for unread only | [optional] [default to False]
 
 ### Return type
 
-[**list[EmailPreview]**](EmailPreview.md)
+[**list[EmailPreview]**](EmailPreview)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -350,7 +350,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **wait_for_matching_first_email**
 > Email wait_for_matching_first_email(match_options, inbox_id=inbox_id, timeout=timeout, unread_only=unread_only)
@@ -410,18 +410,18 @@ unread_only = False # bool | Optional filter for unread only (optional) (default
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **match_options** | [**MatchOptions**](MatchOptions.md)| matchOptions | 
- **inbox_id** | [**str**](.md)| Id of the inbox we are matching an email for | [optional] 
+ **match_options** | [**MatchOptions**](MatchOptions)| matchOptions | 
+ **inbox_id** | [**str**]()| Id of the inbox we are matching an email for | [optional] 
  **timeout** | **int**| Max milliseconds to wait | [optional] 
  **unread_only** | **bool**| Optional filter for unread only | [optional] [default to False]
 
 ### Return type
 
-[**Email**](Email.md)
+[**Email**](Email)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -437,7 +437,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **wait_for_nth_email**
 > Email wait_for_nth_email(inbox_id=inbox_id, index=index, timeout=timeout, unread_only=unread_only)
@@ -497,18 +497,18 @@ unread_only = False # bool | Optional filter for unread only (optional) (default
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**](.md)| Id of the inbox you are fetching emails from | [optional] 
+ **inbox_id** | [**str**]()| Id of the inbox you are fetching emails from | [optional] 
  **index** | **int**| Zero based index of the email to wait for. If an inbox has 1 email already and you want to wait for the 2nd email pass index&#x3D;1 | [optional] [default to 0]
  **timeout** | **int**| Max milliseconds to wait for the nth email if not already present | [optional] 
  **unread_only** | **bool**| Optional filter for unread only | [optional] [default to False]
 
 ### Return type
 
-[**Email**](Email.md)
+[**Email**](Email)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -523,5 +523,5 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

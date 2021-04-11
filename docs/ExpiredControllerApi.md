@@ -4,10 +4,10 @@ All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**get_expiration_defaults**](ExpiredControllerApi.md#get_expiration_defaults) | **GET** /expired/defaults | Get default expiration settings
-[**get_expired_inbox_by_inbox_id**](ExpiredControllerApi.md#get_expired_inbox_by_inbox_id) | **GET** /expired/inbox/{inboxId} | Get expired inbox record for a previously existing inbox
-[**get_expired_inbox_record**](ExpiredControllerApi.md#get_expired_inbox_record) | **GET** /expired/{expiredId} | Get an expired inbox record
-[**get_expired_inboxes**](ExpiredControllerApi.md#get_expired_inboxes) | **GET** /expired | List records of expired inboxes
+[**get_expiration_defaults**](ExpiredControllerApi#get_expiration_defaults) | **GET** /expired/defaults | Get default expiration settings
+[**get_expired_inbox_by_inbox_id**](ExpiredControllerApi#get_expired_inbox_by_inbox_id) | **GET** /expired/inbox/{inboxId} | Get expired inbox record for a previously existing inbox
+[**get_expired_inbox_record**](ExpiredControllerApi#get_expired_inbox_record) | **GET** /expired/{expiredId} | Get an expired inbox record
+[**get_expired_inboxes**](ExpiredControllerApi#get_expired_inboxes) | **GET** /expired | List records of expired inboxes
 
 
 # **get_expiration_defaults**
@@ -65,11 +65,11 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**ExpirationDefaults**](ExpirationDefaults.md)
+[**ExpirationDefaults**](ExpirationDefaults)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -84,7 +84,7 @@ This endpoint does not need any parameter.
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_expired_inbox_by_inbox_id**
 > ExpiredInboxDto get_expired_inbox_by_inbox_id(inbox_id)
@@ -141,15 +141,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**](.md)| ID of inbox you want to retrieve (not the inbox ID) | 
+ **inbox_id** | [**str**]()| ID of inbox you want to retrieve (not the inbox ID) | 
 
 ### Return type
 
-[**ExpiredInboxDto**](ExpiredInboxDto.md)
+[**ExpiredInboxDto**](ExpiredInboxDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -164,7 +164,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_expired_inbox_record**
 > ExpiredInboxDto get_expired_inbox_record(expired_id)
@@ -221,15 +221,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **expired_id** | [**str**](.md)| ID of the ExpiredInboxRecord you want to retrieve. This is different from the ID of the inbox you are interested in. See other methods for getting ExpiredInboxRecord for an inbox inboxId) | 
+ **expired_id** | [**str**]()| ID of the ExpiredInboxRecord you want to retrieve. This is different from the ID of the inbox you are interested in. See other methods for getting ExpiredInboxRecord for an inbox inboxId) | 
 
 ### Return type
 
-[**ExpiredInboxDto**](ExpiredInboxDto.md)
+[**ExpiredInboxDto**](ExpiredInboxDto)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -244,7 +244,7 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_expired_inboxes**
 > PageExpiredInboxRecordProjection get_expired_inboxes(page=page, size=size, sort=sort)
@@ -309,11 +309,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PageExpiredInboxRecordProjection**](PageExpiredInboxRecordProjection.md)
+[**PageExpiredInboxRecordProjection**](PageExpiredInboxRecordProjection)
 
 ### Authorization
 
-[API_KEY](../README.md#API_KEY)
+[API_KEY](../README#API_KEY)
 
 ### HTTP request headers
 
@@ -328,5 +328,5 @@ Name | Type | Description  | Notes
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

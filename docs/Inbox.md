@@ -16,6 +16,6 @@ Name | Type | Description | Notes
 **team_access** | **bool** | Does inbox permit team access for organization team members. If so team users can use inbox and emails associated with it. | [optional] 
 **user_id** | **str** | ID of user that inbox belongs to | [optional] 
 
-[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+[[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 
 

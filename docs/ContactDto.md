@@ -10,10 +10,10 @@ Name | Type | Description | Notes
 **group_id** | **str** |  | [optional] 
 **id** | **str** |  | 
 **last_name** | **str** |  | [optional] 
-**meta_data** | [**object**](.md) |  | [optional] 
+**meta_data** | [**object**]() |  | [optional] 
 **opt_out** | **bool** |  | [optional] 
 **tags** | **list[str]** |  | 
 
-[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+[[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 
 
