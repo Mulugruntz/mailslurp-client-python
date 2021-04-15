@@ -1,6 +1,6 @@
 # PageGroupProjection
 
-Paginated contact group results. Page index starts at zero. Projection results may omit larger entity fields. For fetching a full inbox entity use the projection ID with individual method calls.
+Paginated missed email results. Page index starts at zero. Projection results may omit larger entity fields. For fetching a full entity use the projection ID with individual method calls.
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

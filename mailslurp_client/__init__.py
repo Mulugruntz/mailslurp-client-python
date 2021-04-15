@@ -14,7 +14,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "11.6.24"
+__version__ = "11.7.0"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -29,6 +29,7 @@ from mailslurp_client.api.form_controller_api import FormControllerApi
 from mailslurp_client.api.group_controller_api import GroupControllerApi
 from mailslurp_client.api.inbox_controller_api import InboxControllerApi
 from mailslurp_client.api.mail_server_controller_api import MailServerControllerApi
+from mailslurp_client.api.missed_email_controller_api import MissedEmailControllerApi
 from mailslurp_client.api.sent_emails_controller_api import SentEmailsControllerApi
 from mailslurp_client.api.template_controller_api import TemplateControllerApi
 from mailslurp_client.api.wait_for_controller_api import WaitForControllerApi
@@ -88,6 +89,8 @@ from mailslurp_client.models.inbox import Inbox
 from mailslurp_client.models.inbox_projection import InboxProjection
 from mailslurp_client.models.match_option import MatchOption
 from mailslurp_client.models.match_options import MatchOptions
+from mailslurp_client.models.missed_email import MissedEmail
+from mailslurp_client.models.missed_email_projection import MissedEmailProjection
 from mailslurp_client.models.name_server_record import NameServerRecord
 from mailslurp_client.models.organization_inbox_projection import OrganizationInboxProjection
 from mailslurp_client.models.page_alias import PageAlias
@@ -97,6 +100,7 @@ from mailslurp_client.models.page_email_projection import PageEmailProjection
 from mailslurp_client.models.page_expired_inbox_record_projection import PageExpiredInboxRecordProjection
 from mailslurp_client.models.page_group_projection import PageGroupProjection
 from mailslurp_client.models.page_inbox_projection import PageInboxProjection
+from mailslurp_client.models.page_missed_email_projection import PageMissedEmailProjection
 from mailslurp_client.models.page_organization_inbox_projection import PageOrganizationInboxProjection
 from mailslurp_client.models.page_sent_email_projection import PageSentEmailProjection
 from mailslurp_client.models.page_template_projection import PageTemplateProjection

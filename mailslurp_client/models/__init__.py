@@ -59,6 +59,8 @@ from mailslurp_client.models.inbox import Inbox
 from mailslurp_client.models.inbox_projection import InboxProjection
 from mailslurp_client.models.match_option import MatchOption
 from mailslurp_client.models.match_options import MatchOptions
+from mailslurp_client.models.missed_email import MissedEmail
+from mailslurp_client.models.missed_email_projection import MissedEmailProjection
 from mailslurp_client.models.name_server_record import NameServerRecord
 from mailslurp_client.models.organization_inbox_projection import OrganizationInboxProjection
 from mailslurp_client.models.page_alias import PageAlias
@@ -68,6 +70,7 @@ from mailslurp_client.models.page_email_projection import PageEmailProjection
 from mailslurp_client.models.page_expired_inbox_record_projection import PageExpiredInboxRecordProjection
 from mailslurp_client.models.page_group_projection import PageGroupProjection
 from mailslurp_client.models.page_inbox_projection import PageInboxProjection
+from mailslurp_client.models.page_missed_email_projection import PageMissedEmailProjection
 from mailslurp_client.models.page_organization_inbox_projection import PageOrganizationInboxProjection
 from mailslurp_client.models.page_sent_email_projection import PageSentEmailProjection
 from mailslurp_client.models.page_template_projection import PageTemplateProjection
