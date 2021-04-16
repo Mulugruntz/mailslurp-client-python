@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **body_excerpt** | **str** |  | [optional] 
 **cc** | **list[str]** |  | 
 **created_at** | **datetime** |  | 
+**_from** | **str** |  | [optional] 
 **id** | **str** |  | [optional] 
 **inbox_ids** | **list[str]** |  | 
 **subject** | **str** |  | [optional] 

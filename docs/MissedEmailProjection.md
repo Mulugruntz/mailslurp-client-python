@@ -3,6 +3,8 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**created_at** | **datetime** |  | 
+**_from** | **str** |  | [optional] 
 **id** | **str** |  | 
 **subject** | **str** |  | [optional] 
 **user_id** | **str** |  | 

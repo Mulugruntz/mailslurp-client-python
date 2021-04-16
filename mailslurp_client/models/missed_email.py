@@ -38,6 +38,7 @@ class MissedEmail(object):
         'body_excerpt': 'str',
         'cc': 'list[str]',
         'created_at': 'datetime',
+        '_from': 'str',
         'id': 'str',
         'inbox_ids': 'list[str]',
         'subject': 'str',
@@ -52,6 +53,7 @@ class MissedEmail(object):
         'body_excerpt': 'bodyExcerpt',
         'cc': 'cc',
         'created_at': 'createdAt',
+        '_from': 'from',
         'id': 'id',
         'inbox_ids': 'inboxIds',
         'subject': 'subject',
@@ -60,7 +62,7 @@ class MissedEmail(object):
         'user_id': 'userId'
     }
 
-    def __init__(self, attachment_count=None, bcc=None, body_excerpt=None, cc=None, created_at=None, id=None, inbox_ids=None, subject=None, to=None, updated_at=None, user_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, attachment_count=None, bcc=None, body_excerpt=None, cc=None, created_at=None, _from=None, id=None, inbox_ids=None, subject=None, to=None, updated_at=None, user_id=None, local_vars_configuration=None):  # noqa: E501
         """MissedEmail - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -71,6 +73,7 @@ class MissedEmail(object):
         self._body_excerpt = None
         self._cc = None
         self._created_at = None
+        self.__from = None
         self._id = None
         self._inbox_ids = None
         self._subject = None
@@ -85,6 +88,8 @@ class MissedEmail(object):
             self.body_excerpt = body_excerpt
         self.cc = cc
         self.created_at = created_at
+        if _from is not None:
+            self._from = _from
         if id is not None:
             self.id = id
         self.inbox_ids = inbox_ids
@@ -206,6 +211,27 @@ class MissedEmail(object):
             raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
+
+    @property
+    def _from(self):
+        """Gets the _from of this MissedEmail.  # noqa: E501
+
+
+        :return: The _from of this MissedEmail.  # noqa: E501
+        :rtype: str
+        """
+        return self.__from
+
+    @_from.setter
+    def _from(self, _from):
+        """Sets the _from of this MissedEmail.
+
+
+        :param _from: The _from of this MissedEmail.  # noqa: E501
+        :type: str
+        """
+
+        self.__from = _from
 
     @property
     def id(self):
