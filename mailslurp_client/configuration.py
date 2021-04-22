@@ -352,7 +352,7 @@ conf = mailslurp_client.Configuration(
                "OS: {env}\n"\
                "Python Version: {pyversion}\n"\
                "Version of the API: 6.5.2\n"\
-               "SDK Package Version: 11.7.304".\
+               "SDK Package Version: 11.7.305".\
                format(env=sys.platform, pyversion=sys.version)
 
     def get_host_settings(self):
