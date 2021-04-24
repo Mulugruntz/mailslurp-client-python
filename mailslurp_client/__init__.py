@@ -14,7 +14,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "11.7.506"
+__version__ = "11.7.508"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
