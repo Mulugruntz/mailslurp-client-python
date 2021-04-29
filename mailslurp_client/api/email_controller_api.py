@@ -1467,7 +1467,7 @@ class EmailControllerApi(object):
             collection_formats=collection_formats)
 
     def get_emails_paginated(self, **kwargs):  # noqa: E501
-        """Get all emails  # noqa: E501
+        """Get all emails in all inboxes. Email API list all.  # noqa: E501
 
         By default returns all emails across all inboxes sorted by ascending created at date. Responses are paginated. You can restrict results to a list of inbox IDs. You can also filter out read messages  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -1496,7 +1496,7 @@ class EmailControllerApi(object):
         return self.get_emails_paginated_with_http_info(**kwargs)  # noqa: E501
 
     def get_emails_paginated_with_http_info(self, **kwargs):  # noqa: E501
-        """Get all emails  # noqa: E501
+        """Get all emails in all inboxes. Email API list all.  # noqa: E501
 
         By default returns all emails across all inboxes sorted by ascending created at date. Responses are paginated. You can restrict results to a list of inbox IDs. You can also filter out read messages  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -1819,7 +1819,7 @@ class EmailControllerApi(object):
             collection_formats=collection_formats)
 
     def get_organization_emails_paginated(self, **kwargs):  # noqa: E501
-        """Get all organization emails  # noqa: E501
+        """Get all organization emails. List team or shared test email accounts  # noqa: E501
 
         By default returns all emails across all team inboxes sorted by ascending created at date. Responses are paginated. You can restrict results to a list of inbox IDs. You can also filter out read messages  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -1848,7 +1848,7 @@ class EmailControllerApi(object):
         return self.get_organization_emails_paginated_with_http_info(**kwargs)  # noqa: E501
 
     def get_organization_emails_paginated_with_http_info(self, **kwargs):  # noqa: E501
-        """Get all organization emails  # noqa: E501
+        """Get all organization emails. List team or shared test email accounts  # noqa: E501
 
         By default returns all emails across all team inboxes sorted by ascending created at date. Responses are paginated. You can restrict results to a list of inbox IDs. You can also filter out read messages  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -2180,7 +2180,7 @@ class EmailControllerApi(object):
     def get_unread_email_count(self, **kwargs):  # noqa: E501
         """Get unread email count  # noqa: E501
 
-        Get number of emails unread  # noqa: E501
+        Get number of emails unread. Unread means has not been viewed in dashboard or returned in an email API response  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_unread_email_count(async_req=True)
@@ -2204,7 +2204,7 @@ class EmailControllerApi(object):
     def get_unread_email_count_with_http_info(self, **kwargs):  # noqa: E501
         """Get unread email count  # noqa: E501
 
-        Get number of emails unread  # noqa: E501
+        Get number of emails unread. Unread means has not been viewed in dashboard or returned in an email API response  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_unread_email_count_with_http_info(async_req=True)

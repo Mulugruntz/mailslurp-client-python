@@ -16,10 +16,10 @@ Method | HTTP request | Description
 [**get_email_html**](EmailControllerApi#get_email_html) | **GET** /emails/{emailId}/html | Get email content as HTML
 [**get_email_html_query**](EmailControllerApi#get_email_html_query) | **GET** /emails/{emailId}/htmlQuery | Parse and return text from an email, stripping HTML and decoding encoded characters
 [**get_email_text_lines**](EmailControllerApi#get_email_text_lines) | **GET** /emails/{emailId}/textLines | Parse and return text from an email, stripping HTML and decoding encoded characters
-[**get_emails_paginated**](EmailControllerApi#get_emails_paginated) | **GET** /emails | Get all emails
+[**get_emails_paginated**](EmailControllerApi#get_emails_paginated) | **GET** /emails | Get all emails in all inboxes. Email API list all.
 [**get_latest_email**](EmailControllerApi#get_latest_email) | **GET** /emails/latest | Get latest email
 [**get_latest_email_in_inbox**](EmailControllerApi#get_latest_email_in_inbox) | **GET** /emails/latestIn | Get latest email
-[**get_organization_emails_paginated**](EmailControllerApi#get_organization_emails_paginated) | **GET** /emails/organization | Get all organization emails
+[**get_organization_emails_paginated**](EmailControllerApi#get_organization_emails_paginated) | **GET** /emails/organization | Get all organization emails. List team or shared test email accounts
 [**get_raw_email_contents**](EmailControllerApi#get_raw_email_contents) | **GET** /emails/{emailId}/raw | Get raw email string
 [**get_raw_email_json**](EmailControllerApi#get_raw_email_json) | **GET** /emails/{emailId}/raw/json | Get raw email in JSON
 [**get_unread_email_count**](EmailControllerApi#get_unread_email_count) | **GET** /emails/unreadCount | Get unread email count
@@ -1004,7 +1004,7 @@ Name | Type | Description  | Notes
 # **get_emails_paginated**
 > PageEmailProjection get_emails_paginated(inbox_id=inbox_id, page=page, size=size, sort=sort, unread_only=unread_only)
 
-Get all emails
+Get all emails in all inboxes. Email API list all.
 
 By default returns all emails across all inboxes sorted by ascending created at date. Responses are paginated. You can restrict results to a list of inbox IDs. You can also filter out read messages
 
@@ -1049,7 +1049,7 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 unread_only = False # bool | Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly (optional) (default to False)
 
     try:
-        # Get all emails
+        # Get all emails in all inboxes. Email API list all.
         api_response = api_instance.get_emails_paginated(inbox_id=inbox_id, page=page, size=size, sort=sort, unread_only=unread_only)
         pprint(api_response)
     except ApiException as e:
@@ -1252,7 +1252,7 @@ Name | Type | Description  | Notes
 # **get_organization_emails_paginated**
 > PageEmailProjection get_organization_emails_paginated(inbox_id=inbox_id, page=page, size=size, sort=sort, unread_only=unread_only)
 
-Get all organization emails
+Get all organization emails. List team or shared test email accounts
 
 By default returns all emails across all team inboxes sorted by ascending created at date. Responses are paginated. You can restrict results to a list of inbox IDs. You can also filter out read messages
 
@@ -1297,7 +1297,7 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 unread_only = False # bool | Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly (optional) (default to False)
 
     try:
-        # Get all organization emails
+        # Get all organization emails. List team or shared test email accounts
         api_response = api_instance.get_organization_emails_paginated(inbox_id=inbox_id, page=page, size=size, sort=sort, unread_only=unread_only)
         pprint(api_response)
     except ApiException as e:
@@ -1502,7 +1502,7 @@ Name | Type | Description  | Notes
 
 Get unread email count
 
-Get number of emails unread
+Get number of emails unread. Unread means has not been viewed in dashboard or returned in an email API response
 
 ### Example
 

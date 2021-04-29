@@ -115,7 +115,7 @@ class TestEmailControllerApi(unittest.TestCase):
     def test_get_emails_paginated(self):
         """Test case for get_emails_paginated
 
-        Get all emails  # noqa: E501
+        Get all emails in all inboxes. Email API list all.  # noqa: E501
         """
         pass
 
@@ -136,7 +136,7 @@ class TestEmailControllerApi(unittest.TestCase):
     def test_get_organization_emails_paginated(self):
         """Test case for get_organization_emails_paginated
 
-        Get all organization emails  # noqa: E501
+        Get all organization emails. List team or shared test email accounts  # noqa: E501
         """
         pass
 
