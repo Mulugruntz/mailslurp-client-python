@@ -39,6 +39,7 @@ class CreateInboxDto(object):
         'expires_at': 'datetime',
         'expires_in': 'int',
         'favourite': 'bool',
+        'inbox_type': 'str',
         'name': 'str',
         'tags': 'list[str]',
         'use_domain_pool': 'bool'
@@ -51,12 +52,13 @@ class CreateInboxDto(object):
         'expires_at': 'expiresAt',
         'expires_in': 'expiresIn',
         'favourite': 'favourite',
+        'inbox_type': 'inboxType',
         'name': 'name',
         'tags': 'tags',
         'use_domain_pool': 'useDomainPool'
     }
 
-    def __init__(self, allow_team_access=None, description=None, email_address=None, expires_at=None, expires_in=None, favourite=None, name=None, tags=None, use_domain_pool=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, allow_team_access=None, description=None, email_address=None, expires_at=None, expires_in=None, favourite=None, inbox_type=None, name=None, tags=None, use_domain_pool=None, local_vars_configuration=None):  # noqa: E501
         """CreateInboxDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -68,6 +70,7 @@ class CreateInboxDto(object):
         self._expires_at = None
         self._expires_in = None
         self._favourite = None
+        self._inbox_type = None
         self._name = None
         self._tags = None
         self._use_domain_pool = None
@@ -85,6 +88,8 @@ class CreateInboxDto(object):
             self.expires_in = expires_in
         if favourite is not None:
             self.favourite = favourite
+        if inbox_type is not None:
+            self.inbox_type = inbox_type
         if name is not None:
             self.name = name
         if tags is not None:
@@ -229,6 +234,35 @@ class CreateInboxDto(object):
         """
 
         self._favourite = favourite
+
+    @property
+    def inbox_type(self):
+        """Gets the inbox_type of this CreateInboxDto.  # noqa: E501
+
+        HTTP or SMTP inbox  # noqa: E501
+
+        :return: The inbox_type of this CreateInboxDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._inbox_type
+
+    @inbox_type.setter
+    def inbox_type(self, inbox_type):
+        """Sets the inbox_type of this CreateInboxDto.
+
+        HTTP or SMTP inbox  # noqa: E501
+
+        :param inbox_type: The inbox_type of this CreateInboxDto.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["HTTP_INBOX", "SMTP_INBOX"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and inbox_type not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `inbox_type` ({0}), must be one of {1}"  # noqa: E501
+                .format(inbox_type, allowed_values)
+            )
+
+        self._inbox_type = inbox_type
 
     @property
     def name(self):

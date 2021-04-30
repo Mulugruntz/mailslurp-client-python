@@ -35,16 +35,18 @@ class CreateDomainOptions(object):
     openapi_types = {
         'created_catch_all_inbox': 'bool',
         'description': 'str',
-        'domain': 'str'
+        'domain': 'str',
+        'domain_type': 'str'
     }
 
     attribute_map = {
         'created_catch_all_inbox': 'createdCatchAllInbox',
         'description': 'description',
-        'domain': 'domain'
+        'domain': 'domain',
+        'domain_type': 'domainType'
     }
 
-    def __init__(self, created_catch_all_inbox=None, description=None, domain=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_catch_all_inbox=None, description=None, domain=None, domain_type=None, local_vars_configuration=None):  # noqa: E501
         """CreateDomainOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -53,6 +55,7 @@ class CreateDomainOptions(object):
         self._created_catch_all_inbox = None
         self._description = None
         self._domain = None
+        self._domain_type = None
         self.discriminator = None
 
         if created_catch_all_inbox is not None:
@@ -61,6 +64,8 @@ class CreateDomainOptions(object):
             self.description = description
         if domain is not None:
             self.domain = domain
+        if domain_type is not None:
+            self.domain_type = domain_type
 
     @property
     def created_catch_all_inbox(self):
@@ -130,6 +135,35 @@ class CreateDomainOptions(object):
         """
 
         self._domain = domain
+
+    @property
+    def domain_type(self):
+        """Gets the domain_type of this CreateDomainOptions.  # noqa: E501
+
+        Domain type to create. HTTP or SMTP domain. HTTP domain uses MailSlurps SES MX records. SMTP uses a custom SMTP server MX record  # noqa: E501
+
+        :return: The domain_type of this CreateDomainOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self._domain_type
+
+    @domain_type.setter
+    def domain_type(self, domain_type):
+        """Sets the domain_type of this CreateDomainOptions.
+
+        Domain type to create. HTTP or SMTP domain. HTTP domain uses MailSlurps SES MX records. SMTP uses a custom SMTP server MX record  # noqa: E501
+
+        :param domain_type: The domain_type of this CreateDomainOptions.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["HTTP_INBOX", "SMTP_DOMAIN"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and domain_type not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `domain_type` ({0}), must be one of {1}"  # noqa: E501
+                .format(domain_type, allowed_values)
+            )
+
+        self._domain_type = domain_type
 
     def to_dict(self):
         """Returns the model properties as a dict"""

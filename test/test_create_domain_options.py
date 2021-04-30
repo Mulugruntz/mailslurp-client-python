@@ -38,7 +38,8 @@ class TestCreateDomainOptions(unittest.TestCase):
             return CreateDomainOptions(
                 created_catch_all_inbox = True, 
                 description = '0', 
-                domain = '0'
+                domain = '0', 
+                domain_type = 'HTTP_INBOX'
             )
         else :
             return CreateDomainOptions(

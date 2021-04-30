@@ -42,6 +42,7 @@ class TestCreateInboxDto(unittest.TestCase):
                 expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 expires_in = 56, 
                 favourite = True, 
+                inbox_type = 'HTTP_INBOX', 
                 name = '0', 
                 tags = [
                     '0'

@@ -40,8 +40,8 @@ class WebhookPayload(object):
         'email_id': 'str',
         'event_name': 'str',
         '_from': 'str',
-        'id': 'str',
         'inbox_id': 'str',
+        'message_id': 'str',
         'subject': 'str',
         'to': 'list[str]',
         'webhook_id': 'str',
@@ -56,15 +56,15 @@ class WebhookPayload(object):
         'email_id': 'emailId',
         'event_name': 'eventName',
         '_from': 'from',
-        'id': 'id',
         'inbox_id': 'inboxId',
+        'message_id': 'messageId',
         'subject': 'subject',
         'to': 'to',
         'webhook_id': 'webhookId',
         'webhook_name': 'webhookName'
     }
 
-    def __init__(self, attachment_meta_datas=None, bcc=None, cc=None, created_at=None, email_id=None, event_name=None, _from=None, id=None, inbox_id=None, subject=None, to=None, webhook_id=None, webhook_name=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, attachment_meta_datas=None, bcc=None, cc=None, created_at=None, email_id=None, event_name=None, _from=None, inbox_id=None, message_id=None, subject=None, to=None, webhook_id=None, webhook_name=None, local_vars_configuration=None):  # noqa: E501
         """WebhookPayload - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -77,8 +77,8 @@ class WebhookPayload(object):
         self._email_id = None
         self._event_name = None
         self.__from = None
-        self._id = None
         self._inbox_id = None
+        self._message_id = None
         self._subject = None
         self._to = None
         self._webhook_id = None
@@ -99,10 +99,10 @@ class WebhookPayload(object):
             self.event_name = event_name
         if _from is not None:
             self._from = _from
-        if id is not None:
-            self.id = id
         if inbox_id is not None:
             self.inbox_id = inbox_id
+        if message_id is not None:
+            self.message_id = message_id
         if subject is not None:
             self.subject = subject
         if to is not None:
@@ -280,29 +280,6 @@ class WebhookPayload(object):
         self.__from = _from
 
     @property
-    def id(self):
-        """Gets the id of this WebhookPayload.  # noqa: E501
-
-        Idempotent message ID. Store this ID locally or in a database to prevent message duplication.  # noqa: E501
-
-        :return: The id of this WebhookPayload.  # noqa: E501
-        :rtype: str
-        """
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        """Sets the id of this WebhookPayload.
-
-        Idempotent message ID. Store this ID locally or in a database to prevent message duplication.  # noqa: E501
-
-        :param id: The id of this WebhookPayload.  # noqa: E501
-        :type: str
-        """
-
-        self._id = id
-
-    @property
     def inbox_id(self):
         """Gets the inbox_id of this WebhookPayload.  # noqa: E501
 
@@ -324,6 +301,29 @@ class WebhookPayload(object):
         """
 
         self._inbox_id = inbox_id
+
+    @property
+    def message_id(self):
+        """Gets the message_id of this WebhookPayload.  # noqa: E501
+
+        Idempotent message ID. Store this ID locally or in a database to prevent message duplication.  # noqa: E501
+
+        :return: The message_id of this WebhookPayload.  # noqa: E501
+        :rtype: str
+        """
+        return self._message_id
+
+    @message_id.setter
+    def message_id(self, message_id):
+        """Sets the message_id of this WebhookPayload.
+
+        Idempotent message ID. Store this ID locally or in a database to prevent message duplication.  # noqa: E501
+
+        :param message_id: The message_id of this WebhookPayload.  # noqa: E501
+        :type: str
+        """
+
+        self._message_id = message_id
 
     @property
     def subject(self):
