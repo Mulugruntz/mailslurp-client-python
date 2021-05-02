@@ -94,7 +94,7 @@ class AttachmentMetaData(object):
     def content_type(self):
         """Gets the content_type of this AttachmentMetaData.  # noqa: E501
 
-        Content type of attachment  # noqa: E501
+        Content type of attachment such as `image/png`  # noqa: E501
 
         :return: The content_type of this AttachmentMetaData.  # noqa: E501
         :rtype: str
@@ -105,7 +105,7 @@ class AttachmentMetaData(object):
     def content_type(self, content_type):
         """Sets the content_type of this AttachmentMetaData.
 
-        Content type of attachment  # noqa: E501
+        Content type of attachment such as `image/png`  # noqa: E501
 
         :param content_type: The content_type of this AttachmentMetaData.  # noqa: E501
         :type: str
@@ -140,7 +140,7 @@ class AttachmentMetaData(object):
     def name(self):
         """Gets the name of this AttachmentMetaData.  # noqa: E501
 
-        Name of attachment  # noqa: E501
+        Name of attachment if given  # noqa: E501
 
         :return: The name of this AttachmentMetaData.  # noqa: E501
         :rtype: str
@@ -151,7 +151,7 @@ class AttachmentMetaData(object):
     def name(self, name):
         """Sets the name of this AttachmentMetaData.
 
-        Name of attachment  # noqa: E501
+        Name of attachment if given  # noqa: E501
 
         :param name: The name of this AttachmentMetaData.  # noqa: E501
         :type: str

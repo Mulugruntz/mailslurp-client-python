@@ -28,6 +28,27 @@ class TestAttachmentControllerApi(unittest.TestCase):
     def tearDown(self):
         pass
 
+    def test_download_attachment_as_base64_encoded(self):
+        """Test case for download_attachment_as_base64_encoded
+
+        Get email attachment as base64 encoded string (alternative to binary responses). To read the content decode the Base64 encoded contents.  # noqa: E501
+        """
+        pass
+
+    def test_download_attachment_as_bytes(self):
+        """Test case for download_attachment_as_bytes
+
+        Download attachments. Get email attachment bytes. If you have trouble with byte responses try the `downloadAttachmentBase64` response endpoints.  # noqa: E501
+        """
+        pass
+
+    def test_get_attachment_info(self):
+        """Test case for get_attachment_info
+
+        Get email attachment metadata information  # noqa: E501
+        """
+        pass
+
     def test_upload_attachment(self):
         """Test case for upload_attachment
 

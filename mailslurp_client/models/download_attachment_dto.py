@@ -66,7 +66,7 @@ class DownloadAttachmentDto(object):
     def base64_file_contents(self):
         """Gets the base64_file_contents of this DownloadAttachmentDto.  # noqa: E501
 
-        Base64 encoded string of attachment bytes. Decode the base64 string to get the raw file bytes  # noqa: E501
+        Base64 encoded string of attachment bytes. Decode the base64 encoded string to get the raw contents. If the file has a content type such as `text/html` you can read the contents directly by converting it to string using `utf-8` encoding.  # noqa: E501
 
         :return: The base64_file_contents of this DownloadAttachmentDto.  # noqa: E501
         :rtype: str
@@ -77,7 +77,7 @@ class DownloadAttachmentDto(object):
     def base64_file_contents(self, base64_file_contents):
         """Sets the base64_file_contents of this DownloadAttachmentDto.
 
-        Base64 encoded string of attachment bytes. Decode the base64 string to get the raw file bytes  # noqa: E501
+        Base64 encoded string of attachment bytes. Decode the base64 encoded string to get the raw contents. If the file has a content type such as `text/html` you can read the contents directly by converting it to string using `utf-8` encoding.  # noqa: E501
 
         :param base64_file_contents: The base64_file_contents of this DownloadAttachmentDto.  # noqa: E501
         :type: str
@@ -89,7 +89,7 @@ class DownloadAttachmentDto(object):
     def content_type(self):
         """Gets the content_type of this DownloadAttachmentDto.  # noqa: E501
 
-        Content type of attachment  # noqa: E501
+        Content type of attachment. Examples are `image/png`, `application/msword`, `text/csv` etc.  # noqa: E501
 
         :return: The content_type of this DownloadAttachmentDto.  # noqa: E501
         :rtype: str
@@ -100,7 +100,7 @@ class DownloadAttachmentDto(object):
     def content_type(self, content_type):
         """Sets the content_type of this DownloadAttachmentDto.
 
-        Content type of attachment  # noqa: E501
+        Content type of attachment. Examples are `image/png`, `application/msword`, `text/csv` etc.  # noqa: E501
 
         :param content_type: The content_type of this DownloadAttachmentDto.  # noqa: E501
         :type: str
@@ -112,7 +112,7 @@ class DownloadAttachmentDto(object):
     def size_bytes(self):
         """Gets the size_bytes of this DownloadAttachmentDto.  # noqa: E501
 
-        Size in bytes of attachment  # noqa: E501
+        Size in bytes of attachment content  # noqa: E501
 
         :return: The size_bytes of this DownloadAttachmentDto.  # noqa: E501
         :rtype: int
@@ -123,7 +123,7 @@ class DownloadAttachmentDto(object):
     def size_bytes(self, size_bytes):
         """Sets the size_bytes of this DownloadAttachmentDto.
 
-        Size in bytes of attachment  # noqa: E501
+        Size in bytes of attachment content  # noqa: E501
 
         :param size_bytes: The size_bytes of this DownloadAttachmentDto.  # noqa: E501
         :type: int
