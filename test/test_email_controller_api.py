@@ -31,7 +31,7 @@ class TestEmailControllerApi(unittest.TestCase):
     def test_delete_all_emails(self):
         """Test case for delete_all_emails
 
-        Delete all emails  # noqa: E501
+        Delete all emails in all inboxes.  # noqa: E501
         """
         pass
 
@@ -45,35 +45,35 @@ class TestEmailControllerApi(unittest.TestCase):
     def test_download_attachment(self):
         """Test case for download_attachment
 
-        Get email attachment bytes. If you have trouble with byte responses try the `downloadAttachmentBase64` response endpoints.  # noqa: E501
+        Get email attachment bytes. Returned as `octet-stream` with content type header. If you have trouble with byte responses try the `downloadAttachmentBase64` response endpoints and convert the base 64 encoded content to a file or string.  # noqa: E501
         """
         pass
 
     def test_download_attachment_base64(self):
         """Test case for download_attachment_base64
 
-        Get email attachment as base64 encoded string (alternative to binary responses)  # noqa: E501
+        Get email attachment as base64 encoded string alternative to binary responses. Decode the `base64FileContents` as a `utf-8` encoded string or array of bytes depending on the `contentType`.  # noqa: E501
         """
         pass
 
     def test_forward_email(self):
         """Test case for forward_email
 
-        Forward email  # noqa: E501
+        Forward email to recipients  # noqa: E501
         """
         pass
 
     def test_get_attachment_meta_data(self):
         """Test case for get_attachment_meta_data
 
-        Get email attachment metadata  # noqa: E501
+        Get email attachment metadata. This is the `contentType` and `contentLength` of an attachment. To get the individual attachments  use the `downloadAttachment` methods.  # noqa: E501
         """
         pass
 
     def test_get_attachments(self):
         """Test case for get_attachments
 
-        Get all email attachment metadata  # noqa: E501
+        Get all email attachment metadata. Metadata includes name and attachment size.  # noqa: E501
         """
         pass
 
@@ -94,7 +94,7 @@ class TestEmailControllerApi(unittest.TestCase):
     def test_get_email_html(self):
         """Test case for get_email_html
 
-        Get email content as HTML  # noqa: E501
+        Get email content as HTML. For displaying emails in browser context.  # noqa: E501
         """
         pass
 
@@ -122,14 +122,14 @@ class TestEmailControllerApi(unittest.TestCase):
     def test_get_latest_email(self):
         """Test case for get_latest_email
 
-        Get latest email  # noqa: E501
+        Get latest email in all inboxes. Most recently received.  # noqa: E501
         """
         pass
 
     def test_get_latest_email_in_inbox(self):
         """Test case for get_latest_email_in_inbox
 
-        Get latest email  # noqa: E501
+        Get latest email in an inbox. Use `WaitForController` to get emails that may not have arrived yet.  # noqa: E501
         """
         pass
 
@@ -143,14 +143,14 @@ class TestEmailControllerApi(unittest.TestCase):
     def test_get_raw_email_contents(self):
         """Test case for get_raw_email_contents
 
-        Get raw email string  # noqa: E501
+        Get raw email string. Returns unparsed raw SMTP message with headers and body.  # noqa: E501
         """
         pass
 
     def test_get_raw_email_json(self):
         """Test case for get_raw_email_json
 
-        Get raw email in JSON  # noqa: E501
+        Get raw email in JSON. Unparsed SMTP message in JSON wrapper format.  # noqa: E501
         """
         pass
 
@@ -171,7 +171,7 @@ class TestEmailControllerApi(unittest.TestCase):
     def test_validate_email(self):
         """Test case for validate_email
 
-        Validate email  # noqa: E501
+        Validate email HTML contents  # noqa: E501
         """
         pass
 

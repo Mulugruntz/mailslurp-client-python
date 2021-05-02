@@ -4,7 +4,7 @@ All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**download_attachment_as_base64_encoded**](AttachmentControllerApi#download_attachment_as_base64_encoded) | **GET** /attachments/{attachmentId}/base64 | Get email attachment as base64 encoded string (alternative to binary responses). To read the content decode the Base64 encoded contents.
+[**download_attachment_as_base64_encoded**](AttachmentControllerApi#download_attachment_as_base64_encoded) | **GET** /attachments/{attachmentId}/base64 | Get email attachment as base64 encoded string as alternative to binary responses. To read the content decode the Base64 encoded contents.
 [**download_attachment_as_bytes**](AttachmentControllerApi#download_attachment_as_bytes) | **GET** /attachments/{attachmentId}/bytes | Download attachments. Get email attachment bytes. If you have trouble with byte responses try the &#x60;downloadAttachmentBase64&#x60; response endpoints.
 [**get_attachment_info**](AttachmentControllerApi#get_attachment_info) | **GET** /attachments/{attachmentId}/metadata | Get email attachment metadata information
 [**upload_attachment**](AttachmentControllerApi#upload_attachment) | **POST** /attachments | Upload an attachment for sending using base64 file encoding. Returns an array whose first element is the ID of the uploaded attachment.
@@ -15,7 +15,7 @@ Method | HTTP request | Description
 # **download_attachment_as_base64_encoded**
 > DownloadAttachmentDto download_attachment_as_base64_encoded(attachment_id)
 
-Get email attachment as base64 encoded string (alternative to binary responses). To read the content decode the Base64 encoded contents.
+Get email attachment as base64 encoded string as alternative to binary responses. To read the content decode the Base64 encoded contents.
 
 Returns the specified attachment for a given email as a base 64 encoded string. The response type is application/json. This method is similar to the `downloadAttachment` method but allows some clients to get around issues with binary responses.
 
@@ -56,7 +56,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     attachment_id = 'attachment_id_example' # str | ID of attachment
 
     try:
-        # Get email attachment as base64 encoded string (alternative to binary responses). To read the content decode the Base64 encoded contents.
+        # Get email attachment as base64 encoded string as alternative to binary responses. To read the content decode the Base64 encoded contents.
         api_response = api_instance.download_attachment_as_base64_encoded(attachment_id)
         pprint(api_response)
     except ApiException as e:

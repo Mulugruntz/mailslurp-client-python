@@ -4,28 +4,29 @@ All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**create_inbox**](InboxControllerApi#create_inbox) | **POST** /inboxes | Create an Inbox (email address)
-[**create_inbox_with_options**](InboxControllerApi#create_inbox_with_options) | **POST** /inboxes/withOptions | Create an inbox with additional options
+[**create_inbox**](InboxControllerApi#create_inbox) | **POST** /inboxes | Create an inbox email address. An inbox has a real email address and can send and receive emails.
+[**create_inbox_with_defaults**](InboxControllerApi#create_inbox_with_defaults) | **POST** /inboxes/withDefaults | Create an inbox with default options. Uses MailSlurp domain pool address and is private.
+[**create_inbox_with_options**](InboxControllerApi#create_inbox_with_options) | **POST** /inboxes/withOptions | Create an inbox with options. Extended options for inbox creation.
 [**delete_all_inboxes**](InboxControllerApi#delete_all_inboxes) | **DELETE** /inboxes | Delete all inboxes
 [**delete_inbox**](InboxControllerApi#delete_inbox) | **DELETE** /inboxes/{inboxId} | Delete inbox
 [**get_all_inboxes**](InboxControllerApi#get_all_inboxes) | **GET** /inboxes/paginated | List All Inboxes Paginated
 [**get_emails**](InboxControllerApi#get_emails) | **GET** /inboxes/{inboxId}/emails | Get emails in an Inbox. This method is not idempotent as it allows retries and waits if you want certain conditions to be met before returning. For simple listing and sorting of known emails use the email controller instead.
-[**get_inbox**](InboxControllerApi#get_inbox) | **GET** /inboxes/{inboxId} | Get Inbox
+[**get_inbox**](InboxControllerApi#get_inbox) | **GET** /inboxes/{inboxId} | Get Inbox. Returns properties of an inbox.
 [**get_inbox_emails_paginated**](InboxControllerApi#get_inbox_emails_paginated) | **GET** /inboxes/{inboxId}/emails/paginated | Get inbox emails paginated
 [**get_inbox_sent_emails**](InboxControllerApi#get_inbox_sent_emails) | **GET** /inboxes/{inboxId}/sent | Get Inbox Sent Emails
 [**get_inbox_tags**](InboxControllerApi#get_inbox_tags) | **GET** /inboxes/tags | Get inbox tags
-[**get_inboxes**](InboxControllerApi#get_inboxes) | **GET** /inboxes | List Inboxes / Email Addresses
+[**get_inboxes**](InboxControllerApi#get_inboxes) | **GET** /inboxes | List Inboxes and email eddresses
 [**get_organization_inboxes**](InboxControllerApi#get_organization_inboxes) | **GET** /inboxes/organization | List Organization Inboxes Paginated
 [**send_email**](InboxControllerApi#send_email) | **POST** /inboxes/{inboxId} | Send Email
 [**send_email_and_confirm**](InboxControllerApi#send_email_and_confirm) | **POST** /inboxes/{inboxId}/confirm | Send email and return sent confirmation
 [**set_inbox_favourited**](InboxControllerApi#set_inbox_favourited) | **PUT** /inboxes/{inboxId}/favourite | Set inbox favourited state
-[**update_inbox**](InboxControllerApi#update_inbox) | **PATCH** /inboxes/{inboxId} | Update Inbox
+[**update_inbox**](InboxControllerApi#update_inbox) | **PATCH** /inboxes/{inboxId} | Update Inbox. Change name and description. Email address is not editable.
 
 
 # **create_inbox**
 > Inbox create_inbox(allow_team_access=allow_team_access, description=description, email_address=email_address, expires_at=expires_at, expires_in=expires_in, favourite=favourite, name=name, tags=tags, use_domain_pool=use_domain_pool)
 
-Create an Inbox (email address)
+Create an inbox email address. An inbox has a real email address and can send and receive emails.
 
 Create a new inbox and with a randomized email address to send and receive from. Pass emailAddress parameter if you wish to use a specific email address. Creating an inbox is required before sending or receiving emails. If writing tests it is recommended that you create a new inbox during each test method so that it is unique and empty. 
 
@@ -74,7 +75,7 @@ tags = ['tags_example'] # list[str] | Tags that inbox has been tagged with. Tags
 use_domain_pool = True # bool | Use the MailSlurp domain name pool with this inbox when creating the email address. Defaults to null. If enabled the inbox will be an email address with a domain randomly chosen from a list of the MailSlurp domains. This is useful when the default `@mailslurp.com` email addresses used with inboxes are blocked or considered spam by a provider or receiving service. When domain pool is enabled an email address will be generated ending in `@mailslurp.{world,info,xyz,...}` . This means a TLD is randomly selecting from a list of `.biz`, `.info`, `.xyz` etc to add variance to the generated email addresses. When null or false MailSlurp uses the default behavior of `@mailslurp.com` or custom email address provided by the emailAddress field. (optional)
 
     try:
-        # Create an Inbox (email address)
+        # Create an inbox email address. An inbox has a real email address and can send and receive emails.
         api_response = api_instance.create_inbox(allow_team_access=allow_team_access, description=description, email_address=email_address, expires_at=expires_at, expires_in=expires_in, favourite=favourite, name=name, tags=tags, use_domain_pool=use_domain_pool)
         pprint(api_response)
     except ApiException as e:
@@ -118,10 +119,84 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
+# **create_inbox_with_defaults**
+> Inbox create_inbox_with_defaults()
+
+Create an inbox with default options. Uses MailSlurp domain pool address and is private.
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.InboxControllerApi(api_client)
+    
+    try:
+        # Create an inbox with default options. Uses MailSlurp domain pool address and is private.
+        api_response = api_instance.create_inbox_with_defaults()
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling InboxControllerApi->create_inbox_with_defaults: %s\n" % e)
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**Inbox**](Inbox)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Created |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
 # **create_inbox_with_options**
 > Inbox create_inbox_with_options(create_inbox_dto)
 
-Create an inbox with additional options
+Create an inbox with options. Extended options for inbox creation.
 
 Additional endpoint that allows inbox creation with request body options. Can be more flexible that other methods for some clients.
 
@@ -162,7 +237,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     create_inbox_dto = mailslurp_client.CreateInboxDto() # CreateInboxDto | createInboxDto
 
     try:
-        # Create an inbox with additional options
+        # Create an inbox with options. Extended options for inbox creation.
         api_response = api_instance.create_inbox_with_options(create_inbox_dto)
         pprint(api_response)
     except ApiException as e:
@@ -537,7 +612,7 @@ Name | Type | Description  | Notes
 # **get_inbox**
 > Inbox get_inbox(inbox_id)
 
-Get Inbox
+Get Inbox. Returns properties of an inbox.
 
 Returns an inbox's properties, including its email address and ID.
 
@@ -578,7 +653,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     inbox_id = 'inbox_id_example' # str | inboxId
 
     try:
-        # Get Inbox
+        # Get Inbox. Returns properties of an inbox.
         api_response = api_instance.get_inbox(inbox_id)
         pprint(api_response)
     except ApiException as e:
@@ -865,7 +940,7 @@ This endpoint does not need any parameter.
 # **get_inboxes**
 > list[Inbox] get_inboxes(size=size, sort=sort)
 
-List Inboxes / Email Addresses
+List Inboxes and email eddresses
 
 List the inboxes you have created. Note use of the more advanced `getAllEmails` is recommended. You can provide a limit and sort parameter.
 
@@ -907,7 +982,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
-        # List Inboxes / Email Addresses
+        # List Inboxes and email eddresses
         api_response = api_instance.get_inboxes(size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
@@ -1114,7 +1189,7 @@ void (empty response body)
 
 Send email and return sent confirmation
 
-Sister method for standard `sendEmail` method with the benefit of returning a `SentEmail` entity confirming the successful sending of the email with link the the sent object created for it.
+Sister method for standard `sendEmail` method with the benefit of returning a `SentEmail` entity confirming the successful sending of the email with a link to the sent object created for it.
 
 ### Example
 
@@ -1277,7 +1352,7 @@ Name | Type | Description  | Notes
 # **update_inbox**
 > Inbox update_inbox(inbox_id, update_inbox_options)
 
-Update Inbox
+Update Inbox. Change name and description. Email address is not editable.
 
 Update editable fields on an inbox
 
@@ -1319,7 +1394,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 update_inbox_options = mailslurp_client.UpdateInboxOptions() # UpdateInboxOptions | updateInboxOptions
 
     try:
-        # Update Inbox
+        # Update Inbox. Change name and description. Email address is not editable.
         api_response = api_instance.update_inbox(inbox_id, update_inbox_options)
         pprint(api_response)
     except ApiException as e:

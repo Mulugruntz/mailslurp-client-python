@@ -211,7 +211,7 @@ class EmailPreview(object):
     def id(self):
         """Gets the id of this EmailPreview.  # noqa: E501
 
-        ID of the email  # noqa: E501
+        ID of the email entity  # noqa: E501
 
         :return: The id of this EmailPreview.  # noqa: E501
         :rtype: str
@@ -222,7 +222,7 @@ class EmailPreview(object):
     def id(self, id):
         """Sets the id of this EmailPreview.
 
-        ID of the email  # noqa: E501
+        ID of the email entity  # noqa: E501
 
         :param id: The id of this EmailPreview.  # noqa: E501
         :type: str
@@ -234,7 +234,7 @@ class EmailPreview(object):
     def read(self):
         """Gets the read of this EmailPreview.  # noqa: E501
 
-        Has the email been viewed ever. This means viewed in the dashboard or requested via the full email entity endpoints  # noqa: E501
+        Read flag. Has the email ever been viewed in the dashboard or fetched via the API? If so the email is marked as read.  # noqa: E501
 
         :return: The read of this EmailPreview.  # noqa: E501
         :rtype: bool
@@ -245,7 +245,7 @@ class EmailPreview(object):
     def read(self, read):
         """Sets the read of this EmailPreview.
 
-        Has the email been viewed ever. This means viewed in the dashboard or requested via the full email entity endpoints  # noqa: E501
+        Read flag. Has the email ever been viewed in the dashboard or fetched via the API? If so the email is marked as read.  # noqa: E501
 
         :param read: The read of this EmailPreview.  # noqa: E501
         :type: bool
@@ -280,7 +280,7 @@ class EmailPreview(object):
     def to(self):
         """Gets the to of this EmailPreview.  # noqa: E501
 
-        List of `To` recipients email was addressed to  # noqa: E501
+        List of `To` recipients that email was addressed to  # noqa: E501
 
         :return: The to of this EmailPreview.  # noqa: E501
         :rtype: list[str]
@@ -291,7 +291,7 @@ class EmailPreview(object):
     def to(self, to):
         """Sets the to of this EmailPreview.
 
-        List of `To` recipients email was addressed to  # noqa: E501
+        List of `To` recipients that email was addressed to  # noqa: E501
 
         :param to: The to of this EmailPreview.  # noqa: E501
         :type: list[str]

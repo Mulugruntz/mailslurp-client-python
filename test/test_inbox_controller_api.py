@@ -31,14 +31,21 @@ class TestInboxControllerApi(unittest.TestCase):
     def test_create_inbox(self):
         """Test case for create_inbox
 
-        Create an Inbox (email address)  # noqa: E501
+        Create an inbox email address. An inbox has a real email address and can send and receive emails.  # noqa: E501
+        """
+        pass
+
+    def test_create_inbox_with_defaults(self):
+        """Test case for create_inbox_with_defaults
+
+        Create an inbox with default options. Uses MailSlurp domain pool address and is private.  # noqa: E501
         """
         pass
 
     def test_create_inbox_with_options(self):
         """Test case for create_inbox_with_options
 
-        Create an inbox with additional options  # noqa: E501
+        Create an inbox with options. Extended options for inbox creation.  # noqa: E501
         """
         pass
 
@@ -73,7 +80,7 @@ class TestInboxControllerApi(unittest.TestCase):
     def test_get_inbox(self):
         """Test case for get_inbox
 
-        Get Inbox  # noqa: E501
+        Get Inbox. Returns properties of an inbox.  # noqa: E501
         """
         pass
 
@@ -101,7 +108,7 @@ class TestInboxControllerApi(unittest.TestCase):
     def test_get_inboxes(self):
         """Test case for get_inboxes
 
-        List Inboxes / Email Addresses  # noqa: E501
+        List Inboxes and email eddresses  # noqa: E501
         """
         pass
 
@@ -136,7 +143,7 @@ class TestInboxControllerApi(unittest.TestCase):
     def test_update_inbox(self):
         """Test case for update_inbox
 
-        Update Inbox  # noqa: E501
+        Update Inbox. Change name and description. Email address is not editable.  # noqa: E501
         """
         pass
 

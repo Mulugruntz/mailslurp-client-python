@@ -356,6 +356,7 @@ class Email(object):
     def headers(self):
         """Gets the headers of this Email.  # noqa: E501
 
+        Collection of SMTP headers attached to email  # noqa: E501
 
         :return: The headers of this Email.  # noqa: E501
         :rtype: dict(str, str)
@@ -366,6 +367,7 @@ class Email(object):
     def headers(self, headers):
         """Sets the headers of this Email.
 
+        Collection of SMTP headers attached to email  # noqa: E501
 
         :param headers: The headers of this Email.  # noqa: E501
         :type: dict(str, str)
@@ -377,7 +379,7 @@ class Email(object):
     def id(self):
         """Gets the id of this Email.  # noqa: E501
 
-        ID of the email  # noqa: E501
+        ID of the email entity  # noqa: E501
 
         :return: The id of this Email.  # noqa: E501
         :rtype: str
@@ -388,7 +390,7 @@ class Email(object):
     def id(self, id):
         """Sets the id of this Email.
 
-        ID of the email  # noqa: E501
+        ID of the email entity  # noqa: E501
 
         :param id: The id of this Email.  # noqa: E501
         :type: str
@@ -423,7 +425,7 @@ class Email(object):
     def is_html(self):
         """Gets the is_html of this Email.  # noqa: E501
 
-        Was HTML sent in the email body  # noqa: E501
+        Is the email body HTML  # noqa: E501
 
         :return: The is_html of this Email.  # noqa: E501
         :rtype: bool
@@ -434,7 +436,7 @@ class Email(object):
     def is_html(self, is_html):
         """Sets the is_html of this Email.
 
-        Was HTML sent in the email body  # noqa: E501
+        Is the email body HTML  # noqa: E501
 
         :param is_html: The is_html of this Email.  # noqa: E501
         :type: bool
@@ -446,7 +448,7 @@ class Email(object):
     def read(self):
         """Gets the read of this Email.  # noqa: E501
 
-        Has the email been viewed ever. This means viewed in the dashboard or requested via the full email entity endpoints  # noqa: E501
+        Read flag. Has the email ever been viewed in the dashboard or fetched via the API? If so the email is marked as read.  # noqa: E501
 
         :return: The read of this Email.  # noqa: E501
         :rtype: bool
@@ -457,7 +459,7 @@ class Email(object):
     def read(self, read):
         """Sets the read of this Email.
 
-        Has the email been viewed ever. This means viewed in the dashboard or requested via the full email entity endpoints  # noqa: E501
+        Read flag. Has the email ever been viewed in the dashboard or fetched via the API? If so the email is marked as read.  # noqa: E501
 
         :param read: The read of this Email.  # noqa: E501
         :type: bool
@@ -469,7 +471,7 @@ class Email(object):
     def reply_to(self):
         """Gets the reply_to of this Email.  # noqa: E501
 
-        The replyTo field on the received email  # noqa: E501
+        The `replyTo` field on the received email message  # noqa: E501
 
         :return: The reply_to of this Email.  # noqa: E501
         :rtype: str
@@ -480,7 +482,7 @@ class Email(object):
     def reply_to(self, reply_to):
         """Sets the reply_to of this Email.
 
-        The replyTo field on the received email  # noqa: E501
+        The `replyTo` field on the received email message  # noqa: E501
 
         :param reply_to: The reply_to of this Email.  # noqa: E501
         :type: str
@@ -538,7 +540,7 @@ class Email(object):
     def to(self):
         """Gets the to of this Email.  # noqa: E501
 
-        List of `To` recipients email was addressed to  # noqa: E501
+        List of `To` recipients that email was addressed to  # noqa: E501
 
         :return: The to of this Email.  # noqa: E501
         :rtype: list[str]
@@ -549,7 +551,7 @@ class Email(object):
     def to(self, to):
         """Sets the to of this Email.
 
-        List of `To` recipients email was addressed to  # noqa: E501
+        List of `To` recipients that email was addressed to  # noqa: E501
 
         :param to: The to of this Email.  # noqa: E501
         :type: list[str]
@@ -584,7 +586,7 @@ class Email(object):
     def user_id(self):
         """Gets the user_id of this Email.  # noqa: E501
 
-        ID of user that email belongs  # noqa: E501
+        ID of user that email belongs to  # noqa: E501
 
         :return: The user_id of this Email.  # noqa: E501
         :rtype: str
@@ -595,7 +597,7 @@ class Email(object):
     def user_id(self, user_id):
         """Sets the user_id of this Email.
 
-        ID of user that email belongs  # noqa: E501
+        ID of user that email belongs to  # noqa: E501
 
         :param user_id: The user_id of this Email.  # noqa: E501
         :type: str

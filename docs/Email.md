@@ -1,6 +1,6 @@
 # Email
 
-Email model (also referred to as EmailDto). Represents an email that was received by an inbox. If you want the original SMTP message see the `getRawEmail` endpoint.
+Email entity (also known as EmailDto). When an SMTP email message is received by MailSlurp it is parsed. The body and attachments are written to disk and the fields such as to, from, subject etc are stored in a database. The `body` contains the email content. If you want the original SMTP message see the `getRawEmail` endpoints. The attachments can be fetched using the AttachmentController
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
@@ -13,17 +13,17 @@ Name | Type | Description | Notes
 **charset** | **str** | Detected character set of the email body such as UTF-8 | [optional] 
 **created_at** | **datetime** | When was the email received by MailSlurp | [optional] 
 **_from** | **str** | Who the email was sent from | [optional] 
-**headers** | **dict(str, str)** |  | [optional] 
-**id** | **str** | ID of the email | [optional] 
+**headers** | **dict(str, str)** | Collection of SMTP headers attached to email | [optional] 
+**id** | **str** | ID of the email entity | [optional] 
 **inbox_id** | **str** | ID of the inbox that received the email | [optional] 
-**is_html** | **bool** | Was HTML sent in the email body | [optional] 
-**read** | **bool** | Has the email been viewed ever. This means viewed in the dashboard or requested via the full email entity endpoints | [optional] 
-**reply_to** | **str** | The replyTo field on the received email | [optional] 
+**is_html** | **bool** | Is the email body HTML | [optional] 
+**read** | **bool** | Read flag. Has the email ever been viewed in the dashboard or fetched via the API? If so the email is marked as read. | [optional] 
+**reply_to** | **str** | The &#x60;replyTo&#x60; field on the received email message | [optional] 
 **subject** | **str** | The subject line of the email message | [optional] 
 **team_access** | **bool** | Can the email be accessed by organization team members | [optional] 
-**to** | **list[str]** | List of &#x60;To&#x60; recipients email was addressed to | [optional] 
+**to** | **list[str]** | List of &#x60;To&#x60; recipients that email was addressed to | [optional] 
 **updated_at** | **datetime** | When was the email last updated | [optional] 
-**user_id** | **str** | ID of user that email belongs | [optional] 
+**user_id** | **str** | ID of user that email belongs to | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

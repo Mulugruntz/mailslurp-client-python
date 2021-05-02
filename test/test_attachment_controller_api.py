@@ -31,7 +31,7 @@ class TestAttachmentControllerApi(unittest.TestCase):
     def test_download_attachment_as_base64_encoded(self):
         """Test case for download_attachment_as_base64_encoded
 
-        Get email attachment as base64 encoded string (alternative to binary responses). To read the content decode the Base64 encoded contents.  # noqa: E501
+        Get email attachment as base64 encoded string as alternative to binary responses. To read the content decode the Base64 encoded contents.  # noqa: E501
         """
         pass
 

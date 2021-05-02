@@ -37,7 +37,7 @@ class InboxControllerApi(object):
         self.api_client = api_client
 
     def create_inbox(self, **kwargs):  # noqa: E501
-        """Create an Inbox (email address)  # noqa: E501
+        """Create an inbox email address. An inbox has a real email address and can send and receive emails.  # noqa: E501
 
         Create a new inbox and with a randomized email address to send and receive from. Pass emailAddress parameter if you wish to use a specific email address. Creating an inbox is required before sending or receiving emails. If writing tests it is recommended that you create a new inbox during each test method so that it is unique and empty.   # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -70,7 +70,7 @@ class InboxControllerApi(object):
         return self.create_inbox_with_http_info(**kwargs)  # noqa: E501
 
     def create_inbox_with_http_info(self, **kwargs):  # noqa: E501
-        """Create an Inbox (email address)  # noqa: E501
+        """Create an inbox email address. An inbox has a real email address and can send and receive emails.  # noqa: E501
 
         Create a new inbox and with a randomized email address to send and receive from. Pass emailAddress parameter if you wish to use a specific email address. Creating an inbox is required before sending or receiving emails. If writing tests it is recommended that you create a new inbox during each test method so that it is unique and empty.   # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -187,8 +187,111 @@ class InboxControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
+    def create_inbox_with_defaults(self, **kwargs):  # noqa: E501
+        """Create an inbox with default options. Uses MailSlurp domain pool address and is private.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.create_inbox_with_defaults(async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: Inbox
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+        kwargs['_return_http_data_only'] = True
+        return self.create_inbox_with_defaults_with_http_info(**kwargs)  # noqa: E501
+
+    def create_inbox_with_defaults_with_http_info(self, **kwargs):  # noqa: E501
+        """Create an inbox with default options. Uses MailSlurp domain pool address and is private.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.create_inbox_with_defaults_with_http_info(async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(Inbox, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+
+        local_var_params = locals()
+
+        all_params = [
+        ]
+        all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout'
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method create_inbox_with_defaults" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['API_KEY']  # noqa: E501
+
+        return self.api_client.call_api(
+            '/inboxes/withDefaults', 'POST',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type='Inbox',  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats)
+
     def create_inbox_with_options(self, create_inbox_dto, **kwargs):  # noqa: E501
-        """Create an inbox with additional options  # noqa: E501
+        """Create an inbox with options. Extended options for inbox creation.  # noqa: E501
 
         Additional endpoint that allows inbox creation with request body options. Can be more flexible that other methods for some clients.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -213,7 +316,7 @@ class InboxControllerApi(object):
         return self.create_inbox_with_options_with_http_info(create_inbox_dto, **kwargs)  # noqa: E501
 
     def create_inbox_with_options_with_http_info(self, create_inbox_dto, **kwargs):  # noqa: E501
-        """Create an inbox with additional options  # noqa: E501
+        """Create an inbox with options. Extended options for inbox creation.  # noqa: E501
 
         Additional endpoint that allows inbox creation with request body options. Can be more flexible that other methods for some clients.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -801,7 +904,7 @@ class InboxControllerApi(object):
             collection_formats=collection_formats)
 
     def get_inbox(self, inbox_id, **kwargs):  # noqa: E501
-        """Get Inbox  # noqa: E501
+        """Get Inbox. Returns properties of an inbox.  # noqa: E501
 
         Returns an inbox's properties, including its email address and ID.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -826,7 +929,7 @@ class InboxControllerApi(object):
         return self.get_inbox_with_http_info(inbox_id, **kwargs)  # noqa: E501
 
     def get_inbox_with_http_info(self, inbox_id, **kwargs):  # noqa: E501
-        """Get Inbox  # noqa: E501
+        """Get Inbox. Returns properties of an inbox.  # noqa: E501
 
         Returns an inbox's properties, including its email address and ID.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -1278,7 +1381,7 @@ class InboxControllerApi(object):
             collection_formats=collection_formats)
 
     def get_inboxes(self, **kwargs):  # noqa: E501
-        """List Inboxes / Email Addresses  # noqa: E501
+        """List Inboxes and email eddresses  # noqa: E501
 
         List the inboxes you have created. Note use of the more advanced `getAllEmails` is recommended. You can provide a limit and sort parameter.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -1304,7 +1407,7 @@ class InboxControllerApi(object):
         return self.get_inboxes_with_http_info(**kwargs)  # noqa: E501
 
     def get_inboxes_with_http_info(self, **kwargs):  # noqa: E501
-        """List Inboxes / Email Addresses  # noqa: E501
+        """List Inboxes and email eddresses  # noqa: E501
 
         List the inboxes you have created. Note use of the more advanced `getAllEmails` is recommended. You can provide a limit and sort parameter.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -1634,7 +1737,7 @@ class InboxControllerApi(object):
     def send_email_and_confirm(self, inbox_id, **kwargs):  # noqa: E501
         """Send email and return sent confirmation  # noqa: E501
 
-        Sister method for standard `sendEmail` method with the benefit of returning a `SentEmail` entity confirming the successful sending of the email with link the the sent object created for it.  # noqa: E501
+        Sister method for standard `sendEmail` method with the benefit of returning a `SentEmail` entity confirming the successful sending of the email with a link to the sent object created for it.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.send_email_and_confirm(inbox_id, async_req=True)
@@ -1660,7 +1763,7 @@ class InboxControllerApi(object):
     def send_email_and_confirm_with_http_info(self, inbox_id, **kwargs):  # noqa: E501
         """Send email and return sent confirmation  # noqa: E501
 
-        Sister method for standard `sendEmail` method with the benefit of returning a `SentEmail` entity confirming the successful sending of the email with link the the sent object created for it.  # noqa: E501
+        Sister method for standard `sendEmail` method with the benefit of returning a `SentEmail` entity confirming the successful sending of the email with a link to the sent object created for it.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.send_email_and_confirm_with_http_info(inbox_id, async_req=True)
@@ -1882,7 +1985,7 @@ class InboxControllerApi(object):
             collection_formats=collection_formats)
 
     def update_inbox(self, inbox_id, update_inbox_options, **kwargs):  # noqa: E501
-        """Update Inbox  # noqa: E501
+        """Update Inbox. Change name and description. Email address is not editable.  # noqa: E501
 
         Update editable fields on an inbox  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -1908,7 +2011,7 @@ class InboxControllerApi(object):
         return self.update_inbox_with_http_info(inbox_id, update_inbox_options, **kwargs)  # noqa: E501
 
     def update_inbox_with_http_info(self, inbox_id, update_inbox_options, **kwargs):  # noqa: E501
-        """Update Inbox  # noqa: E501
+        """Update Inbox. Change name and description. Email address is not editable.  # noqa: E501
 
         Update editable fields on an inbox  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an

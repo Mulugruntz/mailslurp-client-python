@@ -352,7 +352,7 @@ class WebhookPayload(object):
     def to(self):
         """Gets the to of this WebhookPayload.  # noqa: E501
 
-        List of `To` recipients email was addressed to  # noqa: E501
+        List of `To` recipients that email was addressed to  # noqa: E501
 
         :return: The to of this WebhookPayload.  # noqa: E501
         :rtype: list[str]
@@ -363,7 +363,7 @@ class WebhookPayload(object):
     def to(self, to):
         """Sets the to of this WebhookPayload.
 
-        List of `To` recipients email was addressed to  # noqa: E501
+        List of `To` recipients that email was addressed to  # noqa: E501
 
         :param to: The to of this WebhookPayload.  # noqa: E501
         :type: list[str]

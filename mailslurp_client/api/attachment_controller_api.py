@@ -37,7 +37,7 @@ class AttachmentControllerApi(object):
         self.api_client = api_client
 
     def download_attachment_as_base64_encoded(self, attachment_id, **kwargs):  # noqa: E501
-        """Get email attachment as base64 encoded string (alternative to binary responses). To read the content decode the Base64 encoded contents.  # noqa: E501
+        """Get email attachment as base64 encoded string as alternative to binary responses. To read the content decode the Base64 encoded contents.  # noqa: E501
 
         Returns the specified attachment for a given email as a base 64 encoded string. The response type is application/json. This method is similar to the `downloadAttachment` method but allows some clients to get around issues with binary responses.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -62,7 +62,7 @@ class AttachmentControllerApi(object):
         return self.download_attachment_as_base64_encoded_with_http_info(attachment_id, **kwargs)  # noqa: E501
 
     def download_attachment_as_base64_encoded_with_http_info(self, attachment_id, **kwargs):  # noqa: E501
-        """Get email attachment as base64 encoded string (alternative to binary responses). To read the content decode the Base64 encoded contents.  # noqa: E501
+        """Get email attachment as base64 encoded string as alternative to binary responses. To read the content decode the Base64 encoded contents.  # noqa: E501
 
         Returns the specified attachment for a given email as a base 64 encoded string. The response type is application/json. This method is similar to the `downloadAttachment` method but allows some clients to get around issues with binary responses.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an

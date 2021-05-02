@@ -4,33 +4,33 @@ All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**delete_all_emails**](EmailControllerApi#delete_all_emails) | **DELETE** /emails | Delete all emails
+[**delete_all_emails**](EmailControllerApi#delete_all_emails) | **DELETE** /emails | Delete all emails in all inboxes.
 [**delete_email**](EmailControllerApi#delete_email) | **DELETE** /emails/{emailId} | Delete an email
-[**download_attachment**](EmailControllerApi#download_attachment) | **GET** /emails/{emailId}/attachments/{attachmentId} | Get email attachment bytes. If you have trouble with byte responses try the &#x60;downloadAttachmentBase64&#x60; response endpoints.
-[**download_attachment_base64**](EmailControllerApi#download_attachment_base64) | **GET** /emails/{emailId}/attachments/{attachmentId}/base64 | Get email attachment as base64 encoded string (alternative to binary responses)
-[**forward_email**](EmailControllerApi#forward_email) | **POST** /emails/{emailId}/forward | Forward email
-[**get_attachment_meta_data**](EmailControllerApi#get_attachment_meta_data) | **GET** /emails/{emailId}/attachments/{attachmentId}/metadata | Get email attachment metadata
-[**get_attachments**](EmailControllerApi#get_attachments) | **GET** /emails/{emailId}/attachments | Get all email attachment metadata
+[**download_attachment**](EmailControllerApi#download_attachment) | **GET** /emails/{emailId}/attachments/{attachmentId} | Get email attachment bytes. Returned as &#x60;octet-stream&#x60; with content type header. If you have trouble with byte responses try the &#x60;downloadAttachmentBase64&#x60; response endpoints and convert the base 64 encoded content to a file or string.
+[**download_attachment_base64**](EmailControllerApi#download_attachment_base64) | **GET** /emails/{emailId}/attachments/{attachmentId}/base64 | Get email attachment as base64 encoded string alternative to binary responses. Decode the &#x60;base64FileContents&#x60; as a &#x60;utf-8&#x60; encoded string or array of bytes depending on the &#x60;contentType&#x60;.
+[**forward_email**](EmailControllerApi#forward_email) | **POST** /emails/{emailId}/forward | Forward email to recipients
+[**get_attachment_meta_data**](EmailControllerApi#get_attachment_meta_data) | **GET** /emails/{emailId}/attachments/{attachmentId}/metadata | Get email attachment metadata. This is the &#x60;contentType&#x60; and &#x60;contentLength&#x60; of an attachment. To get the individual attachments  use the &#x60;downloadAttachment&#x60; methods.
+[**get_attachments**](EmailControllerApi#get_attachments) | **GET** /emails/{emailId}/attachments | Get all email attachment metadata. Metadata includes name and attachment size.
 [**get_email**](EmailControllerApi#get_email) | **GET** /emails/{emailId} | Get email content
 [**get_email_content_match**](EmailControllerApi#get_email_content_match) | **POST** /emails/{emailId}/contentMatch | Get email content regex pattern match results. Runs regex against email body and returns match groups.
-[**get_email_html**](EmailControllerApi#get_email_html) | **GET** /emails/{emailId}/html | Get email content as HTML
+[**get_email_html**](EmailControllerApi#get_email_html) | **GET** /emails/{emailId}/html | Get email content as HTML. For displaying emails in browser context.
 [**get_email_html_query**](EmailControllerApi#get_email_html_query) | **GET** /emails/{emailId}/htmlQuery | Parse and return text from an email, stripping HTML and decoding encoded characters
 [**get_email_text_lines**](EmailControllerApi#get_email_text_lines) | **GET** /emails/{emailId}/textLines | Parse and return text from an email, stripping HTML and decoding encoded characters
 [**get_emails_paginated**](EmailControllerApi#get_emails_paginated) | **GET** /emails | Get all emails in all inboxes. Email API list all.
-[**get_latest_email**](EmailControllerApi#get_latest_email) | **GET** /emails/latest | Get latest email
-[**get_latest_email_in_inbox**](EmailControllerApi#get_latest_email_in_inbox) | **GET** /emails/latestIn | Get latest email
+[**get_latest_email**](EmailControllerApi#get_latest_email) | **GET** /emails/latest | Get latest email in all inboxes. Most recently received.
+[**get_latest_email_in_inbox**](EmailControllerApi#get_latest_email_in_inbox) | **GET** /emails/latestIn | Get latest email in an inbox. Use &#x60;WaitForController&#x60; to get emails that may not have arrived yet.
 [**get_organization_emails_paginated**](EmailControllerApi#get_organization_emails_paginated) | **GET** /emails/organization | Get all organization emails. List team or shared test email accounts
-[**get_raw_email_contents**](EmailControllerApi#get_raw_email_contents) | **GET** /emails/{emailId}/raw | Get raw email string
-[**get_raw_email_json**](EmailControllerApi#get_raw_email_json) | **GET** /emails/{emailId}/raw/json | Get raw email in JSON
+[**get_raw_email_contents**](EmailControllerApi#get_raw_email_contents) | **GET** /emails/{emailId}/raw | Get raw email string. Returns unparsed raw SMTP message with headers and body.
+[**get_raw_email_json**](EmailControllerApi#get_raw_email_json) | **GET** /emails/{emailId}/raw/json | Get raw email in JSON. Unparsed SMTP message in JSON wrapper format.
 [**get_unread_email_count**](EmailControllerApi#get_unread_email_count) | **GET** /emails/unreadCount | Get unread email count
 [**reply_to_email**](EmailControllerApi#reply_to_email) | **PUT** /emails/{emailId} | Reply to an email
-[**validate_email**](EmailControllerApi#validate_email) | **POST** /emails/{emailId}/validate | Validate email
+[**validate_email**](EmailControllerApi#validate_email) | **POST** /emails/{emailId}/validate | Validate email HTML contents
 
 
 # **delete_all_emails**
 > delete_all_emails()
 
-Delete all emails
+Delete all emails in all inboxes.
 
 Deletes all emails in your account. Be careful as emails cannot be recovered
 
@@ -70,7 +70,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     api_instance = mailslurp_client.EmailControllerApi(api_client)
     
     try:
-        # Delete all emails
+        # Delete all emails in all inboxes.
         api_instance.delete_all_emails()
     except ApiException as e:
         print("Exception when calling EmailControllerApi->delete_all_emails: %s\n" % e)
@@ -182,7 +182,7 @@ void (empty response body)
 # **download_attachment**
 > str download_attachment(attachment_id, email_id, api_key=api_key)
 
-Get email attachment bytes. If you have trouble with byte responses try the `downloadAttachmentBase64` response endpoints.
+Get email attachment bytes. Returned as `octet-stream` with content type header. If you have trouble with byte responses try the `downloadAttachmentBase64` response endpoints and convert the base 64 encoded content to a file or string.
 
 Returns the specified attachment for a given email as a stream / array of bytes. You can find attachment ids in email responses endpoint responses. The response type is application/octet-stream.
 
@@ -225,7 +225,7 @@ email_id = 'email_id_example' # str | ID of email
 api_key = 'api_key_example' # str | Can pass apiKey in url for this request if you wish to download the file in a browser. Content type will be set to original content type of the attachment file. This is so that browsers can download the file correctly. (optional)
 
     try:
-        # Get email attachment bytes. If you have trouble with byte responses try the `downloadAttachmentBase64` response endpoints.
+        # Get email attachment bytes. Returned as `octet-stream` with content type header. If you have trouble with byte responses try the `downloadAttachmentBase64` response endpoints and convert the base 64 encoded content to a file or string.
         api_response = api_instance.download_attachment(attachment_id, email_id, api_key=api_key)
         pprint(api_response)
     except ApiException as e:
@@ -266,7 +266,7 @@ Name | Type | Description  | Notes
 # **download_attachment_base64**
 > DownloadAttachmentDto download_attachment_base64(attachment_id, email_id)
 
-Get email attachment as base64 encoded string (alternative to binary responses)
+Get email attachment as base64 encoded string alternative to binary responses. Decode the `base64FileContents` as a `utf-8` encoded string or array of bytes depending on the `contentType`.
 
 Returns the specified attachment for a given email as a base 64 encoded string. The response type is application/json. This method is similar to the `downloadAttachment` method but allows some clients to get around issues with binary responses.
 
@@ -308,7 +308,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 email_id = 'email_id_example' # str | ID of email
 
     try:
-        # Get email attachment as base64 encoded string (alternative to binary responses)
+        # Get email attachment as base64 encoded string alternative to binary responses. Decode the `base64FileContents` as a `utf-8` encoded string or array of bytes depending on the `contentType`.
         api_response = api_instance.download_attachment_base64(attachment_id, email_id)
         pprint(api_response)
     except ApiException as e:
@@ -348,7 +348,7 @@ Name | Type | Description  | Notes
 # **forward_email**
 > forward_email(email_id, forward_email_options)
 
-Forward email
+Forward email to recipients
 
 Forward an existing email to new recipients.
 
@@ -390,7 +390,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 forward_email_options = mailslurp_client.ForwardEmailOptions() # ForwardEmailOptions | forwardEmailOptions
 
     try:
-        # Forward email
+        # Forward email to recipients
         api_instance.forward_email(email_id, forward_email_options)
     except ApiException as e:
         print("Exception when calling EmailControllerApi->forward_email: %s\n" % e)
@@ -429,7 +429,7 @@ void (empty response body)
 # **get_attachment_meta_data**
 > AttachmentMetaData get_attachment_meta_data(attachment_id, email_id)
 
-Get email attachment metadata
+Get email attachment metadata. This is the `contentType` and `contentLength` of an attachment. To get the individual attachments  use the `downloadAttachment` methods.
 
 Returns the metadata such as name and content-type for a given attachment and email.
 
@@ -471,7 +471,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 email_id = 'email_id_example' # str | ID of email
 
     try:
-        # Get email attachment metadata
+        # Get email attachment metadata. This is the `contentType` and `contentLength` of an attachment. To get the individual attachments  use the `downloadAttachment` methods.
         api_response = api_instance.get_attachment_meta_data(attachment_id, email_id)
         pprint(api_response)
     except ApiException as e:
@@ -511,7 +511,7 @@ Name | Type | Description  | Notes
 # **get_attachments**
 > list[AttachmentMetaData] get_attachments(email_id)
 
-Get all email attachment metadata
+Get all email attachment metadata. Metadata includes name and attachment size.
 
 Returns an array of attachment metadata such as name and content-type for a given email if present.
 
@@ -552,7 +552,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     email_id = 'email_id_example' # str | ID of email
 
     try:
-        # Get all email attachment metadata
+        # Get all email attachment metadata. Metadata includes name and attachment size.
         api_response = api_instance.get_attachments(email_id)
         pprint(api_response)
     except ApiException as e:
@@ -756,7 +756,7 @@ Name | Type | Description  | Notes
 # **get_email_html**
 > str get_email_html(email_id, decode=decode)
 
-Get email content as HTML
+Get email content as HTML. For displaying emails in browser context.
 
 Retrieve email content as HTML response for viewing in browsers. Decodes quoted-printable entities and converts charset to UTF-8. Pass your API KEY as a request parameter when viewing in a browser: `?apiKey=xxx`
 
@@ -798,7 +798,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 decode = False # bool | decode (optional) (default to False)
 
     try:
-        # Get email content as HTML
+        # Get email content as HTML. For displaying emails in browser context.
         api_response = api_instance.get_email_html(email_id, decode=decode)
         pprint(api_response)
     except ApiException as e:
@@ -1092,7 +1092,7 @@ Name | Type | Description  | Notes
 # **get_latest_email**
 > Email get_latest_email(inbox_ids=inbox_ids)
 
-Get latest email
+Get latest email in all inboxes. Most recently received.
 
 Get the newest email in all inboxes or in a passed set of inbox IDs
 
@@ -1133,7 +1133,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     inbox_ids = ['inbox_ids_example'] # list[str] | Optional set of inboxes to filter by. Only get the latest email from these inbox IDs (optional)
 
     try:
-        # Get latest email
+        # Get latest email in all inboxes. Most recently received.
         api_response = api_instance.get_latest_email(inbox_ids=inbox_ids)
         pprint(api_response)
     except ApiException as e:
@@ -1172,7 +1172,7 @@ Name | Type | Description  | Notes
 # **get_latest_email_in_inbox**
 > Email get_latest_email_in_inbox(inbox_id=inbox_id)
 
-Get latest email
+Get latest email in an inbox. Use `WaitForController` to get emails that may not have arrived yet.
 
 Get the newest email in all inboxes or in a passed set of inbox IDs
 
@@ -1213,7 +1213,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     inbox_id = 'inbox_id_example' # str | ID of the inbox you want to get the latest email from (optional)
 
     try:
-        # Get latest email
+        # Get latest email in an inbox. Use `WaitForController` to get emails that may not have arrived yet.
         api_response = api_instance.get_latest_email_in_inbox(inbox_id=inbox_id)
         pprint(api_response)
     except ApiException as e:
@@ -1340,7 +1340,7 @@ Name | Type | Description  | Notes
 # **get_raw_email_contents**
 > str get_raw_email_contents(email_id)
 
-Get raw email string
+Get raw email string. Returns unparsed raw SMTP message with headers and body.
 
 Returns a raw, unparsed, and unprocessed email. If your client has issues processing the response it is likely due to the response content-type which is text/plain. If you need a JSON response content-type use the getRawEmailJson endpoint
 
@@ -1381,7 +1381,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     email_id = 'email_id_example' # str | ID of email
 
     try:
-        # Get raw email string
+        # Get raw email string. Returns unparsed raw SMTP message with headers and body.
         api_response = api_instance.get_raw_email_contents(email_id)
         pprint(api_response)
     except ApiException as e:
@@ -1420,7 +1420,7 @@ Name | Type | Description  | Notes
 # **get_raw_email_json**
 > RawEmailJson get_raw_email_json(email_id)
 
-Get raw email in JSON
+Get raw email in JSON. Unparsed SMTP message in JSON wrapper format.
 
 Returns a raw, unparsed, and unprocessed email wrapped in a JSON response object for easier handling when compared with the getRawEmail text/plain response
 
@@ -1461,7 +1461,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     email_id = 'email_id_example' # str | ID of email
 
     try:
-        # Get raw email in JSON
+        # Get raw email in JSON. Unparsed SMTP message in JSON wrapper format.
         api_response = api_instance.get_raw_email_json(email_id)
         pprint(api_response)
     except ApiException as e:
@@ -1659,7 +1659,7 @@ Name | Type | Description  | Notes
 # **validate_email**
 > ValidationDto validate_email(email_id)
 
-Validate email
+Validate email HTML contents
 
 Validate the HTML content of email if HTML is found. Considered valid if no HTML.
 
@@ -1700,7 +1700,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     email_id = 'email_id_example' # str | ID of email
 
     try:
-        # Validate email
+        # Validate email HTML contents
         api_response = api_instance.validate_email(email_id)
         pprint(api_response)
     except ApiException as e:

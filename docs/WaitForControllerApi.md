@@ -4,18 +4,18 @@ All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**wait_for**](WaitForControllerApi#wait_for) | **POST** /waitFor | Wait for conditions to be met
-[**wait_for_email_count**](WaitForControllerApi#wait_for_email_count) | **GET** /waitForEmailCount | Wait for and return count number of emails 
+[**wait_for**](WaitForControllerApi#wait_for) | **POST** /waitFor | Wait for an email to match the provided filter conditions such as subject contains keyword.
+[**wait_for_email_count**](WaitForControllerApi#wait_for_email_count) | **GET** /waitForEmailCount | Wait for and return count number of emails. Hold connection until inbox count matches expected or timeout occurs
 [**wait_for_latest_email**](WaitForControllerApi#wait_for_latest_email) | **GET** /waitForLatestEmail | Fetch inbox&#39;s latest email or if empty wait for an email to arrive
 [**wait_for_matching_email**](WaitForControllerApi#wait_for_matching_email) | **POST** /waitForMatchingEmails | Wait or return list of emails that match simple matching patterns
 [**wait_for_matching_first_email**](WaitForControllerApi#wait_for_matching_first_email) | **POST** /waitForMatchingFirstEmail | Wait for or return the first email that matches proved MatchOptions array
-[**wait_for_nth_email**](WaitForControllerApi#wait_for_nth_email) | **GET** /waitForNthEmail | Wait for or fetch the email with a given index in the inbox specified
+[**wait_for_nth_email**](WaitForControllerApi#wait_for_nth_email) | **GET** /waitForNthEmail | Wait for or fetch the email with a given index in the inbox specified. IF indx doesn&#39;t exist waits for it to exist or timeout to occur.
 
 
 # **wait_for**
 > list[EmailPreview] wait_for(wait_for_conditions=wait_for_conditions)
 
-Wait for conditions to be met
+Wait for an email to match the provided filter conditions such as subject contains keyword.
 
 Generic waitFor method that will wait until an inbox meets given conditions or return immediately if already met
 
@@ -53,10 +53,10 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.WaitForControllerApi(api_client)
-    wait_for_conditions = mailslurp_client.WaitForConditions() # WaitForConditions | Conditions to wait for (optional)
+    wait_for_conditions = mailslurp_client.WaitForConditions() # WaitForConditions | Conditions to apply to emails that you are waiting for (optional)
 
     try:
-        # Wait for conditions to be met
+        # Wait for an email to match the provided filter conditions such as subject contains keyword.
         api_response = api_instance.wait_for(wait_for_conditions=wait_for_conditions)
         pprint(api_response)
     except ApiException as e:
@@ -67,7 +67,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **wait_for_conditions** | [**WaitForConditions**](WaitForConditions)| Conditions to wait for | [optional] 
+ **wait_for_conditions** | [**WaitForConditions**](WaitForConditions)| Conditions to apply to emails that you are waiting for | [optional] 
 
 ### Return type
 
@@ -96,7 +96,7 @@ Name | Type | Description  | Notes
 # **wait_for_email_count**
 > list[EmailPreview] wait_for_email_count(count=count, inbox_id=inbox_id, timeout=timeout, unread_only=unread_only)
 
-Wait for and return count number of emails 
+Wait for and return count number of emails. Hold connection until inbox count matches expected or timeout occurs
 
 If inbox contains count or more emails at time of request then return count worth of emails. If not wait until the count is reached and return those or return an error if timeout is exceeded.
 
@@ -140,7 +140,7 @@ timeout = 56 # int | Max milliseconds to wait (optional)
 unread_only = False # bool | Optional filter for unread only (optional) (default to False)
 
     try:
-        # Wait for and return count number of emails 
+        # Wait for and return count number of emails. Hold connection until inbox count matches expected or timeout occurs
         api_response = api_instance.wait_for_email_count(count=count, inbox_id=inbox_id, timeout=timeout, unread_only=unread_only)
         pprint(api_response)
     except ApiException as e:
@@ -442,7 +442,7 @@ Name | Type | Description  | Notes
 # **wait_for_nth_email**
 > Email wait_for_nth_email(inbox_id=inbox_id, index=index, timeout=timeout, unread_only=unread_only)
 
-Wait for or fetch the email with a given index in the inbox specified
+Wait for or fetch the email with a given index in the inbox specified. IF indx doesn't exist waits for it to exist or timeout to occur.
 
 If nth email is already present in inbox then return it. If not hold the connection open until timeout expires or the nth email is received and returned.
 
@@ -486,7 +486,7 @@ timeout = 56 # int | Max milliseconds to wait for the nth email if not already p
 unread_only = False # bool | Optional filter for unread only (optional) (default to False)
 
     try:
-        # Wait for or fetch the email with a given index in the inbox specified
+        # Wait for or fetch the email with a given index in the inbox specified. IF indx doesn't exist waits for it to exist or timeout to occur.
         api_response = api_instance.wait_for_nth_email(inbox_id=inbox_id, index=index, timeout=timeout, unread_only=unread_only)
         pprint(api_response)
     except ApiException as e:

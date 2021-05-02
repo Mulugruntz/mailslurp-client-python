@@ -31,14 +31,14 @@ class TestWaitForControllerApi(unittest.TestCase):
     def test_wait_for(self):
         """Test case for wait_for
 
-        Wait for conditions to be met  # noqa: E501
+        Wait for an email to match the provided filter conditions such as subject contains keyword.  # noqa: E501
         """
         pass
 
     def test_wait_for_email_count(self):
         """Test case for wait_for_email_count
 
-        Wait for and return count number of emails   # noqa: E501
+        Wait for and return count number of emails. Hold connection until inbox count matches expected or timeout occurs  # noqa: E501
         """
         pass
 
@@ -66,7 +66,7 @@ class TestWaitForControllerApi(unittest.TestCase):
     def test_wait_for_nth_email(self):
         """Test case for wait_for_nth_email
 
-        Wait for or fetch the email with a given index in the inbox specified  # noqa: E501
+        Wait for or fetch the email with a given index in the inbox specified. IF indx doesn't exist waits for it to exist or timeout to occur.  # noqa: E501
         """
         pass
 
