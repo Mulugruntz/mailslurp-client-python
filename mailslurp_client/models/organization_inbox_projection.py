@@ -206,7 +206,7 @@ class OrganizationInboxProjection(object):
     def read_only(self):
         """Gets the read_only of this OrganizationInboxProjection.  # noqa: E501
 
-        Is the inbox readOnly for the caller. Read only means can not be deleted or modified.  # noqa: E501
+        Is the inbox readOnly for the caller. Read only means can not be deleted or modified. This flag is present when using team accounts and shared inboxes.  # noqa: E501
 
         :return: The read_only of this OrganizationInboxProjection.  # noqa: E501
         :rtype: bool
@@ -217,7 +217,7 @@ class OrganizationInboxProjection(object):
     def read_only(self, read_only):
         """Sets the read_only of this OrganizationInboxProjection.
 
-        Is the inbox readOnly for the caller. Read only means can not be deleted or modified.  # noqa: E501
+        Is the inbox readOnly for the caller. Read only means can not be deleted or modified. This flag is present when using team accounts and shared inboxes.  # noqa: E501
 
         :param read_only: The read_only of this OrganizationInboxProjection.  # noqa: E501
         :type: bool
@@ -252,7 +252,7 @@ class OrganizationInboxProjection(object):
     def team_access(self):
         """Gets the team_access of this OrganizationInboxProjection.  # noqa: E501
 
-        Does inbox permit team access for organization team members. If so team users can use inbox and emails associated with it.  # noqa: E501
+        Does inbox permit team access for organization team members. If so team users can use inbox and emails associated with it. See the team access guide at https://www.mailslurp.com/guides/team-email-account-sharing/  # noqa: E501
 
         :return: The team_access of this OrganizationInboxProjection.  # noqa: E501
         :rtype: bool
@@ -263,7 +263,7 @@ class OrganizationInboxProjection(object):
     def team_access(self, team_access):
         """Sets the team_access of this OrganizationInboxProjection.
 
-        Does inbox permit team access for organization team members. If so team users can use inbox and emails associated with it.  # noqa: E501
+        Does inbox permit team access for organization team members. If so team users can use inbox and emails associated with it. See the team access guide at https://www.mailslurp.com/guides/team-email-account-sharing/  # noqa: E501
 
         :param team_access: The team_access of this OrganizationInboxProjection.  # noqa: E501
         :type: bool
