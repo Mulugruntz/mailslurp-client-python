@@ -80,7 +80,7 @@ class TestEmailControllerApi(unittest.TestCase):
     def test_get_email(self):
         """Test case for get_email
 
-        Get email content  # noqa: E501
+        Get email content including headers and body. Expects email to exist by ID. For emails that may not have arrived yet use the WaitForController.  # noqa: E501
         """
         pass
 

@@ -11,7 +11,7 @@ Method | HTTP request | Description
 [**forward_email**](EmailControllerApi#forward_email) | **POST** /emails/{emailId}/forward | Forward email to recipients
 [**get_attachment_meta_data**](EmailControllerApi#get_attachment_meta_data) | **GET** /emails/{emailId}/attachments/{attachmentId}/metadata | Get email attachment metadata. This is the &#x60;contentType&#x60; and &#x60;contentLength&#x60; of an attachment. To get the individual attachments  use the &#x60;downloadAttachment&#x60; methods.
 [**get_attachments**](EmailControllerApi#get_attachments) | **GET** /emails/{emailId}/attachments | Get all email attachment metadata. Metadata includes name and attachment size.
-[**get_email**](EmailControllerApi#get_email) | **GET** /emails/{emailId} | Get email content
+[**get_email**](EmailControllerApi#get_email) | **GET** /emails/{emailId} | Get email content including headers and body. Expects email to exist by ID. For emails that may not have arrived yet use the WaitForController.
 [**get_email_content_match**](EmailControllerApi#get_email_content_match) | **POST** /emails/{emailId}/contentMatch | Get email content regex pattern match results. Runs regex against email body and returns match groups.
 [**get_email_html**](EmailControllerApi#get_email_html) | **GET** /emails/{emailId}/html | Get email content as HTML. For displaying emails in browser context.
 [**get_email_html_query**](EmailControllerApi#get_email_html_query) | **GET** /emails/{emailId}/htmlQuery | Parse and return text from an email, stripping HTML and decoding encoded characters
@@ -591,7 +591,7 @@ Name | Type | Description  | Notes
 # **get_email**
 > Email get_email(email_id, decode=decode)
 
-Get email content
+Get email content including headers and body. Expects email to exist by ID. For emails that may not have arrived yet use the WaitForController.
 
 Returns a email summary object with headers and content. To retrieve the raw unparsed email use the getRawEmail endpoints
 
@@ -633,7 +633,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 decode = False # bool | Decode email body quoted-printable encoding to plain text. SMTP servers often encode text using quoted-printable format (for instance `=D7`). This can be a pain for testing (optional) (default to False)
 
     try:
-        # Get email content
+        # Get email content including headers and body. Expects email to exist by ID. For emails that may not have arrived yet use the WaitForController.
         api_response = api_instance.get_email(email_id, decode=decode)
         pprint(api_response)
     except ApiException as e:

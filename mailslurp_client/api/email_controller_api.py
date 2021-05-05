@@ -859,7 +859,7 @@ class EmailControllerApi(object):
             collection_formats=collection_formats)
 
     def get_email(self, email_id, **kwargs):  # noqa: E501
-        """Get email content  # noqa: E501
+        """Get email content including headers and body. Expects email to exist by ID. For emails that may not have arrived yet use the WaitForController.  # noqa: E501
 
         Returns a email summary object with headers and content. To retrieve the raw unparsed email use the getRawEmail endpoints  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -885,7 +885,7 @@ class EmailControllerApi(object):
         return self.get_email_with_http_info(email_id, **kwargs)  # noqa: E501
 
     def get_email_with_http_info(self, email_id, **kwargs):  # noqa: E501
-        """Get email content  # noqa: E501
+        """Get email content including headers and body. Expects email to exist by ID. For emails that may not have arrived yet use the WaitForController.  # noqa: E501
 
         Returns a email summary object with headers and content. To retrieve the raw unparsed email use the getRawEmail endpoints  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
