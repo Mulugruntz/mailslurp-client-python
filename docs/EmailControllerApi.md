@@ -10,7 +10,7 @@ Method | HTTP request | Description
 [**download_attachment_base64**](EmailControllerApi#download_attachment_base64) | **GET** /emails/{emailId}/attachments/{attachmentId}/base64 | Get email attachment as base64 encoded string alternative to binary responses. Decode the &#x60;base64FileContents&#x60; as a &#x60;utf-8&#x60; encoded string or array of bytes depending on the &#x60;contentType&#x60;.
 [**forward_email**](EmailControllerApi#forward_email) | **POST** /emails/{emailId}/forward | Forward email to recipients
 [**get_attachment_meta_data**](EmailControllerApi#get_attachment_meta_data) | **GET** /emails/{emailId}/attachments/{attachmentId}/metadata | Get email attachment metadata. This is the &#x60;contentType&#x60; and &#x60;contentLength&#x60; of an attachment. To get the individual attachments  use the &#x60;downloadAttachment&#x60; methods.
-[**get_attachments**](EmailControllerApi#get_attachments) | **GET** /emails/{emailId}/attachments | Get all email attachment metadata. Metadata includes name and attachment size.
+[**get_attachments1**](EmailControllerApi#get_attachments1) | **GET** /emails/{emailId}/attachments | Get all email attachment metadata. Metadata includes name and attachment size.
 [**get_email**](EmailControllerApi#get_email) | **GET** /emails/{emailId} | Get email content including headers and body. Expects email to exist by ID. For emails that may not have arrived yet use the WaitForController.
 [**get_email_content_match**](EmailControllerApi#get_email_content_match) | **POST** /emails/{emailId}/contentMatch | Get email content regex pattern match results. Runs regex against email body and returns match groups.
 [**get_email_html**](EmailControllerApi#get_email_html) | **GET** /emails/{emailId}/html | Get email content as HTML. For displaying emails in browser context.
@@ -508,8 +508,8 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
-# **get_attachments**
-> list[AttachmentMetaData] get_attachments(email_id)
+# **get_attachments1**
+> list[AttachmentMetaData] get_attachments1(email_id)
 
 Get all email attachment metadata. Metadata includes name and attachment size.
 
@@ -553,10 +553,10 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
     try:
         # Get all email attachment metadata. Metadata includes name and attachment size.
-        api_response = api_instance.get_attachments(email_id)
+        api_response = api_instance.get_attachments1(email_id)
         pprint(api_response)
     except ApiException as e:
-        print("Exception when calling EmailControllerApi->get_attachments: %s\n" % e)
+        print("Exception when calling EmailControllerApi->get_attachments1: %s\n" % e)
 ```
 
 ### Parameters

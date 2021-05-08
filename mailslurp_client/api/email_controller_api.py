@@ -744,13 +744,13 @@ class EmailControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def get_attachments(self, email_id, **kwargs):  # noqa: E501
+    def get_attachments1(self, email_id, **kwargs):  # noqa: E501
         """Get all email attachment metadata. Metadata includes name and attachment size.  # noqa: E501
 
         Returns an array of attachment metadata such as name and content-type for a given email if present.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_attachments(email_id, async_req=True)
+        >>> thread = api.get_attachments1(email_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
@@ -767,15 +767,15 @@ class EmailControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.get_attachments_with_http_info(email_id, **kwargs)  # noqa: E501
+        return self.get_attachments1_with_http_info(email_id, **kwargs)  # noqa: E501
 
-    def get_attachments_with_http_info(self, email_id, **kwargs):  # noqa: E501
+    def get_attachments1_with_http_info(self, email_id, **kwargs):  # noqa: E501
         """Get all email attachment metadata. Metadata includes name and attachment size.  # noqa: E501
 
         Returns an array of attachment metadata such as name and content-type for a given email if present.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_attachments_with_http_info(email_id, async_req=True)
+        >>> thread = api.get_attachments1_with_http_info(email_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
@@ -812,14 +812,14 @@ class EmailControllerApi(object):
             if key not in all_params:
                 raise ApiTypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method get_attachments" % key
+                    " to method get_attachments1" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
         # verify the required parameter 'email_id' is set
         if self.api_client.client_side_validation and ('email_id' not in local_var_params or  # noqa: E501
                                                         local_var_params['email_id'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `email_id` when calling `get_attachments`")  # noqa: E501
+            raise ApiValueError("Missing the required parameter `email_id` when calling `get_attachments1`")  # noqa: E501
 
         collection_formats = {}
 

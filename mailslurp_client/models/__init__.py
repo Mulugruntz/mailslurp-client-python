@@ -17,6 +17,7 @@ from __future__ import absolute_import
 from mailslurp_client.models.alias import Alias
 from mailslurp_client.models.alias_dto import AliasDto
 from mailslurp_client.models.alias_projection import AliasProjection
+from mailslurp_client.models.attachment_entity import AttachmentEntity
 from mailslurp_client.models.attachment_meta_data import AttachmentMetaData
 from mailslurp_client.models.basic_auth_options import BasicAuthOptions
 from mailslurp_client.models.bulk_send_email_options import BulkSendEmailOptions
@@ -64,6 +65,7 @@ from mailslurp_client.models.missed_email_projection import MissedEmailProjectio
 from mailslurp_client.models.name_server_record import NameServerRecord
 from mailslurp_client.models.organization_inbox_projection import OrganizationInboxProjection
 from mailslurp_client.models.page_alias import PageAlias
+from mailslurp_client.models.page_attachment_entity import PageAttachmentEntity
 from mailslurp_client.models.page_contact_projection import PageContactProjection
 from mailslurp_client.models.page_email_preview import PageEmailPreview
 from mailslurp_client.models.page_email_projection import PageEmailProjection

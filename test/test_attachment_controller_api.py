@@ -28,6 +28,13 @@ class TestAttachmentControllerApi(unittest.TestCase):
     def tearDown(self):
         pass
 
+    def test_delete_attachment(self):
+        """Test case for delete_attachment
+
+        Delete an attachment  # noqa: E501
+        """
+        pass
+
     def test_download_attachment_as_base64_encoded(self):
         """Test case for download_attachment_as_base64_encoded
 
@@ -46,6 +53,13 @@ class TestAttachmentControllerApi(unittest.TestCase):
         """Test case for get_attachment_info
 
         Get email attachment metadata information  # noqa: E501
+        """
+        pass
+
+    def test_get_attachments(self):
+        """Test case for get_attachments
+
+        Get email attachments  # noqa: E501
         """
         pass
 

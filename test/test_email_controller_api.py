@@ -70,8 +70,8 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
-    def test_get_attachments(self):
-        """Test case for get_attachments
+    def test_get_attachments1(self):
+        """Test case for get_attachments1
 
         Get all email attachment metadata. Metadata includes name and attachment size.  # noqa: E501
         """
