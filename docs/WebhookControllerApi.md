@@ -7,7 +7,7 @@ Method | HTTP request | Description
 [**create_webhook**](WebhookControllerApi#create_webhook) | **POST** /inboxes/{inboxId}/webhooks | Attach a WebHook URL to an inbox
 [**delete_webhook**](WebhookControllerApi#delete_webhook) | **DELETE** /inboxes/{inboxId}/webhooks/{webhookId} | Delete and disable a Webhook for an Inbox
 [**get_all_webhooks**](WebhookControllerApi#get_all_webhooks) | **GET** /webhooks/paginated | List Webhooks Paginated
-[**get_test_webhook_payload**](WebhookControllerApi#get_test_webhook_payload) | **GET** /webhooks/test | Get test webhook payload example
+[**get_test_webhook_payload**](WebhookControllerApi#get_test_webhook_payload) | **GET** /webhooks/test | Get test webhook payload example. Response content depends on eventName passed. Uses &#x60;EMAIL_RECEIVED&#x60; as default.
 [**get_webhook**](WebhookControllerApi#get_webhook) | **GET** /webhooks/{webhookId} | Get a webhook for an Inbox
 [**get_webhooks**](WebhookControllerApi#get_webhooks) | **GET** /inboxes/{inboxId}/webhooks | Get all webhooks for an Inbox
 [**send_test_data**](WebhookControllerApi#send_test_data) | **POST** /webhooks/{webhookId}/test | Send webhook test data
@@ -258,9 +258,9 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_test_webhook_payload**
-> WebhookPayload get_test_webhook_payload()
+> AbstractWebhookPayload get_test_webhook_payload(event_name=event_name)
 
-Get test webhook payload example
+Get test webhook payload example. Response content depends on eventName passed. Uses `EMAIL_RECEIVED` as default.
 
 ### Example
 
@@ -296,21 +296,25 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.WebhookControllerApi(api_client)
-    
+    event_name = 'event_name_example' # str | eventName (optional)
+
     try:
-        # Get test webhook payload example
-        api_response = api_instance.get_test_webhook_payload()
+        # Get test webhook payload example. Response content depends on eventName passed. Uses `EMAIL_RECEIVED` as default.
+        api_response = api_instance.get_test_webhook_payload(event_name=event_name)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling WebhookControllerApi->get_test_webhook_payload: %s\n" % e)
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **event_name** | **str**| eventName | [optional] 
 
 ### Return type
 
-[**WebhookPayload**](WebhookPayload)
+[**AbstractWebhookPayload**](AbstractWebhookPayload)
 
 ### Authorization
 

@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **basic_auth** | **bool** | Does webhook expect basic authentication? If true it means you created this webhook with a username and password. MailSlurp will use these in the URL to authenticate itself. | [optional] 
 **created_at** | **datetime** | When the webhook was created | [optional] 
+**event_name** | **str** |  | [optional] 
 **id** | **str** | ID of the Webhook | [optional] 
 **inbox_id** | **str** | The inbox that the Webhook will be triggered by | [optional] 
 **method** | **str** | HTTP method that your server endpoint must listen for | [optional] 
