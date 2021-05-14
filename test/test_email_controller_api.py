@@ -56,6 +56,20 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_download_body(self):
+        """Test case for download_body
+
+        Get email body as string. Returned as `plain/text` with content type header.  # noqa: E501
+        """
+        pass
+
+    def test_download_body_bytes(self):
+        """Test case for download_body_bytes
+
+        Get email body in bytes. Returned as `octet-stream` with content type header.  # noqa: E501
+        """
+        pass
+
     def test_forward_email(self):
         """Test case for forward_email
 

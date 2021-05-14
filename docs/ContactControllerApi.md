@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**delete_contact**](ContactControllerApi#delete_contact) | **DELETE** /contacts/{contactId} | Delete contact
 [**get_all_contacts**](ContactControllerApi#get_all_contacts) | **GET** /contacts/paginated | Get all contacts
 [**get_contact**](ContactControllerApi#get_contact) | **GET** /contacts/{contactId} | Get contact
+[**get_contact_v_card**](ContactControllerApi#get_contact_v_card) | **GET** /contacts/{contactId}/download | Get contact vCard vcf file
 [**get_contacts**](ContactControllerApi#get_contacts) | **GET** /contacts | Get all contacts
 
 
@@ -314,6 +315,84 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
+# **get_contact_v_card**
+> str get_contact_v_card(contact_id)
+
+Get contact vCard vcf file
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.ContactControllerApi(api_client)
+    contact_id = 'contact_id_example' # str | contactId
+
+    try:
+        # Get contact vCard vcf file
+        api_response = api_instance.get_contact_v_card(contact_id)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling ContactControllerApi->get_contact_v_card: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **contact_id** | [**str**]()| contactId | 
+
+### Return type
+
+**str**
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/octet-stream
 
 ### HTTP response details
 | Status code | Description | Response headers |

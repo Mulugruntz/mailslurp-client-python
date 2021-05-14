@@ -56,6 +56,13 @@ class TestContactControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_contact_v_card(self):
+        """Test case for get_contact_v_card
+
+        Get contact vCard vcf file  # noqa: E501
+        """
+        pass
+
     def test_get_contacts(self):
         """Test case for get_contacts
 
