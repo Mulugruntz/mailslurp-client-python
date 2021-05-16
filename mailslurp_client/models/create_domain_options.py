@@ -140,7 +140,7 @@ class CreateDomainOptions(object):
     def domain_type(self):
         """Gets the domain_type of this CreateDomainOptions.  # noqa: E501
 
-        Domain type to create. HTTP or SMTP domain. HTTP domain uses MailSlurps SES MX records. SMTP uses a custom SMTP server MX record  # noqa: E501
+        Domain type to create. HTTP or SMTP domain. HTTP domain uses MailSlurps SES MX records. SMTP uses a custom SMTP server MX record. SMTP domains can only be used with SMTP inboxes. SMTP inboxes are more reliable for public inbound emails while HTTP inboxes are more suitable for testing.  # noqa: E501
 
         :return: The domain_type of this CreateDomainOptions.  # noqa: E501
         :rtype: str
@@ -151,7 +151,7 @@ class CreateDomainOptions(object):
     def domain_type(self, domain_type):
         """Sets the domain_type of this CreateDomainOptions.
 
-        Domain type to create. HTTP or SMTP domain. HTTP domain uses MailSlurps SES MX records. SMTP uses a custom SMTP server MX record  # noqa: E501
+        Domain type to create. HTTP or SMTP domain. HTTP domain uses MailSlurps SES MX records. SMTP uses a custom SMTP server MX record. SMTP domains can only be used with SMTP inboxes. SMTP inboxes are more reliable for public inbound emails while HTTP inboxes are more suitable for testing.  # noqa: E501
 
         :param domain_type: The domain_type of this CreateDomainOptions.  # noqa: E501
         :type: str

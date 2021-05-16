@@ -122,7 +122,7 @@ class UpdateInboxOptions(object):
     def favourite(self):
         """Gets the favourite of this UpdateInboxOptions.  # noqa: E501
 
-        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering  # noqa: E501
+        Is the inbox a favorite inbox. Make an inbox a favorite is typically done in the dashboard for quick access or filtering  # noqa: E501
 
         :return: The favourite of this UpdateInboxOptions.  # noqa: E501
         :rtype: bool
@@ -133,7 +133,7 @@ class UpdateInboxOptions(object):
     def favourite(self, favourite):
         """Sets the favourite of this UpdateInboxOptions.
 
-        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering  # noqa: E501
+        Is the inbox a favorite inbox. Make an inbox a favorite is typically done in the dashboard for quick access or filtering  # noqa: E501
 
         :param favourite: The favourite of this UpdateInboxOptions.  # noqa: E501
         :type: bool
@@ -145,7 +145,7 @@ class UpdateInboxOptions(object):
     def name(self):
         """Gets the name of this UpdateInboxOptions.  # noqa: E501
 
-        Name of the inbox. Displayed in the dashboard for easier search  # noqa: E501
+        Name of the inbox and used as the sender name when sending emails .Displayed in the dashboard for easier search  # noqa: E501
 
         :return: The name of this UpdateInboxOptions.  # noqa: E501
         :rtype: str
@@ -156,7 +156,7 @@ class UpdateInboxOptions(object):
     def name(self, name):
         """Sets the name of this UpdateInboxOptions.
 
-        Name of the inbox. Displayed in the dashboard for easier search  # noqa: E501
+        Name of the inbox and used as the sender name when sending emails .Displayed in the dashboard for easier search  # noqa: E501
 
         :param name: The name of this UpdateInboxOptions.  # noqa: E501
         :type: str

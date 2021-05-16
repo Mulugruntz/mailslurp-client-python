@@ -51,6 +51,7 @@ class TestDomainDto(unittest.TestCase):
                         record_type = 'A', 
                         ttl = 56, )
                     ], 
+                domain_type = 'HTTP_INBOX', 
                 id = '0', 
                 is_verified = True, 
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 

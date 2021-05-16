@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **dkim_tokens** | **list[str]** | Unique token DKIM tokens | [optional] 
 **domain** | **str** | Custom domain name | [optional] 
 **domain_name_records** | [**list[DomainNameRecord]**](DomainNameRecord) | List of DNS domain name records (C, MX, TXT) etc that you must add to the DNS server associated with your domain provider. | [optional] 
+**domain_type** | **str** | The type of domain. SMTP or HTTP domains differ in what inboxes can be used with them. | [optional] 
 **id** | **str** |  | 
 **is_verified** | **bool** | Whether domain has been verified or not. If the domain is not verified after 72 hours there is most likely an issue with the domains DNS records. | [optional] 
 **updated_at** | **datetime** |  | 

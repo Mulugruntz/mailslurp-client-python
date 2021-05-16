@@ -38,6 +38,7 @@ class DomainDto(object):
         'dkim_tokens': 'list[str]',
         'domain': 'str',
         'domain_name_records': 'list[DomainNameRecord]',
+        'domain_type': 'str',
         'id': 'str',
         'is_verified': 'bool',
         'updated_at': 'datetime',
@@ -51,6 +52,7 @@ class DomainDto(object):
         'dkim_tokens': 'dkimTokens',
         'domain': 'domain',
         'domain_name_records': 'domainNameRecords',
+        'domain_type': 'domainType',
         'id': 'id',
         'is_verified': 'isVerified',
         'updated_at': 'updatedAt',
@@ -58,7 +60,7 @@ class DomainDto(object):
         'verification_token': 'verificationToken'
     }
 
-    def __init__(self, catch_all_inbox_id=None, created_at=None, dkim_tokens=None, domain=None, domain_name_records=None, id=None, is_verified=None, updated_at=None, user_id=None, verification_token=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, catch_all_inbox_id=None, created_at=None, dkim_tokens=None, domain=None, domain_name_records=None, domain_type=None, id=None, is_verified=None, updated_at=None, user_id=None, verification_token=None, local_vars_configuration=None):  # noqa: E501
         """DomainDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -69,6 +71,7 @@ class DomainDto(object):
         self._dkim_tokens = None
         self._domain = None
         self._domain_name_records = None
+        self._domain_type = None
         self._id = None
         self._is_verified = None
         self._updated_at = None
@@ -85,6 +88,8 @@ class DomainDto(object):
             self.domain = domain
         if domain_name_records is not None:
             self.domain_name_records = domain_name_records
+        if domain_type is not None:
+            self.domain_type = domain_type
         self.id = id
         if is_verified is not None:
             self.is_verified = is_verified
@@ -207,6 +212,35 @@ class DomainDto(object):
         """
 
         self._domain_name_records = domain_name_records
+
+    @property
+    def domain_type(self):
+        """Gets the domain_type of this DomainDto.  # noqa: E501
+
+        The type of domain. SMTP or HTTP domains differ in what inboxes can be used with them.  # noqa: E501
+
+        :return: The domain_type of this DomainDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._domain_type
+
+    @domain_type.setter
+    def domain_type(self, domain_type):
+        """Sets the domain_type of this DomainDto.
+
+        The type of domain. SMTP or HTTP domains differ in what inboxes can be used with them.  # noqa: E501
+
+        :param domain_type: The domain_type of this DomainDto.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["HTTP_INBOX", "SMTP_DOMAIN"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and domain_type not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `domain_type` ({0}), must be one of {1}"  # noqa: E501
+                .format(domain_type, allowed_values)
+            )
+
+        self._domain_type = domain_type
 
     @property
     def id(self):

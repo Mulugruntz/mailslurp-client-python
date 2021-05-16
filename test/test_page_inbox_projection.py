@@ -42,6 +42,7 @@ class TestPageInboxProjection(unittest.TestCase):
                         email_address = '0', 
                         favourite = True, 
                         id = '0', 
+                        inbox_type = 'HTTP_INBOX', 
                         name = '0', 
                         tags = [
                             '0'

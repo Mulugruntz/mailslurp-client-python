@@ -56,7 +56,7 @@ class SetInboxFavouritedOptions(object):
     def state(self):
         """Gets the state of this SetInboxFavouritedOptions.  # noqa: E501
 
-        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering  # noqa: E501
+        Is the inbox a favorite. Marking an inbox as a favorite is typically done in the dashboard for quick access or filtering  # noqa: E501
 
         :return: The state of this SetInboxFavouritedOptions.  # noqa: E501
         :rtype: bool
@@ -67,7 +67,7 @@ class SetInboxFavouritedOptions(object):
     def state(self, state):
         """Sets the state of this SetInboxFavouritedOptions.
 
-        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering  # noqa: E501
+        Is the inbox a favorite. Marking an inbox as a favorite is typically done in the dashboard for quick access or filtering  # noqa: E501
 
         :param state: The state of this SetInboxFavouritedOptions.  # noqa: E501
         :type: bool

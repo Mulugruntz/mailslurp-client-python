@@ -31,7 +31,7 @@ class TestInboxControllerApi(unittest.TestCase):
     def test_create_inbox(self):
         """Test case for create_inbox
 
-        Create an inbox email address. An inbox has a real email address and can send and receive emails.  # noqa: E501
+        Create an inbox email address. An inbox has a real email address and can send and receive emails. Inboxes can be either `SMTP` or `HTTP` inboxes.  # noqa: E501
         """
         pass
 

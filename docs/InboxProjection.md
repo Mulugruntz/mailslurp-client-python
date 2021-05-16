@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **email_address** | **str** |  | [optional] 
 **favourite** | **bool** |  | 
 **id** | **str** |  | 
+**inbox_type** | **str** |  | [optional] 
 **name** | **str** |  | [optional] 
 **tags** | **list[str]** |  | [optional] 
 **team_access** | **bool** |  | 

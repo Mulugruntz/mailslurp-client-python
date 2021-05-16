@@ -37,6 +37,7 @@ class OrganizationInboxProjection(object):
         'email_address': 'str',
         'favourite': 'bool',
         'id': 'str',
+        'inbox_type': 'str',
         'name': 'str',
         'read_only': 'bool',
         'tags': 'list[str]',
@@ -48,13 +49,14 @@ class OrganizationInboxProjection(object):
         'email_address': 'emailAddress',
         'favourite': 'favourite',
         'id': 'id',
+        'inbox_type': 'inboxType',
         'name': 'name',
         'read_only': 'readOnly',
         'tags': 'tags',
         'team_access': 'teamAccess'
     }
 
-    def __init__(self, created_at=None, email_address=None, favourite=None, id=None, name=None, read_only=None, tags=None, team_access=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, email_address=None, favourite=None, id=None, inbox_type=None, name=None, read_only=None, tags=None, team_access=None, local_vars_configuration=None):  # noqa: E501
         """OrganizationInboxProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -64,6 +66,7 @@ class OrganizationInboxProjection(object):
         self._email_address = None
         self._favourite = None
         self._id = None
+        self._inbox_type = None
         self._name = None
         self._read_only = None
         self._tags = None
@@ -78,6 +81,8 @@ class OrganizationInboxProjection(object):
             self.favourite = favourite
         if id is not None:
             self.id = id
+        if inbox_type is not None:
+            self.inbox_type = inbox_type
         if name is not None:
             self.name = name
         if read_only is not None:
@@ -137,7 +142,7 @@ class OrganizationInboxProjection(object):
     def favourite(self):
         """Gets the favourite of this OrganizationInboxProjection.  # noqa: E501
 
-        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering  # noqa: E501
+        Is the inbox a favorite inbox. Make an inbox a favorite is typically done in the dashboard for quick access or filtering  # noqa: E501
 
         :return: The favourite of this OrganizationInboxProjection.  # noqa: E501
         :rtype: bool
@@ -148,7 +153,7 @@ class OrganizationInboxProjection(object):
     def favourite(self, favourite):
         """Sets the favourite of this OrganizationInboxProjection.
 
-        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering  # noqa: E501
+        Is the inbox a favorite inbox. Make an inbox a favorite is typically done in the dashboard for quick access or filtering  # noqa: E501
 
         :param favourite: The favourite of this OrganizationInboxProjection.  # noqa: E501
         :type: bool
@@ -180,10 +185,39 @@ class OrganizationInboxProjection(object):
         self._id = id
 
     @property
+    def inbox_type(self):
+        """Gets the inbox_type of this OrganizationInboxProjection.  # noqa: E501
+
+        Type of inbox - either HTTP (default) or SMTP. HTTP inboxes are great for testing. SMTP inboxes are processed by a custom SMTP mail server and are better for public facing inboxes that receive emails from Gmail and other large providers. If using a custom domain the domain type must match the inbox type. Use an SMTP domain for SMTP inboxes that includes an MX record pointing to `10 mx.mailslurp.com` for inbound messages.  # noqa: E501
+
+        :return: The inbox_type of this OrganizationInboxProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._inbox_type
+
+    @inbox_type.setter
+    def inbox_type(self, inbox_type):
+        """Sets the inbox_type of this OrganizationInboxProjection.
+
+        Type of inbox - either HTTP (default) or SMTP. HTTP inboxes are great for testing. SMTP inboxes are processed by a custom SMTP mail server and are better for public facing inboxes that receive emails from Gmail and other large providers. If using a custom domain the domain type must match the inbox type. Use an SMTP domain for SMTP inboxes that includes an MX record pointing to `10 mx.mailslurp.com` for inbound messages.  # noqa: E501
+
+        :param inbox_type: The inbox_type of this OrganizationInboxProjection.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["HTTP_INBOX", "SMTP_INBOX"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and inbox_type not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `inbox_type` ({0}), must be one of {1}"  # noqa: E501
+                .format(inbox_type, allowed_values)
+            )
+
+        self._inbox_type = inbox_type
+
+    @property
     def name(self):
         """Gets the name of this OrganizationInboxProjection.  # noqa: E501
 
-        Name of the inbox. Displayed in the dashboard for easier search  # noqa: E501
+        Name of the inbox and used as the sender name when sending emails .Displayed in the dashboard for easier search  # noqa: E501
 
         :return: The name of this OrganizationInboxProjection.  # noqa: E501
         :rtype: str
@@ -194,7 +228,7 @@ class OrganizationInboxProjection(object):
     def name(self, name):
         """Sets the name of this OrganizationInboxProjection.
 
-        Name of the inbox. Displayed in the dashboard for easier search  # noqa: E501
+        Name of the inbox and used as the sender name when sending emails .Displayed in the dashboard for easier search  # noqa: E501
 
         :param name: The name of this OrganizationInboxProjection.  # noqa: E501
         :type: str

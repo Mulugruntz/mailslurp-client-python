@@ -147,7 +147,7 @@ class CreateInboxDto(object):
     def email_address(self):
         """Gets the email_address of this CreateInboxDto.  # noqa: E501
 
-        A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as `123@mailslurp.com`. If you use the `useDomainPool` option when the email address is null it will generate an email address with a more varied domain ending such as `123@mailslurp.info` or `123@mailslurp.biz`. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
+        A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as `123@mailslurp.com`. If you use the `useDomainPool` option when the email address is null it will generate an email address with a more varied domain ending such as `123@mailslurp.info` or `123@mailslurp.biz`. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Note domain types must match the inbox type - so `SMTP` inboxes will only work with `SMTP` type domains. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
 
         :return: The email_address of this CreateInboxDto.  # noqa: E501
         :rtype: str
@@ -158,7 +158,7 @@ class CreateInboxDto(object):
     def email_address(self, email_address):
         """Sets the email_address of this CreateInboxDto.
 
-        A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as `123@mailslurp.com`. If you use the `useDomainPool` option when the email address is null it will generate an email address with a more varied domain ending such as `123@mailslurp.info` or `123@mailslurp.biz`. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
+        A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as `123@mailslurp.com`. If you use the `useDomainPool` option when the email address is null it will generate an email address with a more varied domain ending such as `123@mailslurp.info` or `123@mailslurp.biz`. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Note domain types must match the inbox type - so `SMTP` inboxes will only work with `SMTP` type domains. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
 
         :param email_address: The email_address of this CreateInboxDto.  # noqa: E501
         :type: str
@@ -216,7 +216,7 @@ class CreateInboxDto(object):
     def favourite(self):
         """Gets the favourite of this CreateInboxDto.  # noqa: E501
 
-        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering  # noqa: E501
+        Is the inbox a favorite. Marking an inbox as a favorite is typically done in the dashboard for quick access or filtering  # noqa: E501
 
         :return: The favourite of this CreateInboxDto.  # noqa: E501
         :rtype: bool
@@ -227,7 +227,7 @@ class CreateInboxDto(object):
     def favourite(self, favourite):
         """Sets the favourite of this CreateInboxDto.
 
-        Is the inbox favorited. Favouriting inboxes is typically done in the dashboard for quick access or filtering  # noqa: E501
+        Is the inbox a favorite. Marking an inbox as a favorite is typically done in the dashboard for quick access or filtering  # noqa: E501
 
         :param favourite: The favourite of this CreateInboxDto.  # noqa: E501
         :type: bool
@@ -239,7 +239,7 @@ class CreateInboxDto(object):
     def inbox_type(self):
         """Gets the inbox_type of this CreateInboxDto.  # noqa: E501
 
-        HTTP or SMTP inbox  # noqa: E501
+        HTTP (default) or SMTP inbox type. HTTP inboxes are best for testing while SMTP inboxes are more reliable for public inbound email consumption. When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.  # noqa: E501
 
         :return: The inbox_type of this CreateInboxDto.  # noqa: E501
         :rtype: str
@@ -250,7 +250,7 @@ class CreateInboxDto(object):
     def inbox_type(self, inbox_type):
         """Sets the inbox_type of this CreateInboxDto.
 
-        HTTP or SMTP inbox  # noqa: E501
+        HTTP (default) or SMTP inbox type. HTTP inboxes are best for testing while SMTP inboxes are more reliable for public inbound email consumption. When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.  # noqa: E501
 
         :param inbox_type: The inbox_type of this CreateInboxDto.  # noqa: E501
         :type: str
@@ -268,7 +268,7 @@ class CreateInboxDto(object):
     def name(self):
         """Gets the name of this CreateInboxDto.  # noqa: E501
 
-        Optional name of the inbox. Displayed in the dashboard for easier search  # noqa: E501
+        Optional name of the inbox. Displayed in the dashboard for easier search and used as the sender name when sending emails.  # noqa: E501
 
         :return: The name of this CreateInboxDto.  # noqa: E501
         :rtype: str
@@ -279,7 +279,7 @@ class CreateInboxDto(object):
     def name(self, name):
         """Sets the name of this CreateInboxDto.
 
-        Optional name of the inbox. Displayed in the dashboard for easier search  # noqa: E501
+        Optional name of the inbox. Displayed in the dashboard for easier search and used as the sender name when sending emails.  # noqa: E501
 
         :param name: The name of this CreateInboxDto.  # noqa: E501
         :type: str
@@ -314,7 +314,7 @@ class CreateInboxDto(object):
     def use_domain_pool(self):
         """Gets the use_domain_pool of this CreateInboxDto.  # noqa: E501
 
-        Use the MailSlurp domain name pool with this inbox when creating the email address. Defaults to null. If enabled the inbox will be an email address with a domain randomly chosen from a list of the MailSlurp domains. This is useful when the default `@mailslurp.com` email addresses used with inboxes are blocked or considered spam by a provider or receiving service. When domain pool is enabled an email address will be generated ending in `@mailslurp.{world,info,xyz,...}` . This means a TLD is randomly selecting from a list of `.biz`, `.info`, `.xyz` etc to add variance to the generated email addresses. When null or false MailSlurp uses the default behavior of `@mailslurp.com` or custom email address provided by the emailAddress field.  # noqa: E501
+        Use the MailSlurp domain name pool with this inbox when creating the email address. Defaults to null. If enabled the inbox will be an email address with a domain randomly chosen from a list of the MailSlurp domains. This is useful when the default `@mailslurp.com` email addresses used with inboxes are blocked or considered spam by a provider or receiving service. When domain pool is enabled an email address will be generated ending in `@mailslurp.{world,info,xyz,...}` . This means a TLD is randomly selecting from a list of `.biz`, `.info`, `.xyz` etc to add variance to the generated email addresses. When null or false MailSlurp uses the default behavior of `@mailslurp.com` or custom email address provided by the emailAddress field. Note this feature is only available for `HTTP` inbox types.  # noqa: E501
 
         :return: The use_domain_pool of this CreateInboxDto.  # noqa: E501
         :rtype: bool
@@ -325,7 +325,7 @@ class CreateInboxDto(object):
     def use_domain_pool(self, use_domain_pool):
         """Sets the use_domain_pool of this CreateInboxDto.
 
-        Use the MailSlurp domain name pool with this inbox when creating the email address. Defaults to null. If enabled the inbox will be an email address with a domain randomly chosen from a list of the MailSlurp domains. This is useful when the default `@mailslurp.com` email addresses used with inboxes are blocked or considered spam by a provider or receiving service. When domain pool is enabled an email address will be generated ending in `@mailslurp.{world,info,xyz,...}` . This means a TLD is randomly selecting from a list of `.biz`, `.info`, `.xyz` etc to add variance to the generated email addresses. When null or false MailSlurp uses the default behavior of `@mailslurp.com` or custom email address provided by the emailAddress field.  # noqa: E501
+        Use the MailSlurp domain name pool with this inbox when creating the email address. Defaults to null. If enabled the inbox will be an email address with a domain randomly chosen from a list of the MailSlurp domains. This is useful when the default `@mailslurp.com` email addresses used with inboxes are blocked or considered spam by a provider or receiving service. When domain pool is enabled an email address will be generated ending in `@mailslurp.{world,info,xyz,...}` . This means a TLD is randomly selecting from a list of `.biz`, `.info`, `.xyz` etc to add variance to the generated email addresses. When null or false MailSlurp uses the default behavior of `@mailslurp.com` or custom email address provided by the emailAddress field. Note this feature is only available for `HTTP` inbox types.  # noqa: E501
 
         :param use_domain_pool: The use_domain_pool of this CreateInboxDto.  # noqa: E501
         :type: bool

@@ -1,6 +1,6 @@
 # DomainNameRecord
 
-DNS Record required for verification of a domain
+DNS Record required for verification of a domain. Record vary depending on domain type.
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

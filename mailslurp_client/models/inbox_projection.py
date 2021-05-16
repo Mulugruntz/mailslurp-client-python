@@ -37,6 +37,7 @@ class InboxProjection(object):
         'email_address': 'str',
         'favourite': 'bool',
         'id': 'str',
+        'inbox_type': 'str',
         'name': 'str',
         'tags': 'list[str]',
         'team_access': 'bool'
@@ -47,12 +48,13 @@ class InboxProjection(object):
         'email_address': 'emailAddress',
         'favourite': 'favourite',
         'id': 'id',
+        'inbox_type': 'inboxType',
         'name': 'name',
         'tags': 'tags',
         'team_access': 'teamAccess'
     }
 
-    def __init__(self, created_at=None, email_address=None, favourite=None, id=None, name=None, tags=None, team_access=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, email_address=None, favourite=None, id=None, inbox_type=None, name=None, tags=None, team_access=None, local_vars_configuration=None):  # noqa: E501
         """InboxProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -62,6 +64,7 @@ class InboxProjection(object):
         self._email_address = None
         self._favourite = None
         self._id = None
+        self._inbox_type = None
         self._name = None
         self._tags = None
         self._team_access = None
@@ -72,6 +75,8 @@ class InboxProjection(object):
             self.email_address = email_address
         self.favourite = favourite
         self.id = id
+        if inbox_type is not None:
+            self.inbox_type = inbox_type
         if name is not None:
             self.name = name
         if tags is not None:
@@ -167,6 +172,33 @@ class InboxProjection(object):
             raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
+
+    @property
+    def inbox_type(self):
+        """Gets the inbox_type of this InboxProjection.  # noqa: E501
+
+
+        :return: The inbox_type of this InboxProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._inbox_type
+
+    @inbox_type.setter
+    def inbox_type(self, inbox_type):
+        """Sets the inbox_type of this InboxProjection.
+
+
+        :param inbox_type: The inbox_type of this InboxProjection.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["HTTP_INBOX", "SMTP_INBOX"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and inbox_type not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `inbox_type` ({0}), must be one of {1}"  # noqa: E501
+                .format(inbox_type, allowed_values)
+            )
+
+        self._inbox_type = inbox_type
 
     @property
     def name(self):
