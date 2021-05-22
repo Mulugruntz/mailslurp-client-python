@@ -106,6 +106,7 @@ class PageSentEmailProjection(object):
     def content(self):
         """Gets the content of this PageSentEmailProjection.  # noqa: E501
 
+        Collection of items  # noqa: E501
 
         :return: The content of this PageSentEmailProjection.  # noqa: E501
         :rtype: list[SentEmailProjection]
@@ -116,6 +117,7 @@ class PageSentEmailProjection(object):
     def content(self, content):
         """Sets the content of this PageSentEmailProjection.
 
+        Collection of items  # noqa: E501
 
         :param content: The content of this PageSentEmailProjection.  # noqa: E501
         :type: list[SentEmailProjection]
@@ -190,6 +192,7 @@ class PageSentEmailProjection(object):
     def number(self):
         """Gets the number of this PageSentEmailProjection.  # noqa: E501
 
+        Page number starting at 0  # noqa: E501
 
         :return: The number of this PageSentEmailProjection.  # noqa: E501
         :rtype: int
@@ -200,6 +203,7 @@ class PageSentEmailProjection(object):
     def number(self, number):
         """Sets the number of this PageSentEmailProjection.
 
+        Page number starting at 0  # noqa: E501
 
         :param number: The number of this PageSentEmailProjection.  # noqa: E501
         :type: int
@@ -211,6 +215,7 @@ class PageSentEmailProjection(object):
     def number_of_elements(self):
         """Gets the number_of_elements of this PageSentEmailProjection.  # noqa: E501
 
+        Number of items returned  # noqa: E501
 
         :return: The number_of_elements of this PageSentEmailProjection.  # noqa: E501
         :rtype: int
@@ -221,6 +226,7 @@ class PageSentEmailProjection(object):
     def number_of_elements(self, number_of_elements):
         """Sets the number_of_elements of this PageSentEmailProjection.
 
+        Number of items returned  # noqa: E501
 
         :param number_of_elements: The number_of_elements of this PageSentEmailProjection.  # noqa: E501
         :type: int
@@ -253,6 +259,7 @@ class PageSentEmailProjection(object):
     def size(self):
         """Gets the size of this PageSentEmailProjection.  # noqa: E501
 
+        Size of page requested  # noqa: E501
 
         :return: The size of this PageSentEmailProjection.  # noqa: E501
         :rtype: int
@@ -263,6 +270,7 @@ class PageSentEmailProjection(object):
     def size(self, size):
         """Sets the size of this PageSentEmailProjection.
 
+        Size of page requested  # noqa: E501
 
         :param size: The size of this PageSentEmailProjection.  # noqa: E501
         :type: int
@@ -295,6 +303,7 @@ class PageSentEmailProjection(object):
     def total_elements(self):
         """Gets the total_elements of this PageSentEmailProjection.  # noqa: E501
 
+        Total number of items available for querying  # noqa: E501
 
         :return: The total_elements of this PageSentEmailProjection.  # noqa: E501
         :rtype: int
@@ -305,6 +314,7 @@ class PageSentEmailProjection(object):
     def total_elements(self, total_elements):
         """Sets the total_elements of this PageSentEmailProjection.
 
+        Total number of items available for querying  # noqa: E501
 
         :param total_elements: The total_elements of this PageSentEmailProjection.  # noqa: E501
         :type: int
@@ -316,6 +326,7 @@ class PageSentEmailProjection(object):
     def total_pages(self):
         """Gets the total_pages of this PageSentEmailProjection.  # noqa: E501
 
+        Total number of pages available  # noqa: E501
 
         :return: The total_pages of this PageSentEmailProjection.  # noqa: E501
         :rtype: int
@@ -326,6 +337,7 @@ class PageSentEmailProjection(object):
     def total_pages(self, total_pages):
         """Sets the total_pages of this PageSentEmailProjection.
 
+        Total number of pages available  # noqa: E501
 
         :param total_pages: The total_pages of this PageSentEmailProjection.  # noqa: E501
         :type: int

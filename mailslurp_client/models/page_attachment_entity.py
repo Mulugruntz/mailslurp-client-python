@@ -33,7 +33,7 @@ class PageAttachmentEntity(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'content': 'list[AttachmentEntity]',
+        'content': 'list[AttachmentProjection]',
         'empty': 'bool',
         'first': 'bool',
         'last': 'bool',
@@ -108,7 +108,7 @@ class PageAttachmentEntity(object):
 
 
         :return: The content of this PageAttachmentEntity.  # noqa: E501
-        :rtype: list[AttachmentEntity]
+        :rtype: list[AttachmentProjection]
         """
         return self._content
 
@@ -118,7 +118,7 @@ class PageAttachmentEntity(object):
 
 
         :param content: The content of this PageAttachmentEntity.  # noqa: E501
-        :type: list[AttachmentEntity]
+        :type: list[AttachmentProjection]
         """
 
         self._content = content

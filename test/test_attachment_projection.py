@@ -16,11 +16,11 @@ import unittest
 import datetime
 
 import mailslurp_client
-from mailslurp_client.models.attachment_entity import AttachmentEntity  # noqa: E501
+from mailslurp_client.models.attachment_projection import AttachmentProjection  # noqa: E501
 from mailslurp_client.rest import ApiException
 
-class TestAttachmentEntity(unittest.TestCase):
-    """AttachmentEntity unit test stubs"""
+class TestAttachmentProjection(unittest.TestCase):
+    """AttachmentProjection unit test stubs"""
 
     def setUp(self):
         pass
@@ -29,32 +29,30 @@ class TestAttachmentEntity(unittest.TestCase):
         pass
 
     def make_instance(self, include_optional):
-        """Test AttachmentEntity
+        """Test AttachmentProjection
             include_option is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # model = mailslurp_client.models.attachment_entity.AttachmentEntity()  # noqa: E501
+        # model = mailslurp_client.models.attachment_projection.AttachmentProjection()  # noqa: E501
         if include_optional :
-            return AttachmentEntity(
+            return AttachmentProjection(
                 attachment_id = '0', 
                 content_length = 56, 
-                content_type = '0', 
+                content_type = 'image/png', 
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                id = '0', 
                 name = '0', 
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 user_id = '0'
             )
         else :
-            return AttachmentEntity(
-                attachment_id = '0',
+            return AttachmentProjection(
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 user_id = '0',
         )
 
-    def testAttachmentEntity(self):
-        """Test AttachmentEntity"""
+    def testAttachmentProjection(self):
+        """Test AttachmentProjection"""
         inst_req_only = self.make_instance(include_optional=False)
         inst_req_and_optional = self.make_instance(include_optional=True)
 

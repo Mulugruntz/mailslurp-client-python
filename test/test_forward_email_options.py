@@ -42,6 +42,7 @@ class TestForwardEmailOptions(unittest.TestCase):
                 cc = [
                     '0'
                     ], 
+                _from = '0', 
                 subject = '0', 
                 to = [
                     '0'

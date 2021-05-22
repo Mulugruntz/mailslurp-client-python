@@ -498,6 +498,7 @@ class AttachmentControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str file_name_filter: Optional file name and content type search filter
         :param int page: Optional page index event list pagination
         :param int size: Optional page size event list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
@@ -525,6 +526,7 @@ class AttachmentControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str file_name_filter: Optional file name and content type search filter
         :param int page: Optional page index event list pagination
         :param int size: Optional page size event list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
@@ -545,6 +547,7 @@ class AttachmentControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'file_name_filter',
             'page',
             'size',
             'sort'
@@ -572,6 +575,8 @@ class AttachmentControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'file_name_filter' in local_var_params and local_var_params['file_name_filter'] is not None:  # noqa: E501
+            query_params.append(('fileNameFilter', local_var_params['file_name_filter']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501

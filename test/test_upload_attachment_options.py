@@ -42,6 +42,7 @@ class TestUploadAttachmentOptions(unittest.TestCase):
             )
         else :
             return UploadAttachmentOptions(
+                base64_contents = '0',
         )
 
     def testUploadAttachmentOptions(self):

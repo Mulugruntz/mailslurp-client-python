@@ -4,7 +4,7 @@ Paginated attachment entity results. Page index starts at zero. Projection resul
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**content** | [**list[AttachmentEntity]**](AttachmentEntity) |  | [optional] 
+**content** | [**list[AttachmentProjection]**](AttachmentProjection) |  | [optional] 
 **empty** | **bool** |  | [optional] 
 **first** | **bool** |  | [optional] 
 **last** | **bool** |  | [optional] 

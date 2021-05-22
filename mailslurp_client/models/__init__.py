@@ -18,8 +18,8 @@ from mailslurp_client.models.abstract_webhook_payload import AbstractWebhookPayl
 from mailslurp_client.models.alias import Alias
 from mailslurp_client.models.alias_dto import AliasDto
 from mailslurp_client.models.alias_projection import AliasProjection
-from mailslurp_client.models.attachment_entity import AttachmentEntity
 from mailslurp_client.models.attachment_meta_data import AttachmentMetaData
+from mailslurp_client.models.attachment_projection import AttachmentProjection
 from mailslurp_client.models.basic_auth_options import BasicAuthOptions
 from mailslurp_client.models.bulk_send_email_options import BulkSendEmailOptions
 from mailslurp_client.models.contact_dto import ContactDto

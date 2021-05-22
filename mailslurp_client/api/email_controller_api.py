@@ -376,7 +376,7 @@ class EmailControllerApi(object):
             collection_formats=collection_formats)
 
     def download_attachment_base64(self, attachment_id, email_id, **kwargs):  # noqa: E501
-        """Get email attachment as base64 encoded string alternative to binary responses. Decode the `base64FileContents` as a `utf-8` encoded string or array of bytes depending on the `contentType`.  # noqa: E501
+        """Get email attachment as base64 encoded string as an alternative to binary responses. Decode the `base64FileContents` as a `utf-8` encoded string or array of bytes depending on the `contentType`.  # noqa: E501
 
         Returns the specified attachment for a given email as a base 64 encoded string. The response type is application/json. This method is similar to the `downloadAttachment` method but allows some clients to get around issues with binary responses.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -402,7 +402,7 @@ class EmailControllerApi(object):
         return self.download_attachment_base64_with_http_info(attachment_id, email_id, **kwargs)  # noqa: E501
 
     def download_attachment_base64_with_http_info(self, attachment_id, email_id, **kwargs):  # noqa: E501
-        """Get email attachment as base64 encoded string alternative to binary responses. Decode the `base64FileContents` as a `utf-8` encoded string or array of bytes depending on the `contentType`.  # noqa: E501
+        """Get email attachment as base64 encoded string as an alternative to binary responses. Decode the `base64FileContents` as a `utf-8` encoded string or array of bytes depending on the `contentType`.  # noqa: E501
 
         Returns the specified attachment for a given email as a base 64 encoded string. The response type is application/json. This method is similar to the `downloadAttachment` method but allows some clients to get around issues with binary responses.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -729,7 +729,7 @@ class EmailControllerApi(object):
     def forward_email(self, email_id, forward_email_options, **kwargs):  # noqa: E501
         """Forward email to recipients  # noqa: E501
 
-        Forward an existing email to new recipients.  # noqa: E501
+        Forward an existing email to new recipients. The sender of the email will be the inbox that received the email you are forwarding. You can override the sender with the `from` option. Note you must have access to the from address in MailSlurp to use the override. For more control consider fetching the email and sending it a new using the send email endpoints.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.forward_email(email_id, forward_email_options, async_req=True)
@@ -755,7 +755,7 @@ class EmailControllerApi(object):
     def forward_email_with_http_info(self, email_id, forward_email_options, **kwargs):  # noqa: E501
         """Forward email to recipients  # noqa: E501
 
-        Forward an existing email to new recipients.  # noqa: E501
+        Forward an existing email to new recipients. The sender of the email will be the inbox that received the email you are forwarding. You can override the sender with the `from` option. Note you must have access to the from address in MailSlurp to use the override. For more control consider fetching the email and sending it a new using the send email endpoints.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.forward_email_with_http_info(email_id, forward_email_options, async_req=True)
@@ -973,7 +973,7 @@ class EmailControllerApi(object):
             collection_formats=collection_formats)
 
     def get_attachments1(self, email_id, **kwargs):  # noqa: E501
-        """Get all email attachment metadata. Metadata includes name and attachment size.  # noqa: E501
+        """Get all email attachment metadata. Metadata includes name and size of attachments.  # noqa: E501
 
         Returns an array of attachment metadata such as name and content-type for a given email if present.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -998,7 +998,7 @@ class EmailControllerApi(object):
         return self.get_attachments1_with_http_info(email_id, **kwargs)  # noqa: E501
 
     def get_attachments1_with_http_info(self, email_id, **kwargs):  # noqa: E501
-        """Get all email attachment metadata. Metadata includes name and attachment size.  # noqa: E501
+        """Get all email attachment metadata. Metadata includes name and size of attachments.  # noqa: E501
 
         Returns an array of attachment metadata such as name and content-type for a given email if present.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -1695,7 +1695,7 @@ class EmailControllerApi(object):
             collection_formats=collection_formats)
 
     def get_emails_paginated(self, **kwargs):  # noqa: E501
-        """Get all emails in all inboxes. Email API list all.  # noqa: E501
+        """Get all emails in all inboxes in paginated form. Email API list all.  # noqa: E501
 
         By default returns all emails across all inboxes sorted by ascending created at date. Responses are paginated. You can restrict results to a list of inbox IDs. You can also filter out read messages  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -1724,7 +1724,7 @@ class EmailControllerApi(object):
         return self.get_emails_paginated_with_http_info(**kwargs)  # noqa: E501
 
     def get_emails_paginated_with_http_info(self, **kwargs):  # noqa: E501
-        """Get all emails in all inboxes. Email API list all.  # noqa: E501
+        """Get all emails in all inboxes in paginated form. Email API list all.  # noqa: E501
 
         By default returns all emails across all inboxes sorted by ascending created at date. Responses are paginated. You can restrict results to a list of inbox IDs. You can also filter out read messages  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -2640,7 +2640,7 @@ class EmailControllerApi(object):
     def validate_email(self, email_id, **kwargs):  # noqa: E501
         """Validate email HTML contents  # noqa: E501
 
-        Validate the HTML content of email if HTML is found. Considered valid if no HTML.  # noqa: E501
+        Validate the HTML content of email if HTML is found. Considered valid if no HTML is present.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.validate_email(email_id, async_req=True)
@@ -2665,7 +2665,7 @@ class EmailControllerApi(object):
     def validate_email_with_http_info(self, email_id, **kwargs):  # noqa: E501
         """Validate email HTML contents  # noqa: E501
 
-        Validate the HTML content of email if HTML is found. Considered valid if no HTML.  # noqa: E501
+        Validate the HTML content of email if HTML is found. Considered valid if no HTML is present.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.validate_email_with_http_info(email_id, async_req=True)

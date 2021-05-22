@@ -55,8 +55,7 @@ class UploadAttachmentOptions(object):
         self._filename = None
         self.discriminator = None
 
-        if base64_contents is not None:
-            self.base64_contents = base64_contents
+        self.base64_contents = base64_contents
         if content_type is not None:
             self.content_type = content_type
         if filename is not None:
@@ -82,6 +81,8 @@ class UploadAttachmentOptions(object):
         :param base64_contents: The base64_contents of this UploadAttachmentOptions.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and base64_contents is None:  # noqa: E501
+            raise ValueError("Invalid value for `base64_contents`, must not be `None`")  # noqa: E501
 
         self._base64_contents = base64_contents
 

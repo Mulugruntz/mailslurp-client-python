@@ -1,13 +1,12 @@
-# AttachmentEntity
+# AttachmentProjection
 
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**attachment_id** | **str** |  | 
-**content_length** | **int** |  | [optional] 
-**content_type** | **str** |  | [optional] 
+**attachment_id** | **str** | Attachment ID | [optional] 
+**content_length** | **int** | Content length of attachment in bytes | [optional] 
+**content_type** | **str** | Content type of attachment. | [optional] 
 **created_at** | **datetime** |  | 
-**id** | **str** |  | [optional] 
 **name** | **str** |  | [optional] 
 **updated_at** | **datetime** |  | 
 **user_id** | **str** |  | 

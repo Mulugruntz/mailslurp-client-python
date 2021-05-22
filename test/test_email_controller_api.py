@@ -52,7 +52,7 @@ class TestEmailControllerApi(unittest.TestCase):
     def test_download_attachment_base64(self):
         """Test case for download_attachment_base64
 
-        Get email attachment as base64 encoded string alternative to binary responses. Decode the `base64FileContents` as a `utf-8` encoded string or array of bytes depending on the `contentType`.  # noqa: E501
+        Get email attachment as base64 encoded string as an alternative to binary responses. Decode the `base64FileContents` as a `utf-8` encoded string or array of bytes depending on the `contentType`.  # noqa: E501
         """
         pass
 
@@ -87,7 +87,7 @@ class TestEmailControllerApi(unittest.TestCase):
     def test_get_attachments1(self):
         """Test case for get_attachments1
 
-        Get all email attachment metadata. Metadata includes name and attachment size.  # noqa: E501
+        Get all email attachment metadata. Metadata includes name and size of attachments.  # noqa: E501
         """
         pass
 
@@ -129,7 +129,7 @@ class TestEmailControllerApi(unittest.TestCase):
     def test_get_emails_paginated(self):
         """Test case for get_emails_paginated
 
-        Get all emails in all inboxes. Email API list all.  # noqa: E501
+        Get all emails in all inboxes in paginated form. Email API list all.  # noqa: E501
         """
         pass
 

@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **bcc** | **list[str]** | Optional bcc recipients | [optional] 
 **cc** | **list[str]** | Optional cc recipients | [optional] 
+**_from** | **str** | Optional from override | [optional] 
 **subject** | **str** | Subject for forwarded email | [optional] 
 **to** | **list[str]** | To recipients for forwarded email | [optional] 
 

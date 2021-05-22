@@ -37,12 +37,11 @@ class TestPageAttachmentEntity(unittest.TestCase):
         if include_optional :
             return PageAttachmentEntity(
                 content = [
-                    mailslurp_client.models.attachment_entity.AttachmentEntity(
+                    mailslurp_client.models.attachment_projection.AttachmentProjection(
                         attachment_id = '0', 
                         content_length = 56, 
-                        content_type = '0', 
+                        content_type = 'image/png', 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        id = '0', 
                         name = '0', 
                         updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         user_id = '0', )

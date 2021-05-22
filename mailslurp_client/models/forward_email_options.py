@@ -35,6 +35,7 @@ class ForwardEmailOptions(object):
     openapi_types = {
         'bcc': 'list[str]',
         'cc': 'list[str]',
+        '_from': 'str',
         'subject': 'str',
         'to': 'list[str]'
     }
@@ -42,11 +43,12 @@ class ForwardEmailOptions(object):
     attribute_map = {
         'bcc': 'bcc',
         'cc': 'cc',
+        '_from': 'from',
         'subject': 'subject',
         'to': 'to'
     }
 
-    def __init__(self, bcc=None, cc=None, subject=None, to=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, bcc=None, cc=None, _from=None, subject=None, to=None, local_vars_configuration=None):  # noqa: E501
         """ForwardEmailOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -54,6 +56,7 @@ class ForwardEmailOptions(object):
 
         self._bcc = None
         self._cc = None
+        self.__from = None
         self._subject = None
         self._to = None
         self.discriminator = None
@@ -62,6 +65,8 @@ class ForwardEmailOptions(object):
             self.bcc = bcc
         if cc is not None:
             self.cc = cc
+        if _from is not None:
+            self._from = _from
         if subject is not None:
             self.subject = subject
         if to is not None:
@@ -112,6 +117,29 @@ class ForwardEmailOptions(object):
         """
 
         self._cc = cc
+
+    @property
+    def _from(self):
+        """Gets the _from of this ForwardEmailOptions.  # noqa: E501
+
+        Optional from override  # noqa: E501
+
+        :return: The _from of this ForwardEmailOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self.__from
+
+    @_from.setter
+    def _from(self, _from):
+        """Sets the _from of this ForwardEmailOptions.
+
+        Optional from override  # noqa: E501
+
+        :param _from: The _from of this ForwardEmailOptions.  # noqa: E501
+        :type: str
+        """
+
+        self.__from = _from
 
     @property
     def subject(self):
