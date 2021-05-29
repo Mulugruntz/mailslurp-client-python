@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **send_strategy** | **str** | When to send the email. Typically immediately | [optional] 
 **template** | **str** | Template ID to use instead of body. Will use template variable map to fill defined variable slots. | [optional] 
 **template_variables** | [**object**]() | Template variables if using a template | [optional] 
+**use_inbox_name** | **bool** | Optionally use inbox name as display name for sender email address | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

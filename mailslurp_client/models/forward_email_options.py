@@ -37,7 +37,8 @@ class ForwardEmailOptions(object):
         'cc': 'list[str]',
         '_from': 'str',
         'subject': 'str',
-        'to': 'list[str]'
+        'to': 'list[str]',
+        'use_inbox_name': 'bool'
     }
 
     attribute_map = {
@@ -45,10 +46,11 @@ class ForwardEmailOptions(object):
         'cc': 'cc',
         '_from': 'from',
         'subject': 'subject',
-        'to': 'to'
+        'to': 'to',
+        'use_inbox_name': 'useInboxName'
     }
 
-    def __init__(self, bcc=None, cc=None, _from=None, subject=None, to=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, bcc=None, cc=None, _from=None, subject=None, to=None, use_inbox_name=None, local_vars_configuration=None):  # noqa: E501
         """ForwardEmailOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -59,6 +61,7 @@ class ForwardEmailOptions(object):
         self.__from = None
         self._subject = None
         self._to = None
+        self._use_inbox_name = None
         self.discriminator = None
 
         if bcc is not None:
@@ -71,6 +74,8 @@ class ForwardEmailOptions(object):
             self.subject = subject
         if to is not None:
             self.to = to
+        if use_inbox_name is not None:
+            self.use_inbox_name = use_inbox_name
 
     @property
     def bcc(self):
@@ -186,6 +191,29 @@ class ForwardEmailOptions(object):
         """
 
         self._to = to
+
+    @property
+    def use_inbox_name(self):
+        """Gets the use_inbox_name of this ForwardEmailOptions.  # noqa: E501
+
+        Optionally use inbox name as display name for sender email address  # noqa: E501
+
+        :return: The use_inbox_name of this ForwardEmailOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._use_inbox_name
+
+    @use_inbox_name.setter
+    def use_inbox_name(self, use_inbox_name):
+        """Sets the use_inbox_name of this ForwardEmailOptions.
+
+        Optionally use inbox name as display name for sender email address  # noqa: E501
+
+        :param use_inbox_name: The use_inbox_name of this ForwardEmailOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._use_inbox_name = use_inbox_name
 
     def to_dict(self):
         """Returns the model properties as a dict"""

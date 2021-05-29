@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **_from** | **str** | Optional from override | [optional] 
 **subject** | **str** | Subject for forwarded email | [optional] 
 **to** | **list[str]** | To recipients for forwarded email | [optional] 
+**use_inbox_name** | **bool** | Optionally use inbox name as display name for sender email address | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

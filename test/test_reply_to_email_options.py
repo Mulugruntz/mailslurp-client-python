@@ -46,7 +46,8 @@ class TestReplyToEmailOptions(unittest.TestCase):
                 reply_to = '0', 
                 send_strategy = 'SINGLE_MESSAGE', 
                 template = '0', 
-                template_variables = None
+                template_variables = None, 
+                use_inbox_name = True
             )
         else :
             return ReplyToEmailOptions(

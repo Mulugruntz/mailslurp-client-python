@@ -41,7 +41,8 @@ class ReplyToEmailOptions(object):
         'reply_to': 'str',
         'send_strategy': 'str',
         'template': 'str',
-        'template_variables': 'object'
+        'template_variables': 'object',
+        'use_inbox_name': 'bool'
     }
 
     attribute_map = {
@@ -53,10 +54,11 @@ class ReplyToEmailOptions(object):
         'reply_to': 'replyTo',
         'send_strategy': 'sendStrategy',
         'template': 'template',
-        'template_variables': 'templateVariables'
+        'template_variables': 'templateVariables',
+        'use_inbox_name': 'useInboxName'
     }
 
-    def __init__(self, attachments=None, body=None, charset=None, _from=None, is_html=None, reply_to=None, send_strategy=None, template=None, template_variables=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, attachments=None, body=None, charset=None, _from=None, is_html=None, reply_to=None, send_strategy=None, template=None, template_variables=None, use_inbox_name=None, local_vars_configuration=None):  # noqa: E501
         """ReplyToEmailOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -71,6 +73,7 @@ class ReplyToEmailOptions(object):
         self._send_strategy = None
         self._template = None
         self._template_variables = None
+        self._use_inbox_name = None
         self.discriminator = None
 
         if attachments is not None:
@@ -91,6 +94,8 @@ class ReplyToEmailOptions(object):
             self.template = template
         if template_variables is not None:
             self.template_variables = template_variables
+        if use_inbox_name is not None:
+            self.use_inbox_name = use_inbox_name
 
     @property
     def attachments(self):
@@ -304,6 +309,29 @@ class ReplyToEmailOptions(object):
         """
 
         self._template_variables = template_variables
+
+    @property
+    def use_inbox_name(self):
+        """Gets the use_inbox_name of this ReplyToEmailOptions.  # noqa: E501
+
+        Optionally use inbox name as display name for sender email address  # noqa: E501
+
+        :return: The use_inbox_name of this ReplyToEmailOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._use_inbox_name
+
+    @use_inbox_name.setter
+    def use_inbox_name(self, use_inbox_name):
+        """Sets the use_inbox_name of this ReplyToEmailOptions.
+
+        Optionally use inbox name as display name for sender email address  # noqa: E501
+
+        :param use_inbox_name: The use_inbox_name of this ReplyToEmailOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._use_inbox_name = use_inbox_name
 
     def to_dict(self):
         """Returns the model properties as a dict"""

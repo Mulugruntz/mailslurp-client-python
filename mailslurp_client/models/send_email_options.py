@@ -39,6 +39,7 @@ class SendEmailOptions(object):
         'cc': 'list[str]',
         'charset': 'str',
         '_from': 'str',
+        'html': 'bool',
         'is_html': 'bool',
         'reply_to': 'str',
         'send_strategy': 'str',
@@ -47,7 +48,8 @@ class SendEmailOptions(object):
         'template_variables': 'object',
         'to': 'list[str]',
         'to_contacts': 'list[str]',
-        'to_group': 'str'
+        'to_group': 'str',
+        'use_inbox_name': 'bool'
     }
 
     attribute_map = {
@@ -57,6 +59,7 @@ class SendEmailOptions(object):
         'cc': 'cc',
         'charset': 'charset',
         '_from': 'from',
+        'html': 'html',
         'is_html': 'isHTML',
         'reply_to': 'replyTo',
         'send_strategy': 'sendStrategy',
@@ -65,10 +68,11 @@ class SendEmailOptions(object):
         'template_variables': 'templateVariables',
         'to': 'to',
         'to_contacts': 'toContacts',
-        'to_group': 'toGroup'
+        'to_group': 'toGroup',
+        'use_inbox_name': 'useInboxName'
     }
 
-    def __init__(self, attachments=None, bcc=None, body=None, cc=None, charset=None, _from=None, is_html=None, reply_to=None, send_strategy=None, subject=None, template=None, template_variables=None, to=None, to_contacts=None, to_group=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, attachments=None, bcc=None, body=None, cc=None, charset=None, _from=None, html=None, is_html=None, reply_to=None, send_strategy=None, subject=None, template=None, template_variables=None, to=None, to_contacts=None, to_group=None, use_inbox_name=None, local_vars_configuration=None):  # noqa: E501
         """SendEmailOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -80,6 +84,7 @@ class SendEmailOptions(object):
         self._cc = None
         self._charset = None
         self.__from = None
+        self._html = None
         self._is_html = None
         self._reply_to = None
         self._send_strategy = None
@@ -89,6 +94,7 @@ class SendEmailOptions(object):
         self._to = None
         self._to_contacts = None
         self._to_group = None
+        self._use_inbox_name = None
         self.discriminator = None
 
         if attachments is not None:
@@ -103,6 +109,8 @@ class SendEmailOptions(object):
             self.charset = charset
         if _from is not None:
             self._from = _from
+        if html is not None:
+            self.html = html
         if is_html is not None:
             self.is_html = is_html
         if reply_to is not None:
@@ -121,6 +129,8 @@ class SendEmailOptions(object):
             self.to_contacts = to_contacts
         if to_group is not None:
             self.to_group = to_group
+        if use_inbox_name is not None:
+            self.use_inbox_name = use_inbox_name
 
     @property
     def attachments(self):
@@ -241,7 +251,7 @@ class SendEmailOptions(object):
     def _from(self):
         """Gets the _from of this SendEmailOptions.  # noqa: E501
 
-        Optional from address. If not set the source inbox address will be used for this field. Beware of potential spam penalties when setting this field to an address not used by the inbox. For custom email addresses use a custom domain.  # noqa: E501
+        Optional from address. Email address is RFC 5322 format and may include a display name and email in angle brackets (`my@address.com` or `My inbox <my@address.com>`). If no sender is set the source inbox address will be used for this field. Beware of potential spam penalties when setting this field to an address not used by the inbox. For custom email addresses use a custom domain.  # noqa: E501
 
         :return: The _from of this SendEmailOptions.  # noqa: E501
         :rtype: str
@@ -252,13 +262,36 @@ class SendEmailOptions(object):
     def _from(self, _from):
         """Sets the _from of this SendEmailOptions.
 
-        Optional from address. If not set the source inbox address will be used for this field. Beware of potential spam penalties when setting this field to an address not used by the inbox. For custom email addresses use a custom domain.  # noqa: E501
+        Optional from address. Email address is RFC 5322 format and may include a display name and email in angle brackets (`my@address.com` or `My inbox <my@address.com>`). If no sender is set the source inbox address will be used for this field. Beware of potential spam penalties when setting this field to an address not used by the inbox. For custom email addresses use a custom domain.  # noqa: E501
 
         :param _from: The _from of this SendEmailOptions.  # noqa: E501
         :type: str
         """
 
         self.__from = _from
+
+    @property
+    def html(self):
+        """Gets the html of this SendEmailOptions.  # noqa: E501
+
+        Optional HTML flag (Deprecated: use isHTML instead)  # noqa: E501
+
+        :return: The html of this SendEmailOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._html
+
+    @html.setter
+    def html(self, html):
+        """Sets the html of this SendEmailOptions.
+
+        Optional HTML flag (Deprecated: use isHTML instead)  # noqa: E501
+
+        :param html: The html of this SendEmailOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._html = html
 
     @property
     def is_html(self):
@@ -472,6 +505,29 @@ class SendEmailOptions(object):
         """
 
         self._to_group = to_group
+
+    @property
+    def use_inbox_name(self):
+        """Gets the use_inbox_name of this SendEmailOptions.  # noqa: E501
+
+        Use name of inbox as sender email address name. Will construct RFC 5322 email address with `Inbox name <inbox@address.com>`  # noqa: E501
+
+        :return: The use_inbox_name of this SendEmailOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._use_inbox_name
+
+    @use_inbox_name.setter
+    def use_inbox_name(self, use_inbox_name):
+        """Sets the use_inbox_name of this SendEmailOptions.
+
+        Use name of inbox as sender email address name. Will construct RFC 5322 email address with `Inbox name <inbox@address.com>`  # noqa: E501
+
+        :param use_inbox_name: The use_inbox_name of this SendEmailOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._use_inbox_name = use_inbox_name
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -52,6 +52,7 @@ class TestBulkSendEmailOptions(unittest.TestCase):
                         ], 
                     charset = '0', 
                     from = '0', 
+                    html = True, 
                     is_html = True, 
                     reply_to = '0', 
                     send_strategy = 'SINGLE_MESSAGE', 
@@ -64,7 +65,8 @@ class TestBulkSendEmailOptions(unittest.TestCase):
                     to_contacts = [
                         '0'
                         ], 
-                    to_group = '0', )
+                    to_group = '0', 
+                    use_inbox_name = True, )
             )
         else :
             return BulkSendEmailOptions(

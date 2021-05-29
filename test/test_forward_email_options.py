@@ -46,7 +46,8 @@ class TestForwardEmailOptions(unittest.TestCase):
                 subject = '0', 
                 to = [
                     '0'
-                    ]
+                    ], 
+                use_inbox_name = True
             )
         else :
             return ForwardEmailOptions(

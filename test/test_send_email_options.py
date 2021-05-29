@@ -48,6 +48,7 @@ class TestSendEmailOptions(unittest.TestCase):
                     ], 
                 charset = '0', 
                 _from = '0', 
+                html = True, 
                 is_html = True, 
                 reply_to = '0', 
                 send_strategy = 'SINGLE_MESSAGE', 
@@ -60,7 +61,8 @@ class TestSendEmailOptions(unittest.TestCase):
                 to_contacts = [
                     '0'
                     ], 
-                to_group = '0'
+                to_group = '0', 
+                use_inbox_name = True
             )
         else :
             return SendEmailOptions(
