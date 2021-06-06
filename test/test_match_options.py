@@ -36,6 +36,11 @@ class TestMatchOptions(unittest.TestCase):
         # model = mailslurp_client.models.match_options.MatchOptions()  # noqa: E501
         if include_optional :
             return MatchOptions(
+                conditions = [
+                    mailslurp_client.models.condition_option.ConditionOption(
+                        condition = 'HAS_ATTACHMENTS', 
+                        value = 'TRUE', )
+                    ], 
                 matches = [
                     mailslurp_client.models.match_option.MatchOption(
                         field = 'SUBJECT', 

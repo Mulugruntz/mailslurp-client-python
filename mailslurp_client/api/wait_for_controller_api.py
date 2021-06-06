@@ -534,7 +534,7 @@ class WaitForControllerApi(object):
             collection_formats=collection_formats)
 
     def wait_for_matching_first_email(self, match_options, **kwargs):  # noqa: E501
-        """Wait for or return the first email that matches proved MatchOptions array  # noqa: E501
+        """Wait for or return the first email that matches provided MatchOptions array  # noqa: E501
 
         Perform a search of emails in an inbox with the given patterns. If a result if found then return or else retry the search until a result is found or timeout is reached. Match options allow simple CONTAINS or EQUALS filtering on SUBJECT, TO, BCC, CC, and FROM. See the `MatchOptions` object for options. An example payload is `{ matches: [{field: 'SUBJECT',should:'CONTAIN',value:'needle'}] }`. You can use an array of matches and they will be applied sequentially to filter out emails. If you want to perform matches and extractions of content using Regex patterns see the EmailController `getEmailContentMatch` method.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -562,7 +562,7 @@ class WaitForControllerApi(object):
         return self.wait_for_matching_first_email_with_http_info(match_options, **kwargs)  # noqa: E501
 
     def wait_for_matching_first_email_with_http_info(self, match_options, **kwargs):  # noqa: E501
-        """Wait for or return the first email that matches proved MatchOptions array  # noqa: E501
+        """Wait for or return the first email that matches provided MatchOptions array  # noqa: E501
 
         Perform a search of emails in an inbox with the given patterns. If a result if found then return or else retry the search until a result is found or timeout is reached. Match options allow simple CONTAINS or EQUALS filtering on SUBJECT, TO, BCC, CC, and FROM. See the `MatchOptions` object for options. An example payload is `{ matches: [{field: 'SUBJECT',should:'CONTAIN',value:'needle'}] }`. You can use an array of matches and they will be applied sequentially to filter out emails. If you want to perform matches and extractions of content using Regex patterns see the EmailController `getEmailContentMatch` method.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an

@@ -33,30 +33,58 @@ class MatchOptions(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'conditions': 'list[ConditionOption]',
         'matches': 'list[MatchOption]'
     }
 
     attribute_map = {
+        'conditions': 'conditions',
         'matches': 'matches'
     }
 
-    def __init__(self, matches=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, conditions=None, matches=None, local_vars_configuration=None):  # noqa: E501
         """MatchOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._conditions = None
         self._matches = None
         self.discriminator = None
 
+        if conditions is not None:
+            self.conditions = conditions
         if matches is not None:
             self.matches = matches
+
+    @property
+    def conditions(self):
+        """Gets the conditions of this MatchOptions.  # noqa: E501
+
+        Zero or more conditions such as `{ condition: 'HAS_ATTACHMENTS', value: 'TRUE' }`. Note the values are the strings `TRUE|FALSE` not booleans.  # noqa: E501
+
+        :return: The conditions of this MatchOptions.  # noqa: E501
+        :rtype: list[ConditionOption]
+        """
+        return self._conditions
+
+    @conditions.setter
+    def conditions(self, conditions):
+        """Sets the conditions of this MatchOptions.
+
+        Zero or more conditions such as `{ condition: 'HAS_ATTACHMENTS', value: 'TRUE' }`. Note the values are the strings `TRUE|FALSE` not booleans.  # noqa: E501
+
+        :param conditions: The conditions of this MatchOptions.  # noqa: E501
+        :type: list[ConditionOption]
+        """
+
+        self._conditions = conditions
 
     @property
     def matches(self):
         """Gets the matches of this MatchOptions.  # noqa: E501
 
-        1 or more match options. Options are additive so if one does not match the email is excluded from results  # noqa: E501
+        Zero or more match options such as `{ field: 'SUBJECT', should: 'CONTAIN', value: 'Welcome' }`. Options are additive so if one does not match the email is excluded from results  # noqa: E501
 
         :return: The matches of this MatchOptions.  # noqa: E501
         :rtype: list[MatchOption]
@@ -67,7 +95,7 @@ class MatchOptions(object):
     def matches(self, matches):
         """Sets the matches of this MatchOptions.
 
-        1 or more match options. Options are additive so if one does not match the email is excluded from results  # noqa: E501
+        Zero or more match options such as `{ field: 'SUBJECT', should: 'CONTAIN', value: 'Welcome' }`. Options are additive so if one does not match the email is excluded from results  # noqa: E501
 
         :param matches: The matches of this MatchOptions.  # noqa: E501
         :type: list[MatchOption]

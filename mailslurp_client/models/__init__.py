@@ -22,6 +22,7 @@ from mailslurp_client.models.attachment_meta_data import AttachmentMetaData
 from mailslurp_client.models.attachment_projection import AttachmentProjection
 from mailslurp_client.models.basic_auth_options import BasicAuthOptions
 from mailslurp_client.models.bulk_send_email_options import BulkSendEmailOptions
+from mailslurp_client.models.condition_option import ConditionOption
 from mailslurp_client.models.contact_dto import ContactDto
 from mailslurp_client.models.contact_projection import ContactProjection
 from mailslurp_client.models.content_match_options import ContentMatchOptions

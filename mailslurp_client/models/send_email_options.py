@@ -136,7 +136,7 @@ class SendEmailOptions(object):
     def attachments(self):
         """Gets the attachments of this SendEmailOptions.  # noqa: E501
 
-        Optional list of attachment IDs to send with this email. You must first upload each attachment separately in order to obtain attachment IDs. This way you can reuse attachments with different emails once uploaded.  # noqa: E501
+        Optional list of attachment IDs to send with this email. You must first upload each attachment separately via method call or dashboard in order to obtain attachment IDs. This way you can reuse attachments with different emails once uploaded. There are several ways to upload that support `multi-part form`, `base64 file encoding`, and octet stream binary uploads. See the `UploadController` for available methods.   # noqa: E501
 
         :return: The attachments of this SendEmailOptions.  # noqa: E501
         :rtype: list[str]
@@ -147,7 +147,7 @@ class SendEmailOptions(object):
     def attachments(self, attachments):
         """Sets the attachments of this SendEmailOptions.
 
-        Optional list of attachment IDs to send with this email. You must first upload each attachment separately in order to obtain attachment IDs. This way you can reuse attachments with different emails once uploaded.  # noqa: E501
+        Optional list of attachment IDs to send with this email. You must first upload each attachment separately via method call or dashboard in order to obtain attachment IDs. This way you can reuse attachments with different emails once uploaded. There are several ways to upload that support `multi-part form`, `base64 file encoding`, and octet stream binary uploads. See the `UploadController` for available methods.   # noqa: E501
 
         :param attachments: The attachments of this SendEmailOptions.  # noqa: E501
         :type: list[str]
@@ -251,7 +251,7 @@ class SendEmailOptions(object):
     def _from(self):
         """Gets the _from of this SendEmailOptions.  # noqa: E501
 
-        Optional from address. Email address is RFC 5322 format and may include a display name and email in angle brackets (`my@address.com` or `My inbox <my@address.com>`). If no sender is set the source inbox address will be used for this field. Beware of potential spam penalties when setting this field to an address not used by the inbox. For custom email addresses use a custom domain.  # noqa: E501
+        Optional from address. Email address is RFC 5322 format and may include a display name and email in angle brackets (`my@address.com` or `My inbox <my@address.com>`). If no sender is set the source inbox address will be used for this field. If you set `useInboxName` to `true` the from field will include the inbox name as a display name: `inbox_name <inbox@address.com>`. For this to work use the name field when creating an inbox. Beware of potential spam penalties when setting the from field to an address not used by the inbox. Your emails may get blocked by services if you impersonate another address. To use a custom email addresses use a custom domain. You can create domains with the DomainController. The domain must be verified in the dashboard before it can be used.  # noqa: E501
 
         :return: The _from of this SendEmailOptions.  # noqa: E501
         :rtype: str
@@ -262,7 +262,7 @@ class SendEmailOptions(object):
     def _from(self, _from):
         """Sets the _from of this SendEmailOptions.
 
-        Optional from address. Email address is RFC 5322 format and may include a display name and email in angle brackets (`my@address.com` or `My inbox <my@address.com>`). If no sender is set the source inbox address will be used for this field. Beware of potential spam penalties when setting this field to an address not used by the inbox. For custom email addresses use a custom domain.  # noqa: E501
+        Optional from address. Email address is RFC 5322 format and may include a display name and email in angle brackets (`my@address.com` or `My inbox <my@address.com>`). If no sender is set the source inbox address will be used for this field. If you set `useInboxName` to `true` the from field will include the inbox name as a display name: `inbox_name <inbox@address.com>`. For this to work use the name field when creating an inbox. Beware of potential spam penalties when setting the from field to an address not used by the inbox. Your emails may get blocked by services if you impersonate another address. To use a custom email addresses use a custom domain. You can create domains with the DomainController. The domain must be verified in the dashboard before it can be used.  # noqa: E501
 
         :param _from: The _from of this SendEmailOptions.  # noqa: E501
         :type: str
@@ -274,7 +274,7 @@ class SendEmailOptions(object):
     def html(self):
         """Gets the html of this SendEmailOptions.  # noqa: E501
 
-        Optional HTML flag (Deprecated: use isHTML instead)  # noqa: E501
+        Optional HTML flag to indicate that contents is HTML. Set's a `content-type: text/html` for email. (Deprecated: use `isHTML` instead.)  # noqa: E501
 
         :return: The html of this SendEmailOptions.  # noqa: E501
         :rtype: bool
@@ -285,7 +285,7 @@ class SendEmailOptions(object):
     def html(self, html):
         """Sets the html of this SendEmailOptions.
 
-        Optional HTML flag (Deprecated: use isHTML instead)  # noqa: E501
+        Optional HTML flag to indicate that contents is HTML. Set's a `content-type: text/html` for email. (Deprecated: use `isHTML` instead.)  # noqa: E501
 
         :param html: The html of this SendEmailOptions.  # noqa: E501
         :type: bool
@@ -441,7 +441,7 @@ class SendEmailOptions(object):
     def to(self):
         """Gets the to of this SendEmailOptions.  # noqa: E501
 
-        List of destination email addresses. Even single recipients must be in array form. Maximum recipients per email depends on your plan. If you need to send many emails try using contacts or contact groups or use a non standard sendStrategy to ensure that spam filters are not triggered (many recipients in one email can affect your spam rating).  # noqa: E501
+        List of destination email addresses. Each email address must be RFC 5322 format. Even single recipients must be in array form. Maximum recipients per email depends on your plan. If you need to send many emails try using contacts or contact groups or use a non standard sendStrategy to ensure that spam filters are not triggered (many recipients in one email can affect your spam rating). Be cautious when sending emails that your recipients exist. High bounce rates (meaning a high percentage of emails cannot be delivered because an address does not exist) can result in account freezing.  # noqa: E501
 
         :return: The to of this SendEmailOptions.  # noqa: E501
         :rtype: list[str]
@@ -452,7 +452,7 @@ class SendEmailOptions(object):
     def to(self, to):
         """Sets the to of this SendEmailOptions.
 
-        List of destination email addresses. Even single recipients must be in array form. Maximum recipients per email depends on your plan. If you need to send many emails try using contacts or contact groups or use a non standard sendStrategy to ensure that spam filters are not triggered (many recipients in one email can affect your spam rating).  # noqa: E501
+        List of destination email addresses. Each email address must be RFC 5322 format. Even single recipients must be in array form. Maximum recipients per email depends on your plan. If you need to send many emails try using contacts or contact groups or use a non standard sendStrategy to ensure that spam filters are not triggered (many recipients in one email can affect your spam rating). Be cautious when sending emails that your recipients exist. High bounce rates (meaning a high percentage of emails cannot be delivered because an address does not exist) can result in account freezing.  # noqa: E501
 
         :param to: The to of this SendEmailOptions.  # noqa: E501
         :type: list[str]
@@ -510,7 +510,7 @@ class SendEmailOptions(object):
     def use_inbox_name(self):
         """Gets the use_inbox_name of this SendEmailOptions.  # noqa: E501
 
-        Use name of inbox as sender email address name. Will construct RFC 5322 email address with `Inbox name <inbox@address.com>`  # noqa: E501
+        Use name of inbox as sender email address name. Will construct RFC 5322 email address with `Inbox name <inbox@address.com>` if the inbox has a name.  # noqa: E501
 
         :return: The use_inbox_name of this SendEmailOptions.  # noqa: E501
         :rtype: bool
@@ -521,7 +521,7 @@ class SendEmailOptions(object):
     def use_inbox_name(self, use_inbox_name):
         """Sets the use_inbox_name of this SendEmailOptions.
 
-        Use name of inbox as sender email address name. Will construct RFC 5322 email address with `Inbox name <inbox@address.com>`  # noqa: E501
+        Use name of inbox as sender email address name. Will construct RFC 5322 email address with `Inbox name <inbox@address.com>` if the inbox has a name.  # noqa: E501
 
         :param use_inbox_name: The use_inbox_name of this SendEmailOptions.  # noqa: E501
         :type: bool
