@@ -6,12 +6,15 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create_webhook**](WebhookControllerApi#create_webhook) | **POST** /inboxes/{inboxId}/webhooks | Attach a WebHook URL to an inbox
 [**delete_webhook**](WebhookControllerApi#delete_webhook) | **DELETE** /inboxes/{inboxId}/webhooks/{webhookId} | Delete and disable a Webhook for an Inbox
+[**get_all_webhook_results**](WebhookControllerApi#get_all_webhook_results) | **GET** /webhooks/results | Get results for all webhooks
 [**get_all_webhooks**](WebhookControllerApi#get_all_webhooks) | **GET** /webhooks/paginated | List Webhooks Paginated
 [**get_test_webhook_payload**](WebhookControllerApi#get_test_webhook_payload) | **GET** /webhooks/test | Get test webhook payload example. Response content depends on eventName passed. Uses &#x60;EMAIL_RECEIVED&#x60; as default.
 [**get_test_webhook_payload_new_attachment**](WebhookControllerApi#get_test_webhook_payload_new_attachment) | **GET** /webhooks/test/new-attachment-payload | Get webhook test payload for new attachment event
 [**get_test_webhook_payload_new_contact**](WebhookControllerApi#get_test_webhook_payload_new_contact) | **GET** /webhooks/test/new-contact-payload | Get webhook test payload for new contact event
 [**get_test_webhook_payload_new_email**](WebhookControllerApi#get_test_webhook_payload_new_email) | **GET** /webhooks/test/new-email-payload | Get webhook test payload for new email event
 [**get_webhook**](WebhookControllerApi#get_webhook) | **GET** /webhooks/{webhookId} | Get a webhook for an Inbox
+[**get_webhook_result**](WebhookControllerApi#get_webhook_result) | **GET** /webhooks/results/{webhookResultId} | Get a webhook result for a webhook
+[**get_webhook_results**](WebhookControllerApi#get_webhook_results) | **GET** /webhooks/{webhookId}/results | Get a webhook results for a webhook
 [**get_webhooks**](WebhookControllerApi#get_webhooks) | **GET** /inboxes/{inboxId}/webhooks | Get all webhooks for an Inbox
 [**send_test_data**](WebhookControllerApi#send_test_data) | **POST** /webhooks/{webhookId}/test | Send webhook test data
 
@@ -173,6 +176,88 @@ void (empty response body)
 **204** | No Content |  -  |
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
+# **get_all_webhook_results**
+> PageWebhookResult get_all_webhook_results(page=page, size=size, sort=sort)
+
+Get results for all webhooks
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.WebhookControllerApi(api_client)
+    page = 0 # int | Optional page index in list pagination (optional) (default to 0)
+size = 20 # int | Optional page size in list pagination (optional) (default to 20)
+sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
+
+    try:
+        # Get results for all webhooks
+        api_response = api_instance.get_all_webhook_results(page=page, size=size, sort=sort)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling WebhookControllerApi->get_all_webhook_results: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
+ **size** | **int**| Optional page size in list pagination | [optional] [default to 20]
+ **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
+
+### Return type
+
+[**PageWebhookResult**](PageWebhookResult)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -618,6 +703,168 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**WebhookDto**](WebhookDto)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
+# **get_webhook_result**
+> WebhookResultEntity get_webhook_result(webhook_result_id)
+
+Get a webhook result for a webhook
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.WebhookControllerApi(api_client)
+    webhook_result_id = 'webhook_result_id_example' # str | Webhook Result ID
+
+    try:
+        # Get a webhook result for a webhook
+        api_response = api_instance.get_webhook_result(webhook_result_id)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling WebhookControllerApi->get_webhook_result: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **webhook_result_id** | [**str**]()| Webhook Result ID | 
+
+### Return type
+
+[**WebhookResultEntity**](WebhookResultEntity)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
+# **get_webhook_results**
+> PageWebhookResult get_webhook_results(webhook_id, page=page, size=size, sort=sort)
+
+Get a webhook results for a webhook
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.WebhookControllerApi(api_client)
+    webhook_id = 'webhook_id_example' # str | ID of webhook to get results for
+page = 0 # int | Optional page index in list pagination (optional) (default to 0)
+size = 20 # int | Optional page size in list pagination (optional) (default to 20)
+sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
+
+    try:
+        # Get a webhook results for a webhook
+        api_response = api_instance.get_webhook_results(webhook_id, page=page, size=size, sort=sort)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling WebhookControllerApi->get_webhook_results: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **webhook_id** | [**str**]()| ID of webhook to get results for | 
+ **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
+ **size** | **int**| Optional page size in list pagination | [optional] [default to 20]
+ **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
+
+### Return type
+
+[**PageWebhookResult**](PageWebhookResult)
 
 ### Authorization
 

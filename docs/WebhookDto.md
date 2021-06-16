@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **payload_json_schema** | **str** | JSON Schema for the payload that will be sent to your URL via the HTTP method described. | [optional] 
 **updated_at** | **datetime** |  | 
 **url** | **str** | URL of your server that the webhook will be sent to. The schema of the JSON that is sent is described by the payloadJsonSchema. | [optional] 
+**user_id** | **str** | User ID of the Webhook | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

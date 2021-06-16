@@ -42,6 +42,13 @@ class TestWebhookControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_all_webhook_results(self):
+        """Test case for get_all_webhook_results
+
+        Get results for all webhooks  # noqa: E501
+        """
+        pass
+
     def test_get_all_webhooks(self):
         """Test case for get_all_webhooks
 
@@ -81,6 +88,20 @@ class TestWebhookControllerApi(unittest.TestCase):
         """Test case for get_webhook
 
         Get a webhook for an Inbox  # noqa: E501
+        """
+        pass
+
+    def test_get_webhook_result(self):
+        """Test case for get_webhook_result
+
+        Get a webhook result for a webhook  # noqa: E501
+        """
+        pass
+
+    def test_get_webhook_results(self):
+        """Test case for get_webhook_results
+
+        Get a webhook results for a webhook  # noqa: E501
         """
         pass
 

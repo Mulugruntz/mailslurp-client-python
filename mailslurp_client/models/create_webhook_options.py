@@ -92,7 +92,7 @@ class CreateWebhookOptions(object):
     def event_name(self):
         """Gets the event_name of this CreateWebhookOptions.  # noqa: E501
 
-        Optional webhook event name. Default is `EMAIL_RECEIVED`. Payload differ according to the webhook event name.  # noqa: E501
+        Optional webhook event name. Default is `EMAIL_RECEIVED` and is triggered when an email is received by the inbox associated with the webhook. Payload differ according to the webhook event name. The other events are `NEW_EMAIL`, `NEW_CONTACT`, and `NEW_ATTACHMENT`.  # noqa: E501
 
         :return: The event_name of this CreateWebhookOptions.  # noqa: E501
         :rtype: str
@@ -103,7 +103,7 @@ class CreateWebhookOptions(object):
     def event_name(self, event_name):
         """Sets the event_name of this CreateWebhookOptions.
 
-        Optional webhook event name. Default is `EMAIL_RECEIVED`. Payload differ according to the webhook event name.  # noqa: E501
+        Optional webhook event name. Default is `EMAIL_RECEIVED` and is triggered when an email is received by the inbox associated with the webhook. Payload differ according to the webhook event name. The other events are `NEW_EMAIL`, `NEW_CONTACT`, and `NEW_ATTACHMENT`.  # noqa: E501
 
         :param event_name: The event_name of this CreateWebhookOptions.  # noqa: E501
         :type: str
@@ -144,7 +144,7 @@ class CreateWebhookOptions(object):
     def url(self):
         """Gets the url of this CreateWebhookOptions.  # noqa: E501
 
-        Public URL on your server that MailSlurp can post WebhookNotification payload to when an email is received. The payload of the submitted JSON is described by https://api.mailslurp.com/schemas/webhook-payload  # noqa: E501
+        Public URL on your server that MailSlurp can post WebhookNotification payload to when an email is received or an event is trigger. The payload of the submitted JSON is dependent on the webhook event type. The default `EMAIL_RECEIVED` payload is described by `https://api.mailslurp.com/schemas/webhook-payload`. The other events, `NEW_EMAIL`, `NEW_CONTACT`, and `NEW_ATTACHMENT` are described by `https://api.mailslurp.com/schemas/webhook-new-email-payload`, `https://api.mailslurp.com/schemas/webhook-new-contact-payload`,`https://api.mailslurp.com/schemas/webhook-new-attachment-payload` respectively.  # noqa: E501
 
         :return: The url of this CreateWebhookOptions.  # noqa: E501
         :rtype: str
@@ -155,7 +155,7 @@ class CreateWebhookOptions(object):
     def url(self, url):
         """Sets the url of this CreateWebhookOptions.
 
-        Public URL on your server that MailSlurp can post WebhookNotification payload to when an email is received. The payload of the submitted JSON is described by https://api.mailslurp.com/schemas/webhook-payload  # noqa: E501
+        Public URL on your server that MailSlurp can post WebhookNotification payload to when an email is received or an event is trigger. The payload of the submitted JSON is dependent on the webhook event type. The default `EMAIL_RECEIVED` payload is described by `https://api.mailslurp.com/schemas/webhook-payload`. The other events, `NEW_EMAIL`, `NEW_CONTACT`, and `NEW_ATTACHMENT` are described by `https://api.mailslurp.com/schemas/webhook-new-email-payload`, `https://api.mailslurp.com/schemas/webhook-new-contact-payload`,`https://api.mailslurp.com/schemas/webhook-new-attachment-payload` respectively.  # noqa: E501
 
         :param url: The url of this CreateWebhookOptions.  # noqa: E501
         :type: str

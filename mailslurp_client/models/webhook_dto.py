@@ -42,7 +42,8 @@ class WebhookDto(object):
         'name': 'str',
         'payload_json_schema': 'str',
         'updated_at': 'datetime',
-        'url': 'str'
+        'url': 'str',
+        'user_id': 'str'
     }
 
     attribute_map = {
@@ -55,10 +56,11 @@ class WebhookDto(object):
         'name': 'name',
         'payload_json_schema': 'payloadJsonSchema',
         'updated_at': 'updatedAt',
-        'url': 'url'
+        'url': 'url',
+        'user_id': 'userId'
     }
 
-    def __init__(self, basic_auth=None, created_at=None, event_name=None, id=None, inbox_id=None, method=None, name=None, payload_json_schema=None, updated_at=None, url=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, basic_auth=None, created_at=None, event_name=None, id=None, inbox_id=None, method=None, name=None, payload_json_schema=None, updated_at=None, url=None, user_id=None, local_vars_configuration=None):  # noqa: E501
         """WebhookDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -74,6 +76,7 @@ class WebhookDto(object):
         self._payload_json_schema = None
         self._updated_at = None
         self._url = None
+        self._user_id = None
         self.discriminator = None
 
         if basic_auth is not None:
@@ -95,6 +98,8 @@ class WebhookDto(object):
         self.updated_at = updated_at
         if url is not None:
             self.url = url
+        if user_id is not None:
+            self.user_id = user_id
 
     @property
     def basic_auth(self):
@@ -335,6 +340,29 @@ class WebhookDto(object):
         """
 
         self._url = url
+
+    @property
+    def user_id(self):
+        """Gets the user_id of this WebhookDto.  # noqa: E501
+
+        User ID of the Webhook  # noqa: E501
+
+        :return: The user_id of this WebhookDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._user_id
+
+    @user_id.setter
+    def user_id(self, user_id):
+        """Sets the user_id of this WebhookDto.
+
+        User ID of the Webhook  # noqa: E501
+
+        :param user_id: The user_id of this WebhookDto.  # noqa: E501
+        :type: str
+        """
+
+        self._user_id = user_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

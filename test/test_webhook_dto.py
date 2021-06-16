@@ -45,7 +45,8 @@ class TestWebhookDto(unittest.TestCase):
                 name = '0', 
                 payload_json_schema = '0', 
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                url = '0'
+                url = '0', 
+                user_id = '0'
             )
         else :
             return WebhookDto(

@@ -14,7 +14,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "12.1.27"
+__version__ = "12.1.28"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -25,6 +25,7 @@ from mailslurp_client.api.contact_controller_api import ContactControllerApi
 from mailslurp_client.api.domain_controller_api import DomainControllerApi
 from mailslurp_client.api.email_controller_api import EmailControllerApi
 from mailslurp_client.api.expired_controller_api import ExpiredControllerApi
+from mailslurp_client.api.export_controller_api import ExportControllerApi
 from mailslurp_client.api.form_controller_api import FormControllerApi
 from mailslurp_client.api.group_controller_api import GroupControllerApi
 from mailslurp_client.api.inbox_controller_api import InboxControllerApi
@@ -82,6 +83,8 @@ from mailslurp_client.models.email_verification_result import EmailVerificationR
 from mailslurp_client.models.expiration_defaults import ExpirationDefaults
 from mailslurp_client.models.expired_inbox_dto import ExpiredInboxDto
 from mailslurp_client.models.expired_inbox_record_projection import ExpiredInboxRecordProjection
+from mailslurp_client.models.export_link import ExportLink
+from mailslurp_client.models.export_options import ExportOptions
 from mailslurp_client.models.forward_email_options import ForwardEmailOptions
 from mailslurp_client.models.group_contacts_dto import GroupContactsDto
 from mailslurp_client.models.group_dto import GroupDto
@@ -110,6 +113,7 @@ from mailslurp_client.models.page_sent_email_projection import PageSentEmailProj
 from mailslurp_client.models.page_template_projection import PageTemplateProjection
 from mailslurp_client.models.page_thread_projection import PageThreadProjection
 from mailslurp_client.models.page_webhook_projection import PageWebhookProjection
+from mailslurp_client.models.page_webhook_result import PageWebhookResult
 from mailslurp_client.models.pageable import Pageable
 from mailslurp_client.models.raw_email_json import RawEmailJson
 from mailslurp_client.models.reply_to_alias_email_options import ReplyToAliasEmailOptions
@@ -139,6 +143,7 @@ from mailslurp_client.models.webhook_new_attachment_payload import WebhookNewAtt
 from mailslurp_client.models.webhook_new_contact_payload import WebhookNewContactPayload
 from mailslurp_client.models.webhook_new_email_payload import WebhookNewEmailPayload
 from mailslurp_client.models.webhook_projection import WebhookProjection
+from mailslurp_client.models.webhook_result_entity import WebhookResultEntity
 from mailslurp_client.models.webhook_test_request import WebhookTestRequest
 from mailslurp_client.models.webhook_test_response import WebhookTestResponse
 from mailslurp_client.models.webhook_test_result import WebhookTestResult
