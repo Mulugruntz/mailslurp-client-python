@@ -1706,6 +1706,7 @@ class EmailControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param list[str] inbox_id: Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account.
         :param int page: Optional page index in email list pagination
+        :param str search_filter: Optional search filter. Searches email recipients, sender, subject, email address and ID. Does not search email body
         :param int size: Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param bool unread_only: Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly
@@ -1735,6 +1736,7 @@ class EmailControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param list[str] inbox_id: Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account.
         :param int page: Optional page index in email list pagination
+        :param str search_filter: Optional search filter. Searches email recipients, sender, subject, email address and ID. Does not search email body
         :param int size: Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param bool unread_only: Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly
@@ -1757,6 +1759,7 @@ class EmailControllerApi(object):
         all_params = [
             'inbox_id',
             'page',
+            'search_filter',
             'size',
             'sort',
             'unread_only'
@@ -1789,6 +1792,8 @@ class EmailControllerApi(object):
             collection_formats['inboxId'] = 'multi'  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
+        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
+            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
@@ -2058,6 +2063,7 @@ class EmailControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param list[str] inbox_id: Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account.
         :param int page: Optional page index in email list pagination
+        :param str search_filter: Optional search filter search filter for emails.
         :param int size: Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param bool unread_only: Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly
@@ -2087,6 +2093,7 @@ class EmailControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param list[str] inbox_id: Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account.
         :param int page: Optional page index in email list pagination
+        :param str search_filter: Optional search filter search filter for emails.
         :param int size: Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param bool unread_only: Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly
@@ -2109,6 +2116,7 @@ class EmailControllerApi(object):
         all_params = [
             'inbox_id',
             'page',
+            'search_filter',
             'size',
             'sort',
             'unread_only'
@@ -2141,6 +2149,8 @@ class EmailControllerApi(object):
             collection_formats['inboxId'] = 'multi'  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
+        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
+            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
