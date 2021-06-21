@@ -56,6 +56,13 @@ class TestWebhookControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_inbox_webhooks_paginated(self):
+        """Test case for get_inbox_webhooks_paginated
+
+        Get paginated webhooks for an Inbox  # noqa: E501
+        """
+        pass
+
     def test_get_test_webhook_payload(self):
         """Test case for get_test_webhook_payload
 

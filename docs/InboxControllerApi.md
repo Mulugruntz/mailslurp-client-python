@@ -779,7 +779,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_inbox_sent_emails**
-> PageSentEmailProjection get_inbox_sent_emails(inbox_id, page=page, size=size, sort=sort)
+> PageSentEmailProjection get_inbox_sent_emails(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
 
 Get Inbox Sent Emails
 
@@ -821,12 +821,13 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     api_instance = mailslurp_client.InboxControllerApi(api_client)
     inbox_id = 'inbox_id_example' # str | inboxId
 page = 0 # int | Optional page index in inbox sent email list pagination (optional) (default to 0)
+search_filter = 'search_filter_example' # str | Optional sent email search (optional)
 size = 20 # int | Optional page size in inbox sent email list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get Inbox Sent Emails
-        api_response = api_instance.get_inbox_sent_emails(inbox_id, page=page, size=size, sort=sort)
+        api_response = api_instance.get_inbox_sent_emails(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->get_inbox_sent_emails: %s\n" % e)
@@ -838,6 +839,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inbox_id** | [**str**]()| inboxId | 
  **page** | **int**| Optional page index in inbox sent email list pagination | [optional] [default to 0]
+ **search_filter** | **str**| Optional sent email search | [optional] 
  **size** | **int**| Optional page size in inbox sent email list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
@@ -1023,7 +1025,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_organization_inboxes**
-> PageOrganizationInboxProjection get_organization_inboxes(page=page, size=size, sort=sort)
+> PageOrganizationInboxProjection get_organization_inboxes(page=page, search_filter=search_filter, size=size, sort=sort)
 
 List Organization Inboxes Paginated
 
@@ -1064,12 +1066,13 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
     page = 0 # int | Optional page index in inbox list pagination (optional) (default to 0)
+search_filter = 'search_filter_example' # str | Optional search filter (optional)
 size = 20 # int | Optional page size in inbox list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # List Organization Inboxes Paginated
-        api_response = api_instance.get_organization_inboxes(page=page, size=size, sort=sort)
+        api_response = api_instance.get_organization_inboxes(page=page, search_filter=search_filter, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->get_organization_inboxes: %s\n" % e)
@@ -1080,6 +1083,7 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **int**| Optional page index in inbox list pagination | [optional] [default to 0]
+ **search_filter** | **str**| Optional search filter | [optional] 
  **size** | **int**| Optional page size in inbox list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 

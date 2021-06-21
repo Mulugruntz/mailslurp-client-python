@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 
 # **get_all_missed_emails**
-> PageMissedEmailProjection get_all_missed_emails(page=page, size=size, sort=sort)
+> PageMissedEmailProjection get_all_missed_emails(page=page, search_filter=search_filter, size=size, sort=sort)
 
 Get all MissedEmails in paginated format
 
@@ -48,12 +48,13 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.MissedEmailControllerApi(api_client)
     page = 0 # int | Optional page index in inbox list pagination (optional) (default to 0)
+search_filter = 'search_filter_example' # str | Optional search filter (optional)
 size = 20 # int | Optional page size in inbox list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get all MissedEmails in paginated format
-        api_response = api_instance.get_all_missed_emails(page=page, size=size, sort=sort)
+        api_response = api_instance.get_all_missed_emails(page=page, search_filter=search_filter, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling MissedEmailControllerApi->get_all_missed_emails: %s\n" % e)
@@ -64,6 +65,7 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **int**| Optional page index in inbox list pagination | [optional] [default to 0]
+ **search_filter** | **str**| Optional search filter | [optional] 
  **size** | **int**| Optional page size in inbox list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 

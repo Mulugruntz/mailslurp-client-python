@@ -88,7 +88,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_sent_emails**
-> PageSentEmailProjection get_sent_emails(inbox_id=inbox_id, page=page, size=size, sort=sort)
+> PageSentEmailProjection get_sent_emails(inbox_id=inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
 
 Get all sent emails in paginated form
 
@@ -128,12 +128,13 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     api_instance = mailslurp_client.SentEmailsControllerApi(api_client)
     inbox_id = 'inbox_id_example' # str | Optional inboxId to filter sender of sent emails by (optional)
 page = 0 # int | Optional page index in inbox sent email list pagination (optional) (default to 0)
+search_filter = 'search_filter_example' # str | Optional search filter (optional)
 size = 20 # int | Optional page size in inbox sent email list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get all sent emails in paginated form
-        api_response = api_instance.get_sent_emails(inbox_id=inbox_id, page=page, size=size, sort=sort)
+        api_response = api_instance.get_sent_emails(inbox_id=inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling SentEmailsControllerApi->get_sent_emails: %s\n" % e)
@@ -145,6 +146,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inbox_id** | [**str**]()| Optional inboxId to filter sender of sent emails by | [optional] 
  **page** | **int**| Optional page index in inbox sent email list pagination | [optional] [default to 0]
+ **search_filter** | **str**| Optional search filter | [optional] 
  **size** | **int**| Optional page size in inbox sent email list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
@@ -172,7 +174,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_sent_organization_emails**
-> PageSentEmailProjection get_sent_organization_emails(inbox_id=inbox_id, page=page, size=size, sort=sort)
+> PageSentEmailProjection get_sent_organization_emails(inbox_id=inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
 
 Get all sent organization emails in paginated form
 
@@ -212,12 +214,13 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     api_instance = mailslurp_client.SentEmailsControllerApi(api_client)
     inbox_id = 'inbox_id_example' # str | Optional inboxId to filter sender of sent emails by (optional)
 page = 0 # int | Optional page index in inbox sent email list pagination (optional) (default to 0)
+search_filter = 'search_filter_example' # str | Optional search filter (optional)
 size = 20 # int | Optional page size in inbox sent email list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get all sent organization emails in paginated form
-        api_response = api_instance.get_sent_organization_emails(inbox_id=inbox_id, page=page, size=size, sort=sort)
+        api_response = api_instance.get_sent_organization_emails(inbox_id=inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling SentEmailsControllerApi->get_sent_organization_emails: %s\n" % e)
@@ -229,6 +232,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inbox_id** | [**str**]()| Optional inboxId to filter sender of sent emails by | [optional] 
  **page** | **int**| Optional page index in inbox sent email list pagination | [optional] [default to 0]
+ **search_filter** | **str**| Optional search filter | [optional] 
  **size** | **int**| Optional page size in inbox sent email list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 

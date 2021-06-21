@@ -159,6 +159,7 @@ class SentEmailsControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param str inbox_id: Optional inboxId to filter sender of sent emails by
         :param int page: Optional page index in inbox sent email list pagination
+        :param str search_filter: Optional search filter
         :param int size: Optional page size in inbox sent email list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -186,6 +187,7 @@ class SentEmailsControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param str inbox_id: Optional inboxId to filter sender of sent emails by
         :param int page: Optional page index in inbox sent email list pagination
+        :param str search_filter: Optional search filter
         :param int size: Optional page size in inbox sent email list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
@@ -207,6 +209,7 @@ class SentEmailsControllerApi(object):
         all_params = [
             'inbox_id',
             'page',
+            'search_filter',
             'size',
             'sort'
         ]
@@ -237,6 +240,8 @@ class SentEmailsControllerApi(object):
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
+        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
+            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
@@ -282,6 +287,7 @@ class SentEmailsControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param str inbox_id: Optional inboxId to filter sender of sent emails by
         :param int page: Optional page index in inbox sent email list pagination
+        :param str search_filter: Optional search filter
         :param int size: Optional page size in inbox sent email list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -309,6 +315,7 @@ class SentEmailsControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param str inbox_id: Optional inboxId to filter sender of sent emails by
         :param int page: Optional page index in inbox sent email list pagination
+        :param str search_filter: Optional search filter
         :param int size: Optional page size in inbox sent email list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
@@ -330,6 +337,7 @@ class SentEmailsControllerApi(object):
         all_params = [
             'inbox_id',
             'page',
+            'search_filter',
             'size',
             'sort'
         ]
@@ -360,6 +368,8 @@ class SentEmailsControllerApi(object):
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
+        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
+            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
