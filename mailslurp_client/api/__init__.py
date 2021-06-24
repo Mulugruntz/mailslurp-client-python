@@ -15,6 +15,7 @@ from mailslurp_client.api.export_controller_api import ExportControllerApi
 from mailslurp_client.api.form_controller_api import FormControllerApi
 from mailslurp_client.api.group_controller_api import GroupControllerApi
 from mailslurp_client.api.inbox_controller_api import InboxControllerApi
+from mailslurp_client.api.inbox_ruleset_controller_api import InboxRulesetControllerApi
 from mailslurp_client.api.mail_server_controller_api import MailServerControllerApi
 from mailslurp_client.api.missed_email_controller_api import MissedEmailControllerApi
 from mailslurp_client.api.sent_emails_controller_api import SentEmailsControllerApi

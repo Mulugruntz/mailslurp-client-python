@@ -35,6 +35,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_create_inbox_ruleset(self):
+        """Test case for create_inbox_ruleset
+
+        Create an inbox ruleset  # noqa: E501
+        """
+        pass
+
     def test_create_inbox_with_defaults(self):
         """Test case for create_inbox_with_defaults
 
@@ -116,6 +123,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """Test case for get_organization_inboxes
 
         List Organization Inboxes Paginated  # noqa: E501
+        """
+        pass
+
+    def test_list_inbox_rulesets(self):
+        """Test case for list_inbox_rulesets
+
+        List inbox rulesets  # noqa: E501
         """
         pass
 

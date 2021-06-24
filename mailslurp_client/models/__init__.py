@@ -31,6 +31,7 @@ from mailslurp_client.models.create_contact_options import CreateContactOptions
 from mailslurp_client.models.create_domain_options import CreateDomainOptions
 from mailslurp_client.models.create_group_options import CreateGroupOptions
 from mailslurp_client.models.create_inbox_dto import CreateInboxDto
+from mailslurp_client.models.create_inbox_ruleset_options import CreateInboxRulesetOptions
 from mailslurp_client.models.create_template_options import CreateTemplateOptions
 from mailslurp_client.models.create_webhook_options import CreateWebhookOptions
 from mailslurp_client.models.dns_lookup_options import DNSLookupOptions
@@ -62,6 +63,8 @@ from mailslurp_client.models.html_validation_result import HTMLValidationResult
 from mailslurp_client.models.ip_address_result import IPAddressResult
 from mailslurp_client.models.inbox import Inbox
 from mailslurp_client.models.inbox_projection import InboxProjection
+from mailslurp_client.models.inbox_ruleset_dto import InboxRulesetDto
+from mailslurp_client.models.inbox_ruleset_projection import InboxRulesetProjection
 from mailslurp_client.models.match_option import MatchOption
 from mailslurp_client.models.match_options import MatchOptions
 from mailslurp_client.models.missed_email import MissedEmail
@@ -76,6 +79,7 @@ from mailslurp_client.models.page_email_projection import PageEmailProjection
 from mailslurp_client.models.page_expired_inbox_record_projection import PageExpiredInboxRecordProjection
 from mailslurp_client.models.page_group_projection import PageGroupProjection
 from mailslurp_client.models.page_inbox_projection import PageInboxProjection
+from mailslurp_client.models.page_inbox_ruleset_projection import PageInboxRulesetProjection
 from mailslurp_client.models.page_missed_email_projection import PageMissedEmailProjection
 from mailslurp_client.models.page_organization_inbox_projection import PageOrganizationInboxProjection
 from mailslurp_client.models.page_sent_email_projection import PageSentEmailProjection
