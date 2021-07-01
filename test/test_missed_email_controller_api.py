@@ -42,6 +42,13 @@ class TestMissedEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_wait_for_nth_missed_email(self):
+        """Test case for wait_for_nth_missed_email
+
+        Wait for Nth missed email  # noqa: E501
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

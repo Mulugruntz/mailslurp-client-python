@@ -34,6 +34,7 @@ class InboxRulesetDto(object):
     """
     openapi_types = {
         'action': 'str',
+        'created_at': 'datetime',
         'handler': 'str',
         'id': 'str',
         'inbox_id': 'str',
@@ -43,6 +44,7 @@ class InboxRulesetDto(object):
 
     attribute_map = {
         'action': 'action',
+        'created_at': 'createdAt',
         'handler': 'handler',
         'id': 'id',
         'inbox_id': 'inboxId',
@@ -50,13 +52,14 @@ class InboxRulesetDto(object):
         'target': 'target'
     }
 
-    def __init__(self, action=None, handler=None, id=None, inbox_id=None, scope=None, target=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, action=None, created_at=None, handler=None, id=None, inbox_id=None, scope=None, target=None, local_vars_configuration=None):  # noqa: E501
         """InboxRulesetDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._action = None
+        self._created_at = None
         self._handler = None
         self._id = None
         self._inbox_id = None
@@ -65,6 +68,7 @@ class InboxRulesetDto(object):
         self.discriminator = None
 
         self.action = action
+        self.created_at = created_at
         self.handler = handler
         self.id = id
         self.inbox_id = inbox_id
@@ -91,7 +95,7 @@ class InboxRulesetDto(object):
         """
         if self.local_vars_configuration.client_side_validation and action is None:  # noqa: E501
             raise ValueError("Invalid value for `action`, must not be `None`")  # noqa: E501
-        allowed_values = ["BLOCK", "ALLOW", "FORWARD"]  # noqa: E501
+        allowed_values = ["BLOCK", "ALLOW", "FILTER_REMOVE"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and action not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `action` ({0}), must be one of {1}"  # noqa: E501
@@ -99,6 +103,29 @@ class InboxRulesetDto(object):
             )
 
         self._action = action
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this InboxRulesetDto.  # noqa: E501
+
+
+        :return: The created_at of this InboxRulesetDto.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this InboxRulesetDto.
+
+
+        :param created_at: The created_at of this InboxRulesetDto.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def handler(self):

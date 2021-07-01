@@ -63,6 +63,27 @@ class TestInboxRulesetControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_test_inbox_ruleset(self):
+        """Test case for test_inbox_ruleset
+
+        Test an inbox ruleset  # noqa: E501
+        """
+        pass
+
+    def test_test_inbox_rulesets_for_inbox(self):
+        """Test case for test_inbox_rulesets_for_inbox
+
+        Test inbox rulesets for inbox  # noqa: E501
+        """
+        pass
+
+    def test_test_new_inbox_ruleset(self):
+        """Test case for test_new_inbox_ruleset
+
+        Test new inbox ruleset  # noqa: E501
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

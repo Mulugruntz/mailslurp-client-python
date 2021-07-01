@@ -9,7 +9,7 @@ Method | HTTP request | Description
 [**wait_for_latest_email**](WaitForControllerApi#wait_for_latest_email) | **GET** /waitForLatestEmail | Fetch inbox&#39;s latest email or if empty wait for an email to arrive
 [**wait_for_matching_email**](WaitForControllerApi#wait_for_matching_email) | **POST** /waitForMatchingEmails | Wait or return list of emails that match simple matching patterns
 [**wait_for_matching_first_email**](WaitForControllerApi#wait_for_matching_first_email) | **POST** /waitForMatchingFirstEmail | Wait for or return the first email that matches provided MatchOptions array
-[**wait_for_nth_email**](WaitForControllerApi#wait_for_nth_email) | **GET** /waitForNthEmail | Wait for or fetch the email with a given index in the inbox specified. IF indx doesn&#39;t exist waits for it to exist or timeout to occur.
+[**wait_for_nth_email**](WaitForControllerApi#wait_for_nth_email) | **GET** /waitForNthEmail | Wait for or fetch the email with a given index in the inbox specified. If index doesn&#39;t exist waits for it to exist or timeout to occur.
 
 
 # **wait_for**
@@ -442,7 +442,7 @@ Name | Type | Description  | Notes
 # **wait_for_nth_email**
 > Email wait_for_nth_email(inbox_id=inbox_id, index=index, timeout=timeout, unread_only=unread_only)
 
-Wait for or fetch the email with a given index in the inbox specified. IF indx doesn't exist waits for it to exist or timeout to occur.
+Wait for or fetch the email with a given index in the inbox specified. If index doesn't exist waits for it to exist or timeout to occur.
 
 If nth email is already present in inbox then return it. If not hold the connection open until timeout expires or the nth email is received and returned.
 
@@ -486,7 +486,7 @@ timeout = 56 # int | Max milliseconds to wait for the nth email if not already p
 unread_only = False # bool | Optional filter for unread only (optional) (default to False)
 
     try:
-        # Wait for or fetch the email with a given index in the inbox specified. IF indx doesn't exist waits for it to exist or timeout to occur.
+        # Wait for or fetch the email with a given index in the inbox specified. If index doesn't exist waits for it to exist or timeout to occur.
         api_response = api_instance.wait_for_nth_email(inbox_id=inbox_id, index=index, timeout=timeout, unread_only=unread_only)
         pprint(api_response)
     except ApiException as e:

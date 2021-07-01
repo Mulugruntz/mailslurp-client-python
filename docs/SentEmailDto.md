@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **id** | **str** | ID of sent email | [optional] 
 **inbox_id** | **str** | Inbox ID email was sent from | [optional] 
 **is_html** | **bool** |  | [optional] 
+**pixel_ids** | **list[str]** |  | [optional] 
 **reply_to** | **str** |  | [optional] 
 **sent_at** | **datetime** |  | 
 **subject** | **str** |  | [optional] 

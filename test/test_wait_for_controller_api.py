@@ -66,7 +66,7 @@ class TestWaitForControllerApi(unittest.TestCase):
     def test_wait_for_nth_email(self):
         """Test case for wait_for_nth_email
 
-        Wait for or fetch the email with a given index in the inbox specified. IF indx doesn't exist waits for it to exist or timeout to occur.  # noqa: E501
+        Wait for or fetch the email with a given index in the inbox specified. If index doesn't exist waits for it to exist or timeout to occur.  # noqa: E501
         """
         pass
 

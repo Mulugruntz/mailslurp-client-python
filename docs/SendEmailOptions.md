@@ -4,6 +4,7 @@ Options for sending an email message from an inbox. You must provide one of: `to
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**add_tracking_pixel** | **bool** | Add tracking pixel to email | [optional] 
 **attachments** | **list[str]** | Optional list of attachment IDs to send with this email. You must first upload each attachment separately via method call or dashboard in order to obtain attachment IDs. This way you can reuse attachments with different emails once uploaded. There are several ways to upload that support &#x60;multi-part form&#x60;, &#x60;base64 file encoding&#x60;, and octet stream binary uploads. See the &#x60;UploadController&#x60; for available methods.  | [optional] 
 **bcc** | **list[str]** | Optional list of bcc destination email addresses | [optional] 
 **body** | **str** | Optional contents of email. If body contains HTML then set &#x60;isHTML&#x60; to true to ensure that email clients render it correctly. You can use moustache template syntax in the email body in conjunction with &#x60;toGroup&#x60; contact variables or &#x60;templateVariables&#x60; data. If you need more templating control consider creating a template and using the &#x60;template&#x60; property instead of the body. | [optional] 

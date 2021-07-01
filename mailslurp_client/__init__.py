@@ -14,7 +14,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "12.5.0"
+__version__ = "12.6.0"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -34,6 +34,7 @@ from mailslurp_client.api.mail_server_controller_api import MailServerController
 from mailslurp_client.api.missed_email_controller_api import MissedEmailControllerApi
 from mailslurp_client.api.sent_emails_controller_api import SentEmailsControllerApi
 from mailslurp_client.api.template_controller_api import TemplateControllerApi
+from mailslurp_client.api.tracking_controller_api import TrackingControllerApi
 from mailslurp_client.api.wait_for_controller_api import WaitForControllerApi
 from mailslurp_client.api.webhook_controller_api import WebhookControllerApi
 
@@ -65,6 +66,7 @@ from mailslurp_client.models.create_group_options import CreateGroupOptions
 from mailslurp_client.models.create_inbox_dto import CreateInboxDto
 from mailslurp_client.models.create_inbox_ruleset_options import CreateInboxRulesetOptions
 from mailslurp_client.models.create_template_options import CreateTemplateOptions
+from mailslurp_client.models.create_tracking_pixel_options import CreateTrackingPixelOptions
 from mailslurp_client.models.create_webhook_options import CreateWebhookOptions
 from mailslurp_client.models.dns_lookup_options import DNSLookupOptions
 from mailslurp_client.models.dns_lookup_result import DNSLookupResult
@@ -96,7 +98,8 @@ from mailslurp_client.models.ip_address_result import IPAddressResult
 from mailslurp_client.models.inbox import Inbox
 from mailslurp_client.models.inbox_projection import InboxProjection
 from mailslurp_client.models.inbox_ruleset_dto import InboxRulesetDto
-from mailslurp_client.models.inbox_ruleset_projection import InboxRulesetProjection
+from mailslurp_client.models.inbox_ruleset_test_options import InboxRulesetTestOptions
+from mailslurp_client.models.inbox_ruleset_test_result import InboxRulesetTestResult
 from mailslurp_client.models.match_option import MatchOption
 from mailslurp_client.models.match_options import MatchOptions
 from mailslurp_client.models.missed_email import MissedEmail
@@ -111,12 +114,13 @@ from mailslurp_client.models.page_email_projection import PageEmailProjection
 from mailslurp_client.models.page_expired_inbox_record_projection import PageExpiredInboxRecordProjection
 from mailslurp_client.models.page_group_projection import PageGroupProjection
 from mailslurp_client.models.page_inbox_projection import PageInboxProjection
-from mailslurp_client.models.page_inbox_ruleset_projection import PageInboxRulesetProjection
+from mailslurp_client.models.page_inbox_ruleset_dto import PageInboxRulesetDto
 from mailslurp_client.models.page_missed_email_projection import PageMissedEmailProjection
 from mailslurp_client.models.page_organization_inbox_projection import PageOrganizationInboxProjection
 from mailslurp_client.models.page_sent_email_projection import PageSentEmailProjection
 from mailslurp_client.models.page_template_projection import PageTemplateProjection
 from mailslurp_client.models.page_thread_projection import PageThreadProjection
+from mailslurp_client.models.page_tracking_pixel_projection import PageTrackingPixelProjection
 from mailslurp_client.models.page_webhook_projection import PageWebhookProjection
 from mailslurp_client.models.page_webhook_result import PageWebhookResult
 from mailslurp_client.models.pageable import Pageable
@@ -132,7 +136,10 @@ from mailslurp_client.models.sort import Sort
 from mailslurp_client.models.template_dto import TemplateDto
 from mailslurp_client.models.template_projection import TemplateProjection
 from mailslurp_client.models.template_variable import TemplateVariable
+from mailslurp_client.models.test_new_inbox_ruleset_options import TestNewInboxRulesetOptions
 from mailslurp_client.models.thread_projection import ThreadProjection
+from mailslurp_client.models.tracking_pixel_dto import TrackingPixelDto
+from mailslurp_client.models.tracking_pixel_projection import TrackingPixelProjection
 from mailslurp_client.models.unread_count import UnreadCount
 from mailslurp_client.models.update_alias_options import UpdateAliasOptions
 from mailslurp_client.models.update_domain_options import UpdateDomainOptions

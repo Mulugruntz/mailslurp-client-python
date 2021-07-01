@@ -40,6 +40,7 @@ class TestBulkSendEmailOptions(unittest.TestCase):
                     '0'
                     ], 
                 send_email_options = mailslurp_client.models.send_email_options.SendEmailOptions(
+                    add_tracking_pixel = True, 
                     attachments = [
                         '0'
                         ], 

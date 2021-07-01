@@ -4,6 +4,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **action** | **str** |  | 
+**created_at** | **datetime** |  | 
 **handler** | **str** |  | 
 **id** | **str** |  | 
 **inbox_id** | **str** |  | 

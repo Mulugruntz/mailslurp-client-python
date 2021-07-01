@@ -20,5 +20,6 @@ from mailslurp_client.api.mail_server_controller_api import MailServerController
 from mailslurp_client.api.missed_email_controller_api import MissedEmailControllerApi
 from mailslurp_client.api.sent_emails_controller_api import SentEmailsControllerApi
 from mailslurp_client.api.template_controller_api import TemplateControllerApi
+from mailslurp_client.api.tracking_controller_api import TrackingControllerApi
 from mailslurp_client.api.wait_for_controller_api import WaitForControllerApi
 from mailslurp_client.api.webhook_controller_api import WebhookControllerApi

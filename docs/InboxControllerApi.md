@@ -554,9 +554,9 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
     favourite = False # bool | Optionally filter results for favourites only (optional) (default to False)
-page = 0 # int | Optional page index in inbox list pagination (optional) (default to 0)
+page = 0 # int | Optional page index in list pagination (optional) (default to 0)
 search = 'search_example' # str | Optionally filter by search words partial matching ID, tags, name, and email address (optional)
-size = 20 # int | Optional page size in inbox list pagination (optional) (default to 20)
+size = 20 # int | Optional page size in list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 tag = 'tag_example' # str | Optionally filter by tags. Will return inboxes that include given tags (optional)
 team_access = False # bool | Optionally filter by team access. Defaults to false so organization inboxes are not included (optional) (default to False)
@@ -574,9 +574,9 @@ team_access = False # bool | Optionally filter by team access. Defaults to false
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **favourite** | **bool**| Optionally filter results for favourites only | [optional] [default to False]
- **page** | **int**| Optional page index in inbox list pagination | [optional] [default to 0]
+ **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
  **search** | **str**| Optionally filter by search words partial matching ID, tags, name, and email address | [optional] 
- **size** | **int**| Optional page size in inbox list pagination | [optional] [default to 20]
+ **size** | **int**| Optional page size in list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
  **tag** | **str**| Optionally filter by tags. Will return inboxes that include given tags | [optional] 
  **team_access** | **bool**| Optionally filter by team access. Defaults to false so organization inboxes are not included | [optional] [default to False]
@@ -1149,9 +1149,9 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
-    page = 0 # int | Optional page index in inbox list pagination (optional) (default to 0)
+    page = 0 # int | Optional page index in list pagination (optional) (default to 0)
 search_filter = 'search_filter_example' # str | Optional search filter (optional)
-size = 20 # int | Optional page size in inbox list pagination (optional) (default to 20)
+size = 20 # int | Optional page size in list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
@@ -1166,9 +1166,9 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int**| Optional page index in inbox list pagination | [optional] [default to 0]
+ **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
  **search_filter** | **str**| Optional search filter | [optional] 
- **size** | **int**| Optional page size in inbox list pagination | [optional] [default to 20]
+ **size** | **int**| Optional page size in list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
 ### Return type
@@ -1195,7 +1195,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **list_inbox_rulesets**
-> list_inbox_rulesets(inbox_id, page=page, size=size, sort=sort)
+> list_inbox_rulesets(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
 
 List inbox rulesets
 
@@ -1237,12 +1237,13 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     api_instance = mailslurp_client.InboxControllerApi(api_client)
     inbox_id = 'inbox_id_example' # str | inboxId
 page = 0 # int | Optional page index in inbox ruleset list pagination (optional) (default to 0)
+search_filter = 'search_filter_example' # str | Optional search filter (optional)
 size = 20 # int | Optional page size in inbox ruleset list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # List inbox rulesets
-        api_instance.list_inbox_rulesets(inbox_id, page=page, size=size, sort=sort)
+        api_instance.list_inbox_rulesets(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->list_inbox_rulesets: %s\n" % e)
 ```
@@ -1253,6 +1254,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inbox_id** | [**str**]()| inboxId | 
  **page** | **int**| Optional page index in inbox ruleset list pagination | [optional] [default to 0]
+ **search_filter** | **str**| Optional search filter | [optional] 
  **size** | **int**| Optional page size in inbox ruleset list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 

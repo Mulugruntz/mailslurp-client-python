@@ -33,6 +33,7 @@ class SendEmailOptions(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'add_tracking_pixel': 'bool',
         'attachments': 'list[str]',
         'bcc': 'list[str]',
         'body': 'str',
@@ -53,6 +54,7 @@ class SendEmailOptions(object):
     }
 
     attribute_map = {
+        'add_tracking_pixel': 'addTrackingPixel',
         'attachments': 'attachments',
         'bcc': 'bcc',
         'body': 'body',
@@ -72,12 +74,13 @@ class SendEmailOptions(object):
         'use_inbox_name': 'useInboxName'
     }
 
-    def __init__(self, attachments=None, bcc=None, body=None, cc=None, charset=None, _from=None, html=None, is_html=None, reply_to=None, send_strategy=None, subject=None, template=None, template_variables=None, to=None, to_contacts=None, to_group=None, use_inbox_name=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, add_tracking_pixel=None, attachments=None, bcc=None, body=None, cc=None, charset=None, _from=None, html=None, is_html=None, reply_to=None, send_strategy=None, subject=None, template=None, template_variables=None, to=None, to_contacts=None, to_group=None, use_inbox_name=None, local_vars_configuration=None):  # noqa: E501
         """SendEmailOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._add_tracking_pixel = None
         self._attachments = None
         self._bcc = None
         self._body = None
@@ -97,6 +100,8 @@ class SendEmailOptions(object):
         self._use_inbox_name = None
         self.discriminator = None
 
+        if add_tracking_pixel is not None:
+            self.add_tracking_pixel = add_tracking_pixel
         if attachments is not None:
             self.attachments = attachments
         if bcc is not None:
@@ -131,6 +136,29 @@ class SendEmailOptions(object):
             self.to_group = to_group
         if use_inbox_name is not None:
             self.use_inbox_name = use_inbox_name
+
+    @property
+    def add_tracking_pixel(self):
+        """Gets the add_tracking_pixel of this SendEmailOptions.  # noqa: E501
+
+        Add tracking pixel to email  # noqa: E501
+
+        :return: The add_tracking_pixel of this SendEmailOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._add_tracking_pixel
+
+    @add_tracking_pixel.setter
+    def add_tracking_pixel(self, add_tracking_pixel):
+        """Sets the add_tracking_pixel of this SendEmailOptions.
+
+        Add tracking pixel to email  # noqa: E501
+
+        :param add_tracking_pixel: The add_tracking_pixel of this SendEmailOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._add_tracking_pixel = add_tracking_pixel
 
     @property
     def attachments(self):

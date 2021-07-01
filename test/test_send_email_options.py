@@ -36,6 +36,7 @@ class TestSendEmailOptions(unittest.TestCase):
         # model = mailslurp_client.models.send_email_options.SendEmailOptions()  # noqa: E501
         if include_optional :
             return SendEmailOptions(
+                add_tracking_pixel = True, 
                 attachments = [
                     '0'
                     ], 

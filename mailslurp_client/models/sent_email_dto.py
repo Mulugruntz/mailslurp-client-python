@@ -43,6 +43,7 @@ class SentEmailDto(object):
         'id': 'str',
         'inbox_id': 'str',
         'is_html': 'bool',
+        'pixel_ids': 'list[str]',
         'reply_to': 'str',
         'sent_at': 'datetime',
         'subject': 'str',
@@ -61,6 +62,7 @@ class SentEmailDto(object):
         'id': 'id',
         'inbox_id': 'inboxId',
         'is_html': 'isHTML',
+        'pixel_ids': 'pixelIds',
         'reply_to': 'replyTo',
         'sent_at': 'sentAt',
         'subject': 'subject',
@@ -68,7 +70,7 @@ class SentEmailDto(object):
         'user_id': 'userId'
     }
 
-    def __init__(self, attachments=None, bcc=None, body=None, body_md5_hash=None, cc=None, charset=None, _from=None, id=None, inbox_id=None, is_html=None, reply_to=None, sent_at=None, subject=None, to=None, user_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, attachments=None, bcc=None, body=None, body_md5_hash=None, cc=None, charset=None, _from=None, id=None, inbox_id=None, is_html=None, pixel_ids=None, reply_to=None, sent_at=None, subject=None, to=None, user_id=None, local_vars_configuration=None):  # noqa: E501
         """SentEmailDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -84,6 +86,7 @@ class SentEmailDto(object):
         self._id = None
         self._inbox_id = None
         self._is_html = None
+        self._pixel_ids = None
         self._reply_to = None
         self._sent_at = None
         self._subject = None
@@ -111,6 +114,8 @@ class SentEmailDto(object):
             self.inbox_id = inbox_id
         if is_html is not None:
             self.is_html = is_html
+        if pixel_ids is not None:
+            self.pixel_ids = pixel_ids
         if reply_to is not None:
             self.reply_to = reply_to
         self.sent_at = sent_at
@@ -338,6 +343,27 @@ class SentEmailDto(object):
         """
 
         self._is_html = is_html
+
+    @property
+    def pixel_ids(self):
+        """Gets the pixel_ids of this SentEmailDto.  # noqa: E501
+
+
+        :return: The pixel_ids of this SentEmailDto.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._pixel_ids
+
+    @pixel_ids.setter
+    def pixel_ids(self, pixel_ids):
+        """Sets the pixel_ids of this SentEmailDto.
+
+
+        :param pixel_ids: The pixel_ids of this SentEmailDto.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._pixel_ids = pixel_ids
 
     @property
     def reply_to(self):

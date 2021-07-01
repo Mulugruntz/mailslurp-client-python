@@ -182,6 +182,13 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_send_email_source_optional(self):
+        """Test case for send_email_source_optional
+
+        Send email  # noqa: E501
+        """
+        pass
+
     def test_validate_email(self):
         """Test case for validate_email
 

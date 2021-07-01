@@ -66,7 +66,7 @@ class CreateInboxRulesetOptions(object):
     def action(self):
         """Gets the action of this CreateInboxRulesetOptions.  # noqa: E501
 
-        Action to be taken when the ruleset matches an email for the given scope. For example: `BLOCK` action with target `*` and scope `SENDING_EMAILS` blocks sending to all recipients. Note `ALLOW` takes precedent over `BLOCK`.  # noqa: E501
+        Action to be taken when the ruleset matches an email for the given scope. For example: `BLOCK` action with target `*` and scope `SENDING_EMAILS` blocks sending to all recipients. Note `ALLOW` takes precedent over `BLOCK`. `FILTER_REMOVE` is like block but will remove offending email addresses during a send or receive event instead of blocking the action.  # noqa: E501
 
         :return: The action of this CreateInboxRulesetOptions.  # noqa: E501
         :rtype: str
@@ -77,12 +77,12 @@ class CreateInboxRulesetOptions(object):
     def action(self, action):
         """Sets the action of this CreateInboxRulesetOptions.
 
-        Action to be taken when the ruleset matches an email for the given scope. For example: `BLOCK` action with target `*` and scope `SENDING_EMAILS` blocks sending to all recipients. Note `ALLOW` takes precedent over `BLOCK`.  # noqa: E501
+        Action to be taken when the ruleset matches an email for the given scope. For example: `BLOCK` action with target `*` and scope `SENDING_EMAILS` blocks sending to all recipients. Note `ALLOW` takes precedent over `BLOCK`. `FILTER_REMOVE` is like block but will remove offending email addresses during a send or receive event instead of blocking the action.  # noqa: E501
 
         :param action: The action of this CreateInboxRulesetOptions.  # noqa: E501
         :type: str
         """
-        allowed_values = ["BLOCK", "ALLOW", "FORWARD"]  # noqa: E501
+        allowed_values = ["BLOCK", "ALLOW", "FILTER_REMOVE"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and action not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `action` ({0}), must be one of {1}"  # noqa: E501

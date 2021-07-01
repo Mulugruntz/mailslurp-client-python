@@ -269,8 +269,8 @@ class TemplateControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param int page: Optional page index in inbox list pagination
-        :param int size: Optional page size in inbox list pagination
+        :param int page: Optional page index in list pagination
+        :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -295,8 +295,8 @@ class TemplateControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param int page: Optional page index in inbox list pagination
-        :param int size: Optional page size in inbox list pagination
+        :param int page: Optional page index in list pagination
+        :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
                                        and headers

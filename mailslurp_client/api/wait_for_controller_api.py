@@ -667,7 +667,7 @@ class WaitForControllerApi(object):
             collection_formats=collection_formats)
 
     def wait_for_nth_email(self, **kwargs):  # noqa: E501
-        """Wait for or fetch the email with a given index in the inbox specified. IF indx doesn't exist waits for it to exist or timeout to occur.  # noqa: E501
+        """Wait for or fetch the email with a given index in the inbox specified. If index doesn't exist waits for it to exist or timeout to occur.  # noqa: E501
 
         If nth email is already present in inbox then return it. If not hold the connection open until timeout expires or the nth email is received and returned.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -695,7 +695,7 @@ class WaitForControllerApi(object):
         return self.wait_for_nth_email_with_http_info(**kwargs)  # noqa: E501
 
     def wait_for_nth_email_with_http_info(self, **kwargs):  # noqa: E501
-        """Wait for or fetch the email with a given index in the inbox specified. IF indx doesn't exist waits for it to exist or timeout to occur.  # noqa: E501
+        """Wait for or fetch the email with a given index in the inbox specified. If index doesn't exist waits for it to exist or timeout to occur.  # noqa: E501
 
         If nth email is already present in inbox then return it. If not hold the connection open until timeout expires or the nth email is received and returned.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an

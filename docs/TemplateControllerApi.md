@@ -204,8 +204,8 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.TemplateControllerApi(api_client)
-    page = 0 # int | Optional page index in inbox list pagination (optional) (default to 0)
-size = 20 # int | Optional page size in inbox list pagination (optional) (default to 20)
+    page = 0 # int | Optional page index in list pagination (optional) (default to 0)
+size = 20 # int | Optional page size in list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
@@ -220,8 +220,8 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int**| Optional page index in inbox list pagination | [optional] [default to 0]
- **size** | **int**| Optional page size in inbox list pagination | [optional] [default to 20]
+ **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
+ **size** | **int**| Optional page size in list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
 ### Return type

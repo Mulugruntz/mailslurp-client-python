@@ -758,9 +758,9 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param bool favourite: Optionally filter results for favourites only
-        :param int page: Optional page index in inbox list pagination
+        :param int page: Optional page index in list pagination
         :param str search: Optionally filter by search words partial matching ID, tags, name, and email address
-        :param int size: Optional page size in inbox list pagination
+        :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param str tag: Optionally filter by tags. Will return inboxes that include given tags
         :param bool team_access: Optionally filter by team access. Defaults to false so organization inboxes are not included
@@ -789,9 +789,9 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param bool favourite: Optionally filter results for favourites only
-        :param int page: Optional page index in inbox list pagination
+        :param int page: Optional page index in list pagination
         :param str search: Optionally filter by search words partial matching ID, tags, name, and email address
-        :param int size: Optional page size in inbox list pagination
+        :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param str tag: Optionally filter by tags. Will return inboxes that include given tags
         :param bool team_access: Optionally filter by team access. Defaults to false so organization inboxes are not included
@@ -1638,9 +1638,9 @@ class InboxControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param int page: Optional page index in inbox list pagination
+        :param int page: Optional page index in list pagination
         :param str search_filter: Optional search filter
-        :param int size: Optional page size in inbox list pagination
+        :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -1666,9 +1666,9 @@ class InboxControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param int page: Optional page index in inbox list pagination
+        :param int page: Optional page index in list pagination
         :param str search_filter: Optional search filter
-        :param int size: Optional page size in inbox list pagination
+        :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -1765,6 +1765,7 @@ class InboxControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param str inbox_id: inboxId (required)
         :param int page: Optional page index in inbox ruleset list pagination
+        :param str search_filter: Optional search filter
         :param int size: Optional page size in inbox ruleset list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1793,6 +1794,7 @@ class InboxControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param str inbox_id: inboxId (required)
         :param int page: Optional page index in inbox ruleset list pagination
+        :param str search_filter: Optional search filter
         :param int size: Optional page size in inbox ruleset list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
@@ -1814,6 +1816,7 @@ class InboxControllerApi(object):
         all_params = [
             'inbox_id',
             'page',
+            'search_filter',
             'size',
             'sort'
         ]
@@ -1848,6 +1851,8 @@ class InboxControllerApi(object):
         query_params = []
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
+        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
+            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501

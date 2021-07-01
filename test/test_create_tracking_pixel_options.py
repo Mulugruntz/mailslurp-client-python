@@ -16,11 +16,11 @@ import unittest
 import datetime
 
 import mailslurp_client
-from mailslurp_client.models.inbox_ruleset_projection import InboxRulesetProjection  # noqa: E501
+from mailslurp_client.models.create_tracking_pixel_options import CreateTrackingPixelOptions  # noqa: E501
 from mailslurp_client.rest import ApiException
 
-class TestInboxRulesetProjection(unittest.TestCase):
-    """InboxRulesetProjection unit test stubs"""
+class TestCreateTrackingPixelOptions(unittest.TestCase):
+    """CreateTrackingPixelOptions unit test stubs"""
 
     def setUp(self):
         pass
@@ -29,32 +29,22 @@ class TestInboxRulesetProjection(unittest.TestCase):
         pass
 
     def make_instance(self, include_optional):
-        """Test InboxRulesetProjection
+        """Test CreateTrackingPixelOptions
             include_option is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # model = mailslurp_client.models.inbox_ruleset_projection.InboxRulesetProjection()  # noqa: E501
+        # model = mailslurp_client.models.create_tracking_pixel_options.CreateTrackingPixelOptions()  # noqa: E501
         if include_optional :
-            return InboxRulesetProjection(
-                action = 'BLOCK', 
-                handler = 'EXCEPTION', 
-                id = '0', 
-                inbox_id = '0', 
-                scope = 'RECEIVING_EMAILS', 
-                target = '0'
+            return CreateTrackingPixelOptions(
+                name = '0', 
+                recipient = '0'
             )
         else :
-            return InboxRulesetProjection(
-                action = 'BLOCK',
-                handler = 'EXCEPTION',
-                id = '0',
-                inbox_id = '0',
-                scope = 'RECEIVING_EMAILS',
-                target = '0',
+            return CreateTrackingPixelOptions(
         )
 
-    def testInboxRulesetProjection(self):
-        """Test InboxRulesetProjection"""
+    def testCreateTrackingPixelOptions(self):
+        """Test CreateTrackingPixelOptions"""
         inst_req_only = self.make_instance(include_optional=False)
         inst_req_and_optional = self.make_instance(include_optional=True)
 
