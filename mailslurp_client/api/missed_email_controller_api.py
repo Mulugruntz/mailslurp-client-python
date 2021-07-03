@@ -276,19 +276,19 @@ class MissedEmailControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def wait_for_nth_missed_email(self, inbox_id, timeout, **kwargs):  # noqa: E501
+    def wait_for_nth_missed_email(self, **kwargs):  # noqa: E501
         """Wait for Nth missed email  # noqa: E501
 
         Wait for 0 based index missed email  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.wait_for_nth_missed_email(inbox_id, timeout, async_req=True)
+        >>> thread = api.wait_for_nth_missed_email(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: Optional inbox ID filter (required)
-        :param int timeout: Optional timeout milliseconds (required)
+        :param str inbox_id: Optional inbox ID filter
         :param int index: Zero based index of the email to wait for. If 1 missed email already and you want to wait for the 2nd email pass index=1
+        :param int timeout: Optional timeout milliseconds
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -301,21 +301,21 @@ class MissedEmailControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.wait_for_nth_missed_email_with_http_info(inbox_id, timeout, **kwargs)  # noqa: E501
+        return self.wait_for_nth_missed_email_with_http_info(**kwargs)  # noqa: E501
 
-    def wait_for_nth_missed_email_with_http_info(self, inbox_id, timeout, **kwargs):  # noqa: E501
+    def wait_for_nth_missed_email_with_http_info(self, **kwargs):  # noqa: E501
         """Wait for Nth missed email  # noqa: E501
 
         Wait for 0 based index missed email  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.wait_for_nth_missed_email_with_http_info(inbox_id, timeout, async_req=True)
+        >>> thread = api.wait_for_nth_missed_email_with_http_info(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: Optional inbox ID filter (required)
-        :param int timeout: Optional timeout milliseconds (required)
+        :param str inbox_id: Optional inbox ID filter
         :param int index: Zero based index of the email to wait for. If 1 missed email already and you want to wait for the 2nd email pass index=1
+        :param int timeout: Optional timeout milliseconds
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -334,8 +334,8 @@ class MissedEmailControllerApi(object):
 
         all_params = [
             'inbox_id',
-            'timeout',
-            'index'
+            'index',
+            'timeout'
         ]
         all_params.extend(
             [
@@ -354,26 +354,18 @@ class MissedEmailControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'inbox_id' is set
-        if self.api_client.client_side_validation and ('inbox_id' not in local_var_params or  # noqa: E501
-                                                        local_var_params['inbox_id'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `inbox_id` when calling `wait_for_nth_missed_email`")  # noqa: E501
-        # verify the required parameter 'timeout' is set
-        if self.api_client.client_side_validation and ('timeout' not in local_var_params or  # noqa: E501
-                                                        local_var_params['timeout'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `timeout` when calling `wait_for_nth_missed_email`")  # noqa: E501
 
         collection_formats = {}
 
         path_params = {}
-        if 'inbox_id' in local_var_params:
-            path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
-        if 'timeout' in local_var_params:
-            path_params['timeout'] = local_var_params['timeout']  # noqa: E501
 
         query_params = []
+        if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
+            query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
         if 'index' in local_var_params and local_var_params['index'] is not None:  # noqa: E501
             query_params.append(('index', local_var_params['index']))  # noqa: E501
+        if 'timeout' in local_var_params and local_var_params['timeout'] is not None:  # noqa: E501
+            query_params.append(('timeout', local_var_params['timeout']))  # noqa: E501
 
         header_params = {}
 

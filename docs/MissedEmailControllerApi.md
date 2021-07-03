@@ -174,7 +174,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **wait_for_nth_missed_email**
-> MissedEmail wait_for_nth_missed_email(inbox_id, timeout, index=index)
+> MissedEmail wait_for_nth_missed_email(inbox_id=inbox_id, index=index, timeout=timeout)
 
 Wait for Nth missed email
 
@@ -214,13 +214,13 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.MissedEmailControllerApi(api_client)
-    inbox_id = 'inbox_id_example' # str | Optional inbox ID filter
-timeout = 56 # int | Optional timeout milliseconds
+    inbox_id = 'inbox_id_example' # str | Optional inbox ID filter (optional)
 index = 56 # int | Zero based index of the email to wait for. If 1 missed email already and you want to wait for the 2nd email pass index=1 (optional)
+timeout = 56 # int | Optional timeout milliseconds (optional)
 
     try:
         # Wait for Nth missed email
-        api_response = api_instance.wait_for_nth_missed_email(inbox_id, timeout, index=index)
+        api_response = api_instance.wait_for_nth_missed_email(inbox_id=inbox_id, index=index, timeout=timeout)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling MissedEmailControllerApi->wait_for_nth_missed_email: %s\n" % e)
@@ -230,9 +230,9 @@ index = 56 # int | Zero based index of the email to wait for. If 1 missed email 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**]()| Optional inbox ID filter | 
- **timeout** | **int**| Optional timeout milliseconds | 
+ **inbox_id** | [**str**]()| Optional inbox ID filter | [optional] 
  **index** | **int**| Zero based index of the email to wait for. If 1 missed email already and you want to wait for the 2nd email pass index&#x3D;1 | [optional] 
+ **timeout** | **int**| Optional timeout milliseconds | [optional] 
 
 ### Return type
 
