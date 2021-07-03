@@ -28,10 +28,24 @@ class TestSentEmailsControllerApi(unittest.TestCase):
     def tearDown(self):
         pass
 
+    def test_get_all_sent_tracking_pixels(self):
+        """Test case for get_all_sent_tracking_pixels
+
+        Get all sent email tracking pixels in paginated form  # noqa: E501
+        """
+        pass
+
     def test_get_sent_email(self):
         """Test case for get_sent_email
 
         Get sent email receipt  # noqa: E501
+        """
+        pass
+
+    def test_get_sent_email_tracking_pixels(self):
+        """Test case for get_sent_email_tracking_pixels
+
+        Get all tracking pixels for a sent email in paginated form  # noqa: E501
         """
         pass
 

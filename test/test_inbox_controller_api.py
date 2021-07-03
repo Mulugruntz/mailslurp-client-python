@@ -133,6 +133,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_list_inbox_tracking_pixels(self):
+        """Test case for list_inbox_tracking_pixels
+
+        List inbox tracking pixels  # noqa: E501
+        """
+        pass
+
     def test_send_email(self):
         """Test case for send_email
 

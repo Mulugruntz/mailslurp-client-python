@@ -352,7 +352,7 @@ class WebhookResultEntity(object):
         """
         if self.local_vars_configuration.client_side_validation and webhook_event is None:  # noqa: E501
             raise ValueError("Invalid value for `webhook_event`, must not be `None`")  # noqa: E501
-        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT"]  # noqa: E501
+        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and webhook_event not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `webhook_event` ({0}), must be one of {1}"  # noqa: E501

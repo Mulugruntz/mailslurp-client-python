@@ -39,7 +39,7 @@ class TrackingControllerApi(object):
     def create_tracking_pixel(self, create_tracking_pixel_options, **kwargs):  # noqa: E501
         """Create tracking pixel  # noqa: E501
 
-        Create a tracking pixel  # noqa: E501
+        Create a tracking pixel. A tracking pixel is an image that can be embedded in an email. When the email is viewed and the image is seen MailSlurp will mark the pixel as seen. Use tracking pixels to monitor email open events. You can receive open notifications via webhook or by fetching the pixel.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.create_tracking_pixel(create_tracking_pixel_options, async_req=True)
@@ -64,7 +64,7 @@ class TrackingControllerApi(object):
     def create_tracking_pixel_with_http_info(self, create_tracking_pixel_options, **kwargs):  # noqa: E501
         """Create tracking pixel  # noqa: E501
 
-        Create a tracking pixel  # noqa: E501
+        Create a tracking pixel. A tracking pixel is an image that can be embedded in an email. When the email is viewed and the image is seen MailSlurp will mark the pixel as seen. Use tracking pixels to monitor email open events. You can receive open notifications via webhook or by fetching the pixel.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.create_tracking_pixel_with_http_info(create_tracking_pixel_options, async_req=True)
@@ -165,6 +165,7 @@ class TrackingControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param int page: Optional page index in list pagination
+        :param str search_filter: Optional search filter
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -192,6 +193,7 @@ class TrackingControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param int page: Optional page index in list pagination
+        :param str search_filter: Optional search filter
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
@@ -212,6 +214,7 @@ class TrackingControllerApi(object):
 
         all_params = [
             'page',
+            'search_filter',
             'size',
             'sort'
         ]
@@ -240,6 +243,8 @@ class TrackingControllerApi(object):
         query_params = []
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
+        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
+            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501

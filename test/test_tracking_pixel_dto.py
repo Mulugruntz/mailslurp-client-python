@@ -36,14 +36,19 @@ class TestTrackingPixelDto(unittest.TestCase):
         # model = mailslurp_client.models.tracking_pixel_dto.TrackingPixelDto()  # noqa: E501
         if include_optional :
             return TrackingPixelDto(
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 html = '0', 
                 id = '0', 
+                inbox_id = '0', 
                 recipient = '0', 
                 seen = True, 
+                seen_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                sent_email_id = '0', 
                 url = '0'
             )
         else :
             return TrackingPixelDto(
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 html = '0',
                 id = '0',
                 seen = True,

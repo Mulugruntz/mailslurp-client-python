@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**get_inboxes**](InboxControllerApi#get_inboxes) | **GET** /inboxes | List Inboxes and email eddresses
 [**get_organization_inboxes**](InboxControllerApi#get_organization_inboxes) | **GET** /inboxes/organization | List Organization Inboxes Paginated
 [**list_inbox_rulesets**](InboxControllerApi#list_inbox_rulesets) | **GET** /inboxes/{inboxId}/rulesets | List inbox rulesets
+[**list_inbox_tracking_pixels**](InboxControllerApi#list_inbox_tracking_pixels) | **GET** /inboxes/{inboxId}/tracking-pixels | List inbox tracking pixels
 [**send_email**](InboxControllerApi#send_email) | **POST** /inboxes/{inboxId} | Send Email
 [**send_email_and_confirm**](InboxControllerApi#send_email_and_confirm) | **POST** /inboxes/{inboxId}/confirm | Send email and return sent confirmation
 [**send_test_email**](InboxControllerApi#send_test_email) | **POST** /inboxes/{inboxId}/send-test-email | Send a test email to inbox
@@ -125,7 +126,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **create_inbox_ruleset**
-> create_inbox_ruleset(inbox_id, create_inbox_ruleset_options)
+> InboxRulesetDto create_inbox_ruleset(inbox_id, create_inbox_ruleset_options)
 
 Create an inbox ruleset
 
@@ -170,7 +171,8 @@ create_inbox_ruleset_options = mailslurp_client.CreateInboxRulesetOptions() # Cr
 
     try:
         # Create an inbox ruleset
-        api_instance.create_inbox_ruleset(inbox_id, create_inbox_ruleset_options)
+        api_response = api_instance.create_inbox_ruleset(inbox_id, create_inbox_ruleset_options)
+        pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->create_inbox_ruleset: %s\n" % e)
 ```
@@ -184,7 +186,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**InboxRulesetDto**](InboxRulesetDto)
 
 ### Authorization
 
@@ -193,7 +195,7 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 ### HTTP response details
 | Status code | Description | Response headers |
@@ -1195,7 +1197,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **list_inbox_rulesets**
-> list_inbox_rulesets(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+> PageInboxRulesetDto list_inbox_rulesets(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
 
 List inbox rulesets
 
@@ -1243,7 +1245,8 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
     try:
         # List inbox rulesets
-        api_instance.list_inbox_rulesets(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+        api_response = api_instance.list_inbox_rulesets(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+        pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->list_inbox_rulesets: %s\n" % e)
 ```
@@ -1260,7 +1263,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**PageInboxRulesetDto**](PageInboxRulesetDto)
 
 ### Authorization
 
@@ -1269,7 +1272,95 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
+# **list_inbox_tracking_pixels**
+> PageTrackingPixelProjection list_inbox_tracking_pixels(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+
+List inbox tracking pixels
+
+List all tracking pixels sent from an inbox
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.InboxControllerApi(api_client)
+    inbox_id = 'inbox_id_example' # str | inboxId
+page = 0 # int | Optional page index in inbox tracking pixel list pagination (optional) (default to 0)
+search_filter = 'search_filter_example' # str | Optional search filter (optional)
+size = 20 # int | Optional page size in inbox tracking pixel list pagination (optional) (default to 20)
+sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
+
+    try:
+        # List inbox tracking pixels
+        api_response = api_instance.list_inbox_tracking_pixels(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling InboxControllerApi->list_inbox_tracking_pixels: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inbox_id** | [**str**]()| inboxId | 
+ **page** | **int**| Optional page index in inbox tracking pixel list pagination | [optional] [default to 0]
+ **search_filter** | **str**| Optional search filter | [optional] 
+ **size** | **int**| Optional page size in inbox tracking pixel list pagination | [optional] [default to 20]
+ **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
+
+### Return type
+
+[**PageTrackingPixelProjection**](PageTrackingPixelProjection)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
 
 ### HTTP response details
 | Status code | Description | Response headers |

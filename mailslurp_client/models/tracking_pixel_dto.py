@@ -33,40 +33,82 @@ class TrackingPixelDto(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'created_at': 'datetime',
         'html': 'str',
         'id': 'str',
+        'inbox_id': 'str',
         'recipient': 'str',
         'seen': 'bool',
+        'seen_at': 'datetime',
+        'sent_email_id': 'str',
         'url': 'str'
     }
 
     attribute_map = {
+        'created_at': 'createdAt',
         'html': 'html',
         'id': 'id',
+        'inbox_id': 'inboxId',
         'recipient': 'recipient',
         'seen': 'seen',
+        'seen_at': 'seenAt',
+        'sent_email_id': 'sentEmailId',
         'url': 'url'
     }
 
-    def __init__(self, html=None, id=None, recipient=None, seen=None, url=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, html=None, id=None, inbox_id=None, recipient=None, seen=None, seen_at=None, sent_email_id=None, url=None, local_vars_configuration=None):  # noqa: E501
         """TrackingPixelDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._created_at = None
         self._html = None
         self._id = None
+        self._inbox_id = None
         self._recipient = None
         self._seen = None
+        self._seen_at = None
+        self._sent_email_id = None
         self._url = None
         self.discriminator = None
 
+        self.created_at = created_at
         self.html = html
         self.id = id
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
         if recipient is not None:
             self.recipient = recipient
         self.seen = seen
+        if seen_at is not None:
+            self.seen_at = seen_at
+        if sent_email_id is not None:
+            self.sent_email_id = sent_email_id
         self.url = url
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this TrackingPixelDto.  # noqa: E501
+
+
+        :return: The created_at of this TrackingPixelDto.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this TrackingPixelDto.
+
+
+        :param created_at: The created_at of this TrackingPixelDto.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def html(self):
@@ -115,6 +157,27 @@ class TrackingPixelDto(object):
         self._id = id
 
     @property
+    def inbox_id(self):
+        """Gets the inbox_id of this TrackingPixelDto.  # noqa: E501
+
+
+        :return: The inbox_id of this TrackingPixelDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._inbox_id
+
+    @inbox_id.setter
+    def inbox_id(self, inbox_id):
+        """Sets the inbox_id of this TrackingPixelDto.
+
+
+        :param inbox_id: The inbox_id of this TrackingPixelDto.  # noqa: E501
+        :type: str
+        """
+
+        self._inbox_id = inbox_id
+
+    @property
     def recipient(self):
         """Gets the recipient of this TrackingPixelDto.  # noqa: E501
 
@@ -157,6 +220,48 @@ class TrackingPixelDto(object):
             raise ValueError("Invalid value for `seen`, must not be `None`")  # noqa: E501
 
         self._seen = seen
+
+    @property
+    def seen_at(self):
+        """Gets the seen_at of this TrackingPixelDto.  # noqa: E501
+
+
+        :return: The seen_at of this TrackingPixelDto.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._seen_at
+
+    @seen_at.setter
+    def seen_at(self, seen_at):
+        """Sets the seen_at of this TrackingPixelDto.
+
+
+        :param seen_at: The seen_at of this TrackingPixelDto.  # noqa: E501
+        :type: datetime
+        """
+
+        self._seen_at = seen_at
+
+    @property
+    def sent_email_id(self):
+        """Gets the sent_email_id of this TrackingPixelDto.  # noqa: E501
+
+
+        :return: The sent_email_id of this TrackingPixelDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._sent_email_id
+
+    @sent_email_id.setter
+    def sent_email_id(self, sent_email_id):
+        """Sets the sent_email_id of this TrackingPixelDto.
+
+
+        :param sent_email_id: The sent_email_id of this TrackingPixelDto.  # noqa: E501
+        :type: str
+        """
+
+        self._sent_email_id = sent_email_id
 
     @property
     def url(self):
