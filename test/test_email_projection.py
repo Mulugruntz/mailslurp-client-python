@@ -42,6 +42,7 @@ class TestEmailProjection(unittest.TestCase):
                 bcc = [
                     '0'
                     ], 
+                body_excerpt = '0', 
                 body_md5_hash = '0', 
                 cc = [
                     '0'

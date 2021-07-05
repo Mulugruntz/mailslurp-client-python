@@ -49,6 +49,7 @@ class TestEmail(unittest.TestCase):
                     '0'
                     ], 
                 body = '0', 
+                body_excerpt = '0', 
                 body_md5_hash = '0', 
                 cc = [
                     '0'

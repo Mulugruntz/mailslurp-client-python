@@ -115,7 +115,7 @@ class TestInboxControllerApi(unittest.TestCase):
     def test_get_inboxes(self):
         """Test case for get_inboxes
 
-        List Inboxes and email eddresses  # noqa: E501
+        List Inboxes and email addresses  # noqa: E501
         """
         pass
 

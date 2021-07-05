@@ -16,7 +16,7 @@ Method | HTTP request | Description
 [**get_inbox_emails_paginated**](InboxControllerApi#get_inbox_emails_paginated) | **GET** /inboxes/{inboxId}/emails/paginated | Get inbox emails paginated
 [**get_inbox_sent_emails**](InboxControllerApi#get_inbox_sent_emails) | **GET** /inboxes/{inboxId}/sent | Get Inbox Sent Emails
 [**get_inbox_tags**](InboxControllerApi#get_inbox_tags) | **GET** /inboxes/tags | Get inbox tags
-[**get_inboxes**](InboxControllerApi#get_inboxes) | **GET** /inboxes | List Inboxes and email eddresses
+[**get_inboxes**](InboxControllerApi#get_inboxes) | **GET** /inboxes | List Inboxes and email addresses
 [**get_organization_inboxes**](InboxControllerApi#get_organization_inboxes) | **GET** /inboxes/organization | List Organization Inboxes Paginated
 [**list_inbox_rulesets**](InboxControllerApi#list_inbox_rulesets) | **GET** /inboxes/{inboxId}/rulesets | List inbox rulesets
 [**list_inbox_tracking_pixels**](InboxControllerApi#list_inbox_tracking_pixels) | **GET** /inboxes/{inboxId}/tracking-pixels | List inbox tracking pixels
@@ -1031,9 +1031,9 @@ This endpoint does not need any parameter.
 # **get_inboxes**
 > list[Inbox] get_inboxes(size=size, sort=sort)
 
-List Inboxes and email eddresses
+List Inboxes and email addresses
 
-List the inboxes you have created. Note use of the more advanced `getAllEmails` is recommended. You can provide a limit and sort parameter.
+List the inboxes you have created. Note use of the more advanced `getAllEmails` is recommended and allows paginated access using a limit and sort parameter.
 
 ### Example
 
@@ -1073,7 +1073,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
-        # List Inboxes and email eddresses
+        # List Inboxes and email addresses
         api_response = api_instance.get_inboxes(size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:

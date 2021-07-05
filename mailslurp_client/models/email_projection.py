@@ -35,6 +35,7 @@ class EmailProjection(object):
     openapi_types = {
         'attachments': 'list[str]',
         'bcc': 'list[str]',
+        'body_excerpt': 'str',
         'body_md5_hash': 'str',
         'cc': 'list[str]',
         'created_at': 'datetime',
@@ -50,6 +51,7 @@ class EmailProjection(object):
     attribute_map = {
         'attachments': 'attachments',
         'bcc': 'bcc',
+        'body_excerpt': 'bodyExcerpt',
         'body_md5_hash': 'bodyMD5Hash',
         'cc': 'cc',
         'created_at': 'createdAt',
@@ -62,7 +64,7 @@ class EmailProjection(object):
         'to': 'to'
     }
 
-    def __init__(self, attachments=None, bcc=None, body_md5_hash=None, cc=None, created_at=None, _from=None, id=None, inbox_id=None, read=None, subject=None, team_access=None, to=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, attachments=None, bcc=None, body_excerpt=None, body_md5_hash=None, cc=None, created_at=None, _from=None, id=None, inbox_id=None, read=None, subject=None, team_access=None, to=None, local_vars_configuration=None):  # noqa: E501
         """EmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -70,6 +72,7 @@ class EmailProjection(object):
 
         self._attachments = None
         self._bcc = None
+        self._body_excerpt = None
         self._body_md5_hash = None
         self._cc = None
         self._created_at = None
@@ -86,6 +89,8 @@ class EmailProjection(object):
             self.attachments = attachments
         if bcc is not None:
             self.bcc = bcc
+        if body_excerpt is not None:
+            self.body_excerpt = body_excerpt
         if body_md5_hash is not None:
             self.body_md5_hash = body_md5_hash
         if cc is not None:
@@ -144,6 +149,27 @@ class EmailProjection(object):
         """
 
         self._bcc = bcc
+
+    @property
+    def body_excerpt(self):
+        """Gets the body_excerpt of this EmailProjection.  # noqa: E501
+
+
+        :return: The body_excerpt of this EmailProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._body_excerpt
+
+    @body_excerpt.setter
+    def body_excerpt(self, body_excerpt):
+        """Sets the body_excerpt of this EmailProjection.
+
+
+        :param body_excerpt: The body_excerpt of this EmailProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._body_excerpt = body_excerpt
 
     @property
     def body_md5_hash(self):

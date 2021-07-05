@@ -37,6 +37,7 @@ class Email(object):
         'attachments': 'list[str]',
         'bcc': 'list[str]',
         'body': 'str',
+        'body_excerpt': 'str',
         'body_md5_hash': 'str',
         'cc': 'list[str]',
         'charset': 'str',
@@ -60,6 +61,7 @@ class Email(object):
         'attachments': 'attachments',
         'bcc': 'bcc',
         'body': 'body',
+        'body_excerpt': 'bodyExcerpt',
         'body_md5_hash': 'bodyMD5Hash',
         'cc': 'cc',
         'charset': 'charset',
@@ -78,7 +80,7 @@ class Email(object):
         'user_id': 'userId'
     }
 
-    def __init__(self, analysis=None, attachments=None, bcc=None, body=None, body_md5_hash=None, cc=None, charset=None, created_at=None, _from=None, headers=None, id=None, inbox_id=None, is_html=None, read=None, reply_to=None, subject=None, team_access=None, to=None, updated_at=None, user_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, analysis=None, attachments=None, bcc=None, body=None, body_excerpt=None, body_md5_hash=None, cc=None, charset=None, created_at=None, _from=None, headers=None, id=None, inbox_id=None, is_html=None, read=None, reply_to=None, subject=None, team_access=None, to=None, updated_at=None, user_id=None, local_vars_configuration=None):  # noqa: E501
         """Email - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -88,6 +90,7 @@ class Email(object):
         self._attachments = None
         self._bcc = None
         self._body = None
+        self._body_excerpt = None
         self._body_md5_hash = None
         self._cc = None
         self._charset = None
@@ -114,6 +117,8 @@ class Email(object):
             self.bcc = bcc
         if body is not None:
             self.body = body
+        if body_excerpt is not None:
+            self.body_excerpt = body_excerpt
         if body_md5_hash is not None:
             self.body_md5_hash = body_md5_hash
         if cc is not None:
@@ -236,6 +241,29 @@ class Email(object):
         """
 
         self._body = body
+
+    @property
+    def body_excerpt(self):
+        """Gets the body_excerpt of this Email.  # noqa: E501
+
+        An excerpt of the body of the email message  # noqa: E501
+
+        :return: The body_excerpt of this Email.  # noqa: E501
+        :rtype: str
+        """
+        return self._body_excerpt
+
+    @body_excerpt.setter
+    def body_excerpt(self, body_excerpt):
+        """Sets the body_excerpt of this Email.
+
+        An excerpt of the body of the email message  # noqa: E501
+
+        :param body_excerpt: The body_excerpt of this Email.  # noqa: E501
+        :type: str
+        """
+
+        self._body_excerpt = body_excerpt
 
     @property
     def body_md5_hash(self):

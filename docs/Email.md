@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **attachments** | **list[str]** | List of IDs of attachments found in the email. Use these IDs with the Inbox and Email Controllers to download attachments and attachment meta data such as filesize, name, extension. | [optional] 
 **bcc** | **list[str]** | List of &#x60;BCC&#x60; recipients email was addressed to | [optional] 
 **body** | **str** | The body of the email message | [optional] 
+**body_excerpt** | **str** | An excerpt of the body of the email message | [optional] 
 **body_md5_hash** | **str** | A hash signature of the email message | [optional] 
 **cc** | **list[str]** | List of &#x60;CC&#x60; recipients email was addressed to | [optional] 
 **charset** | **str** | Detected character set of the email body such as UTF-8 | [optional] 

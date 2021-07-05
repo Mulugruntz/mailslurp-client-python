@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **attachments** | **list[str]** |  | [optional] 
 **bcc** | **list[str]** |  | [optional] 
+**body_excerpt** | **str** |  | [optional] 
 **body_md5_hash** | **str** |  | [optional] 
 **cc** | **list[str]** |  | [optional] 
 **created_at** | **datetime** |  | 
