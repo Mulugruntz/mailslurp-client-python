@@ -509,7 +509,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **forward_email**
-> forward_email(email_id, forward_email_options)
+> SentEmailDto forward_email(email_id, forward_email_options)
 
 Forward email to recipients
 
@@ -554,7 +554,8 @@ forward_email_options = mailslurp_client.ForwardEmailOptions() # ForwardEmailOpt
 
     try:
         # Forward email to recipients
-        api_instance.forward_email(email_id, forward_email_options)
+        api_response = api_instance.forward_email(email_id, forward_email_options)
+        pprint(api_response)
     except ApiException as e:
         print("Exception when calling EmailControllerApi->forward_email: %s\n" % e)
 ```
@@ -568,7 +569,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**SentEmailDto**](SentEmailDto)
 
 ### Authorization
 
@@ -577,7 +578,7 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 ### HTTP response details
 | Status code | Description | Response headers |

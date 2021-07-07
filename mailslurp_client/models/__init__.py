@@ -31,6 +31,7 @@ from mailslurp_client.models.create_contact_options import CreateContactOptions
 from mailslurp_client.models.create_domain_options import CreateDomainOptions
 from mailslurp_client.models.create_group_options import CreateGroupOptions
 from mailslurp_client.models.create_inbox_dto import CreateInboxDto
+from mailslurp_client.models.create_inbox_forwarder_options import CreateInboxForwarderOptions
 from mailslurp_client.models.create_inbox_ruleset_options import CreateInboxRulesetOptions
 from mailslurp_client.models.create_template_options import CreateTemplateOptions
 from mailslurp_client.models.create_tracking_pixel_options import CreateTrackingPixelOptions
@@ -63,6 +64,9 @@ from mailslurp_client.models.group_projection import GroupProjection
 from mailslurp_client.models.html_validation_result import HTMLValidationResult
 from mailslurp_client.models.ip_address_result import IPAddressResult
 from mailslurp_client.models.inbox import Inbox
+from mailslurp_client.models.inbox_forwarder_dto import InboxForwarderDto
+from mailslurp_client.models.inbox_forwarder_test_options import InboxForwarderTestOptions
+from mailslurp_client.models.inbox_forwarder_test_result import InboxForwarderTestResult
 from mailslurp_client.models.inbox_projection import InboxProjection
 from mailslurp_client.models.inbox_ruleset_dto import InboxRulesetDto
 from mailslurp_client.models.inbox_ruleset_test_options import InboxRulesetTestOptions
@@ -80,6 +84,7 @@ from mailslurp_client.models.page_email_preview import PageEmailPreview
 from mailslurp_client.models.page_email_projection import PageEmailProjection
 from mailslurp_client.models.page_expired_inbox_record_projection import PageExpiredInboxRecordProjection
 from mailslurp_client.models.page_group_projection import PageGroupProjection
+from mailslurp_client.models.page_inbox_forwarder_dto import PageInboxForwarderDto
 from mailslurp_client.models.page_inbox_projection import PageInboxProjection
 from mailslurp_client.models.page_inbox_ruleset_dto import PageInboxRulesetDto
 from mailslurp_client.models.page_missed_email_projection import PageMissedEmailProjection
@@ -103,6 +108,7 @@ from mailslurp_client.models.sort import Sort
 from mailslurp_client.models.template_dto import TemplateDto
 from mailslurp_client.models.template_projection import TemplateProjection
 from mailslurp_client.models.template_variable import TemplateVariable
+from mailslurp_client.models.test_new_inbox_forwarder_options import TestNewInboxForwarderOptions
 from mailslurp_client.models.test_new_inbox_ruleset_options import TestNewInboxRulesetOptions
 from mailslurp_client.models.thread_projection import ThreadProjection
 from mailslurp_client.models.tracking_pixel_dto import TrackingPixelDto

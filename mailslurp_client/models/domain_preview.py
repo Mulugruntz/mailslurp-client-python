@@ -36,17 +36,21 @@ class DomainPreview(object):
         'catch_all_inbox_id': 'str',
         'created_at': 'datetime',
         'domain': 'str',
-        'id': 'str'
+        'domain_type': 'str',
+        'id': 'str',
+        'is_verified': 'bool'
     }
 
     attribute_map = {
         'catch_all_inbox_id': 'catchAllInboxId',
         'created_at': 'createdAt',
         'domain': 'domain',
-        'id': 'id'
+        'domain_type': 'domainType',
+        'id': 'id',
+        'is_verified': 'isVerified'
     }
 
-    def __init__(self, catch_all_inbox_id=None, created_at=None, domain=None, id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, catch_all_inbox_id=None, created_at=None, domain=None, domain_type=None, id=None, is_verified=None, local_vars_configuration=None):  # noqa: E501
         """DomainPreview - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -55,14 +59,18 @@ class DomainPreview(object):
         self._catch_all_inbox_id = None
         self._created_at = None
         self._domain = None
+        self._domain_type = None
         self._id = None
+        self._is_verified = None
         self.discriminator = None
 
         if catch_all_inbox_id is not None:
             self.catch_all_inbox_id = catch_all_inbox_id
         self.created_at = created_at
         self.domain = domain
+        self.domain_type = domain_type
         self.id = id
+        self.is_verified = is_verified
 
     @property
     def catch_all_inbox_id(self):
@@ -132,6 +140,35 @@ class DomainPreview(object):
         self._domain = domain
 
     @property
+    def domain_type(self):
+        """Gets the domain_type of this DomainPreview.  # noqa: E501
+
+
+        :return: The domain_type of this DomainPreview.  # noqa: E501
+        :rtype: str
+        """
+        return self._domain_type
+
+    @domain_type.setter
+    def domain_type(self, domain_type):
+        """Sets the domain_type of this DomainPreview.
+
+
+        :param domain_type: The domain_type of this DomainPreview.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and domain_type is None:  # noqa: E501
+            raise ValueError("Invalid value for `domain_type`, must not be `None`")  # noqa: E501
+        allowed_values = ["HTTP_INBOX", "SMTP_DOMAIN"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and domain_type not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `domain_type` ({0}), must be one of {1}"  # noqa: E501
+                .format(domain_type, allowed_values)
+            )
+
+        self._domain_type = domain_type
+
+    @property
     def id(self):
         """Gets the id of this DomainPreview.  # noqa: E501
 
@@ -153,6 +190,29 @@ class DomainPreview(object):
             raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
+
+    @property
+    def is_verified(self):
+        """Gets the is_verified of this DomainPreview.  # noqa: E501
+
+
+        :return: The is_verified of this DomainPreview.  # noqa: E501
+        :rtype: bool
+        """
+        return self._is_verified
+
+    @is_verified.setter
+    def is_verified(self, is_verified):
+        """Sets the is_verified of this DomainPreview.
+
+
+        :param is_verified: The is_verified of this DomainPreview.  # noqa: E501
+        :type: bool
+        """
+        if self.local_vars_configuration.client_side_validation and is_verified is None:  # noqa: E501
+            raise ValueError("Invalid value for `is_verified`, must not be `None`")  # noqa: E501
+
+        self._is_verified = is_verified
 
     def to_dict(self):
         """Returns the model properties as a dict"""
