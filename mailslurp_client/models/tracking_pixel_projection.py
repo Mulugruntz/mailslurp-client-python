@@ -40,6 +40,7 @@ class TrackingPixelProjection(object):
         'recipient': 'str',
         'seen': 'bool',
         'seen_at': 'datetime',
+        'sent_email_id': 'str',
         'user_id': 'str'
     }
 
@@ -51,10 +52,11 @@ class TrackingPixelProjection(object):
         'recipient': 'recipient',
         'seen': 'seen',
         'seen_at': 'seenAt',
+        'sent_email_id': 'sentEmailId',
         'user_id': 'userId'
     }
 
-    def __init__(self, created_at=None, id=None, inbox_id=None, name=None, recipient=None, seen=None, seen_at=None, user_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, id=None, inbox_id=None, name=None, recipient=None, seen=None, seen_at=None, sent_email_id=None, user_id=None, local_vars_configuration=None):  # noqa: E501
         """TrackingPixelProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -67,6 +69,7 @@ class TrackingPixelProjection(object):
         self._recipient = None
         self._seen = None
         self._seen_at = None
+        self._sent_email_id = None
         self._user_id = None
         self.discriminator = None
 
@@ -81,6 +84,8 @@ class TrackingPixelProjection(object):
         self.seen = seen
         if seen_at is not None:
             self.seen_at = seen_at
+        if sent_email_id is not None:
+            self.sent_email_id = sent_email_id
         self.user_id = user_id
 
     @property
@@ -235,6 +240,27 @@ class TrackingPixelProjection(object):
         """
 
         self._seen_at = seen_at
+
+    @property
+    def sent_email_id(self):
+        """Gets the sent_email_id of this TrackingPixelProjection.  # noqa: E501
+
+
+        :return: The sent_email_id of this TrackingPixelProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._sent_email_id
+
+    @sent_email_id.setter
+    def sent_email_id(self, sent_email_id):
+        """Sets the sent_email_id of this TrackingPixelProjection.
+
+
+        :param sent_email_id: The sent_email_id of this TrackingPixelProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._sent_email_id = sent_email_id
 
     @property
     def user_id(self):

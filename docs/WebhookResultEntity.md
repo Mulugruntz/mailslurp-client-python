@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **response_body_extract** | **str** |  | [optional] 
 **response_status** | **int** |  | [optional] 
 **response_time_millis** | **int** |  | 
+**result_type** | **str** |  | [optional] 
 **updated_at** | **datetime** |  | 
 **user_id** | **str** |  | 
 **webhook_event** | **str** |  | 

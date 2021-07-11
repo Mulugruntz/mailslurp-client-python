@@ -41,6 +41,7 @@ class WebhookResultEntity(object):
         'response_body_extract': 'str',
         'response_status': 'int',
         'response_time_millis': 'int',
+        'result_type': 'str',
         'updated_at': 'datetime',
         'user_id': 'str',
         'webhook_event': 'str',
@@ -57,6 +58,7 @@ class WebhookResultEntity(object):
         'response_body_extract': 'responseBodyExtract',
         'response_status': 'responseStatus',
         'response_time_millis': 'responseTimeMillis',
+        'result_type': 'resultType',
         'updated_at': 'updatedAt',
         'user_id': 'userId',
         'webhook_event': 'webhookEvent',
@@ -64,7 +66,7 @@ class WebhookResultEntity(object):
         'webhook_url': 'webhookUrl'
     }
 
-    def __init__(self, created_at=None, http_method=None, id=None, inbox_id=None, message_id=None, response_body_extract=None, response_status=None, response_time_millis=None, updated_at=None, user_id=None, webhook_event=None, webhook_id=None, webhook_url=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, http_method=None, id=None, inbox_id=None, message_id=None, response_body_extract=None, response_status=None, response_time_millis=None, result_type=None, updated_at=None, user_id=None, webhook_event=None, webhook_id=None, webhook_url=None, local_vars_configuration=None):  # noqa: E501
         """WebhookResultEntity - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -78,6 +80,7 @@ class WebhookResultEntity(object):
         self._response_body_extract = None
         self._response_status = None
         self._response_time_millis = None
+        self._result_type = None
         self._updated_at = None
         self._user_id = None
         self._webhook_event = None
@@ -96,6 +99,8 @@ class WebhookResultEntity(object):
         if response_status is not None:
             self.response_status = response_status
         self.response_time_millis = response_time_millis
+        if result_type is not None:
+            self.result_type = result_type
         self.updated_at = updated_at
         self.user_id = user_id
         self.webhook_event = webhook_event
@@ -285,6 +290,33 @@ class WebhookResultEntity(object):
             raise ValueError("Invalid value for `response_time_millis`, must not be `None`")  # noqa: E501
 
         self._response_time_millis = response_time_millis
+
+    @property
+    def result_type(self):
+        """Gets the result_type of this WebhookResultEntity.  # noqa: E501
+
+
+        :return: The result_type of this WebhookResultEntity.  # noqa: E501
+        :rtype: str
+        """
+        return self._result_type
+
+    @result_type.setter
+    def result_type(self, result_type):
+        """Sets the result_type of this WebhookResultEntity.
+
+
+        :param result_type: The result_type of this WebhookResultEntity.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["BAD_RESPONSE", "EXCEPTION", "SUCCESS"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and result_type not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `result_type` ({0}), must be one of {1}"  # noqa: E501
+                .format(result_type, allowed_values)
+            )
+
+        self._result_type = result_type
 
     @property
     def updated_at(self):

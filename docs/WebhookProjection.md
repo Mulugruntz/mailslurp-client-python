@@ -5,6 +5,7 @@ Representation of a webhook
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **created_at** | **datetime** |  | 
+**event_name** | **str** |  | [optional] 
 **id** | **str** |  | 
 **inbox_id** | **str** |  | 
 **name** | **str** |  | [optional] 
