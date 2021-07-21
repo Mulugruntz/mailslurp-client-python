@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 
 # **get_bounced_email**
-> Bounce get_bounced_email(id)
+> BouncedEmailDto get_bounced_email(id)
 
 Get a bounced email.
 
@@ -69,7 +69,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Bounce**](Bounce)
+[**BouncedEmailDto**](BouncedEmailDto)
 
 ### Authorization
 
@@ -175,7 +175,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_bounced_recipient**
-> BounceRecipient get_bounced_recipient(id)
+> BouncedRecipientDto get_bounced_recipient(id)
 
 Get a bounced email.
 
@@ -233,7 +233,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BounceRecipient**](BounceRecipient)
+[**BouncedRecipientDto**](BouncedRecipientDto)
 
 ### Authorization
 

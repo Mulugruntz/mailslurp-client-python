@@ -14,7 +14,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "12.8.1"
+__version__ = "12.8.2"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -56,9 +56,10 @@ from mailslurp_client.models.alias_projection import AliasProjection
 from mailslurp_client.models.attachment_meta_data import AttachmentMetaData
 from mailslurp_client.models.attachment_projection import AttachmentProjection
 from mailslurp_client.models.basic_auth_options import BasicAuthOptions
-from mailslurp_client.models.bounce import Bounce
 from mailslurp_client.models.bounce_projection import BounceProjection
 from mailslurp_client.models.bounce_recipient import BounceRecipient
+from mailslurp_client.models.bounced_email_dto import BouncedEmailDto
+from mailslurp_client.models.bounced_recipient_dto import BouncedRecipientDto
 from mailslurp_client.models.bulk_send_email_options import BulkSendEmailOptions
 from mailslurp_client.models.condition_option import ConditionOption
 from mailslurp_client.models.contact_dto import ContactDto
