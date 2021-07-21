@@ -35,17 +35,17 @@ class TestBounceControllerApi(unittest.TestCase):
         """
         pass
 
-    def test_get_bounced_email1(self):
-        """Test case for get_bounced_email1
-
-        Get a bounced email.  # noqa: E501
-        """
-        pass
-
     def test_get_bounced_emails(self):
         """Test case for get_bounced_emails
 
         Get paginated list of bounced emails.  # noqa: E501
+        """
+        pass
+
+    def test_get_bounced_recipient(self):
+        """Test case for get_bounced_recipient
+
+        Get a bounced email.  # noqa: E501
         """
         pass
 
