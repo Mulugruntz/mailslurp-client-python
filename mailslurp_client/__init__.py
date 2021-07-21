@@ -14,11 +14,12 @@
 
 from __future__ import absolute_import
 
-__version__ = "12.7.1"
+__version__ = "12.8.0"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
 from mailslurp_client.api.attachment_controller_api import AttachmentControllerApi
+from mailslurp_client.api.bounce_controller_api import BounceControllerApi
 from mailslurp_client.api.bulk_actions_controller_api import BulkActionsControllerApi
 from mailslurp_client.api.common_actions_controller_api import CommonActionsControllerApi
 from mailslurp_client.api.contact_controller_api import ContactControllerApi
@@ -55,6 +56,9 @@ from mailslurp_client.models.alias_projection import AliasProjection
 from mailslurp_client.models.attachment_meta_data import AttachmentMetaData
 from mailslurp_client.models.attachment_projection import AttachmentProjection
 from mailslurp_client.models.basic_auth_options import BasicAuthOptions
+from mailslurp_client.models.bounce import Bounce
+from mailslurp_client.models.bounce_projection import BounceProjection
+from mailslurp_client.models.bounce_recipient import BounceRecipient
 from mailslurp_client.models.bulk_send_email_options import BulkSendEmailOptions
 from mailslurp_client.models.condition_option import ConditionOption
 from mailslurp_client.models.contact_dto import ContactDto
@@ -113,6 +117,8 @@ from mailslurp_client.models.name_server_record import NameServerRecord
 from mailslurp_client.models.organization_inbox_projection import OrganizationInboxProjection
 from mailslurp_client.models.page_alias import PageAlias
 from mailslurp_client.models.page_attachment_entity import PageAttachmentEntity
+from mailslurp_client.models.page_bounced_email import PageBouncedEmail
+from mailslurp_client.models.page_bounced_recipients import PageBouncedRecipients
 from mailslurp_client.models.page_contact_projection import PageContactProjection
 from mailslurp_client.models.page_email_preview import PageEmailPreview
 from mailslurp_client.models.page_email_projection import PageEmailProjection

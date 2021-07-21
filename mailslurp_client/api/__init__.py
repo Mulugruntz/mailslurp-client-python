@@ -5,6 +5,7 @@ from __future__ import absolute_import
 # import apis into api package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
 from mailslurp_client.api.attachment_controller_api import AttachmentControllerApi
+from mailslurp_client.api.bounce_controller_api import BounceControllerApi
 from mailslurp_client.api.bulk_actions_controller_api import BulkActionsControllerApi
 from mailslurp_client.api.common_actions_controller_api import CommonActionsControllerApi
 from mailslurp_client.api.contact_controller_api import ContactControllerApi

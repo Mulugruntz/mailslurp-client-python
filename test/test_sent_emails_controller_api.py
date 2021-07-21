@@ -42,6 +42,13 @@ class TestSentEmailsControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_sent_email_html_content(self):
+        """Test case for get_sent_email_html_content
+
+        Get sent email HTML content  # noqa: E501
+        """
+        pass
+
     def test_get_sent_email_tracking_pixels(self):
         """Test case for get_sent_email_tracking_pixels
 
