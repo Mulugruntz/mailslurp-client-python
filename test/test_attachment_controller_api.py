@@ -28,6 +28,13 @@ class TestAttachmentControllerApi(unittest.TestCase):
     def tearDown(self):
         pass
 
+    def test_delete_all_attachments(self):
+        """Test case for delete_all_attachments
+
+        Delete all attachments  # noqa: E501
+        """
+        pass
+
     def test_delete_attachment(self):
         """Test case for delete_attachment
 
@@ -46,6 +53,13 @@ class TestAttachmentControllerApi(unittest.TestCase):
         """Test case for download_attachment_as_bytes
 
         Download attachments. Get email attachment bytes. If you have trouble with byte responses try the `downloadAttachmentBase64` response endpoints.  # noqa: E501
+        """
+        pass
+
+    def test_get_attachment(self):
+        """Test case for get_attachment
+
+        Get an attachment entity  # noqa: E501
         """
         pass
 
