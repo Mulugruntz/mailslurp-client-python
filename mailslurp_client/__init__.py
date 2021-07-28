@@ -14,7 +14,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "12.8.3"
+__version__ = "12.8.4"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -88,6 +88,7 @@ from mailslurp_client.models.download_attachment_dto import DownloadAttachmentDt
 from mailslurp_client.models.email import Email
 from mailslurp_client.models.email_analysis import EmailAnalysis
 from mailslurp_client.models.email_content_match_result import EmailContentMatchResult
+from mailslurp_client.models.email_links_result import EmailLinksResult
 from mailslurp_client.models.email_preview import EmailPreview
 from mailslurp_client.models.email_projection import EmailProjection
 from mailslurp_client.models.email_text_lines_result import EmailTextLinesResult
@@ -98,6 +99,7 @@ from mailslurp_client.models.expired_inbox_record_projection import ExpiredInbox
 from mailslurp_client.models.export_link import ExportLink
 from mailslurp_client.models.export_options import ExportOptions
 from mailslurp_client.models.forward_email_options import ForwardEmailOptions
+from mailslurp_client.models.gravatar_url import GravatarUrl
 from mailslurp_client.models.group_contacts_dto import GroupContactsDto
 from mailslurp_client.models.group_dto import GroupDto
 from mailslurp_client.models.group_projection import GroupProjection

@@ -119,6 +119,13 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_email_links(self):
+        """Test case for get_email_links
+
+        Parse and return list of links found in an email (only works for HTML content)  # noqa: E501
+        """
+        pass
+
     def test_get_email_text_lines(self):
         """Test case for get_email_text_lines
 
@@ -130,6 +137,13 @@ class TestEmailControllerApi(unittest.TestCase):
         """Test case for get_emails_paginated
 
         Get all emails in all inboxes in paginated form. Email API list all.  # noqa: E501
+        """
+        pass
+
+    def test_get_gravatar_url_for_email_address(self):
+        """Test case for get_gravatar_url_for_email_address
+
+        Get gravatar url for email address  # noqa: E501
         """
         pass
 
