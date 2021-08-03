@@ -189,6 +189,13 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_mark_as_read(self):
+        """Test case for mark_as_read
+
+        Mark an email as read  # noqa: E501
+        """
+        pass
+
     def test_reply_to_email(self):
         """Test case for reply_to_email
 

@@ -607,7 +607,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_emails**
-> list[EmailPreview] get_emails(inbox_id, limit=limit, min_count=min_count, retry_timeout=retry_timeout, since=since, size=size, sort=sort)
+> list[EmailPreview] get_emails(inbox_id, delay_timeout=delay_timeout, limit=limit, min_count=min_count, retry_timeout=retry_timeout, since=since, size=size, sort=sort, unread_only=unread_only)
 
 Get emails in an Inbox. This method is not idempotent as it allows retries and waits if you want certain conditions to be met before returning. For simple listing and sorting of known emails use the email controller instead.
 
@@ -648,16 +648,18 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
     inbox_id = 'inbox_id_example' # str | Id of inbox that emails belongs to
+delay_timeout = 56 # int | delayTimeout (optional)
 limit = 56 # int | Limit the result set, ordered by received date time sort direction. Maximum 100. For more listing options see the email controller (optional)
 min_count = 56 # int | Minimum acceptable email count. Will cause request to hang (and retry) until minCount is satisfied or retryTimeout is reached. (optional)
 retry_timeout = 56 # int | Maximum milliseconds to spend retrying inbox database until minCount emails are returned (optional)
 since = '2013-10-20T19:20:30+01:00' # datetime | Exclude emails received before this ISO 8601 date time (optional)
 size = 56 # int | Alias for limit. Assessed first before assessing any passed limit. (optional)
 sort = 'sort_example' # str | Sort the results by received date and direction ASC or DESC (optional)
+unread_only = True # bool | unreadOnly (optional)
 
     try:
         # Get emails in an Inbox. This method is not idempotent as it allows retries and waits if you want certain conditions to be met before returning. For simple listing and sorting of known emails use the email controller instead.
-        api_response = api_instance.get_emails(inbox_id, limit=limit, min_count=min_count, retry_timeout=retry_timeout, since=since, size=size, sort=sort)
+        api_response = api_instance.get_emails(inbox_id, delay_timeout=delay_timeout, limit=limit, min_count=min_count, retry_timeout=retry_timeout, since=since, size=size, sort=sort, unread_only=unread_only)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->get_emails: %s\n" % e)
@@ -668,12 +670,14 @@ sort = 'sort_example' # str | Sort the results by received date and direction AS
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inbox_id** | [**str**]()| Id of inbox that emails belongs to | 
+ **delay_timeout** | **int**| delayTimeout | [optional] 
  **limit** | **int**| Limit the result set, ordered by received date time sort direction. Maximum 100. For more listing options see the email controller | [optional] 
  **min_count** | **int**| Minimum acceptable email count. Will cause request to hang (and retry) until minCount is satisfied or retryTimeout is reached. | [optional] 
  **retry_timeout** | **int**| Maximum milliseconds to spend retrying inbox database until minCount emails are returned | [optional] 
  **since** | **datetime**| Exclude emails received before this ISO 8601 date time | [optional] 
  **size** | **int**| Alias for limit. Assessed first before assessing any passed limit. | [optional] 
  **sort** | **str**| Sort the results by received date and direction ASC or DESC | [optional] 
+ **unread_only** | **bool**| unreadOnly | [optional] 
 
 ### Return type
 

@@ -902,12 +902,14 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: Id of inbox that emails belongs to (required)
+        :param int delay_timeout: delayTimeout
         :param int limit: Limit the result set, ordered by received date time sort direction. Maximum 100. For more listing options see the email controller
         :param int min_count: Minimum acceptable email count. Will cause request to hang (and retry) until minCount is satisfied or retryTimeout is reached.
         :param int retry_timeout: Maximum milliseconds to spend retrying inbox database until minCount emails are returned
         :param datetime since: Exclude emails received before this ISO 8601 date time
         :param int size: Alias for limit. Assessed first before assessing any passed limit.
         :param str sort: Sort the results by received date and direction ASC or DESC
+        :param bool unread_only: unreadOnly
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -933,12 +935,14 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: Id of inbox that emails belongs to (required)
+        :param int delay_timeout: delayTimeout
         :param int limit: Limit the result set, ordered by received date time sort direction. Maximum 100. For more listing options see the email controller
         :param int min_count: Minimum acceptable email count. Will cause request to hang (and retry) until minCount is satisfied or retryTimeout is reached.
         :param int retry_timeout: Maximum milliseconds to spend retrying inbox database until minCount emails are returned
         :param datetime since: Exclude emails received before this ISO 8601 date time
         :param int size: Alias for limit. Assessed first before assessing any passed limit.
         :param str sort: Sort the results by received date and direction ASC or DESC
+        :param bool unread_only: unreadOnly
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -957,12 +961,14 @@ class InboxControllerApi(object):
 
         all_params = [
             'inbox_id',
+            'delay_timeout',
             'limit',
             'min_count',
             'retry_timeout',
             'since',
             'size',
-            'sort'
+            'sort',
+            'unread_only'
         ]
         all_params.extend(
             [
@@ -993,6 +999,8 @@ class InboxControllerApi(object):
             path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
 
         query_params = []
+        if 'delay_timeout' in local_var_params and local_var_params['delay_timeout'] is not None:  # noqa: E501
+            query_params.append(('delayTimeout', local_var_params['delay_timeout']))  # noqa: E501
         if 'limit' in local_var_params and local_var_params['limit'] is not None:  # noqa: E501
             query_params.append(('limit', local_var_params['limit']))  # noqa: E501
         if 'min_count' in local_var_params and local_var_params['min_count'] is not None:  # noqa: E501
@@ -1005,6 +1013,8 @@ class InboxControllerApi(object):
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'unread_only' in local_var_params and local_var_params['unread_only'] is not None:  # noqa: E501
+            query_params.append(('unreadOnly', local_var_params['unread_only']))  # noqa: E501
 
         header_params = {}
 

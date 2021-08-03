@@ -161,7 +161,10 @@ class WaitForControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param int count: Number of emails to wait for. Must be greater that 1
+        :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are fetching emails from
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param str sort: Sort direction
         :param int timeout: Max milliseconds to wait
         :param bool unread_only: Optional filter for unread only
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -189,7 +192,10 @@ class WaitForControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param int count: Number of emails to wait for. Must be greater that 1
+        :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are fetching emails from
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param str sort: Sort direction
         :param int timeout: Max milliseconds to wait
         :param bool unread_only: Optional filter for unread only
         :param _return_http_data_only: response data without head status code
@@ -210,7 +216,10 @@ class WaitForControllerApi(object):
 
         all_params = [
             'count',
+            'delay',
             'inbox_id',
+            'since',
+            'sort',
             'timeout',
             'unread_only'
         ]
@@ -239,8 +248,14 @@ class WaitForControllerApi(object):
         query_params = []
         if 'count' in local_var_params and local_var_params['count'] is not None:  # noqa: E501
             query_params.append(('count', local_var_params['count']))  # noqa: E501
+        if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
+            query_params.append(('delay', local_var_params['delay']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
+            query_params.append(('sort', local_var_params['sort']))  # noqa: E501
         if 'timeout' in local_var_params and local_var_params['timeout'] is not None:  # noqa: E501
             query_params.append(('timeout', local_var_params['timeout']))  # noqa: E501
         if 'unread_only' in local_var_params and local_var_params['unread_only'] is not None:  # noqa: E501
@@ -285,7 +300,10 @@ class WaitForControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are fetching emails from
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param str sort: Sort direction
         :param int timeout: Max milliseconds to wait
         :param bool unread_only: Optional filter for unread only.
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -312,7 +330,10 @@ class WaitForControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are fetching emails from
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param str sort: Sort direction
         :param int timeout: Max milliseconds to wait
         :param bool unread_only: Optional filter for unread only.
         :param _return_http_data_only: response data without head status code
@@ -332,7 +353,10 @@ class WaitForControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'delay',
             'inbox_id',
+            'since',
+            'sort',
             'timeout',
             'unread_only'
         ]
@@ -359,8 +383,14 @@ class WaitForControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
+            query_params.append(('delay', local_var_params['delay']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
+            query_params.append(('sort', local_var_params['sort']))  # noqa: E501
         if 'timeout' in local_var_params and local_var_params['timeout'] is not None:  # noqa: E501
             query_params.append(('timeout', local_var_params['timeout']))  # noqa: E501
         if 'unread_only' in local_var_params and local_var_params['unread_only'] is not None:  # noqa: E501
@@ -406,8 +436,11 @@ class WaitForControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param MatchOptions match_options: matchOptions (required)
-        :param int count: Number of emails to wait for. Must be greater that 1
+        :param int count: Number of emails to wait for. Must be greater or equal to 1
+        :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are fetching emails from
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param str sort: Sort direction
         :param int timeout: Max milliseconds to wait
         :param bool unread_only: Optional filter for unread only
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -435,8 +468,11 @@ class WaitForControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param MatchOptions match_options: matchOptions (required)
-        :param int count: Number of emails to wait for. Must be greater that 1
+        :param int count: Number of emails to wait for. Must be greater or equal to 1
+        :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are fetching emails from
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param str sort: Sort direction
         :param int timeout: Max milliseconds to wait
         :param bool unread_only: Optional filter for unread only
         :param _return_http_data_only: response data without head status code
@@ -458,7 +494,10 @@ class WaitForControllerApi(object):
         all_params = [
             'match_options',
             'count',
+            'delay',
             'inbox_id',
+            'since',
+            'sort',
             'timeout',
             'unread_only'
         ]
@@ -491,8 +530,14 @@ class WaitForControllerApi(object):
         query_params = []
         if 'count' in local_var_params and local_var_params['count'] is not None:  # noqa: E501
             query_params.append(('count', local_var_params['count']))  # noqa: E501
+        if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
+            query_params.append(('delay', local_var_params['delay']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
+            query_params.append(('sort', local_var_params['sort']))  # noqa: E501
         if 'timeout' in local_var_params and local_var_params['timeout'] is not None:  # noqa: E501
             query_params.append(('timeout', local_var_params['timeout']))  # noqa: E501
         if 'unread_only' in local_var_params and local_var_params['unread_only'] is not None:  # noqa: E501
@@ -544,7 +589,10 @@ class WaitForControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param MatchOptions match_options: matchOptions (required)
+        :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are matching an email for
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param str sort: Sort direction
         :param int timeout: Max milliseconds to wait
         :param bool unread_only: Optional filter for unread only
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -572,7 +620,10 @@ class WaitForControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param MatchOptions match_options: matchOptions (required)
+        :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are matching an email for
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param str sort: Sort direction
         :param int timeout: Max milliseconds to wait
         :param bool unread_only: Optional filter for unread only
         :param _return_http_data_only: response data without head status code
@@ -593,7 +644,10 @@ class WaitForControllerApi(object):
 
         all_params = [
             'match_options',
+            'delay',
             'inbox_id',
+            'since',
+            'sort',
             'timeout',
             'unread_only'
         ]
@@ -624,8 +678,14 @@ class WaitForControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
+            query_params.append(('delay', local_var_params['delay']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
+            query_params.append(('sort', local_var_params['sort']))  # noqa: E501
         if 'timeout' in local_var_params and local_var_params['timeout'] is not None:  # noqa: E501
             query_params.append(('timeout', local_var_params['timeout']))  # noqa: E501
         if 'unread_only' in local_var_params and local_var_params['unread_only'] is not None:  # noqa: E501
@@ -676,8 +736,11 @@ class WaitForControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox you are fetching emails from
         :param int index: Zero based index of the email to wait for. If an inbox has 1 email already and you want to wait for the 2nd email pass index=1
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param str sort: Sort direction
         :param int timeout: Max milliseconds to wait for the nth email if not already present
         :param bool unread_only: Optional filter for unread only
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -704,8 +767,11 @@ class WaitForControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox you are fetching emails from
         :param int index: Zero based index of the email to wait for. If an inbox has 1 email already and you want to wait for the 2nd email pass index=1
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param str sort: Sort direction
         :param int timeout: Max milliseconds to wait for the nth email if not already present
         :param bool unread_only: Optional filter for unread only
         :param _return_http_data_only: response data without head status code
@@ -725,8 +791,11 @@ class WaitForControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'delay',
             'inbox_id',
             'index',
+            'since',
+            'sort',
             'timeout',
             'unread_only'
         ]
@@ -753,10 +822,16 @@ class WaitForControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
+            query_params.append(('delay', local_var_params['delay']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
         if 'index' in local_var_params and local_var_params['index'] is not None:  # noqa: E501
             query_params.append(('index', local_var_params['index']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
+            query_params.append(('sort', local_var_params['sort']))  # noqa: E501
         if 'timeout' in local_var_params and local_var_params['timeout'] is not None:  # noqa: E501
             query_params.append(('timeout', local_var_params['timeout']))  # noqa: E501
         if 'unread_only' in local_var_params and local_var_params['unread_only'] is not None:  # noqa: E501
