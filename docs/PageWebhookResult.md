@@ -4,7 +4,7 @@ Paginated webhook results. Page index starts at zero. Projection results may omi
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**content** | [**list[WebhookResultEntity]**](WebhookResultEntity) |  | [optional] 
+**content** | [**list[WebhookResultDto]**](WebhookResultDto) |  | [optional] 
 **empty** | **bool** |  | [optional] 
 **first** | **bool** |  | [optional] 
 **last** | **bool** |  | [optional] 

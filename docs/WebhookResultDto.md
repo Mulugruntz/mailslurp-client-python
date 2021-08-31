@@ -1,4 +1,4 @@
-# WebhookResultEntity
+# WebhookResultDto
 
 ## Properties
 Name | Type | Description | Notes
@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **id** | **str** |  | [optional] 
 **inbox_id** | **str** |  | 
 **message_id** | **str** |  | 
+**redrive_id** | **str** |  | [optional] 
 **response_body_extract** | **str** |  | [optional] 
 **response_status** | **int** |  | [optional] 
 **response_time_millis** | **int** |  | 

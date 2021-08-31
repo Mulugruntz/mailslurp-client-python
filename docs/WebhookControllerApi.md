@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**get_inbox_webhooks_paginated**](WebhookControllerApi#get_inbox_webhooks_paginated) | **GET** /inboxes/{inboxId}/webhooks/paginated | Get paginated webhooks for an Inbox
 [**get_test_webhook_payload**](WebhookControllerApi#get_test_webhook_payload) | **GET** /webhooks/test | Get test webhook payload example. Response content depends on eventName passed. Uses &#x60;EMAIL_RECEIVED&#x60; as default.
 [**get_test_webhook_payload_email_opened**](WebhookControllerApi#get_test_webhook_payload_email_opened) | **GET** /webhooks/test/email-opened-payload | Get webhook test payload for email opened event
+[**get_test_webhook_payload_email_read**](WebhookControllerApi#get_test_webhook_payload_email_read) | **GET** /webhooks/test/email-read-payload | Get webhook test payload for email opened event
 [**get_test_webhook_payload_new_attachment**](WebhookControllerApi#get_test_webhook_payload_new_attachment) | **GET** /webhooks/test/new-attachment-payload | Get webhook test payload for new attachment event
 [**get_test_webhook_payload_new_contact**](WebhookControllerApi#get_test_webhook_payload_new_contact) | **GET** /webhooks/test/new-contact-payload | Get webhook test payload for new contact event
 [**get_test_webhook_payload_new_email**](WebhookControllerApi#get_test_webhook_payload_new_email) | **GET** /webhooks/test/new-email-payload | Get webhook test payload for new email event
@@ -18,6 +19,7 @@ Method | HTTP request | Description
 [**get_webhook_result**](WebhookControllerApi#get_webhook_result) | **GET** /webhooks/results/{webhookResultId} | Get a webhook result for a webhook
 [**get_webhook_results**](WebhookControllerApi#get_webhook_results) | **GET** /webhooks/{webhookId}/results | Get a webhook results for a webhook
 [**get_webhooks**](WebhookControllerApi#get_webhooks) | **GET** /inboxes/{inboxId}/webhooks | Get all webhooks for an Inbox
+[**redrive_webhook_result**](WebhookControllerApi#redrive_webhook_result) | **POST** /webhooks/results/{webhookResultId}/redrive | Get a webhook result and try to resend the original webhook payload
 [**send_test_data**](WebhookControllerApi#send_test_data) | **POST** /webhooks/{webhookId}/test | Send webhook test data
 
 
@@ -308,8 +310,8 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     api_instance = mailslurp_client.WebhookControllerApi(api_client)
     page = 0 # int | Optional page index in list pagination (optional) (default to 0)
 search_filter = 'search_filter_example' # str | Optional search filter (optional)
-size = 20 # int | Optional page size in list pagination (optional) (default to 20)
-sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
+size = 20 # int | Optional page size for paginated result list. (optional) (default to 20)
+sort = 'DESC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'DESC')
 
     try:
         # List Webhooks Paginated
@@ -325,8 +327,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
  **search_filter** | **str**| Optional search filter | [optional] 
- **size** | **int**| Optional page size in list pagination | [optional] [default to 20]
- **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
+ **size** | **int**| Optional page size for paginated result list. | [optional] [default to 20]
+ **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;DESC&#39;]
 
 ### Return type
 
@@ -569,6 +571,80 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**WebhookEmailOpenedPayload**](WebhookEmailOpenedPayload)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
+# **get_test_webhook_payload_email_read**
+> WebhookEmailReadPayload get_test_webhook_payload_email_read()
+
+Get webhook test payload for email opened event
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.WebhookControllerApi(api_client)
+    
+    try:
+        # Get webhook test payload for email opened event
+        api_response = api_instance.get_test_webhook_payload_email_read()
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling WebhookControllerApi->get_test_webhook_payload_email_read: %s\n" % e)
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**WebhookEmailReadPayload**](WebhookEmailReadPayload)
 
 ### Authorization
 
@@ -890,7 +966,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_webhook_result**
-> WebhookResultEntity get_webhook_result(webhook_result_id)
+> WebhookResultDto get_webhook_result(webhook_result_id)
 
 Get a webhook result for a webhook
 
@@ -946,7 +1022,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebhookResultEntity**](WebhookResultEntity)
+[**WebhookResultDto**](WebhookResultDto)
 
 ### Authorization
 
@@ -1125,6 +1201,87 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
+# **redrive_webhook_result**
+> WebhookRedriveResult redrive_webhook_result(webhook_result_id)
+
+Get a webhook result and try to resend the original webhook payload
+
+Allows you to resend a webhook payload that was already sent. Webhooks that fail are retried automatically for 24 hours and then put in a dead letter queue. You can retry results manually using this method.
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.WebhookControllerApi(api_client)
+    webhook_result_id = 'webhook_result_id_example' # str | Webhook Result ID
+
+    try:
+        # Get a webhook result and try to resend the original webhook payload
+        api_response = api_instance.redrive_webhook_result(webhook_result_id)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling WebhookControllerApi->redrive_webhook_result: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **webhook_result_id** | [**str**]()| Webhook Result ID | 
+
+### Return type
+
+[**WebhookRedriveResult**](WebhookRedriveResult)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**201** | Created |  -  |
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |

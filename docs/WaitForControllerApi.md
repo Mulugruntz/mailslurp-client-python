@@ -7,7 +7,7 @@ Method | HTTP request | Description
 [**wait_for**](WaitForControllerApi#wait_for) | **POST** /waitFor | Wait for an email to match the provided filter conditions such as subject contains keyword.
 [**wait_for_email_count**](WaitForControllerApi#wait_for_email_count) | **GET** /waitForEmailCount | Wait for and return count number of emails. Hold connection until inbox count matches expected or timeout occurs
 [**wait_for_latest_email**](WaitForControllerApi#wait_for_latest_email) | **GET** /waitForLatestEmail | Fetch inbox&#39;s latest email or if empty wait for an email to arrive
-[**wait_for_matching_email**](WaitForControllerApi#wait_for_matching_email) | **POST** /waitForMatchingEmails | Wait or return list of emails that match simple matching patterns
+[**wait_for_matching_emails**](WaitForControllerApi#wait_for_matching_emails) | **POST** /waitForMatchingEmails | Wait or return list of emails that match simple matching patterns
 [**wait_for_matching_first_email**](WaitForControllerApi#wait_for_matching_first_email) | **POST** /waitForMatchingFirstEmail | Wait for or return the first email that matches provided MatchOptions array
 [**wait_for_nth_email**](WaitForControllerApi#wait_for_nth_email) | **GET** /waitForNthEmail | Wait for or fetch the email with a given index in the inbox specified. If index doesn&#39;t exist waits for it to exist or timeout to occur.
 
@@ -275,8 +275,8 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
-# **wait_for_matching_email**
-> list[EmailPreview] wait_for_matching_email(match_options, count=count, delay=delay, inbox_id=inbox_id, since=since, sort=sort, timeout=timeout, unread_only=unread_only)
+# **wait_for_matching_emails**
+> list[EmailPreview] wait_for_matching_emails(match_options, count=count, delay=delay, inbox_id=inbox_id, since=since, sort=sort, timeout=timeout, unread_only=unread_only)
 
 Wait or return list of emails that match simple matching patterns
 
@@ -327,10 +327,10 @@ unread_only = False # bool | Optional filter for unread only (optional) (default
 
     try:
         # Wait or return list of emails that match simple matching patterns
-        api_response = api_instance.wait_for_matching_email(match_options, count=count, delay=delay, inbox_id=inbox_id, since=since, sort=sort, timeout=timeout, unread_only=unread_only)
+        api_response = api_instance.wait_for_matching_emails(match_options, count=count, delay=delay, inbox_id=inbox_id, since=since, sort=sort, timeout=timeout, unread_only=unread_only)
         pprint(api_response)
     except ApiException as e:
-        print("Exception when calling WaitForControllerApi->wait_for_matching_email: %s\n" % e)
+        print("Exception when calling WaitForControllerApi->wait_for_matching_emails: %s\n" % e)
 ```
 
 ### Parameters

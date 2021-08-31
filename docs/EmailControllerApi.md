@@ -27,7 +27,7 @@ Method | HTTP request | Description
 [**get_raw_email_contents**](EmailControllerApi#get_raw_email_contents) | **GET** /emails/{emailId}/raw | Get raw email string. Returns unparsed raw SMTP message with headers and body.
 [**get_raw_email_json**](EmailControllerApi#get_raw_email_json) | **GET** /emails/{emailId}/raw/json | Get raw email in JSON. Unparsed SMTP message in JSON wrapper format.
 [**get_unread_email_count**](EmailControllerApi#get_unread_email_count) | **GET** /emails/unreadCount | Get unread email count
-[**mark_as_read**](EmailControllerApi#mark_as_read) | **PATCH** /emails/{emailId}/read | Mark an email as read
+[**mark_as_read**](EmailControllerApi#mark_as_read) | **PATCH** /emails/{emailId}/read | Mark an email as read on unread
 [**reply_to_email**](EmailControllerApi#reply_to_email) | **PUT** /emails/{emailId} | Reply to an email
 [**send_email_source_optional**](EmailControllerApi#send_email_source_optional) | **POST** /emails | Send email
 [**validate_email**](EmailControllerApi#validate_email) | **POST** /emails/{emailId}/validate | Validate email HTML contents
@@ -1907,9 +1907,9 @@ This endpoint does not need any parameter.
 # **mark_as_read**
 > EmailPreview mark_as_read(email_id, read=read)
 
-Mark an email as read
+Mark an email as read on unread
 
-Marks an email as read or unread. Pass boolean read flag to set value.
+Marks an email as read or unread. Pass boolean read flag to set value. This is useful if you want to read an email but keep it as unread
 
 ### Example
 
@@ -1949,7 +1949,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 read = True # bool | What value to assign to email read property. Default true. (optional) (default to True)
 
     try:
-        # Mark an email as read
+        # Mark an email as read on unread
         api_response = api_instance.mark_as_read(email_id, read=read)
         pprint(api_response)
     except ApiException as e:
