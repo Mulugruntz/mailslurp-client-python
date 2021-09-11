@@ -101,7 +101,7 @@ class CreateInboxDto(object):
     def allow_team_access(self):
         """Gets the allow_team_access of this CreateInboxDto.  # noqa: E501
 
-        Grant team access to this inbox and the emails that belong to it for team members of your organization.  # noqa: E501
+        DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.  # noqa: E501
 
         :return: The allow_team_access of this CreateInboxDto.  # noqa: E501
         :rtype: bool
@@ -112,7 +112,7 @@ class CreateInboxDto(object):
     def allow_team_access(self, allow_team_access):
         """Sets the allow_team_access of this CreateInboxDto.
 
-        Grant team access to this inbox and the emails that belong to it for team members of your organization.  # noqa: E501
+        DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.  # noqa: E501
 
         :param allow_team_access: The allow_team_access of this CreateInboxDto.  # noqa: E501
         :type: bool

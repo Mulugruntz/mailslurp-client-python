@@ -9,9 +9,11 @@ Method | HTTP request | Description
 [**get_all_webhook_results**](WebhookControllerApi#get_all_webhook_results) | **GET** /webhooks/results | Get results for all webhooks
 [**get_all_webhooks**](WebhookControllerApi#get_all_webhooks) | **GET** /webhooks/paginated | List Webhooks Paginated
 [**get_inbox_webhooks_paginated**](WebhookControllerApi#get_inbox_webhooks_paginated) | **GET** /inboxes/{inboxId}/webhooks/paginated | Get paginated webhooks for an Inbox
+[**get_json_schema_for_webhook_payload**](WebhookControllerApi#get_json_schema_for_webhook_payload) | **POST** /webhooks/{webhookId}/schema | Get JSON Schema definition for webhook payload
 [**get_test_webhook_payload**](WebhookControllerApi#get_test_webhook_payload) | **GET** /webhooks/test | Get test webhook payload example. Response content depends on eventName passed. Uses &#x60;EMAIL_RECEIVED&#x60; as default.
 [**get_test_webhook_payload_email_opened**](WebhookControllerApi#get_test_webhook_payload_email_opened) | **GET** /webhooks/test/email-opened-payload | Get webhook test payload for email opened event
 [**get_test_webhook_payload_email_read**](WebhookControllerApi#get_test_webhook_payload_email_read) | **GET** /webhooks/test/email-read-payload | Get webhook test payload for email opened event
+[**get_test_webhook_payload_for_webhook**](WebhookControllerApi#get_test_webhook_payload_for_webhook) | **POST** /webhooks/{webhookId}/example | Get example payload for webhook
 [**get_test_webhook_payload_new_attachment**](WebhookControllerApi#get_test_webhook_payload_new_attachment) | **GET** /webhooks/test/new-attachment-payload | Get webhook test payload for new attachment event
 [**get_test_webhook_payload_new_contact**](WebhookControllerApi#get_test_webhook_payload_new_contact) | **GET** /webhooks/test/new-contact-payload | Get webhook test payload for new contact event
 [**get_test_webhook_payload_new_email**](WebhookControllerApi#get_test_webhook_payload_new_email) | **GET** /webhooks/test/new-email-payload | Get webhook test payload for new email event
@@ -184,7 +186,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_all_webhook_results**
-> PageWebhookResult get_all_webhook_results(page=page, search_filter=search_filter, size=size, sort=sort)
+> PageWebhookResult get_all_webhook_results(before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
 
 Get results for all webhooks
 
@@ -222,14 +224,16 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.WebhookControllerApi(api_client)
-    page = 0 # int | Optional page index in list pagination (optional) (default to 0)
+    before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
+page = 0 # int | Optional page index in list pagination (optional) (default to 0)
 search_filter = 'search_filter_example' # str | Optional search filter (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 size = 20 # int | Optional page size in list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get results for all webhooks
-        api_response = api_instance.get_all_webhook_results(page=page, search_filter=search_filter, size=size, sort=sort)
+        api_response = api_instance.get_all_webhook_results(before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling WebhookControllerApi->get_all_webhook_results: %s\n" % e)
@@ -239,8 +243,10 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
  **search_filter** | **str**| Optional search filter | [optional] 
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size in list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
@@ -268,7 +274,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_all_webhooks**
-> PageWebhookProjection get_all_webhooks(page=page, search_filter=search_filter, size=size, sort=sort)
+> PageWebhookProjection get_all_webhooks(before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
 
 List Webhooks Paginated
 
@@ -308,14 +314,16 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.WebhookControllerApi(api_client)
-    page = 0 # int | Optional page index in list pagination (optional) (default to 0)
+    before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
+page = 0 # int | Optional page index in list pagination (optional) (default to 0)
 search_filter = 'search_filter_example' # str | Optional search filter (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 size = 20 # int | Optional page size for paginated result list. (optional) (default to 20)
 sort = 'DESC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'DESC')
 
     try:
         # List Webhooks Paginated
-        api_response = api_instance.get_all_webhooks(page=page, search_filter=search_filter, size=size, sort=sort)
+        api_response = api_instance.get_all_webhooks(before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling WebhookControllerApi->get_all_webhooks: %s\n" % e)
@@ -325,8 +333,10 @@ sort = 'DESC' # str | Optional createdAt sort direction ASC or DESC (optional) (
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
  **search_filter** | **str**| Optional search filter | [optional] 
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size for paginated result list. | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;DESC&#39;]
 
@@ -354,7 +364,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_inbox_webhooks_paginated**
-> PageWebhookProjection get_inbox_webhooks_paginated(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+> PageWebhookProjection get_inbox_webhooks_paginated(inbox_id, before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
 
 Get paginated webhooks for an Inbox
 
@@ -393,14 +403,16 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.WebhookControllerApi(api_client)
     inbox_id = 'inbox_id_example' # str | inboxId
+before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
 page = 0 # int | Optional page index in list pagination (optional) (default to 0)
 search_filter = 'search_filter_example' # str | Optional search filter (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 size = 20 # int | Optional page size in list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get paginated webhooks for an Inbox
-        api_response = api_instance.get_inbox_webhooks_paginated(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+        api_response = api_instance.get_inbox_webhooks_paginated(inbox_id, before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling WebhookControllerApi->get_inbox_webhooks_paginated: %s\n" % e)
@@ -411,8 +423,10 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inbox_id** | [**str**]()| inboxId | 
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
  **search_filter** | **str**| Optional search filter | [optional] 
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size in list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
@@ -433,6 +447,84 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
+# **get_json_schema_for_webhook_payload**
+> JSONSchemaDto get_json_schema_for_webhook_payload(webhook_id)
+
+Get JSON Schema definition for webhook payload
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.WebhookControllerApi(api_client)
+    webhook_id = 'webhook_id_example' # str | webhookId
+
+    try:
+        # Get JSON Schema definition for webhook payload
+        api_response = api_instance.get_json_schema_for_webhook_payload(webhook_id)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling WebhookControllerApi->get_json_schema_for_webhook_payload: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **webhook_id** | [**str**]()| webhookId | 
+
+### Return type
+
+[**JSONSchemaDto**](JSONSchemaDto)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Created |  -  |
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
@@ -659,6 +751,84 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
+# **get_test_webhook_payload_for_webhook**
+> AbstractWebhookPayload get_test_webhook_payload_for_webhook(webhook_id)
+
+Get example payload for webhook
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.WebhookControllerApi(api_client)
+    webhook_id = 'webhook_id_example' # str | webhookId
+
+    try:
+        # Get example payload for webhook
+        api_response = api_instance.get_test_webhook_payload_for_webhook(webhook_id)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling WebhookControllerApi->get_test_webhook_payload_for_webhook: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **webhook_id** | [**str**]()| webhookId | 
+
+### Return type
+
+[**AbstractWebhookPayload**](AbstractWebhookPayload)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Created |  -  |
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
@@ -1044,7 +1214,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_webhook_results**
-> PageWebhookResult get_webhook_results(webhook_id, page=page, search_filter=search_filter, size=size, sort=sort)
+> PageWebhookResult get_webhook_results(webhook_id, before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
 
 Get a webhook results for a webhook
 
@@ -1083,14 +1253,16 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.WebhookControllerApi(api_client)
     webhook_id = 'webhook_id_example' # str | ID of webhook to get results for
+before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
 page = 0 # int | Optional page index in list pagination (optional) (default to 0)
 search_filter = 'search_filter_example' # str | Optional search filter (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 size = 20 # int | Optional page size in list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get a webhook results for a webhook
-        api_response = api_instance.get_webhook_results(webhook_id, page=page, search_filter=search_filter, size=size, sort=sort)
+        api_response = api_instance.get_webhook_results(webhook_id, before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling WebhookControllerApi->get_webhook_results: %s\n" % e)
@@ -1101,8 +1273,10 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **webhook_id** | [**str**]()| ID of webhook to get results for | 
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
  **search_filter** | **str**| Optional search filter | [optional] 
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size in list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 

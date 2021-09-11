@@ -334,7 +334,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_inbox_rulesets**
-> PageInboxRulesetDto get_inbox_rulesets(inbox_id=inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+> PageInboxRulesetDto get_inbox_rulesets(before=before, inbox_id=inbox_id, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
 
 List inbox rulesets
 
@@ -374,15 +374,17 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxRulesetControllerApi(api_client)
-    inbox_id = 'inbox_id_example' # str | Optional inbox id to get rulesets from (optional)
+    before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
+inbox_id = 'inbox_id_example' # str | Optional inbox id to get rulesets from (optional)
 page = 0 # int | Optional page index in inbox ruleset list pagination (optional) (default to 0)
 search_filter = 'search_filter_example' # str | Optional search filter (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 size = 20 # int | Optional page size in inbox ruleset list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # List inbox rulesets
-        api_response = api_instance.get_inbox_rulesets(inbox_id=inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+        api_response = api_instance.get_inbox_rulesets(before=before, inbox_id=inbox_id, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxRulesetControllerApi->get_inbox_rulesets: %s\n" % e)
@@ -392,9 +394,11 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **inbox_id** | [**str**]()| Optional inbox id to get rulesets from | [optional] 
  **page** | **int**| Optional page index in inbox ruleset list pagination | [optional] [default to 0]
  **search_filter** | **str**| Optional search filter | [optional] 
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size in inbox ruleset list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 

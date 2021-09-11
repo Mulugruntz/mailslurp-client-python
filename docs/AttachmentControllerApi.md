@@ -487,7 +487,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_attachments**
-> PageAttachmentEntity get_attachments(file_name_filter=file_name_filter, page=page, size=size, sort=sort)
+> PageAttachmentEntity get_attachments(before=before, file_name_filter=file_name_filter, page=page, since=since, size=size, sort=sort)
 
 Get email attachments
 
@@ -527,14 +527,16 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.AttachmentControllerApi(api_client)
-    file_name_filter = 'file_name_filter_example' # str | Optional file name and content type search filter (optional)
+    before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
+file_name_filter = 'file_name_filter_example' # str | Optional file name and content type search filter (optional)
 page = 0 # int | Optional page index event list pagination (optional) (default to 0)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 size = 20 # int | Optional page size event list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get email attachments
-        api_response = api_instance.get_attachments(file_name_filter=file_name_filter, page=page, size=size, sort=sort)
+        api_response = api_instance.get_attachments(before=before, file_name_filter=file_name_filter, page=page, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling AttachmentControllerApi->get_attachments: %s\n" % e)
@@ -544,8 +546,10 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **file_name_filter** | **str**| Optional file name and content type search filter | [optional] 
  **page** | **int**| Optional page index event list pagination | [optional] [default to 0]
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size event list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 

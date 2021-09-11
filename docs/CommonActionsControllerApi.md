@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 
 # **create_new_email_address**
-> Inbox create_new_email_address(allow_team_access=allow_team_access, expires_at=expires_at, expires_in=expires_in, use_domain_pool=use_domain_pool)
+> Inbox create_new_email_address(allow_team_access=allow_team_access, description=description, email_address=email_address, expires_at=expires_at, expires_in=expires_in, favourite=favourite, inbox_type=inbox_type, name=name, tags=tags, use_domain_pool=use_domain_pool)
 
 Create new random inbox
 
@@ -52,13 +52,19 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.CommonActionsControllerApi(api_client)
     allow_team_access = True # bool | allowTeamAccess (optional)
+description = 'description_example' # str | description (optional)
+email_address = 'email_address_example' # str | emailAddress (optional)
 expires_at = '2013-10-20T19:20:30+01:00' # datetime | expiresAt (optional)
 expires_in = 56 # int | expiresIn (optional)
+favourite = True # bool | favourite (optional)
+inbox_type = 'inbox_type_example' # str | inboxType (optional)
+name = 'name_example' # str | name (optional)
+tags = ['tags_example'] # list[str] | tags (optional)
 use_domain_pool = True # bool | useDomainPool (optional)
 
     try:
         # Create new random inbox
-        api_response = api_instance.create_new_email_address(allow_team_access=allow_team_access, expires_at=expires_at, expires_in=expires_in, use_domain_pool=use_domain_pool)
+        api_response = api_instance.create_new_email_address(allow_team_access=allow_team_access, description=description, email_address=email_address, expires_at=expires_at, expires_in=expires_in, favourite=favourite, inbox_type=inbox_type, name=name, tags=tags, use_domain_pool=use_domain_pool)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling CommonActionsControllerApi->create_new_email_address: %s\n" % e)
@@ -69,8 +75,14 @@ use_domain_pool = True # bool | useDomainPool (optional)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **allow_team_access** | **bool**| allowTeamAccess | [optional] 
+ **description** | **str**| description | [optional] 
+ **email_address** | **str**| emailAddress | [optional] 
  **expires_at** | **datetime**| expiresAt | [optional] 
  **expires_in** | **int**| expiresIn | [optional] 
+ **favourite** | **bool**| favourite | [optional] 
+ **inbox_type** | **str**| inboxType | [optional] 
+ **name** | **str**| name | [optional] 
+ **tags** | [**list[str]**](str)| tags | [optional] 
  **use_domain_pool** | **bool**| useDomainPool | [optional] 
 
 ### Return type
@@ -97,7 +109,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **create_new_email_address1**
-> Inbox create_new_email_address1(allow_team_access=allow_team_access, expires_at=expires_at, expires_in=expires_in, use_domain_pool=use_domain_pool)
+> Inbox create_new_email_address1(allow_team_access=allow_team_access, description=description, email_address=email_address, expires_at=expires_at, expires_in=expires_in, favourite=favourite, inbox_type=inbox_type, name=name, tags=tags, use_domain_pool=use_domain_pool)
 
 Create new random inbox
 
@@ -138,13 +150,19 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.CommonActionsControllerApi(api_client)
     allow_team_access = True # bool | allowTeamAccess (optional)
+description = 'description_example' # str | description (optional)
+email_address = 'email_address_example' # str | emailAddress (optional)
 expires_at = '2013-10-20T19:20:30+01:00' # datetime | expiresAt (optional)
 expires_in = 56 # int | expiresIn (optional)
+favourite = True # bool | favourite (optional)
+inbox_type = 'inbox_type_example' # str | inboxType (optional)
+name = 'name_example' # str | name (optional)
+tags = ['tags_example'] # list[str] | tags (optional)
 use_domain_pool = True # bool | useDomainPool (optional)
 
     try:
         # Create new random inbox
-        api_response = api_instance.create_new_email_address1(allow_team_access=allow_team_access, expires_at=expires_at, expires_in=expires_in, use_domain_pool=use_domain_pool)
+        api_response = api_instance.create_new_email_address1(allow_team_access=allow_team_access, description=description, email_address=email_address, expires_at=expires_at, expires_in=expires_in, favourite=favourite, inbox_type=inbox_type, name=name, tags=tags, use_domain_pool=use_domain_pool)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling CommonActionsControllerApi->create_new_email_address1: %s\n" % e)
@@ -155,8 +173,14 @@ use_domain_pool = True # bool | useDomainPool (optional)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **allow_team_access** | **bool**| allowTeamAccess | [optional] 
+ **description** | **str**| description | [optional] 
+ **email_address** | **str**| emailAddress | [optional] 
  **expires_at** | **datetime**| expiresAt | [optional] 
  **expires_in** | **int**| expiresIn | [optional] 
+ **favourite** | **bool**| favourite | [optional] 
+ **inbox_type** | **str**| inboxType | [optional] 
+ **name** | **str**| name | [optional] 
+ **tags** | [**list[str]**](str)| tags | [optional] 
  **use_domain_pool** | **bool**| useDomainPool | [optional] 
 
 ### Return type

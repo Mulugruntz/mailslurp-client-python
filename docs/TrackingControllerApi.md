@@ -90,7 +90,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_all_tracking_pixels**
-> PageTrackingPixelProjection get_all_tracking_pixels(page=page, search_filter=search_filter, size=size, sort=sort)
+> PageTrackingPixelProjection get_all_tracking_pixels(before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
 
 Get tracking pixels
 
@@ -130,14 +130,16 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.TrackingControllerApi(api_client)
-    page = 0 # int | Optional page index in list pagination (optional) (default to 0)
+    before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
+page = 0 # int | Optional page index in list pagination (optional) (default to 0)
 search_filter = 'search_filter_example' # str | Optional search filter (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 size = 20 # int | Optional page size in list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get tracking pixels
-        api_response = api_instance.get_all_tracking_pixels(page=page, search_filter=search_filter, size=size, sort=sort)
+        api_response = api_instance.get_all_tracking_pixels(before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling TrackingControllerApi->get_all_tracking_pixels: %s\n" % e)
@@ -147,8 +149,10 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
  **search_filter** | **str**| Optional search filter | [optional] 
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size in list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 

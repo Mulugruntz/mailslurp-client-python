@@ -68,7 +68,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
-    allow_team_access = True # bool | Grant team access to this inbox and the emails that belong to it for team members of your organization. (optional)
+    allow_team_access = True # bool | DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization. (optional)
 description = 'description_example' # str | Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with (optional)
 email_address = 'email_address_example' # str | A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as `123@mailslurp.com`. If you use the `useDomainPool` option when the email address is null it will generate an email address with a more varied domain ending such as `123@mailslurp.info` or `123@mailslurp.biz`. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Note domain types must match the inbox type - so `SMTP` inboxes will only work with `SMTP` type domains. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID. (optional)
 expires_at = '2013-10-20T19:20:30+01:00' # datetime | Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX. (optional)
@@ -91,7 +91,7 @@ use_domain_pool = True # bool | Use the MailSlurp domain name pool with this inb
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **allow_team_access** | **bool**| Grant team access to this inbox and the emails that belong to it for team members of your organization. | [optional] 
+ **allow_team_access** | **bool**| DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization. | [optional] 
  **description** | **str**| Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with | [optional] 
  **email_address** | **str**| A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as &#x60;123@mailslurp.com&#x60;. If you use the &#x60;useDomainPool&#x60; option when the email address is null it will generate an email address with a more varied domain ending such as &#x60;123@mailslurp.info&#x60; or &#x60;123@mailslurp.biz&#x60;. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Note domain types must match the inbox type - so &#x60;SMTP&#x60; inboxes will only work with &#x60;SMTP&#x60; type domains. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID. | [optional] 
  **expires_at** | **datetime**| Optional inbox expiration date. If null then this inbox is permanent and the emails in it won&#39;t be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSXXX. | [optional] 
@@ -515,11 +515,11 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_all_inboxes**
-> PageInboxProjection get_all_inboxes(favourite=favourite, page=page, search=search, size=size, sort=sort, tag=tag, team_access=team_access)
+> PageInboxProjection get_all_inboxes(before=before, favourite=favourite, page=page, search=search, since=since, size=size, sort=sort, tag=tag, team_access=team_access)
 
 List All Inboxes Paginated
 
-List inboxes in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results. Results do not include team access inboxes by default. Use organization method to list team inboxes or set `teamAccess` to true.
+List inboxes in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.
 
 ### Example
 
@@ -555,17 +555,19 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
-    favourite = False # bool | Optionally filter results for favourites only (optional) (default to False)
+    before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by created before given date time (optional)
+favourite = False # bool | Optionally filter results for favourites only (optional) (default to False)
 page = 0 # int | Optional page index in list pagination (optional) (default to 0)
 search = 'search_example' # str | Optionally filter by search words partial matching ID, tags, name, and email address (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by created after given date time (optional)
 size = 20 # int | Optional page size in list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 tag = 'tag_example' # str | Optionally filter by tags. Will return inboxes that include given tags (optional)
-team_access = False # bool | Optionally filter by team access. Defaults to false so organization inboxes are not included (optional) (default to False)
+team_access = False # bool | DEPRECATED. Optionally filter by team access. (optional) (default to False)
 
     try:
         # List All Inboxes Paginated
-        api_response = api_instance.get_all_inboxes(favourite=favourite, page=page, search=search, size=size, sort=sort, tag=tag, team_access=team_access)
+        api_response = api_instance.get_all_inboxes(before=before, favourite=favourite, page=page, search=search, since=since, size=size, sort=sort, tag=tag, team_access=team_access)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->get_all_inboxes: %s\n" % e)
@@ -575,13 +577,15 @@ team_access = False # bool | Optionally filter by team access. Defaults to false
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| Optional filter by created before given date time | [optional] 
  **favourite** | **bool**| Optionally filter results for favourites only | [optional] [default to False]
  **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
  **search** | **str**| Optionally filter by search words partial matching ID, tags, name, and email address | [optional] 
+ **since** | **datetime**| Optional filter by created after given date time | [optional] 
  **size** | **int**| Optional page size in list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
  **tag** | **str**| Optionally filter by tags. Will return inboxes that include given tags | [optional] 
- **team_access** | **bool**| Optionally filter by team access. Defaults to false so organization inboxes are not included | [optional] [default to False]
+ **team_access** | **bool**| DEPRECATED. Optionally filter by team access. | [optional] [default to False]
 
 ### Return type
 
@@ -607,7 +611,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_emails**
-> list[EmailPreview] get_emails(inbox_id, delay_timeout=delay_timeout, limit=limit, min_count=min_count, retry_timeout=retry_timeout, since=since, size=size, sort=sort, unread_only=unread_only)
+> list[EmailPreview] get_emails(inbox_id, before=before, delay_timeout=delay_timeout, limit=limit, min_count=min_count, retry_timeout=retry_timeout, since=since, size=size, sort=sort, unread_only=unread_only)
 
 Get emails in an Inbox. This method is not idempotent as it allows retries and waits if you want certain conditions to be met before returning. For simple listing and sorting of known emails use the email controller instead.
 
@@ -648,6 +652,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
     inbox_id = 'inbox_id_example' # str | Id of inbox that emails belongs to
+before = '2013-10-20T19:20:30+01:00' # datetime | Exclude emails received after this ISO 8601 date time (optional)
 delay_timeout = 56 # int | delayTimeout (optional)
 limit = 56 # int | Limit the result set, ordered by received date time sort direction. Maximum 100. For more listing options see the email controller (optional)
 min_count = 56 # int | Minimum acceptable email count. Will cause request to hang (and retry) until minCount is satisfied or retryTimeout is reached. (optional)
@@ -659,7 +664,7 @@ unread_only = True # bool | unreadOnly (optional)
 
     try:
         # Get emails in an Inbox. This method is not idempotent as it allows retries and waits if you want certain conditions to be met before returning. For simple listing and sorting of known emails use the email controller instead.
-        api_response = api_instance.get_emails(inbox_id, delay_timeout=delay_timeout, limit=limit, min_count=min_count, retry_timeout=retry_timeout, since=since, size=size, sort=sort, unread_only=unread_only)
+        api_response = api_instance.get_emails(inbox_id, before=before, delay_timeout=delay_timeout, limit=limit, min_count=min_count, retry_timeout=retry_timeout, since=since, size=size, sort=sort, unread_only=unread_only)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->get_emails: %s\n" % e)
@@ -670,6 +675,7 @@ unread_only = True # bool | unreadOnly (optional)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inbox_id** | [**str**]()| Id of inbox that emails belongs to | 
+ **before** | **datetime**| Exclude emails received after this ISO 8601 date time | [optional] 
  **delay_timeout** | **int**| delayTimeout | [optional] 
  **limit** | **int**| Limit the result set, ordered by received date time sort direction. Maximum 100. For more listing options see the email controller | [optional] 
  **min_count** | **int**| Minimum acceptable email count. Will cause request to hang (and retry) until minCount is satisfied or retryTimeout is reached. | [optional] 
@@ -783,7 +789,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_inbox_emails_paginated**
-> PageEmailPreview get_inbox_emails_paginated(inbox_id, page=page, size=size, sort=sort)
+> PageEmailPreview get_inbox_emails_paginated(inbox_id, before=before, page=page, since=since, size=size, sort=sort)
 
 Get inbox emails paginated
 
@@ -824,13 +830,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
     inbox_id = 'inbox_id_example' # str | Id of inbox that emails belongs to
+before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by received before given date time (optional)
 page = 0 # int | Optional page index in inbox emails list pagination (optional) (default to 0)
+since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by received after given date time (optional)
 size = 20 # int | Optional page size in inbox emails list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get inbox emails paginated
-        api_response = api_instance.get_inbox_emails_paginated(inbox_id, page=page, size=size, sort=sort)
+        api_response = api_instance.get_inbox_emails_paginated(inbox_id, before=before, page=page, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->get_inbox_emails_paginated: %s\n" % e)
@@ -841,7 +849,9 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inbox_id** | [**str**]()| Id of inbox that emails belongs to | 
+ **before** | **datetime**| Optional filter by received before given date time | [optional] 
  **page** | **int**| Optional page index in inbox emails list pagination | [optional] [default to 0]
+ **since** | **datetime**| Optional filter by received after given date time | [optional] 
  **size** | **int**| Optional page size in inbox emails list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
@@ -869,7 +879,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_inbox_sent_emails**
-> PageSentEmailProjection get_inbox_sent_emails(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+> PageSentEmailProjection get_inbox_sent_emails(inbox_id, before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
 
 Get Inbox Sent Emails
 
@@ -910,14 +920,16 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
     inbox_id = 'inbox_id_example' # str | inboxId
+before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by sent before given date time (optional)
 page = 0 # int | Optional page index in inbox sent email list pagination (optional) (default to 0)
 search_filter = 'search_filter_example' # str | Optional sent email search (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by sent after given date time (optional)
 size = 20 # int | Optional page size in inbox sent email list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get Inbox Sent Emails
-        api_response = api_instance.get_inbox_sent_emails(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+        api_response = api_instance.get_inbox_sent_emails(inbox_id, before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->get_inbox_sent_emails: %s\n" % e)
@@ -928,8 +940,10 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inbox_id** | [**str**]()| inboxId | 
+ **before** | **datetime**| Optional filter by sent before given date time | [optional] 
  **page** | **int**| Optional page index in inbox sent email list pagination | [optional] [default to 0]
  **search_filter** | **str**| Optional sent email search | [optional] 
+ **since** | **datetime**| Optional filter by sent after given date time | [optional] 
  **size** | **int**| Optional page size in inbox sent email list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
@@ -1033,7 +1047,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_inboxes**
-> list[Inbox] get_inboxes(size=size, sort=sort)
+> list[Inbox] get_inboxes(before=before, since=since, size=size, sort=sort)
 
 List Inboxes and email addresses
 
@@ -1073,12 +1087,14 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
-    size = 100 # int | Optional result size limit. Note an automatic limit of 100 results is applied. See the paginated `getAllEmails` for larger queries. (optional) (default to 100)
+    before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by created before given date time (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by created after given date time (optional)
+size = 100 # int | Optional result size limit. Note an automatic limit of 100 results is applied. See the paginated `getAllEmails` for larger queries. (optional) (default to 100)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # List Inboxes and email addresses
-        api_response = api_instance.get_inboxes(size=size, sort=sort)
+        api_response = api_instance.get_inboxes(before=before, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->get_inboxes: %s\n" % e)
@@ -1088,6 +1104,8 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| Optional filter by created before given date time | [optional] 
+ **since** | **datetime**| Optional filter by created after given date time | [optional] 
  **size** | **int**| Optional result size limit. Note an automatic limit of 100 results is applied. See the paginated &#x60;getAllEmails&#x60; for larger queries. | [optional] [default to 100]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
@@ -1115,7 +1133,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_organization_inboxes**
-> PageOrganizationInboxProjection get_organization_inboxes(page=page, search_filter=search_filter, size=size, sort=sort)
+> PageOrganizationInboxProjection get_organization_inboxes(before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
 
 List Organization Inboxes Paginated
 
@@ -1155,14 +1173,16 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
-    page = 0 # int | Optional page index in list pagination (optional) (default to 0)
+    before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by created before given date time (optional)
+page = 0 # int | Optional page index in list pagination (optional) (default to 0)
 search_filter = 'search_filter_example' # str | Optional search filter (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by created after given date time (optional)
 size = 20 # int | Optional page size in list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # List Organization Inboxes Paginated
-        api_response = api_instance.get_organization_inboxes(page=page, search_filter=search_filter, size=size, sort=sort)
+        api_response = api_instance.get_organization_inboxes(before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->get_organization_inboxes: %s\n" % e)
@@ -1172,8 +1192,10 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| Optional filter by created before given date time | [optional] 
  **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
  **search_filter** | **str**| Optional search filter | [optional] 
+ **since** | **datetime**| Optional filter by created after given date time | [optional] 
  **size** | **int**| Optional page size in list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
@@ -1201,7 +1223,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **list_inbox_rulesets**
-> PageInboxRulesetDto list_inbox_rulesets(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+> PageInboxRulesetDto list_inbox_rulesets(inbox_id, before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
 
 List inbox rulesets
 
@@ -1242,14 +1264,16 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
     inbox_id = 'inbox_id_example' # str | inboxId
+before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by created before given date time (optional)
 page = 0 # int | Optional page index in inbox ruleset list pagination (optional) (default to 0)
 search_filter = 'search_filter_example' # str | Optional search filter (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by created after given date time (optional)
 size = 20 # int | Optional page size in inbox ruleset list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # List inbox rulesets
-        api_response = api_instance.list_inbox_rulesets(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+        api_response = api_instance.list_inbox_rulesets(inbox_id, before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->list_inbox_rulesets: %s\n" % e)
@@ -1260,8 +1284,10 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inbox_id** | [**str**]()| inboxId | 
+ **before** | **datetime**| Optional filter by created before given date time | [optional] 
  **page** | **int**| Optional page index in inbox ruleset list pagination | [optional] [default to 0]
  **search_filter** | **str**| Optional search filter | [optional] 
+ **since** | **datetime**| Optional filter by created after given date time | [optional] 
  **size** | **int**| Optional page size in inbox ruleset list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
@@ -1289,7 +1315,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **list_inbox_tracking_pixels**
-> PageTrackingPixelProjection list_inbox_tracking_pixels(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+> PageTrackingPixelProjection list_inbox_tracking_pixels(inbox_id, before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
 
 List inbox tracking pixels
 
@@ -1330,14 +1356,16 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
     inbox_id = 'inbox_id_example' # str | inboxId
+before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by created before given date time (optional)
 page = 0 # int | Optional page index in inbox tracking pixel list pagination (optional) (default to 0)
 search_filter = 'search_filter_example' # str | Optional search filter (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by created after given date time (optional)
 size = 20 # int | Optional page size in inbox tracking pixel list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # List inbox tracking pixels
-        api_response = api_instance.list_inbox_tracking_pixels(inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+        api_response = api_instance.list_inbox_tracking_pixels(inbox_id, before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->list_inbox_tracking_pixels: %s\n" % e)
@@ -1348,8 +1376,10 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inbox_id** | [**str**]()| inboxId | 
+ **before** | **datetime**| Optional filter by created before given date time | [optional] 
  **page** | **int**| Optional page index in inbox tracking pixel list pagination | [optional] [default to 0]
  **search_filter** | **str**| Optional search filter | [optional] 
+ **since** | **datetime**| Optional filter by created after given date time | [optional] 
  **size** | **int**| Optional page size in inbox tracking pixel list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 

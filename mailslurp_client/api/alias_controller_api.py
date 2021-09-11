@@ -387,7 +387,9 @@ class AliasControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str alias_id: aliasId (required)
+        :param datetime before: Optional filter by sent before given date time
         :param int page: Optional page index alias email list pagination
+        :param datetime since: Optional filter by sent after given date time
         :param int size: Optional page size alias email list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -415,7 +417,9 @@ class AliasControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str alias_id: aliasId (required)
+        :param datetime before: Optional filter by sent before given date time
         :param int page: Optional page index alias email list pagination
+        :param datetime since: Optional filter by sent after given date time
         :param int size: Optional page size alias email list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
@@ -436,7 +440,9 @@ class AliasControllerApi(object):
 
         all_params = [
             'alias_id',
+            'before',
             'page',
+            'since',
             'size',
             'sort'
         ]
@@ -469,8 +475,12 @@ class AliasControllerApi(object):
             path_params['aliasId'] = local_var_params['alias_id']  # noqa: E501
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
@@ -516,7 +526,9 @@ class AliasControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str alias_id: aliasId (required)
+        :param datetime before: Optional filter by sent before given date time
         :param int page: Optional page index in thread list pagination
+        :param datetime since: Optional filter by sent after given date time
         :param int size: Optional page size in thread list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -544,7 +556,9 @@ class AliasControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str alias_id: aliasId (required)
+        :param datetime before: Optional filter by sent before given date time
         :param int page: Optional page index in thread list pagination
+        :param datetime since: Optional filter by sent after given date time
         :param int size: Optional page size in thread list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
@@ -565,7 +579,9 @@ class AliasControllerApi(object):
 
         all_params = [
             'alias_id',
+            'before',
             'page',
+            'since',
             'size',
             'sort'
         ]
@@ -598,8 +614,12 @@ class AliasControllerApi(object):
             path_params['aliasId'] = local_var_params['alias_id']  # noqa: E501
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
@@ -644,7 +664,9 @@ class AliasControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Filter by created at before the given timestamp
         :param int page: Optional page index in alias list pagination
+        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in alias list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -671,7 +693,9 @@ class AliasControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Filter by created at before the given timestamp
         :param int page: Optional page index in alias list pagination
+        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in alias list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
@@ -691,7 +715,9 @@ class AliasControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'before',
             'page',
+            'since',
             'size',
             'sort'
         ]
@@ -718,8 +744,12 @@ class AliasControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501

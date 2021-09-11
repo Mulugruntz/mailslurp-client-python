@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **inbox_id** | **str** | The inbox that the Webhook will be triggered by | [optional] 
 **method** | **str** | HTTP method that your server endpoint must listen for | [optional] 
 **name** | **str** | Name of the webhook | [optional] 
-**payload_json_schema** | **str** | JSON Schema for the payload that will be sent to your URL via the HTTP method described. | [optional] 
+**payload_json_schema** | **str** | Deprecated. Fetch JSON Schema for webhook using the getJsonSchemaForWebhookPayload method | [optional] 
 **updated_at** | **datetime** |  | 
 **url** | **str** | URL of your server that the webhook will be sent to. The schema of the JSON that is sent is described by the payloadJsonSchema. | [optional] 
 **user_id** | **str** | User ID of the Webhook | [optional] 

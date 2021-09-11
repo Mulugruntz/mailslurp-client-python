@@ -160,6 +160,7 @@ class WaitForControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Filter for emails that were received before the given timestamp
         :param int count: Number of emails to wait for. Must be greater that 1
         :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are fetching emails from
@@ -191,6 +192,7 @@ class WaitForControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Filter for emails that were received before the given timestamp
         :param int count: Number of emails to wait for. Must be greater that 1
         :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are fetching emails from
@@ -215,6 +217,7 @@ class WaitForControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'before',
             'count',
             'delay',
             'inbox_id',
@@ -246,6 +249,8 @@ class WaitForControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'count' in local_var_params and local_var_params['count'] is not None:  # noqa: E501
             query_params.append(('count', local_var_params['count']))  # noqa: E501
         if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
@@ -300,6 +305,7 @@ class WaitForControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Filter for emails that were before after the given timestamp
         :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are fetching emails from
         :param datetime since: Filter for emails that were received after the given timestamp
@@ -330,6 +336,7 @@ class WaitForControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Filter for emails that were before after the given timestamp
         :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are fetching emails from
         :param datetime since: Filter for emails that were received after the given timestamp
@@ -353,6 +360,7 @@ class WaitForControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'before',
             'delay',
             'inbox_id',
             'since',
@@ -383,6 +391,8 @@ class WaitForControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
             query_params.append(('delay', local_var_params['delay']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
@@ -436,6 +446,7 @@ class WaitForControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param MatchOptions match_options: matchOptions (required)
+        :param datetime before: Filter for emails that were received before the given timestamp
         :param int count: Number of emails to wait for. Must be greater or equal to 1
         :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are fetching emails from
@@ -468,6 +479,7 @@ class WaitForControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param MatchOptions match_options: matchOptions (required)
+        :param datetime before: Filter for emails that were received before the given timestamp
         :param int count: Number of emails to wait for. Must be greater or equal to 1
         :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are fetching emails from
@@ -493,6 +505,7 @@ class WaitForControllerApi(object):
 
         all_params = [
             'match_options',
+            'before',
             'count',
             'delay',
             'inbox_id',
@@ -528,6 +541,8 @@ class WaitForControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'count' in local_var_params and local_var_params['count'] is not None:  # noqa: E501
             query_params.append(('count', local_var_params['count']))  # noqa: E501
         if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
@@ -589,6 +604,7 @@ class WaitForControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param MatchOptions match_options: matchOptions (required)
+        :param datetime before: Filter for emails that were received before the given timestamp
         :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are matching an email for
         :param datetime since: Filter for emails that were received after the given timestamp
@@ -620,6 +636,7 @@ class WaitForControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param MatchOptions match_options: matchOptions (required)
+        :param datetime before: Filter for emails that were received before the given timestamp
         :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are matching an email for
         :param datetime since: Filter for emails that were received after the given timestamp
@@ -644,6 +661,7 @@ class WaitForControllerApi(object):
 
         all_params = [
             'match_options',
+            'before',
             'delay',
             'inbox_id',
             'since',
@@ -678,6 +696,8 @@ class WaitForControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
             query_params.append(('delay', local_var_params['delay']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
@@ -736,6 +756,7 @@ class WaitForControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Filter for emails that were received before the given timestamp
         :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox you are fetching emails from
         :param int index: Zero based index of the email to wait for. If an inbox has 1 email already and you want to wait for the 2nd email pass index=1
@@ -767,6 +788,7 @@ class WaitForControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Filter for emails that were received before the given timestamp
         :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox you are fetching emails from
         :param int index: Zero based index of the email to wait for. If an inbox has 1 email already and you want to wait for the 2nd email pass index=1
@@ -791,6 +813,7 @@ class WaitForControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'before',
             'delay',
             'inbox_id',
             'index',
@@ -822,6 +845,8 @@ class WaitForControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
             query_params.append(('delay', local_var_params['delay']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501

@@ -47,8 +47,14 @@ class CommonActionsControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param bool allow_team_access: allowTeamAccess
+        :param str description: description
+        :param str email_address: emailAddress
         :param datetime expires_at: expiresAt
         :param int expires_in: expiresIn
+        :param bool favourite: favourite
+        :param str inbox_type: inboxType
+        :param str name: name
+        :param list[str] tags: tags
         :param bool use_domain_pool: useDomainPool
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -75,8 +81,14 @@ class CommonActionsControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param bool allow_team_access: allowTeamAccess
+        :param str description: description
+        :param str email_address: emailAddress
         :param datetime expires_at: expiresAt
         :param int expires_in: expiresIn
+        :param bool favourite: favourite
+        :param str inbox_type: inboxType
+        :param str name: name
+        :param list[str] tags: tags
         :param bool use_domain_pool: useDomainPool
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -96,8 +108,14 @@ class CommonActionsControllerApi(object):
 
         all_params = [
             'allow_team_access',
+            'description',
+            'email_address',
             'expires_at',
             'expires_in',
+            'favourite',
+            'inbox_type',
+            'name',
+            'tags',
             'use_domain_pool'
         ]
         all_params.extend(
@@ -125,10 +143,23 @@ class CommonActionsControllerApi(object):
         query_params = []
         if 'allow_team_access' in local_var_params and local_var_params['allow_team_access'] is not None:  # noqa: E501
             query_params.append(('allowTeamAccess', local_var_params['allow_team_access']))  # noqa: E501
+        if 'description' in local_var_params and local_var_params['description'] is not None:  # noqa: E501
+            query_params.append(('description', local_var_params['description']))  # noqa: E501
+        if 'email_address' in local_var_params and local_var_params['email_address'] is not None:  # noqa: E501
+            query_params.append(('emailAddress', local_var_params['email_address']))  # noqa: E501
         if 'expires_at' in local_var_params and local_var_params['expires_at'] is not None:  # noqa: E501
             query_params.append(('expiresAt', local_var_params['expires_at']))  # noqa: E501
         if 'expires_in' in local_var_params and local_var_params['expires_in'] is not None:  # noqa: E501
             query_params.append(('expiresIn', local_var_params['expires_in']))  # noqa: E501
+        if 'favourite' in local_var_params and local_var_params['favourite'] is not None:  # noqa: E501
+            query_params.append(('favourite', local_var_params['favourite']))  # noqa: E501
+        if 'inbox_type' in local_var_params and local_var_params['inbox_type'] is not None:  # noqa: E501
+            query_params.append(('inboxType', local_var_params['inbox_type']))  # noqa: E501
+        if 'name' in local_var_params and local_var_params['name'] is not None:  # noqa: E501
+            query_params.append(('name', local_var_params['name']))  # noqa: E501
+        if 'tags' in local_var_params and local_var_params['tags'] is not None:  # noqa: E501
+            query_params.append(('tags', local_var_params['tags']))  # noqa: E501
+            collection_formats['tags'] = 'multi'  # noqa: E501
         if 'use_domain_pool' in local_var_params and local_var_params['use_domain_pool'] is not None:  # noqa: E501
             query_params.append(('useDomainPool', local_var_params['use_domain_pool']))  # noqa: E501
 
@@ -172,8 +203,14 @@ class CommonActionsControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param bool allow_team_access: allowTeamAccess
+        :param str description: description
+        :param str email_address: emailAddress
         :param datetime expires_at: expiresAt
         :param int expires_in: expiresIn
+        :param bool favourite: favourite
+        :param str inbox_type: inboxType
+        :param str name: name
+        :param list[str] tags: tags
         :param bool use_domain_pool: useDomainPool
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -200,8 +237,14 @@ class CommonActionsControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param bool allow_team_access: allowTeamAccess
+        :param str description: description
+        :param str email_address: emailAddress
         :param datetime expires_at: expiresAt
         :param int expires_in: expiresIn
+        :param bool favourite: favourite
+        :param str inbox_type: inboxType
+        :param str name: name
+        :param list[str] tags: tags
         :param bool use_domain_pool: useDomainPool
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -221,8 +264,14 @@ class CommonActionsControllerApi(object):
 
         all_params = [
             'allow_team_access',
+            'description',
+            'email_address',
             'expires_at',
             'expires_in',
+            'favourite',
+            'inbox_type',
+            'name',
+            'tags',
             'use_domain_pool'
         ]
         all_params.extend(
@@ -250,10 +299,23 @@ class CommonActionsControllerApi(object):
         query_params = []
         if 'allow_team_access' in local_var_params and local_var_params['allow_team_access'] is not None:  # noqa: E501
             query_params.append(('allowTeamAccess', local_var_params['allow_team_access']))  # noqa: E501
+        if 'description' in local_var_params and local_var_params['description'] is not None:  # noqa: E501
+            query_params.append(('description', local_var_params['description']))  # noqa: E501
+        if 'email_address' in local_var_params and local_var_params['email_address'] is not None:  # noqa: E501
+            query_params.append(('emailAddress', local_var_params['email_address']))  # noqa: E501
         if 'expires_at' in local_var_params and local_var_params['expires_at'] is not None:  # noqa: E501
             query_params.append(('expiresAt', local_var_params['expires_at']))  # noqa: E501
         if 'expires_in' in local_var_params and local_var_params['expires_in'] is not None:  # noqa: E501
             query_params.append(('expiresIn', local_var_params['expires_in']))  # noqa: E501
+        if 'favourite' in local_var_params and local_var_params['favourite'] is not None:  # noqa: E501
+            query_params.append(('favourite', local_var_params['favourite']))  # noqa: E501
+        if 'inbox_type' in local_var_params and local_var_params['inbox_type'] is not None:  # noqa: E501
+            query_params.append(('inboxType', local_var_params['inbox_type']))  # noqa: E501
+        if 'name' in local_var_params and local_var_params['name'] is not None:  # noqa: E501
+            query_params.append(('name', local_var_params['name']))  # noqa: E501
+        if 'tags' in local_var_params and local_var_params['tags'] is not None:  # noqa: E501
+            query_params.append(('tags', local_var_params['tags']))  # noqa: E501
+            collection_formats['tags'] = 'multi'  # noqa: E501
         if 'use_domain_pool' in local_var_params and local_var_params['use_domain_pool'] is not None:  # noqa: E501
             query_params.append(('useDomainPool', local_var_params['use_domain_pool']))  # noqa: E501
 

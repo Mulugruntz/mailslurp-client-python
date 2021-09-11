@@ -251,7 +251,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_all_groups**
-> PageGroupProjection get_all_groups(page=page, size=size, sort=sort)
+> PageGroupProjection get_all_groups(before=before, page=page, since=since, size=size, sort=sort)
 
 Get all Contact Groups in paginated format
 
@@ -289,13 +289,15 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.GroupControllerApi(api_client)
-    page = 0 # int | Optional page index in list pagination (optional) (default to 0)
+    before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
+page = 0 # int | Optional page index in list pagination (optional) (default to 0)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 size = 20 # int | Optional page size in list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get all Contact Groups in paginated format
-        api_response = api_instance.get_all_groups(page=page, size=size, sort=sort)
+        api_response = api_instance.get_all_groups(before=before, page=page, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling GroupControllerApi->get_all_groups: %s\n" % e)
@@ -305,7 +307,9 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size in list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
@@ -489,7 +493,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_group_with_contacts_paginated**
-> PageContactProjection get_group_with_contacts_paginated(group_id, page=page, size=size, sort=sort)
+> PageContactProjection get_group_with_contacts_paginated(group_id, before=before, page=page, since=since, size=size, sort=sort)
 
 Get group and paginated contacts belonging to it
 
@@ -528,13 +532,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.GroupControllerApi(api_client)
     group_id = 'group_id_example' # str | groupId
+before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
 page = 0 # int | Optional page index in group contact pagination (optional) (default to 0)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 size = 20 # int | Optional page size in group contact pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get group and paginated contacts belonging to it
-        api_response = api_instance.get_group_with_contacts_paginated(group_id, page=page, size=size, sort=sort)
+        api_response = api_instance.get_group_with_contacts_paginated(group_id, before=before, page=page, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling GroupControllerApi->get_group_with_contacts_paginated: %s\n" % e)
@@ -545,7 +551,9 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **group_id** | [**str**]()| groupId | 
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **page** | **int**| Optional page index in group contact pagination | [optional] [default to 0]
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size in group contact pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 

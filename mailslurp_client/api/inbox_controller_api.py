@@ -46,7 +46,7 @@ class InboxControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param bool allow_team_access: Grant team access to this inbox and the emails that belong to it for team members of your organization.
+        :param bool allow_team_access: DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.
         :param str description: Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with
         :param str email_address: A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as `123@mailslurp.com`. If you use the `useDomainPool` option when the email address is null it will generate an email address with a more varied domain ending such as `123@mailslurp.info` or `123@mailslurp.biz`. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Note domain types must match the inbox type - so `SMTP` inboxes will only work with `SMTP` type domains. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.
         :param datetime expires_at: Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX.
@@ -80,7 +80,7 @@ class InboxControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param bool allow_team_access: Grant team access to this inbox and the emails that belong to it for team members of your organization.
+        :param bool allow_team_access: DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.
         :param str description: Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with
         :param str email_address: A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as `123@mailslurp.com`. If you use the `useDomainPool` option when the email address is null it will generate an email address with a more varied domain ending such as `123@mailslurp.info` or `123@mailslurp.biz`. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Note domain types must match the inbox type - so `SMTP` inboxes will only work with `SMTP` type domains. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.
         :param datetime expires_at: Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX.
@@ -754,20 +754,22 @@ class InboxControllerApi(object):
     def get_all_inboxes(self, **kwargs):  # noqa: E501
         """List All Inboxes Paginated  # noqa: E501
 
-        List inboxes in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results. Results do not include team access inboxes by default. Use organization method to list team inboxes or set `teamAccess` to true.  # noqa: E501
+        List inboxes in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_all_inboxes(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Optional filter by created before given date time
         :param bool favourite: Optionally filter results for favourites only
         :param int page: Optional page index in list pagination
         :param str search: Optionally filter by search words partial matching ID, tags, name, and email address
+        :param datetime since: Optional filter by created after given date time
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param str tag: Optionally filter by tags. Will return inboxes that include given tags
-        :param bool team_access: Optionally filter by team access. Defaults to false so organization inboxes are not included
+        :param bool team_access: DEPRECATED. Optionally filter by team access.
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -785,20 +787,22 @@ class InboxControllerApi(object):
     def get_all_inboxes_with_http_info(self, **kwargs):  # noqa: E501
         """List All Inboxes Paginated  # noqa: E501
 
-        List inboxes in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results. Results do not include team access inboxes by default. Use organization method to list team inboxes or set `teamAccess` to true.  # noqa: E501
+        List inboxes in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_all_inboxes_with_http_info(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Optional filter by created before given date time
         :param bool favourite: Optionally filter results for favourites only
         :param int page: Optional page index in list pagination
         :param str search: Optionally filter by search words partial matching ID, tags, name, and email address
+        :param datetime since: Optional filter by created after given date time
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param str tag: Optionally filter by tags. Will return inboxes that include given tags
-        :param bool team_access: Optionally filter by team access. Defaults to false so organization inboxes are not included
+        :param bool team_access: DEPRECATED. Optionally filter by team access.
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -816,9 +820,11 @@ class InboxControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'before',
             'favourite',
             'page',
             'search',
+            'since',
             'size',
             'sort',
             'tag',
@@ -847,12 +853,16 @@ class InboxControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'favourite' in local_var_params and local_var_params['favourite'] is not None:  # noqa: E501
             query_params.append(('favourite', local_var_params['favourite']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
         if 'search' in local_var_params and local_var_params['search'] is not None:  # noqa: E501
             query_params.append(('search', local_var_params['search']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
@@ -902,6 +912,7 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: Id of inbox that emails belongs to (required)
+        :param datetime before: Exclude emails received after this ISO 8601 date time
         :param int delay_timeout: delayTimeout
         :param int limit: Limit the result set, ordered by received date time sort direction. Maximum 100. For more listing options see the email controller
         :param int min_count: Minimum acceptable email count. Will cause request to hang (and retry) until minCount is satisfied or retryTimeout is reached.
@@ -935,6 +946,7 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: Id of inbox that emails belongs to (required)
+        :param datetime before: Exclude emails received after this ISO 8601 date time
         :param int delay_timeout: delayTimeout
         :param int limit: Limit the result set, ordered by received date time sort direction. Maximum 100. For more listing options see the email controller
         :param int min_count: Minimum acceptable email count. Will cause request to hang (and retry) until minCount is satisfied or retryTimeout is reached.
@@ -961,6 +973,7 @@ class InboxControllerApi(object):
 
         all_params = [
             'inbox_id',
+            'before',
             'delay_timeout',
             'limit',
             'min_count',
@@ -999,6 +1012,8 @@ class InboxControllerApi(object):
             path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'delay_timeout' in local_var_params and local_var_params['delay_timeout'] is not None:  # noqa: E501
             query_params.append(('delayTimeout', local_var_params['delay_timeout']))  # noqa: E501
         if 'limit' in local_var_params and local_var_params['limit'] is not None:  # noqa: E501
@@ -1170,7 +1185,9 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: Id of inbox that emails belongs to (required)
+        :param datetime before: Optional filter by received before given date time
         :param int page: Optional page index in inbox emails list pagination
+        :param datetime since: Optional filter by received after given date time
         :param int size: Optional page size in inbox emails list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1198,7 +1215,9 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: Id of inbox that emails belongs to (required)
+        :param datetime before: Optional filter by received before given date time
         :param int page: Optional page index in inbox emails list pagination
+        :param datetime since: Optional filter by received after given date time
         :param int size: Optional page size in inbox emails list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
@@ -1219,7 +1238,9 @@ class InboxControllerApi(object):
 
         all_params = [
             'inbox_id',
+            'before',
             'page',
+            'since',
             'size',
             'sort'
         ]
@@ -1252,8 +1273,12 @@ class InboxControllerApi(object):
             path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
@@ -1299,8 +1324,10 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: inboxId (required)
+        :param datetime before: Optional filter by sent before given date time
         :param int page: Optional page index in inbox sent email list pagination
         :param str search_filter: Optional sent email search
+        :param datetime since: Optional filter by sent after given date time
         :param int size: Optional page size in inbox sent email list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1328,8 +1355,10 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: inboxId (required)
+        :param datetime before: Optional filter by sent before given date time
         :param int page: Optional page index in inbox sent email list pagination
         :param str search_filter: Optional sent email search
+        :param datetime since: Optional filter by sent after given date time
         :param int size: Optional page size in inbox sent email list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
@@ -1350,8 +1379,10 @@ class InboxControllerApi(object):
 
         all_params = [
             'inbox_id',
+            'before',
             'page',
             'search_filter',
+            'since',
             'size',
             'sort'
         ]
@@ -1384,10 +1415,14 @@ class InboxControllerApi(object):
             path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
         if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
             query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
@@ -1537,6 +1572,8 @@ class InboxControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Optional filter by created before given date time
+        :param datetime since: Optional filter by created after given date time
         :param int size: Optional result size limit. Note an automatic limit of 100 results is applied. See the paginated `getAllEmails` for larger queries.
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1563,6 +1600,8 @@ class InboxControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Optional filter by created before given date time
+        :param datetime since: Optional filter by created after given date time
         :param int size: Optional result size limit. Note an automatic limit of 100 results is applied. See the paginated `getAllEmails` for larger queries.
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
@@ -1582,6 +1621,8 @@ class InboxControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'before',
+            'since',
             'size',
             'sort'
         ]
@@ -1608,6 +1649,10 @@ class InboxControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
@@ -1652,8 +1697,10 @@ class InboxControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Optional filter by created before given date time
         :param int page: Optional page index in list pagination
         :param str search_filter: Optional search filter
+        :param datetime since: Optional filter by created after given date time
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1680,8 +1727,10 @@ class InboxControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Optional filter by created before given date time
         :param int page: Optional page index in list pagination
         :param str search_filter: Optional search filter
+        :param datetime since: Optional filter by created after given date time
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
@@ -1701,8 +1750,10 @@ class InboxControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'before',
             'page',
             'search_filter',
+            'since',
             'size',
             'sort'
         ]
@@ -1729,10 +1780,14 @@ class InboxControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
         if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
             query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
@@ -1778,8 +1833,10 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: inboxId (required)
+        :param datetime before: Optional filter by created before given date time
         :param int page: Optional page index in inbox ruleset list pagination
         :param str search_filter: Optional search filter
+        :param datetime since: Optional filter by created after given date time
         :param int size: Optional page size in inbox ruleset list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1807,8 +1864,10 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: inboxId (required)
+        :param datetime before: Optional filter by created before given date time
         :param int page: Optional page index in inbox ruleset list pagination
         :param str search_filter: Optional search filter
+        :param datetime since: Optional filter by created after given date time
         :param int size: Optional page size in inbox ruleset list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
@@ -1829,8 +1888,10 @@ class InboxControllerApi(object):
 
         all_params = [
             'inbox_id',
+            'before',
             'page',
             'search_filter',
+            'since',
             'size',
             'sort'
         ]
@@ -1863,10 +1924,14 @@ class InboxControllerApi(object):
             path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
         if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
             query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
@@ -1912,8 +1977,10 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: inboxId (required)
+        :param datetime before: Optional filter by created before given date time
         :param int page: Optional page index in inbox tracking pixel list pagination
         :param str search_filter: Optional search filter
+        :param datetime since: Optional filter by created after given date time
         :param int size: Optional page size in inbox tracking pixel list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1941,8 +2008,10 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: inboxId (required)
+        :param datetime before: Optional filter by created before given date time
         :param int page: Optional page index in inbox tracking pixel list pagination
         :param str search_filter: Optional search filter
+        :param datetime since: Optional filter by created after given date time
         :param int size: Optional page size in inbox tracking pixel list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
@@ -1963,8 +2032,10 @@ class InboxControllerApi(object):
 
         all_params = [
             'inbox_id',
+            'before',
             'page',
             'search_filter',
+            'since',
             'size',
             'sort'
         ]
@@ -1997,10 +2068,14 @@ class InboxControllerApi(object):
             path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
         if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
             query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501

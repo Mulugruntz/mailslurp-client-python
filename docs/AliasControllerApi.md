@@ -252,7 +252,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_alias_emails**
-> PageEmailProjection get_alias_emails(alias_id, page=page, size=size, sort=sort)
+> PageEmailProjection get_alias_emails(alias_id, before=before, page=page, since=since, size=size, sort=sort)
 
 Get emails for an alias
 
@@ -293,13 +293,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.AliasControllerApi(api_client)
     alias_id = 'alias_id_example' # str | aliasId
+before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by sent before given date time (optional)
 page = 0 # int | Optional page index alias email list pagination (optional) (default to 0)
+since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by sent after given date time (optional)
 size = 20 # int | Optional page size alias email list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get emails for an alias
-        api_response = api_instance.get_alias_emails(alias_id, page=page, size=size, sort=sort)
+        api_response = api_instance.get_alias_emails(alias_id, before=before, page=page, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling AliasControllerApi->get_alias_emails: %s\n" % e)
@@ -310,7 +312,9 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **alias_id** | [**str**]()| aliasId | 
+ **before** | **datetime**| Optional filter by sent before given date time | [optional] 
  **page** | **int**| Optional page index alias email list pagination | [optional] [default to 0]
+ **since** | **datetime**| Optional filter by sent after given date time | [optional] 
  **size** | **int**| Optional page size alias email list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
@@ -338,7 +342,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_alias_threads**
-> PageThreadProjection get_alias_threads(alias_id, page=page, size=size, sort=sort)
+> PageThreadProjection get_alias_threads(alias_id, before=before, page=page, since=since, size=size, sort=sort)
 
 Get threads created for an alias
 
@@ -379,13 +383,15 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.AliasControllerApi(api_client)
     alias_id = 'alias_id_example' # str | aliasId
+before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by sent before given date time (optional)
 page = 0 # int | Optional page index in thread list pagination (optional) (default to 0)
+since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by sent after given date time (optional)
 size = 20 # int | Optional page size in thread list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get threads created for an alias
-        api_response = api_instance.get_alias_threads(alias_id, page=page, size=size, sort=sort)
+        api_response = api_instance.get_alias_threads(alias_id, before=before, page=page, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling AliasControllerApi->get_alias_threads: %s\n" % e)
@@ -396,7 +402,9 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **alias_id** | [**str**]()| aliasId | 
+ **before** | **datetime**| Optional filter by sent before given date time | [optional] 
  **page** | **int**| Optional page index in thread list pagination | [optional] [default to 0]
+ **since** | **datetime**| Optional filter by sent after given date time | [optional] 
  **size** | **int**| Optional page size in thread list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
@@ -424,7 +432,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_aliases**
-> PageAlias get_aliases(page=page, size=size, sort=sort)
+> PageAlias get_aliases(before=before, page=page, since=since, size=size, sort=sort)
 
 Get all email aliases you have created
 
@@ -464,13 +472,15 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.AliasControllerApi(api_client)
-    page = 0 # int | Optional page index in alias list pagination (optional) (default to 0)
+    before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
+page = 0 # int | Optional page index in alias list pagination (optional) (default to 0)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 size = 20 # int | Optional page size in alias list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get all email aliases you have created
-        api_response = api_instance.get_aliases(page=page, size=size, sort=sort)
+        api_response = api_instance.get_aliases(before=before, page=page, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling AliasControllerApi->get_aliases: %s\n" % e)
@@ -480,7 +490,9 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **page** | **int**| Optional page index in alias list pagination | [optional] [default to 0]
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size in alias list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 

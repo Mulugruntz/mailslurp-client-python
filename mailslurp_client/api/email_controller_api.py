@@ -1822,9 +1822,11 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Optional filter emails received before given date time
         :param list[str] inbox_id: Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account.
         :param int page: Optional page index in email list pagination
         :param str search_filter: Optional search filter. Searches email recipients, sender, subject, email address and ID. Does not search email body
+        :param datetime since: Optional filter emails received after given date time
         :param int size: Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param bool unread_only: Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly
@@ -1852,9 +1854,11 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Optional filter emails received before given date time
         :param list[str] inbox_id: Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account.
         :param int page: Optional page index in email list pagination
         :param str search_filter: Optional search filter. Searches email recipients, sender, subject, email address and ID. Does not search email body
+        :param datetime since: Optional filter emails received after given date time
         :param int size: Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param bool unread_only: Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly
@@ -1875,9 +1879,11 @@ class EmailControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'before',
             'inbox_id',
             'page',
             'search_filter',
+            'since',
             'size',
             'sort',
             'unread_only'
@@ -1905,6 +1911,8 @@ class EmailControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
             collection_formats['inboxId'] = 'multi'  # noqa: E501
@@ -1912,6 +1920,8 @@ class EmailControllerApi(object):
             query_params.append(('page', local_var_params['page']))  # noqa: E501
         if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
             query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
@@ -2296,9 +2306,11 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Optional filter emails received before given date time
         :param list[str] inbox_id: Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account.
         :param int page: Optional page index in email list pagination
         :param str search_filter: Optional search filter search filter for emails.
+        :param datetime since: Optional filter emails received after given date time
         :param int size: Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param bool unread_only: Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly
@@ -2326,9 +2338,11 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Optional filter emails received before given date time
         :param list[str] inbox_id: Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account.
         :param int page: Optional page index in email list pagination
         :param str search_filter: Optional search filter search filter for emails.
+        :param datetime since: Optional filter emails received after given date time
         :param int size: Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param bool unread_only: Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly
@@ -2349,9 +2363,11 @@ class EmailControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'before',
             'inbox_id',
             'page',
             'search_filter',
+            'since',
             'size',
             'sort',
             'unread_only'
@@ -2379,6 +2395,8 @@ class EmailControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
             collection_formats['inboxId'] = 'multi'  # noqa: E501
@@ -2386,6 +2404,8 @@ class EmailControllerApi(object):
             query_params.append(('page', local_var_params['page']))  # noqa: E501
         if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
             query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501

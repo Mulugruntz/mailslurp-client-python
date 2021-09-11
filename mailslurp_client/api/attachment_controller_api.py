@@ -711,8 +711,10 @@ class AttachmentControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Filter by created at before the given timestamp
         :param str file_name_filter: Optional file name and content type search filter
         :param int page: Optional page index event list pagination
+        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size event list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -739,8 +741,10 @@ class AttachmentControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: Filter by created at before the given timestamp
         :param str file_name_filter: Optional file name and content type search filter
         :param int page: Optional page index event list pagination
+        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size event list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
@@ -760,8 +764,10 @@ class AttachmentControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'before',
             'file_name_filter',
             'page',
+            'since',
             'size',
             'sort'
         ]
@@ -788,10 +794,14 @@ class AttachmentControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'file_name_filter' in local_var_params and local_var_params['file_name_filter'] is not None:  # noqa: E501
             query_params.append(('fileNameFilter', local_var_params['file_name_filter']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501

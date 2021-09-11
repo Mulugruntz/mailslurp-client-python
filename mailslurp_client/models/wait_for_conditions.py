@@ -33,8 +33,10 @@ class WaitForConditions(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'before': 'datetime',
         'count': 'int',
         'count_type': 'str',
+        'delay_timeout': 'int',
         'inbox_id': 'str',
         'matches': 'list[MatchOption]',
         'since': 'datetime',
@@ -44,8 +46,10 @@ class WaitForConditions(object):
     }
 
     attribute_map = {
+        'before': 'before',
         'count': 'count',
         'count_type': 'countType',
+        'delay_timeout': 'delayTimeout',
         'inbox_id': 'inboxId',
         'matches': 'matches',
         'since': 'since',
@@ -54,14 +58,16 @@ class WaitForConditions(object):
         'unread_only': 'unreadOnly'
     }
 
-    def __init__(self, count=None, count_type=None, inbox_id=None, matches=None, since=None, sort_direction=None, timeout=None, unread_only=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, before=None, count=None, count_type=None, delay_timeout=None, inbox_id=None, matches=None, since=None, sort_direction=None, timeout=None, unread_only=None, local_vars_configuration=None):  # noqa: E501
         """WaitForConditions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._before = None
         self._count = None
         self._count_type = None
+        self._delay_timeout = None
         self._inbox_id = None
         self._matches = None
         self._since = None
@@ -70,9 +76,14 @@ class WaitForConditions(object):
         self._unread_only = None
         self.discriminator = None
 
-        self.count = count
+        if before is not None:
+            self.before = before
+        if count is not None:
+            self.count = count
         if count_type is not None:
             self.count_type = count_type
+        if delay_timeout is not None:
+            self.delay_timeout = delay_timeout
         self.inbox_id = inbox_id
         if matches is not None:
             self.matches = matches
@@ -83,6 +94,29 @@ class WaitForConditions(object):
         self.timeout = timeout
         if unread_only is not None:
             self.unread_only = unread_only
+
+    @property
+    def before(self):
+        """Gets the before of this WaitForConditions.  # noqa: E501
+
+        ISO Date Time latest time of email to consider. Filter for matching emails that were received before this date  # noqa: E501
+
+        :return: The before of this WaitForConditions.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._before
+
+    @before.setter
+    def before(self, before):
+        """Sets the before of this WaitForConditions.
+
+        ISO Date Time latest time of email to consider. Filter for matching emails that were received before this date  # noqa: E501
+
+        :param before: The before of this WaitForConditions.  # noqa: E501
+        :type: datetime
+        """
+
+        self._before = before
 
     @property
     def count(self):
@@ -104,8 +138,6 @@ class WaitForConditions(object):
         :param count: The count of this WaitForConditions.  # noqa: E501
         :type: int
         """
-        if self.local_vars_configuration.client_side_validation and count is None:  # noqa: E501
-            raise ValueError("Invalid value for `count`, must not be `None`")  # noqa: E501
 
         self._count = count
 
@@ -137,6 +169,29 @@ class WaitForConditions(object):
             )
 
         self._count_type = count_type
+
+    @property
+    def delay_timeout(self):
+        """Gets the delay_timeout of this WaitForConditions.  # noqa: E501
+
+        Max time in milliseconds to wait between retries if a `timeout` is specified.  # noqa: E501
+
+        :return: The delay_timeout of this WaitForConditions.  # noqa: E501
+        :rtype: int
+        """
+        return self._delay_timeout
+
+    @delay_timeout.setter
+    def delay_timeout(self, delay_timeout):
+        """Sets the delay_timeout of this WaitForConditions.
+
+        Max time in milliseconds to wait between retries if a `timeout` is specified.  # noqa: E501
+
+        :param delay_timeout: The delay_timeout of this WaitForConditions.  # noqa: E501
+        :type: int
+        """
+
+        self._delay_timeout = delay_timeout
 
     @property
     def inbox_id(self):

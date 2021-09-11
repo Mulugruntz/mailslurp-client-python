@@ -276,7 +276,7 @@ class WebhookDto(object):
     def payload_json_schema(self):
         """Gets the payload_json_schema of this WebhookDto.  # noqa: E501
 
-        JSON Schema for the payload that will be sent to your URL via the HTTP method described.  # noqa: E501
+        Deprecated. Fetch JSON Schema for webhook using the getJsonSchemaForWebhookPayload method  # noqa: E501
 
         :return: The payload_json_schema of this WebhookDto.  # noqa: E501
         :rtype: str
@@ -287,7 +287,7 @@ class WebhookDto(object):
     def payload_json_schema(self, payload_json_schema):
         """Sets the payload_json_schema of this WebhookDto.
 
-        JSON Schema for the payload that will be sent to your URL via the HTTP method described.  # noqa: E501
+        Deprecated. Fetch JSON Schema for webhook using the getJsonSchemaForWebhookPayload method  # noqa: E501
 
         :param payload_json_schema: The payload_json_schema of this WebhookDto.  # noqa: E501
         :type: str

@@ -1249,7 +1249,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_emails_paginated**
-> PageEmailProjection get_emails_paginated(inbox_id=inbox_id, page=page, search_filter=search_filter, size=size, sort=sort, unread_only=unread_only)
+> PageEmailProjection get_emails_paginated(before=before, inbox_id=inbox_id, page=page, search_filter=search_filter, since=since, size=size, sort=sort, unread_only=unread_only)
 
 Get all emails in all inboxes in paginated form. Email API list all.
 
@@ -1289,16 +1289,18 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.EmailControllerApi(api_client)
-    inbox_id = ['inbox_id_example'] # list[str] | Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account. (optional)
+    before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter emails received before given date time (optional)
+inbox_id = ['inbox_id_example'] # list[str] | Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account. (optional)
 page = 0 # int | Optional page index in email list pagination (optional) (default to 0)
 search_filter = 'false' # str | Optional search filter. Searches email recipients, sender, subject, email address and ID. Does not search email body (optional) (default to 'false')
+since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter emails received after given date time (optional)
 size = 20 # int | Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 unread_only = False # bool | Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly (optional) (default to False)
 
     try:
         # Get all emails in all inboxes in paginated form. Email API list all.
-        api_response = api_instance.get_emails_paginated(inbox_id=inbox_id, page=page, search_filter=search_filter, size=size, sort=sort, unread_only=unread_only)
+        api_response = api_instance.get_emails_paginated(before=before, inbox_id=inbox_id, page=page, search_filter=search_filter, since=since, size=size, sort=sort, unread_only=unread_only)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling EmailControllerApi->get_emails_paginated: %s\n" % e)
@@ -1308,9 +1310,11 @@ unread_only = False # bool | Optional filter for unread emails only. All emails 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| Optional filter emails received before given date time | [optional] 
  **inbox_id** | [**list[str]**](str)| Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account. | [optional] 
  **page** | **int**| Optional page index in email list pagination | [optional] [default to 0]
  **search_filter** | **str**| Optional search filter. Searches email recipients, sender, subject, email address and ID. Does not search email body | [optional] [default to &#39;false&#39;]
+ **since** | **datetime**| Optional filter emails received after given date time | [optional] 
  **size** | **int**| Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
  **unread_only** | **bool**| Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly | [optional] [default to False]
@@ -1579,7 +1583,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_organization_emails_paginated**
-> PageEmailProjection get_organization_emails_paginated(inbox_id=inbox_id, page=page, search_filter=search_filter, size=size, sort=sort, unread_only=unread_only)
+> PageEmailProjection get_organization_emails_paginated(before=before, inbox_id=inbox_id, page=page, search_filter=search_filter, since=since, size=size, sort=sort, unread_only=unread_only)
 
 Get all organization emails. List team or shared test email accounts
 
@@ -1619,16 +1623,18 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.EmailControllerApi(api_client)
-    inbox_id = ['inbox_id_example'] # list[str] | Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account. (optional)
+    before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter emails received before given date time (optional)
+inbox_id = ['inbox_id_example'] # list[str] | Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account. (optional)
 page = 0 # int | Optional page index in email list pagination (optional) (default to 0)
 search_filter = 'search_filter_example' # str | Optional search filter search filter for emails. (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter emails received after given date time (optional)
 size = 20 # int | Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 unread_only = False # bool | Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly (optional) (default to False)
 
     try:
         # Get all organization emails. List team or shared test email accounts
-        api_response = api_instance.get_organization_emails_paginated(inbox_id=inbox_id, page=page, search_filter=search_filter, size=size, sort=sort, unread_only=unread_only)
+        api_response = api_instance.get_organization_emails_paginated(before=before, inbox_id=inbox_id, page=page, search_filter=search_filter, since=since, size=size, sort=sort, unread_only=unread_only)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling EmailControllerApi->get_organization_emails_paginated: %s\n" % e)
@@ -1638,9 +1644,11 @@ unread_only = False # bool | Optional filter for unread emails only. All emails 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| Optional filter emails received before given date time | [optional] 
  **inbox_id** | [**list[str]**](str)| Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account. | [optional] 
  **page** | **int**| Optional page index in email list pagination | [optional] [default to 0]
  **search_filter** | **str**| Optional search filter search filter for emails. | [optional] 
+ **since** | **datetime**| Optional filter emails received after given date time | [optional] 
  **size** | **int**| Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
  **unread_only** | **bool**| Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly | [optional] [default to False]

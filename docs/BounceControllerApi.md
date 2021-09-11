@@ -91,7 +91,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_bounced_emails**
-> PageBouncedEmail get_bounced_emails(page=page, size=size, sort=sort)
+> PageBouncedEmail get_bounced_emails(before=before, page=page, since=since, size=size, sort=sort)
 
 Get paginated list of bounced emails.
 
@@ -131,13 +131,15 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.BounceControllerApi(api_client)
-    page = 0 # int | Optional page index  (optional) (default to 0)
+    before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
+page = 0 # int | Optional page index  (optional) (default to 0)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 size = 20 # int | Optional page size  (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get paginated list of bounced emails.
-        api_response = api_instance.get_bounced_emails(page=page, size=size, sort=sort)
+        api_response = api_instance.get_bounced_emails(before=before, page=page, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling BounceControllerApi->get_bounced_emails: %s\n" % e)
@@ -147,7 +149,9 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **page** | **int**| Optional page index  | [optional] [default to 0]
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size  | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
@@ -255,7 +259,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_bounced_recipients**
-> PageBouncedRecipients get_bounced_recipients(page=page, size=size, sort=sort)
+> PageBouncedRecipients get_bounced_recipients(before=before, page=page, since=since, size=size, sort=sort)
 
 Get paginated list of bounced recipients.
 
@@ -295,13 +299,15 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.BounceControllerApi(api_client)
-    page = 0 # int | Optional page index  (optional) (default to 0)
+    before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
+page = 0 # int | Optional page index  (optional) (default to 0)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 size = 20 # int | Optional page size  (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get paginated list of bounced recipients.
-        api_response = api_instance.get_bounced_recipients(page=page, size=size, sort=sort)
+        api_response = api_instance.get_bounced_recipients(before=before, page=page, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling BounceControllerApi->get_bounced_recipients: %s\n" % e)
@@ -311,7 +317,9 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **page** | **int**| Optional page index  | [optional] [default to 0]
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size  | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 

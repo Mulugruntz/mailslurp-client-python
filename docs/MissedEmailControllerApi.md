@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 
 # **get_all_missed_emails**
-> PageMissedEmailProjection get_all_missed_emails(inbox_id=inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+> PageMissedEmailProjection get_all_missed_emails(before=before, inbox_id=inbox_id, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
 
 Get all MissedEmails in paginated format
 
@@ -49,15 +49,17 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.MissedEmailControllerApi(api_client)
-    inbox_id = 'inbox_id_example' # str | Optional inbox ID filter (optional)
+    before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
+inbox_id = 'inbox_id_example' # str | Optional inbox ID filter (optional)
 page = 0 # int | Optional page index in list pagination (optional) (default to 0)
 search_filter = 'search_filter_example' # str | Optional search filter (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 size = 20 # int | Optional page size in list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get all MissedEmails in paginated format
-        api_response = api_instance.get_all_missed_emails(inbox_id=inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+        api_response = api_instance.get_all_missed_emails(before=before, inbox_id=inbox_id, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling MissedEmailControllerApi->get_all_missed_emails: %s\n" % e)
@@ -67,9 +69,11 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **inbox_id** | [**str**]()| Optional inbox ID filter | [optional] 
  **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
  **search_filter** | **str**| Optional search filter | [optional] 
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size in list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
@@ -97,7 +101,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_all_unknown_missed_emails**
-> PageUnknownMissedEmailProjection get_all_unknown_missed_emails(inbox_id=inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+> PageUnknownMissedEmailProjection get_all_unknown_missed_emails(before=before, inbox_id=inbox_id, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
 
 Get all unknown missed emails in paginated format
 
@@ -137,15 +141,17 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.MissedEmailControllerApi(api_client)
-    inbox_id = 'inbox_id_example' # str | Optional inbox ID filter (optional)
+    before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
+inbox_id = 'inbox_id_example' # str | Optional inbox ID filter (optional)
 page = 0 # int | Optional page index in list pagination (optional) (default to 0)
 search_filter = 'search_filter_example' # str | Optional search filter (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 size = 20 # int | Optional page size in list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 
     try:
         # Get all unknown missed emails in paginated format
-        api_response = api_instance.get_all_unknown_missed_emails(inbox_id=inbox_id, page=page, search_filter=search_filter, size=size, sort=sort)
+        api_response = api_instance.get_all_unknown_missed_emails(before=before, inbox_id=inbox_id, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling MissedEmailControllerApi->get_all_unknown_missed_emails: %s\n" % e)
@@ -155,9 +161,11 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **inbox_id** | [**str**]()| Optional inbox ID filter | [optional] 
  **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
  **search_filter** | **str**| Optional search filter | [optional] 
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size in list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
 
@@ -263,7 +271,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **wait_for_nth_missed_email**
-> MissedEmail wait_for_nth_missed_email(inbox_id=inbox_id, index=index, timeout=timeout)
+> MissedEmail wait_for_nth_missed_email(before=before, inbox_id=inbox_id, index=index, since=since, timeout=timeout)
 
 Wait for Nth missed email
 
@@ -303,13 +311,15 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.MissedEmailControllerApi(api_client)
-    inbox_id = 'inbox_id_example' # str | Optional inbox ID filter (optional)
+    before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
+inbox_id = 'inbox_id_example' # str | Optional inbox ID filter (optional)
 index = 56 # int | Zero based index of the email to wait for. If 1 missed email already and you want to wait for the 2nd email pass index=1 (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 timeout = 56 # int | Optional timeout milliseconds (optional)
 
     try:
         # Wait for Nth missed email
-        api_response = api_instance.wait_for_nth_missed_email(inbox_id=inbox_id, index=index, timeout=timeout)
+        api_response = api_instance.wait_for_nth_missed_email(before=before, inbox_id=inbox_id, index=index, since=since, timeout=timeout)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling MissedEmailControllerApi->wait_for_nth_missed_email: %s\n" % e)
@@ -319,8 +329,10 @@ timeout = 56 # int | Optional timeout milliseconds (optional)
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **inbox_id** | [**str**]()| Optional inbox ID filter | [optional] 
  **index** | **int**| Zero based index of the email to wait for. If 1 missed email already and you want to wait for the 2nd email pass index&#x3D;1 | [optional] 
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **timeout** | **int**| Optional timeout milliseconds | [optional] 
 
 ### Return type
