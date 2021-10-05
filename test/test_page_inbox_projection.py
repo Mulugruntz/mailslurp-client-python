@@ -37,9 +37,10 @@ class TestPageInboxProjection(unittest.TestCase):
         if include_optional :
             return PageInboxProjection(
                 content = [
-                    mailslurp_client.models.inbox_projection.InboxProjection(
+                    mailslurp_client.models.inbox_preview.InboxPreview(
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         email_address = '0', 
+                        expires_at = '0', 
                         favourite = True, 
                         id = '0', 
                         inbox_type = 'HTTP_INBOX', 

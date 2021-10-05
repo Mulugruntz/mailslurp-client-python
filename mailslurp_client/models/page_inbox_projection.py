@@ -33,7 +33,7 @@ class PageInboxProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'content': 'list[InboxProjection]',
+        'content': 'list[InboxPreview]',
         'empty': 'bool',
         'first': 'bool',
         'last': 'bool',
@@ -108,7 +108,7 @@ class PageInboxProjection(object):
 
 
         :return: The content of this PageInboxProjection.  # noqa: E501
-        :rtype: list[InboxProjection]
+        :rtype: list[InboxPreview]
         """
         return self._content
 
@@ -118,7 +118,7 @@ class PageInboxProjection(object):
 
 
         :param content: The content of this PageInboxProjection.  # noqa: E501
-        :type: list[InboxProjection]
+        :type: list[InboxPreview]
         """
 
         self._content = content

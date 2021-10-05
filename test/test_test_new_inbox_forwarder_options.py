@@ -40,10 +40,10 @@ class TestTestNewInboxForwarderOptions(unittest.TestCase):
                     test_value = '0', ), 
                 create_inbox_forwarder_options = mailslurp_client.models.create_inbox_forwarder_options.CreateInboxForwarderOptions(
                     field = 'RECIPIENTS', 
-                    match = '0', 
                     forward_to_recipients = [
                         '0'
-                        ], )
+                        ], 
+                    match = '0', )
             )
         else :
             return TestNewInboxForwarderOptions(
@@ -51,10 +51,10 @@ class TestTestNewInboxForwarderOptions(unittest.TestCase):
                     test_value = '0', ),
                 create_inbox_forwarder_options = mailslurp_client.models.create_inbox_forwarder_options.CreateInboxForwarderOptions(
                     field = 'RECIPIENTS', 
-                    match = '0', 
                     forward_to_recipients = [
                         '0'
-                        ], ),
+                        ], 
+                    match = '0', ),
         )
 
     def testTestNewInboxForwarderOptions(self):

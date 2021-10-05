@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **response_status** | **int** |  | [optional] 
 **response_time_millis** | **int** |  | 
 **result_type** | **str** |  | [optional] 
+**seen** | **bool** |  | [optional] 
 **updated_at** | **datetime** |  | 
 **user_id** | **str** |  | 
 **webhook_event** | **str** |  | 

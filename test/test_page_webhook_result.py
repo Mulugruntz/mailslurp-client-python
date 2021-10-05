@@ -48,6 +48,7 @@ class TestPageWebhookResult(unittest.TestCase):
                         response_status = 56, 
                         response_time_millis = 56, 
                         result_type = 'BAD_RESPONSE', 
+                        seen = True, 
                         updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         user_id = '0', 
                         webhook_event = 'EMAIL_RECEIVED', 

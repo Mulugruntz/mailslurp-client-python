@@ -36,17 +36,19 @@ class ExpirationDefaults(object):
         'can_permanent_inbox': 'bool',
         'default_expiration_millis': 'int',
         'default_expires_at': 'datetime',
-        'max_expiration_millis': 'int'
+        'max_expiration_millis': 'int',
+        'next_inbox_allows_permanent': 'bool'
     }
 
     attribute_map = {
         'can_permanent_inbox': 'canPermanentInbox',
         'default_expiration_millis': 'defaultExpirationMillis',
         'default_expires_at': 'defaultExpiresAt',
-        'max_expiration_millis': 'maxExpirationMillis'
+        'max_expiration_millis': 'maxExpirationMillis',
+        'next_inbox_allows_permanent': 'nextInboxAllowsPermanent'
     }
 
-    def __init__(self, can_permanent_inbox=None, default_expiration_millis=None, default_expires_at=None, max_expiration_millis=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, can_permanent_inbox=None, default_expiration_millis=None, default_expires_at=None, max_expiration_millis=None, next_inbox_allows_permanent=None, local_vars_configuration=None):  # noqa: E501
         """ExpirationDefaults - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -56,6 +58,7 @@ class ExpirationDefaults(object):
         self._default_expiration_millis = None
         self._default_expires_at = None
         self._max_expiration_millis = None
+        self._next_inbox_allows_permanent = None
         self.discriminator = None
 
         self.can_permanent_inbox = can_permanent_inbox
@@ -65,6 +68,7 @@ class ExpirationDefaults(object):
             self.default_expires_at = default_expires_at
         if max_expiration_millis is not None:
             self.max_expiration_millis = max_expiration_millis
+        self.next_inbox_allows_permanent = next_inbox_allows_permanent
 
     @property
     def can_permanent_inbox(self):
@@ -151,6 +155,29 @@ class ExpirationDefaults(object):
         """
 
         self._max_expiration_millis = max_expiration_millis
+
+    @property
+    def next_inbox_allows_permanent(self):
+        """Gets the next_inbox_allows_permanent of this ExpirationDefaults.  # noqa: E501
+
+
+        :return: The next_inbox_allows_permanent of this ExpirationDefaults.  # noqa: E501
+        :rtype: bool
+        """
+        return self._next_inbox_allows_permanent
+
+    @next_inbox_allows_permanent.setter
+    def next_inbox_allows_permanent(self, next_inbox_allows_permanent):
+        """Sets the next_inbox_allows_permanent of this ExpirationDefaults.
+
+
+        :param next_inbox_allows_permanent: The next_inbox_allows_permanent of this ExpirationDefaults.  # noqa: E501
+        :type: bool
+        """
+        if self.local_vars_configuration.client_side_validation and next_inbox_allows_permanent is None:  # noqa: E501
+            raise ValueError("Invalid value for `next_inbox_allows_permanent`, must not be `None`")  # noqa: E501
+
+        self._next_inbox_allows_permanent = next_inbox_allows_permanent
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -63,6 +63,7 @@ from mailslurp_client.models.expired_inbox_dto import ExpiredInboxDto
 from mailslurp_client.models.expired_inbox_record_projection import ExpiredInboxRecordProjection
 from mailslurp_client.models.export_link import ExportLink
 from mailslurp_client.models.export_options import ExportOptions
+from mailslurp_client.models.flush_expired_inboxes_result import FlushExpiredInboxesResult
 from mailslurp_client.models.forward_email_options import ForwardEmailOptions
 from mailslurp_client.models.gravatar_url import GravatarUrl
 from mailslurp_client.models.group_contacts_dto import GroupContactsDto
@@ -74,7 +75,7 @@ from mailslurp_client.models.inbox import Inbox
 from mailslurp_client.models.inbox_forwarder_dto import InboxForwarderDto
 from mailslurp_client.models.inbox_forwarder_test_options import InboxForwarderTestOptions
 from mailslurp_client.models.inbox_forwarder_test_result import InboxForwarderTestResult
-from mailslurp_client.models.inbox_projection import InboxProjection
+from mailslurp_client.models.inbox_preview import InboxPreview
 from mailslurp_client.models.inbox_ruleset_dto import InboxRulesetDto
 from mailslurp_client.models.inbox_ruleset_test_options import InboxRulesetTestOptions
 from mailslurp_client.models.inbox_ruleset_test_result import InboxRulesetTestResult
@@ -128,6 +129,7 @@ from mailslurp_client.models.tracking_pixel_dto import TrackingPixelDto
 from mailslurp_client.models.tracking_pixel_projection import TrackingPixelProjection
 from mailslurp_client.models.unknown_missed_email_projection import UnknownMissedEmailProjection
 from mailslurp_client.models.unread_count import UnreadCount
+from mailslurp_client.models.unseen_error_count_dto import UnseenErrorCountDto
 from mailslurp_client.models.update_alias_options import UpdateAliasOptions
 from mailslurp_client.models.update_domain_options import UpdateDomainOptions
 from mailslurp_client.models.update_group_contacts import UpdateGroupContacts

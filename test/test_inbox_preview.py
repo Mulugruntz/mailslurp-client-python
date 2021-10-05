@@ -16,11 +16,11 @@ import unittest
 import datetime
 
 import mailslurp_client
-from mailslurp_client.models.inbox_projection import InboxProjection  # noqa: E501
+from mailslurp_client.models.inbox_preview import InboxPreview  # noqa: E501
 from mailslurp_client.rest import ApiException
 
-class TestInboxProjection(unittest.TestCase):
-    """InboxProjection unit test stubs"""
+class TestInboxPreview(unittest.TestCase):
+    """InboxPreview unit test stubs"""
 
     def setUp(self):
         pass
@@ -29,15 +29,16 @@ class TestInboxProjection(unittest.TestCase):
         pass
 
     def make_instance(self, include_optional):
-        """Test InboxProjection
+        """Test InboxPreview
             include_option is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # model = mailslurp_client.models.inbox_projection.InboxProjection()  # noqa: E501
+        # model = mailslurp_client.models.inbox_preview.InboxPreview()  # noqa: E501
         if include_optional :
-            return InboxProjection(
+            return InboxPreview(
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 email_address = '0', 
+                expires_at = '0', 
                 favourite = True, 
                 id = '0', 
                 inbox_type = 'HTTP_INBOX', 
@@ -48,15 +49,11 @@ class TestInboxProjection(unittest.TestCase):
                 team_access = True
             )
         else :
-            return InboxProjection(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                favourite = True,
-                id = '0',
-                team_access = True,
+            return InboxPreview(
         )
 
-    def testInboxProjection(self):
-        """Test InboxProjection"""
+    def testInboxPreview(self):
+        """Test InboxPreview"""
         inst_req_only = self.make_instance(include_optional=False)
         inst_req_and_optional = self.make_instance(include_optional=True)
 

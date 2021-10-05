@@ -39,11 +39,13 @@ class TestExpirationDefaults(unittest.TestCase):
                 can_permanent_inbox = True, 
                 default_expiration_millis = 56, 
                 default_expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                max_expiration_millis = 56
+                max_expiration_millis = 56, 
+                next_inbox_allows_permanent = True
             )
         else :
             return ExpirationDefaults(
                 can_permanent_inbox = True,
+                next_inbox_allows_permanent = True,
         )
 
     def testExpirationDefaults(self):

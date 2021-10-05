@@ -4,7 +4,7 @@ Paginated inbox results. Page index starts at zero. Projection results may omit 
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**content** | [**list[InboxProjection]**](InboxProjection) |  | [optional] 
+**content** | [**list[InboxPreview]**](InboxPreview) |  | [optional] 
 **empty** | **bool** |  | [optional] 
 **first** | **bool** |  | [optional] 
 **last** | **bool** |  | [optional] 

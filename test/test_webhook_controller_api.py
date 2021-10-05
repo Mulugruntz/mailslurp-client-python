@@ -35,6 +35,13 @@ class TestWebhookControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_delete_all_webhooks(self):
+        """Test case for delete_all_webhooks
+
+        Delete all webhooks  # noqa: E501
+        """
+        pass
+
     def test_delete_webhook(self):
         """Test case for delete_webhook
 
@@ -137,6 +144,13 @@ class TestWebhookControllerApi(unittest.TestCase):
         """Test case for get_webhook_results
 
         Get a webhook results for a webhook  # noqa: E501
+        """
+        pass
+
+    def test_get_webhook_results_unseen_error_count(self):
+        """Test case for get_webhook_results_unseen_error_count
+
+        Get count of unseen webhook results with error status  # noqa: E501
         """
         pass
 

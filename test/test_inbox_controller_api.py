@@ -70,6 +70,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_flush_expired(self):
+        """Test case for flush_expired
+
+        Remove expired inboxes  # noqa: E501
+        """
+        pass
+
     def test_get_all_inboxes(self):
         """Test case for get_all_inboxes
 

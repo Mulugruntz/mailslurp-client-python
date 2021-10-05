@@ -43,6 +43,7 @@ class WebhookResultDto(object):
         'response_status': 'int',
         'response_time_millis': 'int',
         'result_type': 'str',
+        'seen': 'bool',
         'updated_at': 'datetime',
         'user_id': 'str',
         'webhook_event': 'str',
@@ -61,6 +62,7 @@ class WebhookResultDto(object):
         'response_status': 'responseStatus',
         'response_time_millis': 'responseTimeMillis',
         'result_type': 'resultType',
+        'seen': 'seen',
         'updated_at': 'updatedAt',
         'user_id': 'userId',
         'webhook_event': 'webhookEvent',
@@ -68,7 +70,7 @@ class WebhookResultDto(object):
         'webhook_url': 'webhookUrl'
     }
 
-    def __init__(self, created_at=None, http_method=None, id=None, inbox_id=None, message_id=None, redrive_id=None, response_body_extract=None, response_status=None, response_time_millis=None, result_type=None, updated_at=None, user_id=None, webhook_event=None, webhook_id=None, webhook_url=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, http_method=None, id=None, inbox_id=None, message_id=None, redrive_id=None, response_body_extract=None, response_status=None, response_time_millis=None, result_type=None, seen=None, updated_at=None, user_id=None, webhook_event=None, webhook_id=None, webhook_url=None, local_vars_configuration=None):  # noqa: E501
         """WebhookResultDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -84,6 +86,7 @@ class WebhookResultDto(object):
         self._response_status = None
         self._response_time_millis = None
         self._result_type = None
+        self._seen = None
         self._updated_at = None
         self._user_id = None
         self._webhook_event = None
@@ -106,6 +109,8 @@ class WebhookResultDto(object):
         self.response_time_millis = response_time_millis
         if result_type is not None:
             self.result_type = result_type
+        if seen is not None:
+            self.seen = seen
         self.updated_at = updated_at
         self.user_id = user_id
         self.webhook_event = webhook_event
@@ -343,6 +348,27 @@ class WebhookResultDto(object):
             )
 
         self._result_type = result_type
+
+    @property
+    def seen(self):
+        """Gets the seen of this WebhookResultDto.  # noqa: E501
+
+
+        :return: The seen of this WebhookResultDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._seen
+
+    @seen.setter
+    def seen(self, seen):
+        """Sets the seen of this WebhookResultDto.
+
+
+        :param seen: The seen of this WebhookResultDto.  # noqa: E501
+        :type: bool
+        """
+
+        self._seen = seen
 
     @property
     def updated_at(self):
