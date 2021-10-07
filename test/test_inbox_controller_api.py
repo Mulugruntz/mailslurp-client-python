@@ -70,6 +70,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_does_inbox_exist(self):
+        """Test case for does_inbox_exist
+
+        Does inbox exist  # noqa: E501
+        """
+        pass
+
     def test_flush_expired(self):
         """Test case for flush_expired
 
