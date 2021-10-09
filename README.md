@@ -65,6 +65,7 @@ def create_inbox_example():
 ```
 
 #### Inbox types
+
 Inboxes can be either `SMTP` or `HTTP` type. Set the inbox type using the `inboxType` property. SMTP inboxes are handled by a custom mailserver and support a wide range of clients while HTTP inboxes use Amazon SES and don't support some older clients like Outlook. SMTP inboxes are recommended for public facing email addresses while HTTP inboxes are best for application testing. Please see the guide on [types of inboxes](https://www.mailslurp.com/guides/smtp-vs-http-email-inboxes/) for more information.
 
 ### List inboxes
@@ -104,6 +105,7 @@ def send_email_example():
 ```
 
 ### Use attachments
+
 To send attachments first use the `AttachmentControllerApi` to upload a file or byte stream. Then use the attachment ID returned with subsequent send calls.
 
 ```python
@@ -160,6 +162,7 @@ def receive_email_and_extract_content_example():
 ```
 
 ### Download attachments
+
 ```python
 
 def receive_email_and_extract_content_example():
@@ -190,6 +193,7 @@ def receive_email_and_extract_content_example():
 ```
 
 ### Verify email address
+
 You can verify email addresses with MailSlurp. This will perform SMTP queries for the email address on your behalf.
 
 ```python
