@@ -105,6 +105,13 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_email_count(self):
+        """Test case for get_email_count
+
+        Get email count  # noqa: E501
+        """
+        pass
+
     def test_get_email_html(self):
         """Test case for get_email_html
 

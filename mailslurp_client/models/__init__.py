@@ -30,6 +30,7 @@ from mailslurp_client.models.condition_option import ConditionOption
 from mailslurp_client.models.contact_dto import ContactDto
 from mailslurp_client.models.contact_projection import ContactProjection
 from mailslurp_client.models.content_match_options import ContentMatchOptions
+from mailslurp_client.models.count_dto import CountDto
 from mailslurp_client.models.create_alias_options import CreateAliasOptions
 from mailslurp_client.models.create_contact_options import CreateContactOptions
 from mailslurp_client.models.create_domain_options import CreateDomainOptions
