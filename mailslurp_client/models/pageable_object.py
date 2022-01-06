@@ -36,22 +36,22 @@ class PageableObject(object):
     openapi_types = {
         'offset': 'int',
         'sort': 'Sort',
-        'paged': 'bool',
-        'unpaged': 'bool',
         'page_number': 'int',
-        'page_size': 'int'
+        'page_size': 'int',
+        'paged': 'bool',
+        'unpaged': 'bool'
     }
 
     attribute_map = {
         'offset': 'offset',
         'sort': 'sort',
-        'paged': 'paged',
-        'unpaged': 'unpaged',
         'page_number': 'pageNumber',
-        'page_size': 'pageSize'
+        'page_size': 'pageSize',
+        'paged': 'paged',
+        'unpaged': 'unpaged'
     }
 
-    def __init__(self, offset=None, sort=None, paged=None, unpaged=None, page_number=None, page_size=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, offset=None, sort=None, page_number=None, page_size=None, paged=None, unpaged=None, local_vars_configuration=None):  # noqa: E501
         """PageableObject - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -59,24 +59,24 @@ class PageableObject(object):
 
         self._offset = None
         self._sort = None
-        self._paged = None
-        self._unpaged = None
         self._page_number = None
         self._page_size = None
+        self._paged = None
+        self._unpaged = None
         self.discriminator = None
 
         if offset is not None:
             self.offset = offset
         if sort is not None:
             self.sort = sort
-        if paged is not None:
-            self.paged = paged
-        if unpaged is not None:
-            self.unpaged = unpaged
         if page_number is not None:
             self.page_number = page_number
         if page_size is not None:
             self.page_size = page_size
+        if paged is not None:
+            self.paged = paged
+        if unpaged is not None:
+            self.unpaged = unpaged
 
     @property
     def offset(self):
@@ -121,48 +121,6 @@ class PageableObject(object):
         self._sort = sort
 
     @property
-    def paged(self):
-        """Gets the paged of this PageableObject.  # noqa: E501
-
-
-        :return: The paged of this PageableObject.  # noqa: E501
-        :rtype: bool
-        """
-        return self._paged
-
-    @paged.setter
-    def paged(self, paged):
-        """Sets the paged of this PageableObject.
-
-
-        :param paged: The paged of this PageableObject.  # noqa: E501
-        :type: bool
-        """
-
-        self._paged = paged
-
-    @property
-    def unpaged(self):
-        """Gets the unpaged of this PageableObject.  # noqa: E501
-
-
-        :return: The unpaged of this PageableObject.  # noqa: E501
-        :rtype: bool
-        """
-        return self._unpaged
-
-    @unpaged.setter
-    def unpaged(self, unpaged):
-        """Sets the unpaged of this PageableObject.
-
-
-        :param unpaged: The unpaged of this PageableObject.  # noqa: E501
-        :type: bool
-        """
-
-        self._unpaged = unpaged
-
-    @property
     def page_number(self):
         """Gets the page_number of this PageableObject.  # noqa: E501
 
@@ -203,6 +161,48 @@ class PageableObject(object):
         """
 
         self._page_size = page_size
+
+    @property
+    def paged(self):
+        """Gets the paged of this PageableObject.  # noqa: E501
+
+
+        :return: The paged of this PageableObject.  # noqa: E501
+        :rtype: bool
+        """
+        return self._paged
+
+    @paged.setter
+    def paged(self, paged):
+        """Sets the paged of this PageableObject.
+
+
+        :param paged: The paged of this PageableObject.  # noqa: E501
+        :type: bool
+        """
+
+        self._paged = paged
+
+    @property
+    def unpaged(self):
+        """Gets the unpaged of this PageableObject.  # noqa: E501
+
+
+        :return: The unpaged of this PageableObject.  # noqa: E501
+        :rtype: bool
+        """
+        return self._unpaged
+
+    @unpaged.setter
+    def unpaged(self, unpaged):
+        """Sets the unpaged of this PageableObject.
+
+
+        :param unpaged: The unpaged of this PageableObject.  # noqa: E501
+        :type: bool
+        """
+
+        self._unpaged = unpaged
 
     def to_dict(self):
         """Returns the model properties as a dict"""

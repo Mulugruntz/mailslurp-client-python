@@ -37,10 +37,10 @@ class TestAbstractWebhookPayload(unittest.TestCase):
         # model = mailslurp_client.models.abstract_webhook_payload.AbstractWebhookPayload()  # noqa: E501
         if include_optional :
             return AbstractWebhookPayload(
-                webhook_name = '0', 
                 event_name = 'EMAIL_RECEIVED', 
                 webhook_id = '0', 
-                message_id = '0'
+                message_id = '0', 
+                webhook_name = '0'
             )
         else :
             return AbstractWebhookPayload(

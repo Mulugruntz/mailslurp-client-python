@@ -57,22 +57,22 @@ class TestPageOrganizationInboxProjection(unittest.TestCase):
                         empty = True, 
                         sorted = True, 
                         unsorted = True, ), 
-                    paged = True, 
-                    unpaged = True, 
                     page_number = 56, 
-                    page_size = 56, ), 
+                    page_size = 56, 
+                    paged = True, 
+                    unpaged = True, ), 
                 total = 56, 
+                last = True, 
                 total_elements = 56, 
                 total_pages = 56, 
-                last = True, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
                     sorted = True, 
                     unsorted = True, ), 
-                number_of_elements = 56, 
                 first = True, 
+                number_of_elements = 56, 
                 empty = True
             )
         else :

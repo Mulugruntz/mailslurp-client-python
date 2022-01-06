@@ -47,13 +47,13 @@ class TestEmailProjection(unittest.TestCase):
                 attachments = [
                     '0'
                     ], 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 bcc = [
                     '0'
                     ], 
                 cc = [
                     '0'
                     ], 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 team_access = True, 
                 read = True, 
                 body_md5_hash = '0', 

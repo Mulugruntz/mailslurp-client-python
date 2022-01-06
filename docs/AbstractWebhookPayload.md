@@ -4,10 +4,10 @@ Abstract webhook payload. Use the correct payload type for your webhook event ty
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**webhook_name** | **str** |  | [optional] 
 **event_name** | **str** |  | 
 **webhook_id** | **str** |  | 
 **message_id** | **str** |  | 
+**webhook_name** | **str** |  | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

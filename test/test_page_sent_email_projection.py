@@ -50,13 +50,13 @@ class TestPageSentEmailProjection(unittest.TestCase):
                         attachments = [
                             '0'
                             ], 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         bcc = [
                             '0'
                             ], 
                         cc = [
                             '0'
                             ], 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         body_md5_hash = '0', )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
@@ -65,10 +65,10 @@ class TestPageSentEmailProjection(unittest.TestCase):
                         empty = True, 
                         sorted = True, 
                         unsorted = True, ), 
-                    paged = True, 
-                    unpaged = True, 
                     page_number = 56, 
-                    page_size = 56, ), 
+                    page_size = 56, 
+                    paged = True, 
+                    unpaged = True, ), 
                 total = 56, 
                 size = 56, 
                 number = 56, 
@@ -98,13 +98,13 @@ class TestPageSentEmailProjection(unittest.TestCase):
                         attachments = [
                             '0'
                             ], 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         bcc = [
                             '0'
                             ], 
                         cc = [
                             '0'
                             ], 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         body_md5_hash = '0', )
                     ],
                 size = 56,
