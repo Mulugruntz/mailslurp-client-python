@@ -1137,9 +1137,9 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: Id of inbox that emails belongs to (required)
-        :param int alias_for_limit__assessed_first_before_assessing_any_passed_limit_:
+        :param int size: Alias for limit. Assessed first before assessing any passed limit.
         :param int limit: Limit the result set, ordered by received date time sort direction. Maximum 100. For more listing options see the email controller
-        :param str sort_the_results_by_received_date_and_direction_asc_or_desc:
+        :param str sort: Sort the results by received date and direction ASC or DESC
         :param int retry_timeout: Maximum milliseconds to spend retrying inbox database until minCount emails are returned
         :param int delay_timeout:
         :param int min_count: Minimum acceptable email count. Will cause request to hang (and retry) until minCount is satisfied or retryTimeout is reached.
@@ -1171,9 +1171,9 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: Id of inbox that emails belongs to (required)
-        :param int alias_for_limit__assessed_first_before_assessing_any_passed_limit_:
+        :param int size: Alias for limit. Assessed first before assessing any passed limit.
         :param int limit: Limit the result set, ordered by received date time sort direction. Maximum 100. For more listing options see the email controller
-        :param str sort_the_results_by_received_date_and_direction_asc_or_desc:
+        :param str sort: Sort the results by received date and direction ASC or DESC
         :param int retry_timeout: Maximum milliseconds to spend retrying inbox database until minCount emails are returned
         :param int delay_timeout:
         :param int min_count: Minimum acceptable email count. Will cause request to hang (and retry) until minCount is satisfied or retryTimeout is reached.
@@ -1198,9 +1198,9 @@ class InboxControllerApi(object):
 
         all_params = [
             'inbox_id',
-            'alias_for_limit__assessed_first_before_assessing_any_passed_limit_',
+            'size',
             'limit',
-            'sort_the_results_by_received_date_and_direction_asc_or_desc',
+            'sort',
             'retry_timeout',
             'delay_timeout',
             'min_count',
@@ -1230,8 +1230,8 @@ class InboxControllerApi(object):
                                                         local_var_params['inbox_id'] is None):  # noqa: E501
             raise ApiValueError("Missing the required parameter `inbox_id` when calling `get_emails`")  # noqa: E501
 
-        if self.api_client.client_side_validation and 'alias_for_limit__assessed_first_before_assessing_any_passed_limit_' in local_var_params and local_var_params['alias_for_limit__assessed_first_before_assessing_any_passed_limit_'] > 100:  # noqa: E501
-            raise ApiValueError("Invalid value for parameter `alias_for_limit__assessed_first_before_assessing_any_passed_limit_` when calling `get_emails`, must be a value less than or equal to `100`")  # noqa: E501
+        if self.api_client.client_side_validation and 'size' in local_var_params and local_var_params['size'] > 100:  # noqa: E501
+            raise ApiValueError("Invalid value for parameter `size` when calling `get_emails`, must be a value less than or equal to `100`")  # noqa: E501
         if self.api_client.client_side_validation and 'limit' in local_var_params and local_var_params['limit'] > 100:  # noqa: E501
             raise ApiValueError("Invalid value for parameter `limit` when calling `get_emails`, must be a value less than or equal to `100`")  # noqa: E501
         collection_formats = {}
@@ -1241,12 +1241,12 @@ class InboxControllerApi(object):
             path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
 
         query_params = []
-        if 'alias_for_limit__assessed_first_before_assessing_any_passed_limit_' in local_var_params and local_var_params['alias_for_limit__assessed_first_before_assessing_any_passed_limit_'] is not None:  # noqa: E501
-            query_params.append(('Alias for limit. Assessed first before assessing any passed limit.', local_var_params['alias_for_limit__assessed_first_before_assessing_any_passed_limit_']))  # noqa: E501
+        if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
+            query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'limit' in local_var_params and local_var_params['limit'] is not None:  # noqa: E501
             query_params.append(('limit', local_var_params['limit']))  # noqa: E501
-        if 'sort_the_results_by_received_date_and_direction_asc_or_desc' in local_var_params and local_var_params['sort_the_results_by_received_date_and_direction_asc_or_desc'] is not None:  # noqa: E501
-            query_params.append(('Sort the results by received date and direction ASC or DESC', local_var_params['sort_the_results_by_received_date_and_direction_asc_or_desc']))  # noqa: E501
+        if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
+            query_params.append(('sort', local_var_params['sort']))  # noqa: E501
         if 'retry_timeout' in local_var_params and local_var_params['retry_timeout'] is not None:  # noqa: E501
             query_params.append(('retryTimeout', local_var_params['retry_timeout']))  # noqa: E501
         if 'delay_timeout' in local_var_params and local_var_params['delay_timeout'] is not None:  # noqa: E501
