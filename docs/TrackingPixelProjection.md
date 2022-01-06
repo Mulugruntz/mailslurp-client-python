@@ -4,11 +4,11 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** |  | [optional] 
-**id** | **str** |  | [optional] 
-**user_id** | **str** |  | [optional] 
+**id** | **str** |  | 
 **inbox_id** | **str** |  | [optional] 
-**created_at** | **datetime** |  | [optional] 
-**seen** | **bool** |  | [optional] 
+**user_id** | **str** |  | 
+**created_at** | **datetime** |  | 
+**seen** | **bool** |  | 
 **recipient** | **str** |  | [optional] 
 **seen_at** | **datetime** |  | [optional] 
 **sent_email_id** | **str** |  | [optional] 

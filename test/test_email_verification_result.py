@@ -40,11 +40,15 @@ class TestEmailVerificationResult(unittest.TestCase):
                 domain_name = '0', 
                 port = 56, 
                 email_address = '0', 
-                error = '0', 
-                valid = True
+                is_valid = True, 
+                error = '0'
             )
         else :
             return EmailVerificationResult(
+                domain_name = '0',
+                port = 56,
+                email_address = '0',
+                is_valid = True,
         )
 
     def testEmailVerificationResult(self):

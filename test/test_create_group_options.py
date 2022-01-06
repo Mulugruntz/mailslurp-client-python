@@ -42,6 +42,7 @@ class TestCreateGroupOptions(unittest.TestCase):
             )
         else :
             return CreateGroupOptions(
+                name = '0',
         )
 
     def testCreateGroupOptions(self):

@@ -44,6 +44,7 @@ class TestDomainDto(unittest.TestCase):
                 dkim_tokens = [
                     '0'
                     ], 
+                is_verified = True, 
                 domain_name_records = [
                     mailslurp_client.models.domain_name_record.DomainNameRecord(
                         record_type = 'A', 
@@ -56,11 +57,30 @@ class TestDomainDto(unittest.TestCase):
                 catch_all_inbox_id = '0', 
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                domain_type = 'HTTP_INBOX', 
-                verified = True
+                domain_type = 'HTTP_INBOX'
             )
         else :
             return DomainDto(
+                id = '0',
+                user_id = '0',
+                domain = '0',
+                verification_token = '0',
+                dkim_tokens = [
+                    '0'
+                    ],
+                is_verified = True,
+                domain_name_records = [
+                    mailslurp_client.models.domain_name_record.DomainNameRecord(
+                        record_type = 'A', 
+                        name = '0', 
+                        record_entries = [
+                            '0'
+                            ], 
+                        ttl = 56, )
+                    ],
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                domain_type = 'HTTP_INBOX',
         )
 
     def testDomainDto(self):

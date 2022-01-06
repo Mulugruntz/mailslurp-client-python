@@ -42,10 +42,15 @@ class TestDomainPreview(unittest.TestCase):
                 catch_all_inbox_id = '0', 
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 domain_type = 'HTTP_INBOX', 
-                verified = True
+                is_verified = True
             )
         else :
             return DomainPreview(
+                id = '0',
+                domain = '0',
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                domain_type = 'HTTP_INBOX',
+                is_verified = True,
         )
 
     def testDomainPreview(self):

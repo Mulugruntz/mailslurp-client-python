@@ -71,22 +71,15 @@ class WebhookEmailReadPayload(object):
         self._created_at = None
         self.discriminator = None
 
-        if message_id is not None:
-            self.message_id = message_id
-        if webhook_id is not None:
-            self.webhook_id = webhook_id
-        if event_name is not None:
-            self.event_name = event_name
+        self.message_id = message_id
+        self.webhook_id = webhook_id
+        self.event_name = event_name
         if webhook_name is not None:
             self.webhook_name = webhook_name
-        if email_id is not None:
-            self.email_id = email_id
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
-        if email_is_read is not None:
-            self.email_is_read = email_is_read
-        if created_at is not None:
-            self.created_at = created_at
+        self.email_id = email_id
+        self.inbox_id = inbox_id
+        self.email_is_read = email_is_read
+        self.created_at = created_at
 
     @property
     def message_id(self):
@@ -108,6 +101,8 @@ class WebhookEmailReadPayload(object):
         :param message_id: The message_id of this WebhookEmailReadPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and message_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `message_id`, must not be `None`")  # noqa: E501
 
         self._message_id = message_id
 
@@ -131,6 +126,8 @@ class WebhookEmailReadPayload(object):
         :param webhook_id: The webhook_id of this WebhookEmailReadPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and webhook_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `webhook_id`, must not be `None`")  # noqa: E501
 
         self._webhook_id = webhook_id
 
@@ -154,6 +151,8 @@ class WebhookEmailReadPayload(object):
         :param event_name: The event_name of this WebhookEmailReadPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and event_name is None:  # noqa: E501
+            raise ValueError("Invalid value for `event_name`, must not be `None`")  # noqa: E501
         allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -206,6 +205,8 @@ class WebhookEmailReadPayload(object):
         :param email_id: The email_id of this WebhookEmailReadPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and email_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `email_id`, must not be `None`")  # noqa: E501
 
         self._email_id = email_id
 
@@ -229,6 +230,8 @@ class WebhookEmailReadPayload(object):
         :param inbox_id: The inbox_id of this WebhookEmailReadPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -252,6 +255,8 @@ class WebhookEmailReadPayload(object):
         :param email_is_read: The email_is_read of this WebhookEmailReadPayload.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and email_is_read is None:  # noqa: E501
+            raise ValueError("Invalid value for `email_is_read`, must not be `None`")  # noqa: E501
 
         self._email_is_read = email_is_read
 
@@ -275,6 +280,8 @@ class WebhookEmailReadPayload(object):
         :param created_at: The created_at of this WebhookEmailReadPayload.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 

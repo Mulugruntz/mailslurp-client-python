@@ -53,10 +53,8 @@ class BasicAuthOptions(object):
         self._password = None
         self.discriminator = None
 
-        if username is not None:
-            self.username = username
-        if password is not None:
-            self.password = password
+        self.username = username
+        self.password = password
 
     @property
     def username(self):
@@ -76,6 +74,8 @@ class BasicAuthOptions(object):
         :param username: The username of this BasicAuthOptions.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and username is None:  # noqa: E501
+            raise ValueError("Invalid value for `username`, must not be `None`")  # noqa: E501
 
         self._username = username
 
@@ -97,6 +97,8 @@ class BasicAuthOptions(object):
         :param password: The password of this BasicAuthOptions.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and password is None:  # noqa: E501
+            raise ValueError("Invalid value for `password`, must not be `None`")  # noqa: E501
 
         self._password = password
 

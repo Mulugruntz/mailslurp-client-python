@@ -41,6 +41,7 @@ class TestRawEmailJson(unittest.TestCase):
             )
         else :
             return RawEmailJson(
+                content = '0',
         )
 
     def testRawEmailJson(self):

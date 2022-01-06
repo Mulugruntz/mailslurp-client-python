@@ -53,10 +53,8 @@ class InboxRulesetTestResult(object):
         self._matches = None
         self.discriminator = None
 
-        if ruleset_matches is not None:
-            self.ruleset_matches = ruleset_matches
-        if matches is not None:
-            self.matches = matches
+        self.ruleset_matches = ruleset_matches
+        self.matches = matches
 
     @property
     def ruleset_matches(self):
@@ -78,6 +76,8 @@ class InboxRulesetTestResult(object):
         :param ruleset_matches: The ruleset_matches of this InboxRulesetTestResult.  # noqa: E501
         :type: dict(str, bool)
         """
+        if self.local_vars_configuration.client_side_validation and ruleset_matches is None:  # noqa: E501
+            raise ValueError("Invalid value for `ruleset_matches`, must not be `None`")  # noqa: E501
 
         self._ruleset_matches = ruleset_matches
 
@@ -99,6 +99,8 @@ class InboxRulesetTestResult(object):
         :param matches: The matches of this InboxRulesetTestResult.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and matches is None:  # noqa: E501
+            raise ValueError("Invalid value for `matches`, must not be `None`")  # noqa: E501
 
         self._matches = matches
 

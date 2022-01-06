@@ -37,6 +37,7 @@ class TestHTMLValidationResult(unittest.TestCase):
         # model = mailslurp_client.models.html_validation_result.HTMLValidationResult()  # noqa: E501
         if include_optional :
             return HTMLValidationResult(
+                is_valid = True, 
                 errors = [
                     mailslurp_client.models.validation_message.ValidationMessage(
                         line_number = 56, 
@@ -46,11 +47,21 @@ class TestHTMLValidationResult(unittest.TestCase):
                     mailslurp_client.models.validation_message.ValidationMessage(
                         line_number = 56, 
                         message = '0', )
-                    ], 
-                valid = True
+                    ]
             )
         else :
             return HTMLValidationResult(
+                is_valid = True,
+                errors = [
+                    mailslurp_client.models.validation_message.ValidationMessage(
+                        line_number = 56, 
+                        message = '0', )
+                    ],
+                warnings = [
+                    mailslurp_client.models.validation_message.ValidationMessage(
+                        line_number = 56, 
+                        message = '0', )
+                    ],
         )
 
     def testHTMLValidationResult(self):

@@ -44,6 +44,10 @@ class TestEmailContentMatchResult(unittest.TestCase):
             )
         else :
             return EmailContentMatchResult(
+                pattern = '0',
+                matches = [
+                    '0'
+                    ],
         )
 
     def testEmailContentMatchResult(self):

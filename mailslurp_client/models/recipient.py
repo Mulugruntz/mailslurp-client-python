@@ -56,10 +56,8 @@ class Recipient(object):
         self._name = None
         self.discriminator = None
 
-        if raw_value is not None:
-            self.raw_value = raw_value
-        if email_address is not None:
-            self.email_address = email_address
+        self.raw_value = raw_value
+        self.email_address = email_address
         if name is not None:
             self.name = name
 
@@ -81,6 +79,8 @@ class Recipient(object):
         :param raw_value: The raw_value of this Recipient.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and raw_value is None:  # noqa: E501
+            raise ValueError("Invalid value for `raw_value`, must not be `None`")  # noqa: E501
 
         self._raw_value = raw_value
 
@@ -102,6 +102,8 @@ class Recipient(object):
         :param email_address: The email_address of this Recipient.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and email_address is None:  # noqa: E501
+            raise ValueError("Invalid value for `email_address`, must not be `None`")  # noqa: E501
 
         self._email_address = email_address
 

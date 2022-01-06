@@ -41,6 +41,7 @@ class TestSetInboxFavouritedOptions(unittest.TestCase):
             )
         else :
             return SetInboxFavouritedOptions(
+                state = True,
         )
 
     def testSetInboxFavouritedOptions(self):

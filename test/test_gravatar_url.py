@@ -42,6 +42,8 @@ class TestGravatarUrl(unittest.TestCase):
             )
         else :
             return GravatarUrl(
+                url = '0',
+                hash = '0',
         )
 
     def testGravatarUrl(self):

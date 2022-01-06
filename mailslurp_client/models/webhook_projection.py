@@ -70,18 +70,13 @@ class WebhookProjection(object):
 
         if name is not None:
             self.name = name
-        if id is not None:
-            self.id = id
-        if url is not None:
-            self.url = url
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
+        self.id = id
+        self.url = url
+        self.inbox_id = inbox_id
         if event_name is not None:
             self.event_name = event_name
-        if created_at is not None:
-            self.created_at = created_at
-        if updated_at is not None:
-            self.updated_at = updated_at
+        self.created_at = created_at
+        self.updated_at = updated_at
 
     @property
     def name(self):
@@ -122,6 +117,8 @@ class WebhookProjection(object):
         :param id: The id of this WebhookProjection.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -143,6 +140,8 @@ class WebhookProjection(object):
         :param url: The url of this WebhookProjection.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and url is None:  # noqa: E501
+            raise ValueError("Invalid value for `url`, must not be `None`")  # noqa: E501
 
         self._url = url
 
@@ -164,6 +163,8 @@ class WebhookProjection(object):
         :param inbox_id: The inbox_id of this WebhookProjection.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -212,6 +213,8 @@ class WebhookProjection(object):
         :param created_at: The created_at of this WebhookProjection.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 
@@ -233,6 +236,8 @@ class WebhookProjection(object):
         :param updated_at: The updated_at of this WebhookProjection.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
 
         self._updated_at = updated_at
 

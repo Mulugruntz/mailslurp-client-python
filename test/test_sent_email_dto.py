@@ -58,14 +58,18 @@ class TestSentEmailDto(unittest.TestCase):
                 body_md5_hash = '0', 
                 body = '0', 
                 charset = '0', 
+                is_html = True, 
                 sent_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 pixel_ids = [
                     '0'
-                    ], 
-                html = True
+                    ]
             )
         else :
             return SentEmailDto(
+                id = '0',
+                user_id = '0',
+                inbox_id = '0',
+                sent_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 
     def testSentEmailDto(self):

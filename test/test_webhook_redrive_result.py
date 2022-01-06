@@ -43,6 +43,8 @@ class TestWebhookRedriveResult(unittest.TestCase):
             )
         else :
             return WebhookRedriveResult(
+                webhook_result_id = '0',
+                success = True,
         )
 
     def testWebhookRedriveResult(self):

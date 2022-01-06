@@ -44,6 +44,10 @@ class TestAttachmentMetaData(unittest.TestCase):
             )
         else :
             return AttachmentMetaData(
+                name = '0',
+                content_type = '0',
+                content_length = 56,
+                id = '0',
         )
 
     def testAttachmentMetaData(self):

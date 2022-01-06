@@ -47,9 +47,9 @@ class SentEmailDto(object):
         'body_md5_hash': 'str',
         'body': 'str',
         'charset': 'str',
+        'is_html': 'bool',
         'sent_at': 'datetime',
-        'pixel_ids': 'list[str]',
-        'html': 'bool'
+        'pixel_ids': 'list[str]'
     }
 
     attribute_map = {
@@ -66,12 +66,12 @@ class SentEmailDto(object):
         'body_md5_hash': 'bodyMD5Hash',
         'body': 'body',
         'charset': 'charset',
+        'is_html': 'isHTML',
         'sent_at': 'sentAt',
-        'pixel_ids': 'pixelIds',
-        'html': 'html'
+        'pixel_ids': 'pixelIds'
     }
 
-    def __init__(self, id=None, user_id=None, inbox_id=None, to=None, _from=None, reply_to=None, cc=None, bcc=None, attachments=None, subject=None, body_md5_hash=None, body=None, charset=None, sent_at=None, pixel_ids=None, html=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, inbox_id=None, to=None, _from=None, reply_to=None, cc=None, bcc=None, attachments=None, subject=None, body_md5_hash=None, body=None, charset=None, is_html=None, sent_at=None, pixel_ids=None, local_vars_configuration=None):  # noqa: E501
         """SentEmailDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -90,17 +90,14 @@ class SentEmailDto(object):
         self._body_md5_hash = None
         self._body = None
         self._charset = None
+        self._is_html = None
         self._sent_at = None
         self._pixel_ids = None
-        self._html = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
-        if user_id is not None:
-            self.user_id = user_id
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
+        self.id = id
+        self.user_id = user_id
+        self.inbox_id = inbox_id
         if to is not None:
             self.to = to
         if _from is not None:
@@ -121,12 +118,11 @@ class SentEmailDto(object):
             self.body = body
         if charset is not None:
             self.charset = charset
-        if sent_at is not None:
-            self.sent_at = sent_at
+        if is_html is not None:
+            self.is_html = is_html
+        self.sent_at = sent_at
         if pixel_ids is not None:
             self.pixel_ids = pixel_ids
-        if html is not None:
-            self.html = html
 
     @property
     def id(self):
@@ -148,6 +144,8 @@ class SentEmailDto(object):
         :param id: The id of this SentEmailDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -171,6 +169,8 @@ class SentEmailDto(object):
         :param user_id: The user_id of this SentEmailDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
 
@@ -194,6 +194,8 @@ class SentEmailDto(object):
         :param inbox_id: The inbox_id of this SentEmailDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -414,6 +416,27 @@ class SentEmailDto(object):
         self._charset = charset
 
     @property
+    def is_html(self):
+        """Gets the is_html of this SentEmailDto.  # noqa: E501
+
+
+        :return: The is_html of this SentEmailDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._is_html
+
+    @is_html.setter
+    def is_html(self, is_html):
+        """Sets the is_html of this SentEmailDto.
+
+
+        :param is_html: The is_html of this SentEmailDto.  # noqa: E501
+        :type: bool
+        """
+
+        self._is_html = is_html
+
+    @property
     def sent_at(self):
         """Gets the sent_at of this SentEmailDto.  # noqa: E501
 
@@ -431,6 +454,8 @@ class SentEmailDto(object):
         :param sent_at: The sent_at of this SentEmailDto.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and sent_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `sent_at`, must not be `None`")  # noqa: E501
 
         self._sent_at = sent_at
 
@@ -454,27 +479,6 @@ class SentEmailDto(object):
         """
 
         self._pixel_ids = pixel_ids
-
-    @property
-    def html(self):
-        """Gets the html of this SentEmailDto.  # noqa: E501
-
-
-        :return: The html of this SentEmailDto.  # noqa: E501
-        :rtype: bool
-        """
-        return self._html
-
-    @html.setter
-    def html(self, html):
-        """Sets the html of this SentEmailDto.
-
-
-        :param html: The html of this SentEmailDto.  # noqa: E501
-        :type: bool
-        """
-
-        self._html = html
 
     def to_dict(self):
         """Returns the model properties as a dict"""

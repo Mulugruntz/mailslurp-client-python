@@ -51,6 +51,16 @@ class TestWebhookTestResult(unittest.TestCase):
             )
         else :
             return WebhookTestResult(
+                response = mailslurp_client.models.webhook_test_response.WebhookTestResponse(
+                    status_code = 56, 
+                    message = '0', ),
+                request = mailslurp_client.models.webhook_test_request.WebhookTestRequest(
+                    url = '0', 
+                    method = 'GET', 
+                    headers = {
+                        'key' : '0'
+                        }, 
+                    payload = '0', ),
         )
 
     def testWebhookTestResult(self):

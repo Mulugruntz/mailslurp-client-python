@@ -111,7 +111,7 @@ from mailslurp_client.models.page_tracking_pixel_projection import PageTrackingP
 from mailslurp_client.models.page_unknown_missed_email_projection import PageUnknownMissedEmailProjection
 from mailslurp_client.models.page_webhook_projection import PageWebhookProjection
 from mailslurp_client.models.page_webhook_result import PageWebhookResult
-from mailslurp_client.models.pageable import Pageable
+from mailslurp_client.models.pageable_object import PageableObject
 from mailslurp_client.models.raw_email_json import RawEmailJson
 from mailslurp_client.models.recipient import Recipient
 from mailslurp_client.models.reply_to_alias_email_options import ReplyToAliasEmailOptions

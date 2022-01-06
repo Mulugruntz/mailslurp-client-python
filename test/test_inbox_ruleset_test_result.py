@@ -44,6 +44,10 @@ class TestInboxRulesetTestResult(unittest.TestCase):
             )
         else :
             return InboxRulesetTestResult(
+                ruleset_matches = {
+                    'key' : True
+                    },
+                matches = True,
         )
 
     def testInboxRulesetTestResult(self):

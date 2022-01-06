@@ -53,6 +53,11 @@ class TestInboxDto(unittest.TestCase):
             )
         else :
             return InboxDto(
+                id = '0',
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                email_address = '0',
+                favourite = True,
+                read_only = True,
         )
 
     def testInboxDto(self):

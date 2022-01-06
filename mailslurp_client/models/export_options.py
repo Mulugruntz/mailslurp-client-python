@@ -65,8 +65,7 @@ class ExportOptions(object):
         self._list_separator_token = None
         self.discriminator = None
 
-        if output_format is not None:
-            self.output_format = output_format
+        self.output_format = output_format
         if exclude_previously_exported is not None:
             self.exclude_previously_exported = exclude_previously_exported
         if created_earliest_time is not None:
@@ -96,6 +95,8 @@ class ExportOptions(object):
         :param output_format: The output_format of this ExportOptions.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and output_format is None:  # noqa: E501
+            raise ValueError("Invalid value for `output_format`, must not be `None`")  # noqa: E501
         allowed_values = ["CSV_DEFAULT", "CSV_EXCEL"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and output_format not in allowed_values:  # noqa: E501
             raise ValueError(

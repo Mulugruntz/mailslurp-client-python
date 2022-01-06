@@ -74,20 +74,17 @@ class EmailPreview(object):
         self._attachments = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
+        self.id = id
         if subject is not None:
             self.subject = subject
-        if to is not None:
-            self.to = to
+        self.to = to
         if _from is not None:
             self._from = _from
         if bcc is not None:
             self.bcc = bcc
         if cc is not None:
             self.cc = cc
-        if created_at is not None:
-            self.created_at = created_at
+        self.created_at = created_at
         if read is not None:
             self.read = read
         if attachments is not None:
@@ -113,6 +110,8 @@ class EmailPreview(object):
         :param id: The id of this EmailPreview.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -159,6 +158,8 @@ class EmailPreview(object):
         :param to: The to of this EmailPreview.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and to is None:  # noqa: E501
+            raise ValueError("Invalid value for `to`, must not be `None`")  # noqa: E501
 
         self._to = to
 
@@ -251,6 +252,8 @@ class EmailPreview(object):
         :param created_at: The created_at of this EmailPreview.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 

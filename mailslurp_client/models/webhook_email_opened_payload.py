@@ -74,24 +74,16 @@ class WebhookEmailOpenedPayload(object):
         self._created_at = None
         self.discriminator = None
 
-        if message_id is not None:
-            self.message_id = message_id
-        if webhook_id is not None:
-            self.webhook_id = webhook_id
-        if event_name is not None:
-            self.event_name = event_name
+        self.message_id = message_id
+        self.webhook_id = webhook_id
+        self.event_name = event_name
         if webhook_name is not None:
             self.webhook_name = webhook_name
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
-        if pixel_id is not None:
-            self.pixel_id = pixel_id
-        if sent_email_id is not None:
-            self.sent_email_id = sent_email_id
-        if recipient is not None:
-            self.recipient = recipient
-        if created_at is not None:
-            self.created_at = created_at
+        self.inbox_id = inbox_id
+        self.pixel_id = pixel_id
+        self.sent_email_id = sent_email_id
+        self.recipient = recipient
+        self.created_at = created_at
 
     @property
     def message_id(self):
@@ -113,6 +105,8 @@ class WebhookEmailOpenedPayload(object):
         :param message_id: The message_id of this WebhookEmailOpenedPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and message_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `message_id`, must not be `None`")  # noqa: E501
 
         self._message_id = message_id
 
@@ -136,6 +130,8 @@ class WebhookEmailOpenedPayload(object):
         :param webhook_id: The webhook_id of this WebhookEmailOpenedPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and webhook_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `webhook_id`, must not be `None`")  # noqa: E501
 
         self._webhook_id = webhook_id
 
@@ -159,6 +155,8 @@ class WebhookEmailOpenedPayload(object):
         :param event_name: The event_name of this WebhookEmailOpenedPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and event_name is None:  # noqa: E501
+            raise ValueError("Invalid value for `event_name`, must not be `None`")  # noqa: E501
         allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -211,6 +209,8 @@ class WebhookEmailOpenedPayload(object):
         :param inbox_id: The inbox_id of this WebhookEmailOpenedPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -234,6 +234,8 @@ class WebhookEmailOpenedPayload(object):
         :param pixel_id: The pixel_id of this WebhookEmailOpenedPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and pixel_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `pixel_id`, must not be `None`")  # noqa: E501
 
         self._pixel_id = pixel_id
 
@@ -257,6 +259,8 @@ class WebhookEmailOpenedPayload(object):
         :param sent_email_id: The sent_email_id of this WebhookEmailOpenedPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and sent_email_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `sent_email_id`, must not be `None`")  # noqa: E501
 
         self._sent_email_id = sent_email_id
 
@@ -280,6 +284,8 @@ class WebhookEmailOpenedPayload(object):
         :param recipient: The recipient of this WebhookEmailOpenedPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and recipient is None:  # noqa: E501
+            raise ValueError("Invalid value for `recipient`, must not be `None`")  # noqa: E501
 
         self._recipient = recipient
 
@@ -303,6 +309,8 @@ class WebhookEmailOpenedPayload(object):
         :param created_at: The created_at of this WebhookEmailOpenedPayload.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 

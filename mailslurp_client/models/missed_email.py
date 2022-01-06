@@ -91,22 +91,15 @@ class MissedEmail(object):
             self.subject = subject
         if body_excerpt is not None:
             self.body_excerpt = body_excerpt
-        if attachment_count is not None:
-            self.attachment_count = attachment_count
+        self.attachment_count = attachment_count
         if _from is not None:
             self._from = _from
-        if to is not None:
-            self.to = to
-        if cc is not None:
-            self.cc = cc
-        if bcc is not None:
-            self.bcc = bcc
-        if inbox_ids is not None:
-            self.inbox_ids = inbox_ids
-        if created_at is not None:
-            self.created_at = created_at
-        if updated_at is not None:
-            self.updated_at = updated_at
+        self.to = to
+        self.cc = cc
+        self.bcc = bcc
+        self.inbox_ids = inbox_ids
+        self.created_at = created_at
+        self.updated_at = updated_at
 
     @property
     def id(self):
@@ -210,6 +203,8 @@ class MissedEmail(object):
         :param attachment_count: The attachment_count of this MissedEmail.  # noqa: E501
         :type: int
         """
+        if self.local_vars_configuration.client_side_validation and attachment_count is None:  # noqa: E501
+            raise ValueError("Invalid value for `attachment_count`, must not be `None`")  # noqa: E501
 
         self._attachment_count = attachment_count
 
@@ -252,6 +247,8 @@ class MissedEmail(object):
         :param to: The to of this MissedEmail.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and to is None:  # noqa: E501
+            raise ValueError("Invalid value for `to`, must not be `None`")  # noqa: E501
 
         self._to = to
 
@@ -273,6 +270,8 @@ class MissedEmail(object):
         :param cc: The cc of this MissedEmail.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and cc is None:  # noqa: E501
+            raise ValueError("Invalid value for `cc`, must not be `None`")  # noqa: E501
 
         self._cc = cc
 
@@ -294,6 +293,8 @@ class MissedEmail(object):
         :param bcc: The bcc of this MissedEmail.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and bcc is None:  # noqa: E501
+            raise ValueError("Invalid value for `bcc`, must not be `None`")  # noqa: E501
 
         self._bcc = bcc
 
@@ -315,6 +316,8 @@ class MissedEmail(object):
         :param inbox_ids: The inbox_ids of this MissedEmail.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and inbox_ids is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_ids`, must not be `None`")  # noqa: E501
 
         self._inbox_ids = inbox_ids
 
@@ -336,6 +339,8 @@ class MissedEmail(object):
         :param created_at: The created_at of this MissedEmail.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 
@@ -357,6 +362,8 @@ class MissedEmail(object):
         :param updated_at: The updated_at of this MissedEmail.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
 
         self._updated_at = updated_at
 

@@ -44,6 +44,10 @@ class TestFlushExpiredInboxesResult(unittest.TestCase):
             )
         else :
             return FlushExpiredInboxesResult(
+                inbox_ids = [
+                    '0'
+                    ],
+                expire_before = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 
     def testFlushExpiredInboxesResult(self):

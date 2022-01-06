@@ -49,6 +49,14 @@ class TestDescribeMailServerDomainResult(unittest.TestCase):
             )
         else :
             return DescribeMailServerDomainResult(
+                mx_records = [
+                    mailslurp_client.models.name_server_record.NameServerRecord(
+                        raw = '0', 
+                        record_type = '0', 
+                        priority = '0', 
+                        value = '0', )
+                    ],
+                domain = '0',
         )
 
     def testDescribeMailServerDomainResult(self):

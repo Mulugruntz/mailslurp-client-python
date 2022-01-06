@@ -34,34 +34,56 @@ class HTMLValidationResult(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'is_valid': 'bool',
         'errors': 'list[ValidationMessage]',
-        'warnings': 'list[ValidationMessage]',
-        'valid': 'bool'
+        'warnings': 'list[ValidationMessage]'
     }
 
     attribute_map = {
+        'is_valid': 'isValid',
         'errors': 'errors',
-        'warnings': 'warnings',
-        'valid': 'valid'
+        'warnings': 'warnings'
     }
 
-    def __init__(self, errors=None, warnings=None, valid=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, is_valid=None, errors=None, warnings=None, local_vars_configuration=None):  # noqa: E501
         """HTMLValidationResult - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._is_valid = None
         self._errors = None
         self._warnings = None
-        self._valid = None
         self.discriminator = None
 
-        if errors is not None:
-            self.errors = errors
-        if warnings is not None:
-            self.warnings = warnings
-        if valid is not None:
-            self.valid = valid
+        self.is_valid = is_valid
+        self.errors = errors
+        self.warnings = warnings
+
+    @property
+    def is_valid(self):
+        """Gets the is_valid of this HTMLValidationResult.  # noqa: E501
+
+        Is HTML validation result valid  # noqa: E501
+
+        :return: The is_valid of this HTMLValidationResult.  # noqa: E501
+        :rtype: bool
+        """
+        return self._is_valid
+
+    @is_valid.setter
+    def is_valid(self, is_valid):
+        """Sets the is_valid of this HTMLValidationResult.
+
+        Is HTML validation result valid  # noqa: E501
+
+        :param is_valid: The is_valid of this HTMLValidationResult.  # noqa: E501
+        :type: bool
+        """
+        if self.local_vars_configuration.client_side_validation and is_valid is None:  # noqa: E501
+            raise ValueError("Invalid value for `is_valid`, must not be `None`")  # noqa: E501
+
+        self._is_valid = is_valid
 
     @property
     def errors(self):
@@ -83,6 +105,8 @@ class HTMLValidationResult(object):
         :param errors: The errors of this HTMLValidationResult.  # noqa: E501
         :type: list[ValidationMessage]
         """
+        if self.local_vars_configuration.client_side_validation and errors is None:  # noqa: E501
+            raise ValueError("Invalid value for `errors`, must not be `None`")  # noqa: E501
 
         self._errors = errors
 
@@ -106,29 +130,10 @@ class HTMLValidationResult(object):
         :param warnings: The warnings of this HTMLValidationResult.  # noqa: E501
         :type: list[ValidationMessage]
         """
+        if self.local_vars_configuration.client_side_validation and warnings is None:  # noqa: E501
+            raise ValueError("Invalid value for `warnings`, must not be `None`")  # noqa: E501
 
         self._warnings = warnings
-
-    @property
-    def valid(self):
-        """Gets the valid of this HTMLValidationResult.  # noqa: E501
-
-
-        :return: The valid of this HTMLValidationResult.  # noqa: E501
-        :rtype: bool
-        """
-        return self._valid
-
-    @valid.setter
-    def valid(self, valid):
-        """Sets the valid of this HTMLValidationResult.
-
-
-        :param valid: The valid of this HTMLValidationResult.  # noqa: E501
-        :type: bool
-        """
-
-        self._valid = valid
 
     def to_dict(self):
         """Returns the model properties as a dict"""

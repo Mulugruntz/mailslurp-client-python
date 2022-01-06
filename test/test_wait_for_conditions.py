@@ -55,6 +55,7 @@ class TestWaitForConditions(unittest.TestCase):
             )
         else :
             return WaitForConditions(
+                inbox_id = '0',
                 timeout = 56,
         )
 

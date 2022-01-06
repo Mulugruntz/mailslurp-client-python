@@ -46,6 +46,12 @@ class TestDNSLookupResult(unittest.TestCase):
             )
         else :
             return DNSLookupResult(
+                record_type = 'A',
+                ttl = 56,
+                record_entries = [
+                    '0'
+                    ],
+                name = '0',
         )
 
     def testDNSLookupResult(self):

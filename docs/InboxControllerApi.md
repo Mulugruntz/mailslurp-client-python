@@ -32,7 +32,7 @@ Method | HTTP request | Description
 
 
 # **create_inbox**
-> InboxDto create_inbox(a_custom_email_address_to_use_with_the_inbox__defaults_to_null__when_null_mail_slurp_will_assign_a_random_email_address_to_the_inbox_such_as_123mailslurp_com__if_you_use_the_use_domain_pool_option_when_the_email_address_is_null_it_will_generate_an_email_address_with_a_more_varied_domain_ending_such_as_123mailslurp_info_or_123mailslurp_biz__when_a_custom_email_address_is_provided_the_address_is_split_into_a_domain_and_the_domain_is_queried_against_your_user__if_you_have_created_the_domain_in_the_mail_slurp_dashboard_and_verified_it_you_can_use_any_email_address_that_ends_with_the_domain__note_domain_types_must_match_the_inbox_type___so_smtp_inboxes_will_only_work_with_smtp_type_domains__avoid_smtp_inboxes_if_you_need_to_send_emails_as_they_can_only_receive__send_an_email_to_this_address_and_the_inbox_will_receive_and_store_it_for_you__to_retrieve_the_email_use_the_inbox_and_email_controller_endpoints_with_the_inbox_id_=a_custom_email_address_to_use_with_the_inbox__defaults_to_null__when_null_mail_slurp_will_assign_a_random_email_address_to_the_inbox_such_as_123mailslurp_com__if_you_use_the_use_domain_pool_option_when_the_email_address_is_null_it_will_generate_an_email_address_with_a_more_varied_domain_ending_such_as_123mailslurp_info_or_123mailslurp_biz__when_a_custom_email_address_is_provided_the_address_is_split_into_a_domain_and_the_domain_is_queried_against_your_user__if_you_have_created_the_domain_in_the_mail_slurp_dashboard_and_verified_it_you_can_use_any_email_address_that_ends_with_the_domain__note_domain_types_must_match_the_inbox_type___so_smtp_inboxes_will_only_work_with_smtp_type_domains__avoid_smtp_inboxes_if_you_need_to_send_emails_as_they_can_only_receive__send_an_email_to_this_address_and_the_inbox_will_receive_and_store_it_for_you__to_retrieve_the_email_use_the_inbox_and_email_controller_endpoints_with_the_inbox_id_, tags_that_inbox_has_been_tagged_with__tags_can_be_added_to_inboxes_to_group_different_inboxes_within_an_account__you_can_also_search_for_inboxes_by_tag_in_the_dashboard_ui_=tags_that_inbox_has_been_tagged_with__tags_can_be_added_to_inboxes_to_group_different_inboxes_within_an_account__you_can_also_search_for_inboxes_by_tag_in_the_dashboard_ui_, optional_name_of_the_inbox__displayed_in_the_dashboard_for_easier_search_and_used_as_the_sender_name_when_sending_emails_=optional_name_of_the_inbox__displayed_in_the_dashboard_for_easier_search_and_used_as_the_sender_name_when_sending_emails_, optional_description_of_the_inbox_for_labelling_purposes__is_shown_in_the_dashboard_and_can_be_used_with=optional_description_of_the_inbox_for_labelling_purposes__is_shown_in_the_dashboard_and_can_be_used_with, use_the_mail_slurp_domain_name_pool_with_this_inbox_when_creating_the_email_address__defaults_to_null__if_enabled_the_inbox_will_be_an_email_address_with_a_domain_randomly_chosen_from_a_list_of_the_mail_slurp_domains__this_is_useful_when_the_default_mailslurp_com_email_addresses_used_with_inboxes_are_blocked_or_considered_spam_by_a_provider_or_receiving_service__when_domain_pool_is_enabled_an_email_address_will_be_generated_ending_in_mailslurp_worldinfoxyz______this_means_a_tld_is_randomly_selecting_from_a_list_of__biz__info__xyz_etc_to_add_variance_to_the_generated_email_addresses__when_null_or_false_mail_slurp_uses_the_default_behavior_of_mailslurp_com_or_custom_email_address_provided_by_the_email_address_field__note_this_feature_is_only_available_for_http_inbox_types_=use_the_mail_slurp_domain_name_pool_with_this_inbox_when_creating_the_email_address__defaults_to_null__if_enabled_the_inbox_will_be_an_email_address_with_a_domain_randomly_chosen_from_a_list_of_the_mail_slurp_domains__this_is_useful_when_the_default_mailslurp_com_email_addresses_used_with_inboxes_are_blocked_or_considered_spam_by_a_provider_or_receiving_service__when_domain_pool_is_enabled_an_email_address_will_be_generated_ending_in_mailslurp_worldinfoxyz______this_means_a_tld_is_randomly_selecting_from_a_list_of__biz__info__xyz_etc_to_add_variance_to_the_generated_email_addresses__when_null_or_false_mail_slurp_uses_the_default_behavior_of_mailslurp_com_or_custom_email_address_provided_by_the_email_address_field__note_this_feature_is_only_available_for_http_inbox_types_, is_the_inbox_a_favorite__marking_an_inbox_as_a_favorite_is_typically_done_in_the_dashboard_for_quick_access_or_filtering=is_the_inbox_a_favorite__marking_an_inbox_as_a_favorite_is_typically_done_in_the_dashboard_for_quick_access_or_filtering, optional_inbox_expiration_date__if_null_then_this_inbox_is_permanent_and_the_emails_in_it_wont_be_deleted__if_an_expiration_date_is_provided_or_is_required_by_your_plan_the_inbox_will_be_closed_when_the_expiration_time_is_reached__expired_inboxes_still_contain_their_emails_but_can_no_longer_send_or_receive_emails__an_expired_inbox_record_is_created_when_an_inbox_and_the_email_address_and_inbox_id_are_recorded__the_expires_at_property_is_a_timestamp_string_in_iso_date_time_format_yyyy_mm_dd_th_hmmss_sssxxx_=optional_inbox_expiration_date__if_null_then_this_inbox_is_permanent_and_the_emails_in_it_wont_be_deleted__if_an_expiration_date_is_provided_or_is_required_by_your_plan_the_inbox_will_be_closed_when_the_expiration_time_is_reached__expired_inboxes_still_contain_their_emails_but_can_no_longer_send_or_receive_emails__an_expired_inbox_record_is_created_when_an_inbox_and_the_email_address_and_inbox_id_are_recorded__the_expires_at_property_is_a_timestamp_string_in_iso_date_time_format_yyyy_mm_dd_th_hmmss_sssxxx_, number_of_milliseconds_that_inbox_should_exist_for=number_of_milliseconds_that_inbox_should_exist_for, deprecated__team_access_is_always_true__grant_team_access_to_this_inbox_and_the_emails_that_belong_to_it_for_team_members_of_your_organization_=deprecated__team_access_is_always_true__grant_team_access_to_this_inbox_and_the_emails_that_belong_to_it_for_team_members_of_your_organization_, http__default_or_smtp_inbox_type__http_inboxes_are_default_and_best_solution_for_most_cases__smtp_inboxes_are_more_reliable_for_public_inbound_email_consumption__but_do_not_support_sending_emails__when_using_custom_domains_the_domain_type_must_match_the_inbox_type__http_inboxes_are_processed_by_aws_ses_while_smtp_inboxes_use_a_custom_mail_server_running_at_mx_mailslurp_com_=http__default_or_smtp_inbox_type__http_inboxes_are_default_and_best_solution_for_most_cases__smtp_inboxes_are_more_reliable_for_public_inbound_email_consumption__but_do_not_support_sending_emails__when_using_custom_domains_the_domain_type_must_match_the_inbox_type__http_inboxes_are_processed_by_aws_ses_while_smtp_inboxes_use_a_custom_mail_server_running_at_mx_mailslurp_com_)
+> InboxDto create_inbox(email_address=email_address, tags=tags, name=name, description=description, use_domain_pool=use_domain_pool, favourite=favourite, expires_at=expires_at, expires_in=expires_in, allow_team_access=allow_team_access, inbox_type=inbox_type)
 
 Create an inbox email address. An inbox has a real email address and can send and receive emails. Inboxes can be either `SMTP` or `HTTP` inboxes.
 
@@ -72,20 +72,20 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
-    a_custom_email_address_to_use_with_the_inbox__defaults_to_null__when_null_mail_slurp_will_assign_a_random_email_address_to_the_inbox_such_as_123mailslurp_com__if_you_use_the_use_domain_pool_option_when_the_email_address_is_null_it_will_generate_an_email_address_with_a_more_varied_domain_ending_such_as_123mailslurp_info_or_123mailslurp_biz__when_a_custom_email_address_is_provided_the_address_is_split_into_a_domain_and_the_domain_is_queried_against_your_user__if_you_have_created_the_domain_in_the_mail_slurp_dashboard_and_verified_it_you_can_use_any_email_address_that_ends_with_the_domain__note_domain_types_must_match_the_inbox_type___so_smtp_inboxes_will_only_work_with_smtp_type_domains__avoid_smtp_inboxes_if_you_need_to_send_emails_as_they_can_only_receive__send_an_email_to_this_address_and_the_inbox_will_receive_and_store_it_for_you__to_retrieve_the_email_use_the_inbox_and_email_controller_endpoints_with_the_inbox_id_ = 'a_custom_email_address_to_use_with_the_inbox__defaults_to_null__when_null_mail_slurp_will_assign_a_random_email_address_to_the_inbox_such_as_123mailslurp_com__if_you_use_the_use_domain_pool_option_when_the_email_address_is_null_it_will_generate_an_email_address_with_a_more_varied_domain_ending_such_as_123mailslurp_info_or_123mailslurp_biz__when_a_custom_email_address_is_provided_the_address_is_split_into_a_domain_and_the_domain_is_queried_against_your_user__if_you_have_created_the_domain_in_the_mail_slurp_dashboard_and_verified_it_you_can_use_any_email_address_that_ends_with_the_domain__note_domain_types_must_match_the_inbox_type___so_smtp_inboxes_will_only_work_with_smtp_type_domains__avoid_smtp_inboxes_if_you_need_to_send_emails_as_they_can_only_receive__send_an_email_to_this_address_and_the_inbox_will_receive_and_store_it_for_you__to_retrieve_the_email_use_the_inbox_and_email_controller_endpoints_with_the_inbox_id__example' # str |  (optional)
-tags_that_inbox_has_been_tagged_with__tags_can_be_added_to_inboxes_to_group_different_inboxes_within_an_account__you_can_also_search_for_inboxes_by_tag_in_the_dashboard_ui_ = ['tags_that_inbox_has_been_tagged_with__tags_can_be_added_to_inboxes_to_group_different_inboxes_within_an_account__you_can_also_search_for_inboxes_by_tag_in_the_dashboard_ui__example'] # list[str] |  (optional)
-optional_name_of_the_inbox__displayed_in_the_dashboard_for_easier_search_and_used_as_the_sender_name_when_sending_emails_ = 'optional_name_of_the_inbox__displayed_in_the_dashboard_for_easier_search_and_used_as_the_sender_name_when_sending_emails__example' # str |  (optional)
-optional_description_of_the_inbox_for_labelling_purposes__is_shown_in_the_dashboard_and_can_be_used_with = 'optional_description_of_the_inbox_for_labelling_purposes__is_shown_in_the_dashboard_and_can_be_used_with_example' # str |  (optional)
-use_the_mail_slurp_domain_name_pool_with_this_inbox_when_creating_the_email_address__defaults_to_null__if_enabled_the_inbox_will_be_an_email_address_with_a_domain_randomly_chosen_from_a_list_of_the_mail_slurp_domains__this_is_useful_when_the_default_mailslurp_com_email_addresses_used_with_inboxes_are_blocked_or_considered_spam_by_a_provider_or_receiving_service__when_domain_pool_is_enabled_an_email_address_will_be_generated_ending_in_mailslurp_worldinfoxyz______this_means_a_tld_is_randomly_selecting_from_a_list_of__biz__info__xyz_etc_to_add_variance_to_the_generated_email_addresses__when_null_or_false_mail_slurp_uses_the_default_behavior_of_mailslurp_com_or_custom_email_address_provided_by_the_email_address_field__note_this_feature_is_only_available_for_http_inbox_types_ = True # bool |  (optional)
-is_the_inbox_a_favorite__marking_an_inbox_as_a_favorite_is_typically_done_in_the_dashboard_for_quick_access_or_filtering = True # bool |  (optional)
-optional_inbox_expiration_date__if_null_then_this_inbox_is_permanent_and_the_emails_in_it_wont_be_deleted__if_an_expiration_date_is_provided_or_is_required_by_your_plan_the_inbox_will_be_closed_when_the_expiration_time_is_reached__expired_inboxes_still_contain_their_emails_but_can_no_longer_send_or_receive_emails__an_expired_inbox_record_is_created_when_an_inbox_and_the_email_address_and_inbox_id_are_recorded__the_expires_at_property_is_a_timestamp_string_in_iso_date_time_format_yyyy_mm_dd_th_hmmss_sssxxx_ = '2013-10-20T19:20:30+01:00' # datetime |  (optional)
-number_of_milliseconds_that_inbox_should_exist_for = 56 # int |  (optional)
-deprecated__team_access_is_always_true__grant_team_access_to_this_inbox_and_the_emails_that_belong_to_it_for_team_members_of_your_organization_ = True # bool |  (optional)
-http__default_or_smtp_inbox_type__http_inboxes_are_default_and_best_solution_for_most_cases__smtp_inboxes_are_more_reliable_for_public_inbound_email_consumption__but_do_not_support_sending_emails__when_using_custom_domains_the_domain_type_must_match_the_inbox_type__http_inboxes_are_processed_by_aws_ses_while_smtp_inboxes_use_a_custom_mail_server_running_at_mx_mailslurp_com_ = 'http__default_or_smtp_inbox_type__http_inboxes_are_default_and_best_solution_for_most_cases__smtp_inboxes_are_more_reliable_for_public_inbound_email_consumption__but_do_not_support_sending_emails__when_using_custom_domains_the_domain_type_must_match_the_inbox_type__http_inboxes_are_processed_by_aws_ses_while_smtp_inboxes_use_a_custom_mail_server_running_at_mx_mailslurp_com__example' # str |  (optional)
+    email_address = 'email_address_example' # str | A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as `123@mailslurp.com`. If you use the `useDomainPool` option when the email address is null it will generate an email address with a more varied domain ending such as `123@mailslurp.info` or `123@mailslurp.biz`. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Note domain types must match the inbox type - so `SMTP` inboxes will only work with `SMTP` type domains. Avoid `SMTP` inboxes if you need to send emails as they can only receive. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID. (optional)
+tags = ['tags_example'] # list[str] | Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI. (optional)
+name = 'name_example' # str | Optional name of the inbox. Displayed in the dashboard for easier search and used as the sender name when sending emails. (optional)
+description = 'description_example' # str | Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with (optional)
+use_domain_pool = True # bool | Use the MailSlurp domain name pool with this inbox when creating the email address. Defaults to null. If enabled the inbox will be an email address with a domain randomly chosen from a list of the MailSlurp domains. This is useful when the default `@mailslurp.com` email addresses used with inboxes are blocked or considered spam by a provider or receiving service. When domain pool is enabled an email address will be generated ending in `@mailslurp.{world,info,xyz,...}` . This means a TLD is randomly selecting from a list of `.biz`, `.info`, `.xyz` etc to add variance to the generated email addresses. When null or false MailSlurp uses the default behavior of `@mailslurp.com` or custom email address provided by the emailAddress field. Note this feature is only available for `HTTP` inbox types. (optional)
+favourite = True # bool | Is the inbox a favorite. Marking an inbox as a favorite is typically done in the dashboard for quick access or filtering (optional)
+expires_at = '2013-10-20T19:20:30+01:00' # datetime | Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX. (optional)
+expires_in = 56 # int | Number of milliseconds that inbox should exist for (optional)
+allow_team_access = True # bool | DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization. (optional)
+inbox_type = 'inbox_type_example' # str | HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`. (optional)
 
     try:
         # Create an inbox email address. An inbox has a real email address and can send and receive emails. Inboxes can be either `SMTP` or `HTTP` inboxes.
-        api_response = api_instance.create_inbox(a_custom_email_address_to_use_with_the_inbox__defaults_to_null__when_null_mail_slurp_will_assign_a_random_email_address_to_the_inbox_such_as_123mailslurp_com__if_you_use_the_use_domain_pool_option_when_the_email_address_is_null_it_will_generate_an_email_address_with_a_more_varied_domain_ending_such_as_123mailslurp_info_or_123mailslurp_biz__when_a_custom_email_address_is_provided_the_address_is_split_into_a_domain_and_the_domain_is_queried_against_your_user__if_you_have_created_the_domain_in_the_mail_slurp_dashboard_and_verified_it_you_can_use_any_email_address_that_ends_with_the_domain__note_domain_types_must_match_the_inbox_type___so_smtp_inboxes_will_only_work_with_smtp_type_domains__avoid_smtp_inboxes_if_you_need_to_send_emails_as_they_can_only_receive__send_an_email_to_this_address_and_the_inbox_will_receive_and_store_it_for_you__to_retrieve_the_email_use_the_inbox_and_email_controller_endpoints_with_the_inbox_id_=a_custom_email_address_to_use_with_the_inbox__defaults_to_null__when_null_mail_slurp_will_assign_a_random_email_address_to_the_inbox_such_as_123mailslurp_com__if_you_use_the_use_domain_pool_option_when_the_email_address_is_null_it_will_generate_an_email_address_with_a_more_varied_domain_ending_such_as_123mailslurp_info_or_123mailslurp_biz__when_a_custom_email_address_is_provided_the_address_is_split_into_a_domain_and_the_domain_is_queried_against_your_user__if_you_have_created_the_domain_in_the_mail_slurp_dashboard_and_verified_it_you_can_use_any_email_address_that_ends_with_the_domain__note_domain_types_must_match_the_inbox_type___so_smtp_inboxes_will_only_work_with_smtp_type_domains__avoid_smtp_inboxes_if_you_need_to_send_emails_as_they_can_only_receive__send_an_email_to_this_address_and_the_inbox_will_receive_and_store_it_for_you__to_retrieve_the_email_use_the_inbox_and_email_controller_endpoints_with_the_inbox_id_, tags_that_inbox_has_been_tagged_with__tags_can_be_added_to_inboxes_to_group_different_inboxes_within_an_account__you_can_also_search_for_inboxes_by_tag_in_the_dashboard_ui_=tags_that_inbox_has_been_tagged_with__tags_can_be_added_to_inboxes_to_group_different_inboxes_within_an_account__you_can_also_search_for_inboxes_by_tag_in_the_dashboard_ui_, optional_name_of_the_inbox__displayed_in_the_dashboard_for_easier_search_and_used_as_the_sender_name_when_sending_emails_=optional_name_of_the_inbox__displayed_in_the_dashboard_for_easier_search_and_used_as_the_sender_name_when_sending_emails_, optional_description_of_the_inbox_for_labelling_purposes__is_shown_in_the_dashboard_and_can_be_used_with=optional_description_of_the_inbox_for_labelling_purposes__is_shown_in_the_dashboard_and_can_be_used_with, use_the_mail_slurp_domain_name_pool_with_this_inbox_when_creating_the_email_address__defaults_to_null__if_enabled_the_inbox_will_be_an_email_address_with_a_domain_randomly_chosen_from_a_list_of_the_mail_slurp_domains__this_is_useful_when_the_default_mailslurp_com_email_addresses_used_with_inboxes_are_blocked_or_considered_spam_by_a_provider_or_receiving_service__when_domain_pool_is_enabled_an_email_address_will_be_generated_ending_in_mailslurp_worldinfoxyz______this_means_a_tld_is_randomly_selecting_from_a_list_of__biz__info__xyz_etc_to_add_variance_to_the_generated_email_addresses__when_null_or_false_mail_slurp_uses_the_default_behavior_of_mailslurp_com_or_custom_email_address_provided_by_the_email_address_field__note_this_feature_is_only_available_for_http_inbox_types_=use_the_mail_slurp_domain_name_pool_with_this_inbox_when_creating_the_email_address__defaults_to_null__if_enabled_the_inbox_will_be_an_email_address_with_a_domain_randomly_chosen_from_a_list_of_the_mail_slurp_domains__this_is_useful_when_the_default_mailslurp_com_email_addresses_used_with_inboxes_are_blocked_or_considered_spam_by_a_provider_or_receiving_service__when_domain_pool_is_enabled_an_email_address_will_be_generated_ending_in_mailslurp_worldinfoxyz______this_means_a_tld_is_randomly_selecting_from_a_list_of__biz__info__xyz_etc_to_add_variance_to_the_generated_email_addresses__when_null_or_false_mail_slurp_uses_the_default_behavior_of_mailslurp_com_or_custom_email_address_provided_by_the_email_address_field__note_this_feature_is_only_available_for_http_inbox_types_, is_the_inbox_a_favorite__marking_an_inbox_as_a_favorite_is_typically_done_in_the_dashboard_for_quick_access_or_filtering=is_the_inbox_a_favorite__marking_an_inbox_as_a_favorite_is_typically_done_in_the_dashboard_for_quick_access_or_filtering, optional_inbox_expiration_date__if_null_then_this_inbox_is_permanent_and_the_emails_in_it_wont_be_deleted__if_an_expiration_date_is_provided_or_is_required_by_your_plan_the_inbox_will_be_closed_when_the_expiration_time_is_reached__expired_inboxes_still_contain_their_emails_but_can_no_longer_send_or_receive_emails__an_expired_inbox_record_is_created_when_an_inbox_and_the_email_address_and_inbox_id_are_recorded__the_expires_at_property_is_a_timestamp_string_in_iso_date_time_format_yyyy_mm_dd_th_hmmss_sssxxx_=optional_inbox_expiration_date__if_null_then_this_inbox_is_permanent_and_the_emails_in_it_wont_be_deleted__if_an_expiration_date_is_provided_or_is_required_by_your_plan_the_inbox_will_be_closed_when_the_expiration_time_is_reached__expired_inboxes_still_contain_their_emails_but_can_no_longer_send_or_receive_emails__an_expired_inbox_record_is_created_when_an_inbox_and_the_email_address_and_inbox_id_are_recorded__the_expires_at_property_is_a_timestamp_string_in_iso_date_time_format_yyyy_mm_dd_th_hmmss_sssxxx_, number_of_milliseconds_that_inbox_should_exist_for=number_of_milliseconds_that_inbox_should_exist_for, deprecated__team_access_is_always_true__grant_team_access_to_this_inbox_and_the_emails_that_belong_to_it_for_team_members_of_your_organization_=deprecated__team_access_is_always_true__grant_team_access_to_this_inbox_and_the_emails_that_belong_to_it_for_team_members_of_your_organization_, http__default_or_smtp_inbox_type__http_inboxes_are_default_and_best_solution_for_most_cases__smtp_inboxes_are_more_reliable_for_public_inbound_email_consumption__but_do_not_support_sending_emails__when_using_custom_domains_the_domain_type_must_match_the_inbox_type__http_inboxes_are_processed_by_aws_ses_while_smtp_inboxes_use_a_custom_mail_server_running_at_mx_mailslurp_com_=http__default_or_smtp_inbox_type__http_inboxes_are_default_and_best_solution_for_most_cases__smtp_inboxes_are_more_reliable_for_public_inbound_email_consumption__but_do_not_support_sending_emails__when_using_custom_domains_the_domain_type_must_match_the_inbox_type__http_inboxes_are_processed_by_aws_ses_while_smtp_inboxes_use_a_custom_mail_server_running_at_mx_mailslurp_com_)
+        api_response = api_instance.create_inbox(email_address=email_address, tags=tags, name=name, description=description, use_domain_pool=use_domain_pool, favourite=favourite, expires_at=expires_at, expires_in=expires_in, allow_team_access=allow_team_access, inbox_type=inbox_type)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->create_inbox: %s\n" % e)
@@ -95,16 +95,16 @@ http__default_or_smtp_inbox_type__http_inboxes_are_default_and_best_solution_for
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **a_custom_email_address_to_use_with_the_inbox__defaults_to_null__when_null_mail_slurp_will_assign_a_random_email_address_to_the_inbox_such_as_123mailslurp_com__if_you_use_the_use_domain_pool_option_when_the_email_address_is_null_it_will_generate_an_email_address_with_a_more_varied_domain_ending_such_as_123mailslurp_info_or_123mailslurp_biz__when_a_custom_email_address_is_provided_the_address_is_split_into_a_domain_and_the_domain_is_queried_against_your_user__if_you_have_created_the_domain_in_the_mail_slurp_dashboard_and_verified_it_you_can_use_any_email_address_that_ends_with_the_domain__note_domain_types_must_match_the_inbox_type___so_smtp_inboxes_will_only_work_with_smtp_type_domains__avoid_smtp_inboxes_if_you_need_to_send_emails_as_they_can_only_receive__send_an_email_to_this_address_and_the_inbox_will_receive_and_store_it_for_you__to_retrieve_the_email_use_the_inbox_and_email_controller_endpoints_with_the_inbox_id_** | **str**|  | [optional] 
- **tags_that_inbox_has_been_tagged_with__tags_can_be_added_to_inboxes_to_group_different_inboxes_within_an_account__you_can_also_search_for_inboxes_by_tag_in_the_dashboard_ui_** | [**list[str]**](str)|  | [optional] 
- **optional_name_of_the_inbox__displayed_in_the_dashboard_for_easier_search_and_used_as_the_sender_name_when_sending_emails_** | **str**|  | [optional] 
- **optional_description_of_the_inbox_for_labelling_purposes__is_shown_in_the_dashboard_and_can_be_used_with** | **str**|  | [optional] 
- **use_the_mail_slurp_domain_name_pool_with_this_inbox_when_creating_the_email_address__defaults_to_null__if_enabled_the_inbox_will_be_an_email_address_with_a_domain_randomly_chosen_from_a_list_of_the_mail_slurp_domains__this_is_useful_when_the_default_mailslurp_com_email_addresses_used_with_inboxes_are_blocked_or_considered_spam_by_a_provider_or_receiving_service__when_domain_pool_is_enabled_an_email_address_will_be_generated_ending_in_mailslurp_worldinfoxyz______this_means_a_tld_is_randomly_selecting_from_a_list_of__biz__info__xyz_etc_to_add_variance_to_the_generated_email_addresses__when_null_or_false_mail_slurp_uses_the_default_behavior_of_mailslurp_com_or_custom_email_address_provided_by_the_email_address_field__note_this_feature_is_only_available_for_http_inbox_types_** | **bool**|  | [optional] 
- **is_the_inbox_a_favorite__marking_an_inbox_as_a_favorite_is_typically_done_in_the_dashboard_for_quick_access_or_filtering** | **bool**|  | [optional] 
- **optional_inbox_expiration_date__if_null_then_this_inbox_is_permanent_and_the_emails_in_it_wont_be_deleted__if_an_expiration_date_is_provided_or_is_required_by_your_plan_the_inbox_will_be_closed_when_the_expiration_time_is_reached__expired_inboxes_still_contain_their_emails_but_can_no_longer_send_or_receive_emails__an_expired_inbox_record_is_created_when_an_inbox_and_the_email_address_and_inbox_id_are_recorded__the_expires_at_property_is_a_timestamp_string_in_iso_date_time_format_yyyy_mm_dd_th_hmmss_sssxxx_** | **datetime**|  | [optional] 
- **number_of_milliseconds_that_inbox_should_exist_for** | **int**|  | [optional] 
- **deprecated__team_access_is_always_true__grant_team_access_to_this_inbox_and_the_emails_that_belong_to_it_for_team_members_of_your_organization_** | **bool**|  | [optional] 
- **http__default_or_smtp_inbox_type__http_inboxes_are_default_and_best_solution_for_most_cases__smtp_inboxes_are_more_reliable_for_public_inbound_email_consumption__but_do_not_support_sending_emails__when_using_custom_domains_the_domain_type_must_match_the_inbox_type__http_inboxes_are_processed_by_aws_ses_while_smtp_inboxes_use_a_custom_mail_server_running_at_mx_mailslurp_com_** | **str**|  | [optional] 
+ **email_address** | **str**| A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as &#x60;123@mailslurp.com&#x60;. If you use the &#x60;useDomainPool&#x60; option when the email address is null it will generate an email address with a more varied domain ending such as &#x60;123@mailslurp.info&#x60; or &#x60;123@mailslurp.biz&#x60;. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Note domain types must match the inbox type - so &#x60;SMTP&#x60; inboxes will only work with &#x60;SMTP&#x60; type domains. Avoid &#x60;SMTP&#x60; inboxes if you need to send emails as they can only receive. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID. | [optional] 
+ **tags** | [**list[str]**](str)| Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI. | [optional] 
+ **name** | **str**| Optional name of the inbox. Displayed in the dashboard for easier search and used as the sender name when sending emails. | [optional] 
+ **description** | **str**| Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with | [optional] 
+ **use_domain_pool** | **bool**| Use the MailSlurp domain name pool with this inbox when creating the email address. Defaults to null. If enabled the inbox will be an email address with a domain randomly chosen from a list of the MailSlurp domains. This is useful when the default &#x60;@mailslurp.com&#x60; email addresses used with inboxes are blocked or considered spam by a provider or receiving service. When domain pool is enabled an email address will be generated ending in &#x60;@mailslurp.{world,info,xyz,...}&#x60; . This means a TLD is randomly selecting from a list of &#x60;.biz&#x60;, &#x60;.info&#x60;, &#x60;.xyz&#x60; etc to add variance to the generated email addresses. When null or false MailSlurp uses the default behavior of &#x60;@mailslurp.com&#x60; or custom email address provided by the emailAddress field. Note this feature is only available for &#x60;HTTP&#x60; inbox types. | [optional] 
+ **favourite** | **bool**| Is the inbox a favorite. Marking an inbox as a favorite is typically done in the dashboard for quick access or filtering | [optional] 
+ **expires_at** | **datetime**| Optional inbox expiration date. If null then this inbox is permanent and the emails in it won&#39;t be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSXXX. | [optional] 
+ **expires_in** | **int**| Number of milliseconds that inbox should exist for | [optional] 
+ **allow_team_access** | **bool**| DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization. | [optional] 
+ **inbox_type** | **str**| HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at &#x60;mx.mailslurp.com&#x60;. | [optional] 
 
 ### Return type
 
@@ -167,7 +167,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
-    inbox_id = 'inbox_id_example' # str | 
+    inbox_id = 'inbox_id_example' # str | inboxId
 create_inbox_ruleset_options = mailslurp_client.CreateInboxRulesetOptions() # CreateInboxRulesetOptions | 
 
     try:
@@ -182,7 +182,7 @@ create_inbox_ruleset_options = mailslurp_client.CreateInboxRulesetOptions() # Cr
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**]()|  | 
+ **inbox_id** | [**str**]()| inboxId | 
  **create_inbox_ruleset_options** | [**CreateInboxRulesetOptions**](CreateInboxRulesetOptions)|  | 
 
 ### Return type
@@ -656,7 +656,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_all_inboxes**
-> PageInboxProjection get_all_inboxes(page=page, size=size, sort=sort, favourite=favourite, search=search, tag=tag, deprecated__optionally_filter_by_team_access_=deprecated__optionally_filter_by_team_access_, since=since, before=before)
+> PageInboxProjection get_all_inboxes(page=page, size=size, sort=sort, favourite=favourite, search=search, tag=tag, team_access=team_access, since=since, before=before)
 
 List All Inboxes Paginated
 
@@ -702,13 +702,13 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 favourite = False # bool | Optionally filter results for favourites only (optional) (default to False)
 search = 'search_example' # str | Optionally filter by search words partial matching ID, tags, name, and email address (optional)
 tag = 'tag_example' # str | Optionally filter by tags. Will return inboxes that include given tags (optional)
-deprecated__optionally_filter_by_team_access_ = True # bool |  (optional)
+team_access = True # bool | DEPRECATED. Optionally filter by team access. (optional)
 since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by created after given date time (optional)
 before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by created before given date time (optional)
 
     try:
         # List All Inboxes Paginated
-        api_response = api_instance.get_all_inboxes(page=page, size=size, sort=sort, favourite=favourite, search=search, tag=tag, deprecated__optionally_filter_by_team_access_=deprecated__optionally_filter_by_team_access_, since=since, before=before)
+        api_response = api_instance.get_all_inboxes(page=page, size=size, sort=sort, favourite=favourite, search=search, tag=tag, team_access=team_access, since=since, before=before)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->get_all_inboxes: %s\n" % e)
@@ -724,7 +724,7 @@ Name | Type | Description  | Notes
  **favourite** | **bool**| Optionally filter results for favourites only | [optional] [default to False]
  **search** | **str**| Optionally filter by search words partial matching ID, tags, name, and email address | [optional] 
  **tag** | **str**| Optionally filter by tags. Will return inboxes that include given tags | [optional] 
- **deprecated__optionally_filter_by_team_access_** | **bool**|  | [optional] 
+ **team_access** | **bool**| DEPRECATED. Optionally filter by team access. | [optional] 
  **since** | **datetime**| Optional filter by created after given date time | [optional] 
  **before** | **datetime**| Optional filter by created before given date time | [optional] 
 
@@ -749,7 +749,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_emails**
-> list[EmailPreview] get_emails(id_of_inbox_that_emails_belongs_to, alias_for_limit__assessed_first_before_assessing_any_passed_limit_=alias_for_limit__assessed_first_before_assessing_any_passed_limit_, limit=limit, sort_the_results_by_received_date_and_direction_asc_or_desc=sort_the_results_by_received_date_and_direction_asc_or_desc, retry_timeout=retry_timeout, delay_timeout=delay_timeout, min_count=min_count, unread_only=unread_only, exclude_emails_received_after_this_iso_8601_date_time=exclude_emails_received_after_this_iso_8601_date_time, exclude_emails_received_before_this_iso_8601_date_time=exclude_emails_received_before_this_iso_8601_date_time)
+> list[EmailPreview] get_emails(inbox_id, alias_for_limit__assessed_first_before_assessing_any_passed_limit_=alias_for_limit__assessed_first_before_assessing_any_passed_limit_, limit=limit, sort_the_results_by_received_date_and_direction_asc_or_desc=sort_the_results_by_received_date_and_direction_asc_or_desc, retry_timeout=retry_timeout, delay_timeout=delay_timeout, min_count=min_count, unread_only=unread_only, before=before, since=since)
 
 Get emails in an Inbox. This method is not idempotent as it allows retries and waits if you want certain conditions to be met before returning. For simple listing and sorting of known emails use the email controller instead.
 
@@ -789,7 +789,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
-    id_of_inbox_that_emails_belongs_to = 'id_of_inbox_that_emails_belongs_to_example' # str | 
+    inbox_id = 'inbox_id_example' # str | Id of inbox that emails belongs to
 alias_for_limit__assessed_first_before_assessing_any_passed_limit_ = 56 # int |  (optional)
 limit = 56 # int | Limit the result set, ordered by received date time sort direction. Maximum 100. For more listing options see the email controller (optional)
 sort_the_results_by_received_date_and_direction_asc_or_desc = 'sort_the_results_by_received_date_and_direction_asc_or_desc_example' # str |  (optional)
@@ -797,12 +797,12 @@ retry_timeout = 56 # int | Maximum milliseconds to spend retrying inbox database
 delay_timeout = 56 # int |  (optional)
 min_count = 56 # int | Minimum acceptable email count. Will cause request to hang (and retry) until minCount is satisfied or retryTimeout is reached. (optional)
 unread_only = True # bool |  (optional)
-exclude_emails_received_after_this_iso_8601_date_time = '2013-10-20T19:20:30+01:00' # datetime |  (optional)
-exclude_emails_received_before_this_iso_8601_date_time = '2013-10-20T19:20:30+01:00' # datetime |  (optional)
+before = '2013-10-20T19:20:30+01:00' # datetime | Exclude emails received after this ISO 8601 date time (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Exclude emails received before this ISO 8601 date time (optional)
 
     try:
         # Get emails in an Inbox. This method is not idempotent as it allows retries and waits if you want certain conditions to be met before returning. For simple listing and sorting of known emails use the email controller instead.
-        api_response = api_instance.get_emails(id_of_inbox_that_emails_belongs_to, alias_for_limit__assessed_first_before_assessing_any_passed_limit_=alias_for_limit__assessed_first_before_assessing_any_passed_limit_, limit=limit, sort_the_results_by_received_date_and_direction_asc_or_desc=sort_the_results_by_received_date_and_direction_asc_or_desc, retry_timeout=retry_timeout, delay_timeout=delay_timeout, min_count=min_count, unread_only=unread_only, exclude_emails_received_after_this_iso_8601_date_time=exclude_emails_received_after_this_iso_8601_date_time, exclude_emails_received_before_this_iso_8601_date_time=exclude_emails_received_before_this_iso_8601_date_time)
+        api_response = api_instance.get_emails(inbox_id, alias_for_limit__assessed_first_before_assessing_any_passed_limit_=alias_for_limit__assessed_first_before_assessing_any_passed_limit_, limit=limit, sort_the_results_by_received_date_and_direction_asc_or_desc=sort_the_results_by_received_date_and_direction_asc_or_desc, retry_timeout=retry_timeout, delay_timeout=delay_timeout, min_count=min_count, unread_only=unread_only, before=before, since=since)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->get_emails: %s\n" % e)
@@ -812,7 +812,7 @@ exclude_emails_received_before_this_iso_8601_date_time = '2013-10-20T19:20:30+01
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id_of_inbox_that_emails_belongs_to** | [**str**]()|  | 
+ **inbox_id** | [**str**]()| Id of inbox that emails belongs to | 
  **alias_for_limit__assessed_first_before_assessing_any_passed_limit_** | **int**|  | [optional] 
  **limit** | **int**| Limit the result set, ordered by received date time sort direction. Maximum 100. For more listing options see the email controller | [optional] 
  **sort_the_results_by_received_date_and_direction_asc_or_desc** | **str**|  | [optional] 
@@ -820,8 +820,8 @@ Name | Type | Description  | Notes
  **delay_timeout** | **int**|  | [optional] 
  **min_count** | **int**| Minimum acceptable email count. Will cause request to hang (and retry) until minCount is satisfied or retryTimeout is reached. | [optional] 
  **unread_only** | **bool**|  | [optional] 
- **exclude_emails_received_after_this_iso_8601_date_time** | **datetime**|  | [optional] 
- **exclude_emails_received_before_this_iso_8601_date_time** | **datetime**|  | [optional] 
+ **before** | **datetime**| Exclude emails received after this ISO 8601 date time | [optional] 
+ **since** | **datetime**| Exclude emails received before this ISO 8601 date time | [optional] 
 
 ### Return type
 
@@ -992,7 +992,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_inbox_email_count**
-> CountDto get_inbox_email_count(id_of_inbox_that_emails_belongs_to)
+> CountDto get_inbox_email_count(inbox_id)
 
 Get email count in inbox
 
@@ -1030,11 +1030,11 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
-    id_of_inbox_that_emails_belongs_to = 'id_of_inbox_that_emails_belongs_to_example' # str | 
+    inbox_id = 'inbox_id_example' # str | Id of inbox that emails belongs to
 
     try:
         # Get email count in inbox
-        api_response = api_instance.get_inbox_email_count(id_of_inbox_that_emails_belongs_to)
+        api_response = api_instance.get_inbox_email_count(inbox_id)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->get_inbox_email_count: %s\n" % e)
@@ -1044,7 +1044,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id_of_inbox_that_emails_belongs_to** | [**str**]()|  | 
+ **inbox_id** | [**str**]()| Id of inbox that emails belongs to | 
 
 ### Return type
 
@@ -1067,7 +1067,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_inbox_emails_paginated**
-> PageEmailPreview get_inbox_emails_paginated(id_of_inbox_that_emails_belongs_to, page=page, size=size, sort=sort, since=since, before=before)
+> PageEmailPreview get_inbox_emails_paginated(inbox_id, page=page, size=size, sort=sort, since=since, before=before)
 
 Get inbox emails paginated
 
@@ -1107,7 +1107,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
-    id_of_inbox_that_emails_belongs_to = 'id_of_inbox_that_emails_belongs_to_example' # str | 
+    inbox_id = 'inbox_id_example' # str | Id of inbox that emails belongs to
 page = 0 # int | Optional page index in inbox emails list pagination (optional) (default to 0)
 size = 20 # int | Optional page size in inbox emails list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
@@ -1116,7 +1116,7 @@ before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by received be
 
     try:
         # Get inbox emails paginated
-        api_response = api_instance.get_inbox_emails_paginated(id_of_inbox_that_emails_belongs_to, page=page, size=size, sort=sort, since=since, before=before)
+        api_response = api_instance.get_inbox_emails_paginated(inbox_id, page=page, size=size, sort=sort, since=since, before=before)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->get_inbox_emails_paginated: %s\n" % e)
@@ -1126,7 +1126,7 @@ before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by received be
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id_of_inbox_that_emails_belongs_to** | [**str**]()|  | 
+ **inbox_id** | [**str**]()| Id of inbox that emails belongs to | 
  **page** | **int**| Optional page index in inbox emails list pagination | [optional] [default to 0]
  **size** | **int**| Optional page size in inbox emails list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
@@ -1154,7 +1154,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_inbox_sent_emails**
-> PageSentEmailProjection get_inbox_sent_emails(inbox_id, page=page, optional_page_size_in_inbox_sent_email_list_pagination=optional_page_size_in_inbox_sent_email_list_pagination, sort=sort, search_filter=search_filter, since=since, before=before)
+> PageSentEmailProjection get_inbox_sent_emails(inbox_id, page=page, size=size, sort=sort, search_filter=search_filter, since=since, before=before)
 
 Get Inbox Sent Emails
 
@@ -1196,7 +1196,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     api_instance = mailslurp_client.InboxControllerApi(api_client)
     inbox_id = 'inbox_id_example' # str | 
 page = 0 # int | Optional page index in inbox sent email list pagination (optional) (default to 0)
-optional_page_size_in_inbox_sent_email_list_pagination = 20 # int |  (optional) (default to 20)
+size = 20 # int | Optional page size in inbox sent email list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 search_filter = 'search_filter_example' # str | Optional sent email search (optional)
 since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by sent after given date time (optional)
@@ -1204,7 +1204,7 @@ before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by sent before
 
     try:
         # Get Inbox Sent Emails
-        api_response = api_instance.get_inbox_sent_emails(inbox_id, page=page, optional_page_size_in_inbox_sent_email_list_pagination=optional_page_size_in_inbox_sent_email_list_pagination, sort=sort, search_filter=search_filter, since=since, before=before)
+        api_response = api_instance.get_inbox_sent_emails(inbox_id, page=page, size=size, sort=sort, search_filter=search_filter, since=since, before=before)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->get_inbox_sent_emails: %s\n" % e)
@@ -1216,7 +1216,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inbox_id** | [**str**]()|  | 
  **page** | **int**| Optional page index in inbox sent email list pagination | [optional] [default to 0]
- **optional_page_size_in_inbox_sent_email_list_pagination** | **int**|  | [optional] [default to 20]
+ **size** | **int**| Optional page size in inbox sent email list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
  **search_filter** | **str**| Optional sent email search | [optional] 
  **since** | **datetime**| Optional filter by sent after given date time | [optional] 
@@ -1575,7 +1575,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **list_inbox_tracking_pixels**
-> PageTrackingPixelProjection list_inbox_tracking_pixels(inbox_id, page=page, optional_page_size_in_inbox_tracking_pixel_list_pagination=optional_page_size_in_inbox_tracking_pixel_list_pagination, sort=sort, search_filter=search_filter, since=since, before=before)
+> PageTrackingPixelProjection list_inbox_tracking_pixels(inbox_id, page=page, size=size, sort=sort, search_filter=search_filter, since=since, before=before)
 
 List inbox tracking pixels
 
@@ -1617,7 +1617,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     api_instance = mailslurp_client.InboxControllerApi(api_client)
     inbox_id = 'inbox_id_example' # str | 
 page = 0 # int | Optional page index in inbox tracking pixel list pagination (optional) (default to 0)
-optional_page_size_in_inbox_tracking_pixel_list_pagination = 20 # int |  (optional) (default to 20)
+size = 20 # int | Optional page size in inbox tracking pixel list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 search_filter = 'search_filter_example' # str | Optional search filter (optional)
 since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by created after given date time (optional)
@@ -1625,7 +1625,7 @@ before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by created bef
 
     try:
         # List inbox tracking pixels
-        api_response = api_instance.list_inbox_tracking_pixels(inbox_id, page=page, optional_page_size_in_inbox_tracking_pixel_list_pagination=optional_page_size_in_inbox_tracking_pixel_list_pagination, sort=sort, search_filter=search_filter, since=since, before=before)
+        api_response = api_instance.list_inbox_tracking_pixels(inbox_id, page=page, size=size, sort=sort, search_filter=search_filter, since=since, before=before)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->list_inbox_tracking_pixels: %s\n" % e)
@@ -1637,7 +1637,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inbox_id** | [**str**]()|  | 
  **page** | **int**| Optional page index in inbox tracking pixel list pagination | [optional] [default to 0]
- **optional_page_size_in_inbox_tracking_pixel_list_pagination** | **int**|  | [optional] [default to 20]
+ **size** | **int**| Optional page size in inbox tracking pixel list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
  **search_filter** | **str**| Optional search filter | [optional] 
  **since** | **datetime**| Optional filter by created after given date time | [optional] 
@@ -1664,7 +1664,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **send_email**
-> send_email(id_of_the_inbox_you_want_to_send_the_email_from, send_email_options)
+> send_email(inbox_id, send_email_options)
 
 Send Email
 
@@ -1704,12 +1704,12 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
-    id_of_the_inbox_you_want_to_send_the_email_from = 'id_of_the_inbox_you_want_to_send_the_email_from_example' # str | 
+    inbox_id = 'inbox_id_example' # str | ID of the inbox you want to send the email from
 send_email_options = mailslurp_client.SendEmailOptions() # SendEmailOptions | 
 
     try:
         # Send Email
-        api_instance.send_email(id_of_the_inbox_you_want_to_send_the_email_from, send_email_options)
+        api_instance.send_email(inbox_id, send_email_options)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->send_email: %s\n" % e)
 ```
@@ -1718,7 +1718,7 @@ send_email_options = mailslurp_client.SendEmailOptions() # SendEmailOptions |
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id_of_the_inbox_you_want_to_send_the_email_from** | [**str**]()|  | 
+ **inbox_id** | [**str**]()| ID of the inbox you want to send the email from | 
  **send_email_options** | [**SendEmailOptions**](SendEmailOptions)|  | 
 
 ### Return type
@@ -1742,7 +1742,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **send_email_and_confirm**
-> SentEmailDto send_email_and_confirm(id_of_the_inbox_you_want_to_send_the_email_from, send_email_options)
+> SentEmailDto send_email_and_confirm(inbox_id, send_email_options)
 
 Send email and return sent confirmation
 
@@ -1782,12 +1782,12 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
-    id_of_the_inbox_you_want_to_send_the_email_from = 'id_of_the_inbox_you_want_to_send_the_email_from_example' # str | 
+    inbox_id = 'inbox_id_example' # str | ID of the inbox you want to send the email from
 send_email_options = mailslurp_client.SendEmailOptions() # SendEmailOptions | 
 
     try:
         # Send email and return sent confirmation
-        api_response = api_instance.send_email_and_confirm(id_of_the_inbox_you_want_to_send_the_email_from, send_email_options)
+        api_response = api_instance.send_email_and_confirm(inbox_id, send_email_options)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->send_email_and_confirm: %s\n" % e)
@@ -1797,7 +1797,7 @@ send_email_options = mailslurp_client.SendEmailOptions() # SendEmailOptions |
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id_of_the_inbox_you_want_to_send_the_email_from** | [**str**]()|  | 
+ **inbox_id** | [**str**]()| ID of the inbox you want to send the email from | 
  **send_email_options** | [**SendEmailOptions**](SendEmailOptions)|  | 
 
 ### Return type

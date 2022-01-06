@@ -56,12 +56,9 @@ class CreateInboxRulesetOptions(object):
         self._target = None
         self.discriminator = None
 
-        if scope is not None:
-            self.scope = scope
-        if action is not None:
-            self.action = action
-        if target is not None:
-            self.target = target
+        self.scope = scope
+        self.action = action
+        self.target = target
 
     @property
     def scope(self):
@@ -83,6 +80,8 @@ class CreateInboxRulesetOptions(object):
         :param scope: The scope of this CreateInboxRulesetOptions.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and scope is None:  # noqa: E501
+            raise ValueError("Invalid value for `scope`, must not be `None`")  # noqa: E501
         allowed_values = ["RECEIVING_EMAILS", "SENDING_EMAILS"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and scope not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -112,6 +111,8 @@ class CreateInboxRulesetOptions(object):
         :param action: The action of this CreateInboxRulesetOptions.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and action is None:  # noqa: E501
+            raise ValueError("Invalid value for `action`, must not be `None`")  # noqa: E501
         allowed_values = ["BLOCK", "ALLOW", "FILTER_REMOVE"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and action not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -141,6 +142,8 @@ class CreateInboxRulesetOptions(object):
         :param target: The target of this CreateInboxRulesetOptions.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and target is None:  # noqa: E501
+            raise ValueError("Invalid value for `target`, must not be `None`")  # noqa: E501
 
         self._target = target
 

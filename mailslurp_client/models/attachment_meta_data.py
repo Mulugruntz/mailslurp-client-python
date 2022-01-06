@@ -59,14 +59,10 @@ class AttachmentMetaData(object):
         self._id = None
         self.discriminator = None
 
-        if name is not None:
-            self.name = name
-        if content_type is not None:
-            self.content_type = content_type
-        if content_length is not None:
-            self.content_length = content_length
-        if id is not None:
-            self.id = id
+        self.name = name
+        self.content_type = content_type
+        self.content_length = content_length
+        self.id = id
 
     @property
     def name(self):
@@ -88,6 +84,8 @@ class AttachmentMetaData(object):
         :param name: The name of this AttachmentMetaData.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and name is None:  # noqa: E501
+            raise ValueError("Invalid value for `name`, must not be `None`")  # noqa: E501
 
         self._name = name
 
@@ -111,6 +109,8 @@ class AttachmentMetaData(object):
         :param content_type: The content_type of this AttachmentMetaData.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and content_type is None:  # noqa: E501
+            raise ValueError("Invalid value for `content_type`, must not be `None`")  # noqa: E501
 
         self._content_type = content_type
 
@@ -134,6 +134,8 @@ class AttachmentMetaData(object):
         :param content_length: The content_length of this AttachmentMetaData.  # noqa: E501
         :type: int
         """
+        if self.local_vars_configuration.client_side_validation and content_length is None:  # noqa: E501
+            raise ValueError("Invalid value for `content_length`, must not be `None`")  # noqa: E501
 
         self._content_length = content_length
 
@@ -157,6 +159,8 @@ class AttachmentMetaData(object):
         :param id: The id of this AttachmentMetaData.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 

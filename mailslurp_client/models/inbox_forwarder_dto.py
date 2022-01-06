@@ -65,18 +65,12 @@ class InboxForwarderDto(object):
         self._created_at = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
-        if field is not None:
-            self.field = field
-        if match is not None:
-            self.match = match
-        if forward_to_recipients is not None:
-            self.forward_to_recipients = forward_to_recipients
-        if created_at is not None:
-            self.created_at = created_at
+        self.id = id
+        self.inbox_id = inbox_id
+        self.field = field
+        self.match = match
+        self.forward_to_recipients = forward_to_recipients
+        self.created_at = created_at
 
     @property
     def id(self):
@@ -96,6 +90,8 @@ class InboxForwarderDto(object):
         :param id: The id of this InboxForwarderDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -117,6 +113,8 @@ class InboxForwarderDto(object):
         :param inbox_id: The inbox_id of this InboxForwarderDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -138,6 +136,8 @@ class InboxForwarderDto(object):
         :param field: The field of this InboxForwarderDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and field is None:  # noqa: E501
+            raise ValueError("Invalid value for `field`, must not be `None`")  # noqa: E501
         allowed_values = ["RECIPIENTS", "SENDER", "SUBJECT", "ATTACHMENTS"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and field not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -165,6 +165,8 @@ class InboxForwarderDto(object):
         :param match: The match of this InboxForwarderDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and match is None:  # noqa: E501
+            raise ValueError("Invalid value for `match`, must not be `None`")  # noqa: E501
 
         self._match = match
 
@@ -186,6 +188,8 @@ class InboxForwarderDto(object):
         :param forward_to_recipients: The forward_to_recipients of this InboxForwarderDto.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and forward_to_recipients is None:  # noqa: E501
+            raise ValueError("Invalid value for `forward_to_recipients`, must not be `None`")  # noqa: E501
 
         self._forward_to_recipients = forward_to_recipients
 
@@ -207,6 +211,8 @@ class InboxForwarderDto(object):
         :param created_at: The created_at of this InboxForwarderDto.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 

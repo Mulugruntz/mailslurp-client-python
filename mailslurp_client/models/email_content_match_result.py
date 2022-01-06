@@ -53,10 +53,8 @@ class EmailContentMatchResult(object):
         self._matches = None
         self.discriminator = None
 
-        if pattern is not None:
-            self.pattern = pattern
-        if matches is not None:
-            self.matches = matches
+        self.pattern = pattern
+        self.matches = matches
 
     @property
     def pattern(self):
@@ -76,6 +74,8 @@ class EmailContentMatchResult(object):
         :param pattern: The pattern of this EmailContentMatchResult.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and pattern is None:  # noqa: E501
+            raise ValueError("Invalid value for `pattern`, must not be `None`")  # noqa: E501
 
         self._pattern = pattern
 
@@ -97,6 +97,8 @@ class EmailContentMatchResult(object):
         :param matches: The matches of this EmailContentMatchResult.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and matches is None:  # noqa: E501
+            raise ValueError("Invalid value for `matches`, must not be `None`")  # noqa: E501
 
         self._matches = matches
 

@@ -55,6 +55,7 @@ class TestSendEmailOptions(unittest.TestCase):
                 reply_to = '0', 
                 body = '0', 
                 html = True, 
+                is_html = True, 
                 charset = '0', 
                 attachments = [
                     '0'

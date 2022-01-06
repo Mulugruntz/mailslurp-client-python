@@ -58,8 +58,7 @@ class DNSLookupOptions(object):
 
         self.hostname = hostname
         self.record_types = record_types
-        if omit_final_dns_dot is not None:
-            self.omit_final_dns_dot = omit_final_dns_dot
+        self.omit_final_dns_dot = omit_final_dns_dot
 
     @property
     def hostname(self):
@@ -139,6 +138,8 @@ class DNSLookupOptions(object):
         :param omit_final_dns_dot: The omit_final_dns_dot of this DNSLookupOptions.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and omit_final_dns_dot is None:  # noqa: E501
+            raise ValueError("Invalid value for `omit_final_dns_dot`, must not be `None`")  # noqa: E501
 
         self._omit_final_dns_dot = omit_final_dns_dot
 

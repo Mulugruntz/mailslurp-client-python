@@ -42,6 +42,8 @@ class TestCreateTemplateOptions(unittest.TestCase):
             )
         else :
             return CreateTemplateOptions(
+                name = '0',
+                content = '0',
         )
 
     def testCreateTemplateOptions(self):

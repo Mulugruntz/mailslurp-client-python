@@ -97,34 +97,24 @@ class WebhookResultDto(object):
 
         if id is not None:
             self.id = id
-        if user_id is not None:
-            self.user_id = user_id
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
-        if webhook_id is not None:
-            self.webhook_id = webhook_id
-        if webhook_url is not None:
-            self.webhook_url = webhook_url
-        if message_id is not None:
-            self.message_id = message_id
+        self.user_id = user_id
+        self.inbox_id = inbox_id
+        self.webhook_id = webhook_id
+        self.webhook_url = webhook_url
+        self.message_id = message_id
         if redrive_id is not None:
             self.redrive_id = redrive_id
-        if http_method is not None:
-            self.http_method = http_method
-        if webhook_event is not None:
-            self.webhook_event = webhook_event
+        self.http_method = http_method
+        self.webhook_event = webhook_event
         if response_status is not None:
             self.response_status = response_status
-        if response_time_millis is not None:
-            self.response_time_millis = response_time_millis
+        self.response_time_millis = response_time_millis
         if response_body_extract is not None:
             self.response_body_extract = response_body_extract
         if result_type is not None:
             self.result_type = result_type
-        if created_at is not None:
-            self.created_at = created_at
-        if updated_at is not None:
-            self.updated_at = updated_at
+        self.created_at = created_at
+        self.updated_at = updated_at
         if seen is not None:
             self.seen = seen
 
@@ -167,6 +157,8 @@ class WebhookResultDto(object):
         :param user_id: The user_id of this WebhookResultDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
 
@@ -188,6 +180,8 @@ class WebhookResultDto(object):
         :param inbox_id: The inbox_id of this WebhookResultDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -209,6 +203,8 @@ class WebhookResultDto(object):
         :param webhook_id: The webhook_id of this WebhookResultDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and webhook_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `webhook_id`, must not be `None`")  # noqa: E501
 
         self._webhook_id = webhook_id
 
@@ -230,6 +226,8 @@ class WebhookResultDto(object):
         :param webhook_url: The webhook_url of this WebhookResultDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and webhook_url is None:  # noqa: E501
+            raise ValueError("Invalid value for `webhook_url`, must not be `None`")  # noqa: E501
 
         self._webhook_url = webhook_url
 
@@ -251,6 +249,8 @@ class WebhookResultDto(object):
         :param message_id: The message_id of this WebhookResultDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and message_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `message_id`, must not be `None`")  # noqa: E501
 
         self._message_id = message_id
 
@@ -293,6 +293,8 @@ class WebhookResultDto(object):
         :param http_method: The http_method of this WebhookResultDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and http_method is None:  # noqa: E501
+            raise ValueError("Invalid value for `http_method`, must not be `None`")  # noqa: E501
         allowed_values = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "TRACE"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and http_method not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -320,6 +322,8 @@ class WebhookResultDto(object):
         :param webhook_event: The webhook_event of this WebhookResultDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and webhook_event is None:  # noqa: E501
+            raise ValueError("Invalid value for `webhook_event`, must not be `None`")  # noqa: E501
         allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and webhook_event not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -368,6 +372,8 @@ class WebhookResultDto(object):
         :param response_time_millis: The response_time_millis of this WebhookResultDto.  # noqa: E501
         :type: int
         """
+        if self.local_vars_configuration.client_side_validation and response_time_millis is None:  # noqa: E501
+            raise ValueError("Invalid value for `response_time_millis`, must not be `None`")  # noqa: E501
 
         self._response_time_millis = response_time_millis
 
@@ -437,6 +443,8 @@ class WebhookResultDto(object):
         :param created_at: The created_at of this WebhookResultDto.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 
@@ -458,6 +466,8 @@ class WebhookResultDto(object):
         :param updated_at: The updated_at of this WebhookResultDto.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
 
         self._updated_at = updated_at
 

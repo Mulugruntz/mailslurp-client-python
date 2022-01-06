@@ -44,6 +44,10 @@ class TestEmailTextLinesResult(unittest.TestCase):
             )
         else :
             return EmailTextLinesResult(
+                lines = [
+                    '0'
+                    ],
+                body = '0',
         )
 
     def testEmailTextLinesResult(self):

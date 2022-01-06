@@ -59,8 +59,7 @@ class CreateWebhookOptions(object):
         self._event_name = None
         self.discriminator = None
 
-        if url is not None:
-            self.url = url
+        self.url = url
         if basic_auth is not None:
             self.basic_auth = basic_auth
         if name is not None:
@@ -88,6 +87,8 @@ class CreateWebhookOptions(object):
         :param url: The url of this CreateWebhookOptions.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and url is None:  # noqa: E501
+            raise ValueError("Invalid value for `url`, must not be `None`")  # noqa: E501
 
         self._url = url
 

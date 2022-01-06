@@ -42,6 +42,8 @@ class TestConditionOption(unittest.TestCase):
             )
         else :
             return ConditionOption(
+                condition = 'HAS_ATTACHMENTS',
+                value = 'TRUE',
         )
 
     def testConditionOption(self):

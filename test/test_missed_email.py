@@ -60,6 +60,21 @@ class TestMissedEmail(unittest.TestCase):
             )
         else :
             return MissedEmail(
+                attachment_count = 56,
+                to = [
+                    '0'
+                    ],
+                cc = [
+                    '0'
+                    ],
+                bcc = [
+                    '0'
+                    ],
+                inbox_ids = [
+                    '0'
+                    ],
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 
     def testMissedEmail(self):

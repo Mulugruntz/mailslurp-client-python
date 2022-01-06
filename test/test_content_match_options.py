@@ -41,6 +41,7 @@ class TestContentMatchOptions(unittest.TestCase):
             )
         else :
             return ContentMatchOptions(
+                pattern = '0',
         )
 
     def testContentMatchOptions(self):

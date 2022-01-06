@@ -44,6 +44,10 @@ class TestNameServerRecord(unittest.TestCase):
             )
         else :
             return NameServerRecord(
+                raw = '0',
+                record_type = '0',
+                priority = '0',
+                value = '0',
         )
 
     def testNameServerRecord(self):

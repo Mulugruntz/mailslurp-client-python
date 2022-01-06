@@ -53,10 +53,8 @@ class EmailLinksResult(object):
         self._body = None
         self.discriminator = None
 
-        if links is not None:
-            self.links = links
-        if body is not None:
-            self.body = body
+        self.links = links
+        self.body = body
 
     @property
     def links(self):
@@ -76,6 +74,8 @@ class EmailLinksResult(object):
         :param links: The links of this EmailLinksResult.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and links is None:  # noqa: E501
+            raise ValueError("Invalid value for `links`, must not be `None`")  # noqa: E501
 
         self._links = links
 
@@ -97,6 +97,8 @@ class EmailLinksResult(object):
         :param body: The body of this EmailLinksResult.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and body is None:  # noqa: E501
+            raise ValueError("Invalid value for `body`, must not be `None`")  # noqa: E501
 
         self._body = body
 

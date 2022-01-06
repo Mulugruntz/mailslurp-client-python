@@ -50,8 +50,7 @@ class ContentMatchOptions(object):
         self._pattern = None
         self.discriminator = None
 
-        if pattern is not None:
-            self.pattern = pattern
+        self.pattern = pattern
 
     @property
     def pattern(self):
@@ -73,6 +72,8 @@ class ContentMatchOptions(object):
         :param pattern: The pattern of this ContentMatchOptions.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and pattern is None:  # noqa: E501
+            raise ValueError("Invalid value for `pattern`, must not be `None`")  # noqa: E501
 
         self._pattern = pattern
 

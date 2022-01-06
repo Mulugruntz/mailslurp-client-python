@@ -44,6 +44,10 @@ class TestEmailLinksResult(unittest.TestCase):
             )
         else :
             return EmailLinksResult(
+                links = [
+                    '0'
+                    ],
+                body = '0',
         )
 
     def testEmailLinksResult(self):

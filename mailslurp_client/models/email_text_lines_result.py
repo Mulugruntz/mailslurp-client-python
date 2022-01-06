@@ -53,10 +53,8 @@ class EmailTextLinesResult(object):
         self._body = None
         self.discriminator = None
 
-        if lines is not None:
-            self.lines = lines
-        if body is not None:
-            self.body = body
+        self.lines = lines
+        self.body = body
 
     @property
     def lines(self):
@@ -76,6 +74,8 @@ class EmailTextLinesResult(object):
         :param lines: The lines of this EmailTextLinesResult.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and lines is None:  # noqa: E501
+            raise ValueError("Invalid value for `lines`, must not be `None`")  # noqa: E501
 
         self._lines = lines
 
@@ -97,6 +97,8 @@ class EmailTextLinesResult(object):
         :param body: The body of this EmailTextLinesResult.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and body is None:  # noqa: E501
+            raise ValueError("Invalid value for `body`, must not be `None`")  # noqa: E501
 
         self._body = body
 

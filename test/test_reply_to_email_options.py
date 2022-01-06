@@ -38,6 +38,7 @@ class TestReplyToEmailOptions(unittest.TestCase):
         if include_optional :
             return ReplyToEmailOptions(
                 body = '0', 
+                is_html = True, 
                 _from = '0', 
                 reply_to = '0', 
                 charset = '0', 
@@ -49,11 +50,12 @@ class TestReplyToEmailOptions(unittest.TestCase):
                     }, 
                 template = '0', 
                 send_strategy = 'SINGLE_MESSAGE', 
-                use_inbox_name = True, 
-                html = True
+                use_inbox_name = True
             )
         else :
             return ReplyToEmailOptions(
+                body = '0',
+                is_html = True,
         )
 
     def testReplyToEmailOptions(self):

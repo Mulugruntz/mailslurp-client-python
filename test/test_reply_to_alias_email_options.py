@@ -38,6 +38,7 @@ class TestReplyToAliasEmailOptions(unittest.TestCase):
         if include_optional :
             return ReplyToAliasEmailOptions(
                 body = '0', 
+                is_html = True, 
                 charset = '0', 
                 attachments = [
                     '0'
@@ -47,11 +48,12 @@ class TestReplyToAliasEmailOptions(unittest.TestCase):
                     }, 
                 template = '0', 
                 send_strategy = 'SINGLE_MESSAGE', 
-                use_inbox_name = True, 
-                html = True
+                use_inbox_name = True
             )
         else :
             return ReplyToAliasEmailOptions(
+                body = '0',
+                is_html = True,
         )
 
     def testReplyToAliasEmailOptions(self):

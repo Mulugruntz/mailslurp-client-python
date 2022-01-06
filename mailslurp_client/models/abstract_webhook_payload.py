@@ -34,39 +34,57 @@ class AbstractWebhookPayload(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'webhook_name': 'str',
         'event_name': 'str',
         'webhook_id': 'str',
-        'message_id': 'str',
-        'webhook_name': 'str'
+        'message_id': 'str'
     }
 
     attribute_map = {
+        'webhook_name': 'webhookName',
         'event_name': 'eventName',
         'webhook_id': 'webhookId',
-        'message_id': 'messageId',
-        'webhook_name': 'webhookName'
+        'message_id': 'messageId'
     }
 
-    def __init__(self, event_name=None, webhook_id=None, message_id=None, webhook_name=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, webhook_name=None, event_name=None, webhook_id=None, message_id=None, local_vars_configuration=None):  # noqa: E501
         """AbstractWebhookPayload - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._webhook_name = None
         self._event_name = None
         self._webhook_id = None
         self._message_id = None
-        self._webhook_name = None
         self.discriminator = None
 
-        if event_name is not None:
-            self.event_name = event_name
-        if webhook_id is not None:
-            self.webhook_id = webhook_id
-        if message_id is not None:
-            self.message_id = message_id
         if webhook_name is not None:
             self.webhook_name = webhook_name
+        self.event_name = event_name
+        self.webhook_id = webhook_id
+        self.message_id = message_id
+
+    @property
+    def webhook_name(self):
+        """Gets the webhook_name of this AbstractWebhookPayload.  # noqa: E501
+
+
+        :return: The webhook_name of this AbstractWebhookPayload.  # noqa: E501
+        :rtype: str
+        """
+        return self._webhook_name
+
+    @webhook_name.setter
+    def webhook_name(self, webhook_name):
+        """Sets the webhook_name of this AbstractWebhookPayload.
+
+
+        :param webhook_name: The webhook_name of this AbstractWebhookPayload.  # noqa: E501
+        :type: str
+        """
+
+        self._webhook_name = webhook_name
 
     @property
     def event_name(self):
@@ -86,6 +104,8 @@ class AbstractWebhookPayload(object):
         :param event_name: The event_name of this AbstractWebhookPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and event_name is None:  # noqa: E501
+            raise ValueError("Invalid value for `event_name`, must not be `None`")  # noqa: E501
         allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -113,6 +133,8 @@ class AbstractWebhookPayload(object):
         :param webhook_id: The webhook_id of this AbstractWebhookPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and webhook_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `webhook_id`, must not be `None`")  # noqa: E501
 
         self._webhook_id = webhook_id
 
@@ -134,29 +156,10 @@ class AbstractWebhookPayload(object):
         :param message_id: The message_id of this AbstractWebhookPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and message_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `message_id`, must not be `None`")  # noqa: E501
 
         self._message_id = message_id
-
-    @property
-    def webhook_name(self):
-        """Gets the webhook_name of this AbstractWebhookPayload.  # noqa: E501
-
-
-        :return: The webhook_name of this AbstractWebhookPayload.  # noqa: E501
-        :rtype: str
-        """
-        return self._webhook_name
-
-    @webhook_name.setter
-    def webhook_name(self, webhook_name):
-        """Sets the webhook_name of this AbstractWebhookPayload.
-
-
-        :param webhook_name: The webhook_name of this AbstractWebhookPayload.  # noqa: E501
-        :type: str
-        """
-
-        self._webhook_name = webhook_name
 
     def to_dict(self):
         """Returns the model properties as a dict"""

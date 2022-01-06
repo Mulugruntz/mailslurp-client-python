@@ -68,20 +68,13 @@ class InboxRulesetDto(object):
         self._created_at = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
-        if scope is not None:
-            self.scope = scope
-        if action is not None:
-            self.action = action
-        if target is not None:
-            self.target = target
-        if handler is not None:
-            self.handler = handler
-        if created_at is not None:
-            self.created_at = created_at
+        self.id = id
+        self.inbox_id = inbox_id
+        self.scope = scope
+        self.action = action
+        self.target = target
+        self.handler = handler
+        self.created_at = created_at
 
     @property
     def id(self):
@@ -101,6 +94,8 @@ class InboxRulesetDto(object):
         :param id: The id of this InboxRulesetDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -122,6 +117,8 @@ class InboxRulesetDto(object):
         :param inbox_id: The inbox_id of this InboxRulesetDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -143,6 +140,8 @@ class InboxRulesetDto(object):
         :param scope: The scope of this InboxRulesetDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and scope is None:  # noqa: E501
+            raise ValueError("Invalid value for `scope`, must not be `None`")  # noqa: E501
         allowed_values = ["RECEIVING_EMAILS", "SENDING_EMAILS"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and scope not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -170,6 +169,8 @@ class InboxRulesetDto(object):
         :param action: The action of this InboxRulesetDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and action is None:  # noqa: E501
+            raise ValueError("Invalid value for `action`, must not be `None`")  # noqa: E501
         allowed_values = ["BLOCK", "ALLOW", "FILTER_REMOVE"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and action not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -197,6 +198,8 @@ class InboxRulesetDto(object):
         :param target: The target of this InboxRulesetDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and target is None:  # noqa: E501
+            raise ValueError("Invalid value for `target`, must not be `None`")  # noqa: E501
 
         self._target = target
 
@@ -218,6 +221,8 @@ class InboxRulesetDto(object):
         :param handler: The handler of this InboxRulesetDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and handler is None:  # noqa: E501
+            raise ValueError("Invalid value for `handler`, must not be `None`")  # noqa: E501
         allowed_values = ["EXCEPTION"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and handler not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -245,6 +250,8 @@ class InboxRulesetDto(object):
         :param created_at: The created_at of this InboxRulesetDto.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 

@@ -59,14 +59,10 @@ class ExpiredInboxRecordProjection(object):
         self._created_at = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
-        if user_id is not None:
-            self.user_id = user_id
-        if email_address is not None:
-            self.email_address = email_address
-        if created_at is not None:
-            self.created_at = created_at
+        self.id = id
+        self.user_id = user_id
+        self.email_address = email_address
+        self.created_at = created_at
 
     @property
     def id(self):
@@ -86,6 +82,8 @@ class ExpiredInboxRecordProjection(object):
         :param id: The id of this ExpiredInboxRecordProjection.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -107,6 +105,8 @@ class ExpiredInboxRecordProjection(object):
         :param user_id: The user_id of this ExpiredInboxRecordProjection.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
 
@@ -128,6 +128,8 @@ class ExpiredInboxRecordProjection(object):
         :param email_address: The email_address of this ExpiredInboxRecordProjection.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and email_address is None:  # noqa: E501
+            raise ValueError("Invalid value for `email_address`, must not be `None`")  # noqa: E501
 
         self._email_address = email_address
 
@@ -149,6 +151,8 @@ class ExpiredInboxRecordProjection(object):
         :param created_at: The created_at of this ExpiredInboxRecordProjection.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 

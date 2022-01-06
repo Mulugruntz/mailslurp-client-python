@@ -71,22 +71,15 @@ class WebhookNewAttachmentPayload(object):
         self._content_length = None
         self.discriminator = None
 
-        if message_id is not None:
-            self.message_id = message_id
-        if webhook_id is not None:
-            self.webhook_id = webhook_id
+        self.message_id = message_id
+        self.webhook_id = webhook_id
         if webhook_name is not None:
             self.webhook_name = webhook_name
-        if event_name is not None:
-            self.event_name = event_name
-        if attachment_id is not None:
-            self.attachment_id = attachment_id
-        if name is not None:
-            self.name = name
-        if content_type is not None:
-            self.content_type = content_type
-        if content_length is not None:
-            self.content_length = content_length
+        self.event_name = event_name
+        self.attachment_id = attachment_id
+        self.name = name
+        self.content_type = content_type
+        self.content_length = content_length
 
     @property
     def message_id(self):
@@ -108,6 +101,8 @@ class WebhookNewAttachmentPayload(object):
         :param message_id: The message_id of this WebhookNewAttachmentPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and message_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `message_id`, must not be `None`")  # noqa: E501
 
         self._message_id = message_id
 
@@ -131,6 +126,8 @@ class WebhookNewAttachmentPayload(object):
         :param webhook_id: The webhook_id of this WebhookNewAttachmentPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and webhook_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `webhook_id`, must not be `None`")  # noqa: E501
 
         self._webhook_id = webhook_id
 
@@ -177,6 +174,8 @@ class WebhookNewAttachmentPayload(object):
         :param event_name: The event_name of this WebhookNewAttachmentPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and event_name is None:  # noqa: E501
+            raise ValueError("Invalid value for `event_name`, must not be `None`")  # noqa: E501
         allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -206,6 +205,8 @@ class WebhookNewAttachmentPayload(object):
         :param attachment_id: The attachment_id of this WebhookNewAttachmentPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and attachment_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `attachment_id`, must not be `None`")  # noqa: E501
 
         self._attachment_id = attachment_id
 
@@ -229,6 +230,8 @@ class WebhookNewAttachmentPayload(object):
         :param name: The name of this WebhookNewAttachmentPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and name is None:  # noqa: E501
+            raise ValueError("Invalid value for `name`, must not be `None`")  # noqa: E501
 
         self._name = name
 
@@ -252,6 +255,8 @@ class WebhookNewAttachmentPayload(object):
         :param content_type: The content_type of this WebhookNewAttachmentPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and content_type is None:  # noqa: E501
+            raise ValueError("Invalid value for `content_type`, must not be `None`")  # noqa: E501
 
         self._content_type = content_type
 
@@ -275,6 +280,8 @@ class WebhookNewAttachmentPayload(object):
         :param content_length: The content_length of this WebhookNewAttachmentPayload.  # noqa: E501
         :type: int
         """
+        if self.local_vars_configuration.client_side_validation and content_length is None:  # noqa: E501
+            raise ValueError("Invalid value for `content_length`, must not be `None`")  # noqa: E501
 
         self._content_length = content_length
 

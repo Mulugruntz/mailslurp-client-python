@@ -46,6 +46,12 @@ class TestDomainNameRecord(unittest.TestCase):
             )
         else :
             return DomainNameRecord(
+                record_type = 'A',
+                name = '0',
+                record_entries = [
+                    '0'
+                    ],
+                ttl = 56,
         )
 
     def testDomainNameRecord(self):

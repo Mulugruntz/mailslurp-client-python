@@ -58,10 +58,8 @@ class BounceProjection(object):
 
         if id is not None:
             self.id = id
-        if sender is not None:
-            self.sender = sender
-        if created_at is not None:
-            self.created_at = created_at
+        self.sender = sender
+        self.created_at = created_at
 
     @property
     def id(self):
@@ -102,6 +100,8 @@ class BounceProjection(object):
         :param sender: The sender of this BounceProjection.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and sender is None:  # noqa: E501
+            raise ValueError("Invalid value for `sender`, must not be `None`")  # noqa: E501
 
         self._sender = sender
 
@@ -123,6 +123,8 @@ class BounceProjection(object):
         :param created_at: The created_at of this BounceProjection.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 

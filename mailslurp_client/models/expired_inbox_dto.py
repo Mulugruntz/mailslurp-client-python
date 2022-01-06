@@ -56,12 +56,9 @@ class ExpiredInboxDto(object):
         self._email_address = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
-        if email_address is not None:
-            self.email_address = email_address
+        self.id = id
+        self.inbox_id = inbox_id
+        self.email_address = email_address
 
     @property
     def id(self):
@@ -81,6 +78,8 @@ class ExpiredInboxDto(object):
         :param id: The id of this ExpiredInboxDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -102,6 +101,8 @@ class ExpiredInboxDto(object):
         :param inbox_id: The inbox_id of this ExpiredInboxDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -123,6 +124,8 @@ class ExpiredInboxDto(object):
         :param email_address: The email_address of this ExpiredInboxDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and email_address is None:  # noqa: E501
+            raise ValueError("Invalid value for `email_address`, must not be `None`")  # noqa: E501
 
         self._email_address = email_address
 

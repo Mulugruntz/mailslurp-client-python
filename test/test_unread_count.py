@@ -41,6 +41,7 @@ class TestUnreadCount(unittest.TestCase):
             )
         else :
             return UnreadCount(
+                count = 56,
         )
 
     def testUnreadCount(self):

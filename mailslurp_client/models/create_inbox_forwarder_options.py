@@ -56,11 +56,9 @@ class CreateInboxForwarderOptions(object):
         self._forward_to_recipients = None
         self.discriminator = None
 
-        if field is not None:
-            self.field = field
+        self.field = field
         self.match = match
-        if forward_to_recipients is not None:
-            self.forward_to_recipients = forward_to_recipients
+        self.forward_to_recipients = forward_to_recipients
 
     @property
     def field(self):
@@ -82,6 +80,8 @@ class CreateInboxForwarderOptions(object):
         :param field: The field of this CreateInboxForwarderOptions.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and field is None:  # noqa: E501
+            raise ValueError("Invalid value for `field`, must not be `None`")  # noqa: E501
         allowed_values = ["RECIPIENTS", "SENDER", "SUBJECT", "ATTACHMENTS"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and field not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -136,6 +136,8 @@ class CreateInboxForwarderOptions(object):
         :param forward_to_recipients: The forward_to_recipients of this CreateInboxForwarderOptions.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and forward_to_recipients is None:  # noqa: E501
+            raise ValueError("Invalid value for `forward_to_recipients`, must not be `None`")  # noqa: E501
 
         self._forward_to_recipients = forward_to_recipients
 

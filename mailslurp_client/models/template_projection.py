@@ -62,16 +62,11 @@ class TemplateProjection(object):
         self._updated_at = None
         self.discriminator = None
 
-        if name is not None:
-            self.name = name
-        if id is not None:
-            self.id = id
-        if created_at is not None:
-            self.created_at = created_at
-        if variables is not None:
-            self.variables = variables
-        if updated_at is not None:
-            self.updated_at = updated_at
+        self.name = name
+        self.id = id
+        self.created_at = created_at
+        self.variables = variables
+        self.updated_at = updated_at
 
     @property
     def name(self):
@@ -91,6 +86,8 @@ class TemplateProjection(object):
         :param name: The name of this TemplateProjection.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and name is None:  # noqa: E501
+            raise ValueError("Invalid value for `name`, must not be `None`")  # noqa: E501
 
         self._name = name
 
@@ -112,6 +109,8 @@ class TemplateProjection(object):
         :param id: The id of this TemplateProjection.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -133,6 +132,8 @@ class TemplateProjection(object):
         :param created_at: The created_at of this TemplateProjection.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 
@@ -154,6 +155,8 @@ class TemplateProjection(object):
         :param variables: The variables of this TemplateProjection.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and variables is None:  # noqa: E501
+            raise ValueError("Invalid value for `variables`, must not be `None`")  # noqa: E501
 
         self._variables = variables
 
@@ -175,6 +178,8 @@ class TemplateProjection(object):
         :param updated_at: The updated_at of this TemplateProjection.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
 
         self._updated_at = updated_at
 

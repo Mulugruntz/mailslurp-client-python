@@ -53,10 +53,8 @@ class ConditionOption(object):
         self._value = None
         self.discriminator = None
 
-        if condition is not None:
-            self.condition = condition
-        if value is not None:
-            self.value = value
+        self.condition = condition
+        self.value = value
 
     @property
     def condition(self):
@@ -78,6 +76,8 @@ class ConditionOption(object):
         :param condition: The condition of this ConditionOption.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and condition is None:  # noqa: E501
+            raise ValueError("Invalid value for `condition`, must not be `None`")  # noqa: E501
         allowed_values = ["HAS_ATTACHMENTS"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and condition not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -107,6 +107,8 @@ class ConditionOption(object):
         :param value: The value of this ConditionOption.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and value is None:  # noqa: E501
+            raise ValueError("Invalid value for `value`, must not be `None`")  # noqa: E501
         allowed_values = ["TRUE", "FALSE"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and value not in allowed_values:  # noqa: E501
             raise ValueError(

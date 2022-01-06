@@ -49,6 +49,11 @@ class TestTrackingPixelDto(unittest.TestCase):
             )
         else :
             return TrackingPixelDto(
+                id = '0',
+                seen = True,
+                html = '0',
+                url = '0',
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 
     def testTrackingPixelDto(self):

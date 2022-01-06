@@ -44,6 +44,7 @@ class TestSimpleSendEmailOptions(unittest.TestCase):
             )
         else :
             return SimpleSendEmailOptions(
+                to = '0',
         )
 
     def testSimpleSendEmailOptions(self):

@@ -61,8 +61,7 @@ class SimpleSendEmailOptions(object):
 
         if sender_id is not None:
             self.sender_id = sender_id
-        if to is not None:
-            self.to = to
+        self.to = to
         if body is not None:
             self.body = body
         if subject is not None:
@@ -111,6 +110,8 @@ class SimpleSendEmailOptions(object):
         :param to: The to of this SimpleSendEmailOptions.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and to is None:  # noqa: E501
+            raise ValueError("Invalid value for `to`, must not be `None`")  # noqa: E501
 
         self._to = to
 

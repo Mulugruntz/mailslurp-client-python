@@ -84,6 +84,7 @@ class TestEmail(unittest.TestCase):
                 body = '0', 
                 body_excerpt = '0', 
                 body_md5_hash = '0', 
+                is_html = True, 
                 charset = '0', 
                 analysis = mailslurp_client.models.email_analysis.EmailAnalysis(
                     spam_verdict = '0', 
@@ -94,11 +95,20 @@ class TestEmail(unittest.TestCase):
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 read = True, 
-                team_access = True, 
-                html = True
+                team_access = True
             )
         else :
             return Email(
+                id = '0',
+                user_id = '0',
+                inbox_id = '0',
+                to = [
+                    '0'
+                    ],
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                read = True,
+                team_access = True,
         )
 
     def testEmail(self):

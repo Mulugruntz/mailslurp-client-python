@@ -80,8 +80,7 @@ class ContactDto(object):
         self._created_at = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
+        self.id = id
         if group_id is not None:
             self.group_id = group_id
         if first_name is not None:
@@ -90,18 +89,15 @@ class ContactDto(object):
             self.last_name = last_name
         if company is not None:
             self.company = company
-        if email_addresses is not None:
-            self.email_addresses = email_addresses
+        self.email_addresses = email_addresses
         if primary_email_address is not None:
             self.primary_email_address = primary_email_address
-        if tags is not None:
-            self.tags = tags
+        self.tags = tags
         if meta_data is not None:
             self.meta_data = meta_data
         if opt_out is not None:
             self.opt_out = opt_out
-        if created_at is not None:
-            self.created_at = created_at
+        self.created_at = created_at
 
     @property
     def id(self):
@@ -121,6 +117,8 @@ class ContactDto(object):
         :param id: The id of this ContactDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -226,6 +224,8 @@ class ContactDto(object):
         :param email_addresses: The email_addresses of this ContactDto.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and email_addresses is None:  # noqa: E501
+            raise ValueError("Invalid value for `email_addresses`, must not be `None`")  # noqa: E501
 
         self._email_addresses = email_addresses
 
@@ -268,6 +268,8 @@ class ContactDto(object):
         :param tags: The tags of this ContactDto.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and tags is None:  # noqa: E501
+            raise ValueError("Invalid value for `tags`, must not be `None`")  # noqa: E501
 
         self._tags = tags
 
@@ -331,6 +333,8 @@ class ContactDto(object):
         :param created_at: The created_at of this ContactDto.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 

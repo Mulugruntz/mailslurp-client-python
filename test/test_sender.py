@@ -43,6 +43,8 @@ class TestSender(unittest.TestCase):
             )
         else :
             return Sender(
+                raw_value = '0',
+                email_address = '0',
         )
 
     def testSender(self):

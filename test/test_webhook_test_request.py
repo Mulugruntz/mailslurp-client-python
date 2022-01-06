@@ -46,6 +46,11 @@ class TestWebhookTestRequest(unittest.TestCase):
             )
         else :
             return WebhookTestRequest(
+                url = '0',
+                method = 'GET',
+                headers = {
+                    'key' : '0'
+                    },
         )
 
     def testWebhookTestRequest(self):

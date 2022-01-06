@@ -45,6 +45,8 @@ class TestExpirationDefaults(unittest.TestCase):
             )
         else :
             return ExpirationDefaults(
+                can_permanent_inbox = True,
+                next_inbox_allows_permanent = True,
         )
 
     def testExpirationDefaults(self):

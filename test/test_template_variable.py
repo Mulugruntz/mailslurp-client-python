@@ -42,6 +42,8 @@ class TestTemplateVariable(unittest.TestCase):
             )
         else :
             return TemplateVariable(
+                name = '0',
+                variable_type = 'STRING',
         )
 
     def testTemplateVariable(self):

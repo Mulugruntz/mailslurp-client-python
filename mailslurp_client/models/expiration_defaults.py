@@ -68,10 +68,8 @@ class ExpirationDefaults(object):
             self.max_expiration_millis = max_expiration_millis
         if default_expires_at is not None:
             self.default_expires_at = default_expires_at
-        if can_permanent_inbox is not None:
-            self.can_permanent_inbox = can_permanent_inbox
-        if next_inbox_allows_permanent is not None:
-            self.next_inbox_allows_permanent = next_inbox_allows_permanent
+        self.can_permanent_inbox = can_permanent_inbox
+        self.next_inbox_allows_permanent = next_inbox_allows_permanent
 
     @property
     def default_expiration_millis(self):
@@ -154,6 +152,8 @@ class ExpirationDefaults(object):
         :param can_permanent_inbox: The can_permanent_inbox of this ExpirationDefaults.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and can_permanent_inbox is None:  # noqa: E501
+            raise ValueError("Invalid value for `can_permanent_inbox`, must not be `None`")  # noqa: E501
 
         self._can_permanent_inbox = can_permanent_inbox
 
@@ -175,6 +175,8 @@ class ExpirationDefaults(object):
         :param next_inbox_allows_permanent: The next_inbox_allows_permanent of this ExpirationDefaults.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and next_inbox_allows_permanent is None:  # noqa: E501
+            raise ValueError("Invalid value for `next_inbox_allows_permanent`, must not be `None`")  # noqa: E501
 
         self._next_inbox_allows_permanent = next_inbox_allows_permanent
 

@@ -43,6 +43,9 @@ class TestDownloadAttachmentDto(unittest.TestCase):
             )
         else :
             return DownloadAttachmentDto(
+                base64_file_contents = '0',
+                content_type = '0',
+                size_bytes = 56,
         )
 
     def testDownloadAttachmentDto(self):

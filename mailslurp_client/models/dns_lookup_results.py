@@ -50,8 +50,7 @@ class DNSLookupResults(object):
         self._results = None
         self.discriminator = None
 
-        if results is not None:
-            self.results = results
+        self.results = results
 
     @property
     def results(self):
@@ -71,6 +70,8 @@ class DNSLookupResults(object):
         :param results: The results of this DNSLookupResults.  # noqa: E501
         :type: list[DNSLookupResult]
         """
+        if self.local_vars_configuration.client_side_validation and results is None:  # noqa: E501
+            raise ValueError("Invalid value for `results`, must not be `None`")  # noqa: E501
 
         self._results = results
 

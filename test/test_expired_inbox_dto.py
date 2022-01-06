@@ -43,6 +43,9 @@ class TestExpiredInboxDto(unittest.TestCase):
             )
         else :
             return ExpiredInboxDto(
+                id = '0',
+                inbox_id = '0',
+                email_address = '0',
         )
 
     def testExpiredInboxDto(self):

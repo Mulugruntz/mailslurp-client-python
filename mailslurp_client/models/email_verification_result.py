@@ -37,19 +37,19 @@ class EmailVerificationResult(object):
         'domain_name': 'str',
         'port': 'int',
         'email_address': 'str',
-        'error': 'str',
-        'valid': 'bool'
+        'is_valid': 'bool',
+        'error': 'str'
     }
 
     attribute_map = {
         'domain_name': 'domainName',
         'port': 'port',
         'email_address': 'emailAddress',
-        'error': 'error',
-        'valid': 'valid'
+        'is_valid': 'isValid',
+        'error': 'error'
     }
 
-    def __init__(self, domain_name=None, port=None, email_address=None, error=None, valid=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, domain_name=None, port=None, email_address=None, is_valid=None, error=None, local_vars_configuration=None):  # noqa: E501
         """EmailVerificationResult - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -58,20 +58,16 @@ class EmailVerificationResult(object):
         self._domain_name = None
         self._port = None
         self._email_address = None
+        self._is_valid = None
         self._error = None
-        self._valid = None
         self.discriminator = None
 
-        if domain_name is not None:
-            self.domain_name = domain_name
-        if port is not None:
-            self.port = port
-        if email_address is not None:
-            self.email_address = email_address
+        self.domain_name = domain_name
+        self.port = port
+        self.email_address = email_address
+        self.is_valid = is_valid
         if error is not None:
             self.error = error
-        if valid is not None:
-            self.valid = valid
 
     @property
     def domain_name(self):
@@ -91,6 +87,8 @@ class EmailVerificationResult(object):
         :param domain_name: The domain_name of this EmailVerificationResult.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and domain_name is None:  # noqa: E501
+            raise ValueError("Invalid value for `domain_name`, must not be `None`")  # noqa: E501
 
         self._domain_name = domain_name
 
@@ -112,6 +110,8 @@ class EmailVerificationResult(object):
         :param port: The port of this EmailVerificationResult.  # noqa: E501
         :type: int
         """
+        if self.local_vars_configuration.client_side_validation and port is None:  # noqa: E501
+            raise ValueError("Invalid value for `port`, must not be `None`")  # noqa: E501
 
         self._port = port
 
@@ -133,8 +133,33 @@ class EmailVerificationResult(object):
         :param email_address: The email_address of this EmailVerificationResult.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and email_address is None:  # noqa: E501
+            raise ValueError("Invalid value for `email_address`, must not be `None`")  # noqa: E501
 
         self._email_address = email_address
+
+    @property
+    def is_valid(self):
+        """Gets the is_valid of this EmailVerificationResult.  # noqa: E501
+
+
+        :return: The is_valid of this EmailVerificationResult.  # noqa: E501
+        :rtype: bool
+        """
+        return self._is_valid
+
+    @is_valid.setter
+    def is_valid(self, is_valid):
+        """Sets the is_valid of this EmailVerificationResult.
+
+
+        :param is_valid: The is_valid of this EmailVerificationResult.  # noqa: E501
+        :type: bool
+        """
+        if self.local_vars_configuration.client_side_validation and is_valid is None:  # noqa: E501
+            raise ValueError("Invalid value for `is_valid`, must not be `None`")  # noqa: E501
+
+        self._is_valid = is_valid
 
     @property
     def error(self):
@@ -156,27 +181,6 @@ class EmailVerificationResult(object):
         """
 
         self._error = error
-
-    @property
-    def valid(self):
-        """Gets the valid of this EmailVerificationResult.  # noqa: E501
-
-
-        :return: The valid of this EmailVerificationResult.  # noqa: E501
-        :rtype: bool
-        """
-        return self._valid
-
-    @valid.setter
-    def valid(self, valid):
-        """Sets the valid of this EmailVerificationResult.
-
-
-        :param valid: The valid of this EmailVerificationResult.  # noqa: E501
-        :type: bool
-        """
-
-        self._valid = valid
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -56,10 +56,8 @@ class MatchOption(object):
         self._value = None
         self.discriminator = None
 
-        if field is not None:
-            self.field = field
-        if should is not None:
-            self.should = should
+        self.field = field
+        self.should = should
         self.value = value
 
     @property
@@ -82,6 +80,8 @@ class MatchOption(object):
         :param field: The field of this MatchOption.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and field is None:  # noqa: E501
+            raise ValueError("Invalid value for `field`, must not be `None`")  # noqa: E501
         allowed_values = ["SUBJECT", "TO", "BCC", "CC", "FROM"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and field not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -111,6 +111,8 @@ class MatchOption(object):
         :param should: The should of this MatchOption.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and should is None:  # noqa: E501
+            raise ValueError("Invalid value for `should`, must not be `None`")  # noqa: E501
         allowed_values = ["CONTAIN", "EQUAL"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and should not in allowed_values:  # noqa: E501
             raise ValueError(

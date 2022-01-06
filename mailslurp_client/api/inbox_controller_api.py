@@ -47,16 +47,16 @@ class InboxControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str a_custom_email_address_to_use_with_the_inbox__defaults_to_null__when_null_mail_slurp_will_assign_a_random_email_address_to_the_inbox_such_as_123mailslurp_com__if_you_use_the_use_domain_pool_option_when_the_email_address_is_null_it_will_generate_an_email_address_with_a_more_varied_domain_ending_such_as_123mailslurp_info_or_123mailslurp_biz__when_a_custom_email_address_is_provided_the_address_is_split_into_a_domain_and_the_domain_is_queried_against_your_user__if_you_have_created_the_domain_in_the_mail_slurp_dashboard_and_verified_it_you_can_use_any_email_address_that_ends_with_the_domain__note_domain_types_must_match_the_inbox_type___so_smtp_inboxes_will_only_work_with_smtp_type_domains__avoid_smtp_inboxes_if_you_need_to_send_emails_as_they_can_only_receive__send_an_email_to_this_address_and_the_inbox_will_receive_and_store_it_for_you__to_retrieve_the_email_use_the_inbox_and_email_controller_endpoints_with_the_inbox_id_:
-        :param list[str] tags_that_inbox_has_been_tagged_with__tags_can_be_added_to_inboxes_to_group_different_inboxes_within_an_account__you_can_also_search_for_inboxes_by_tag_in_the_dashboard_ui_:
-        :param str optional_name_of_the_inbox__displayed_in_the_dashboard_for_easier_search_and_used_as_the_sender_name_when_sending_emails_:
-        :param str optional_description_of_the_inbox_for_labelling_purposes__is_shown_in_the_dashboard_and_can_be_used_with:
-        :param bool use_the_mail_slurp_domain_name_pool_with_this_inbox_when_creating_the_email_address__defaults_to_null__if_enabled_the_inbox_will_be_an_email_address_with_a_domain_randomly_chosen_from_a_list_of_the_mail_slurp_domains__this_is_useful_when_the_default_mailslurp_com_email_addresses_used_with_inboxes_are_blocked_or_considered_spam_by_a_provider_or_receiving_service__when_domain_pool_is_enabled_an_email_address_will_be_generated_ending_in_mailslurp_worldinfoxyz______this_means_a_tld_is_randomly_selecting_from_a_list_of__biz__info__xyz_etc_to_add_variance_to_the_generated_email_addresses__when_null_or_false_mail_slurp_uses_the_default_behavior_of_mailslurp_com_or_custom_email_address_provided_by_the_email_address_field__note_this_feature_is_only_available_for_http_inbox_types_:
-        :param bool is_the_inbox_a_favorite__marking_an_inbox_as_a_favorite_is_typically_done_in_the_dashboard_for_quick_access_or_filtering:
-        :param datetime optional_inbox_expiration_date__if_null_then_this_inbox_is_permanent_and_the_emails_in_it_wont_be_deleted__if_an_expiration_date_is_provided_or_is_required_by_your_plan_the_inbox_will_be_closed_when_the_expiration_time_is_reached__expired_inboxes_still_contain_their_emails_but_can_no_longer_send_or_receive_emails__an_expired_inbox_record_is_created_when_an_inbox_and_the_email_address_and_inbox_id_are_recorded__the_expires_at_property_is_a_timestamp_string_in_iso_date_time_format_yyyy_mm_dd_th_hmmss_sssxxx_:
-        :param int number_of_milliseconds_that_inbox_should_exist_for:
-        :param bool deprecated__team_access_is_always_true__grant_team_access_to_this_inbox_and_the_emails_that_belong_to_it_for_team_members_of_your_organization_:
-        :param str http__default_or_smtp_inbox_type__http_inboxes_are_default_and_best_solution_for_most_cases__smtp_inboxes_are_more_reliable_for_public_inbound_email_consumption__but_do_not_support_sending_emails__when_using_custom_domains_the_domain_type_must_match_the_inbox_type__http_inboxes_are_processed_by_aws_ses_while_smtp_inboxes_use_a_custom_mail_server_running_at_mx_mailslurp_com_:
+        :param str email_address: A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as `123@mailslurp.com`. If you use the `useDomainPool` option when the email address is null it will generate an email address with a more varied domain ending such as `123@mailslurp.info` or `123@mailslurp.biz`. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Note domain types must match the inbox type - so `SMTP` inboxes will only work with `SMTP` type domains. Avoid `SMTP` inboxes if you need to send emails as they can only receive. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.
+        :param list[str] tags: Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI.
+        :param str name: Optional name of the inbox. Displayed in the dashboard for easier search and used as the sender name when sending emails.
+        :param str description: Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with
+        :param bool use_domain_pool: Use the MailSlurp domain name pool with this inbox when creating the email address. Defaults to null. If enabled the inbox will be an email address with a domain randomly chosen from a list of the MailSlurp domains. This is useful when the default `@mailslurp.com` email addresses used with inboxes are blocked or considered spam by a provider or receiving service. When domain pool is enabled an email address will be generated ending in `@mailslurp.{world,info,xyz,...}` . This means a TLD is randomly selecting from a list of `.biz`, `.info`, `.xyz` etc to add variance to the generated email addresses. When null or false MailSlurp uses the default behavior of `@mailslurp.com` or custom email address provided by the emailAddress field. Note this feature is only available for `HTTP` inbox types.
+        :param bool favourite: Is the inbox a favorite. Marking an inbox as a favorite is typically done in the dashboard for quick access or filtering
+        :param datetime expires_at: Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX.
+        :param int expires_in: Number of milliseconds that inbox should exist for
+        :param bool allow_team_access: DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.
+        :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -81,16 +81,16 @@ class InboxControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str a_custom_email_address_to_use_with_the_inbox__defaults_to_null__when_null_mail_slurp_will_assign_a_random_email_address_to_the_inbox_such_as_123mailslurp_com__if_you_use_the_use_domain_pool_option_when_the_email_address_is_null_it_will_generate_an_email_address_with_a_more_varied_domain_ending_such_as_123mailslurp_info_or_123mailslurp_biz__when_a_custom_email_address_is_provided_the_address_is_split_into_a_domain_and_the_domain_is_queried_against_your_user__if_you_have_created_the_domain_in_the_mail_slurp_dashboard_and_verified_it_you_can_use_any_email_address_that_ends_with_the_domain__note_domain_types_must_match_the_inbox_type___so_smtp_inboxes_will_only_work_with_smtp_type_domains__avoid_smtp_inboxes_if_you_need_to_send_emails_as_they_can_only_receive__send_an_email_to_this_address_and_the_inbox_will_receive_and_store_it_for_you__to_retrieve_the_email_use_the_inbox_and_email_controller_endpoints_with_the_inbox_id_:
-        :param list[str] tags_that_inbox_has_been_tagged_with__tags_can_be_added_to_inboxes_to_group_different_inboxes_within_an_account__you_can_also_search_for_inboxes_by_tag_in_the_dashboard_ui_:
-        :param str optional_name_of_the_inbox__displayed_in_the_dashboard_for_easier_search_and_used_as_the_sender_name_when_sending_emails_:
-        :param str optional_description_of_the_inbox_for_labelling_purposes__is_shown_in_the_dashboard_and_can_be_used_with:
-        :param bool use_the_mail_slurp_domain_name_pool_with_this_inbox_when_creating_the_email_address__defaults_to_null__if_enabled_the_inbox_will_be_an_email_address_with_a_domain_randomly_chosen_from_a_list_of_the_mail_slurp_domains__this_is_useful_when_the_default_mailslurp_com_email_addresses_used_with_inboxes_are_blocked_or_considered_spam_by_a_provider_or_receiving_service__when_domain_pool_is_enabled_an_email_address_will_be_generated_ending_in_mailslurp_worldinfoxyz______this_means_a_tld_is_randomly_selecting_from_a_list_of__biz__info__xyz_etc_to_add_variance_to_the_generated_email_addresses__when_null_or_false_mail_slurp_uses_the_default_behavior_of_mailslurp_com_or_custom_email_address_provided_by_the_email_address_field__note_this_feature_is_only_available_for_http_inbox_types_:
-        :param bool is_the_inbox_a_favorite__marking_an_inbox_as_a_favorite_is_typically_done_in_the_dashboard_for_quick_access_or_filtering:
-        :param datetime optional_inbox_expiration_date__if_null_then_this_inbox_is_permanent_and_the_emails_in_it_wont_be_deleted__if_an_expiration_date_is_provided_or_is_required_by_your_plan_the_inbox_will_be_closed_when_the_expiration_time_is_reached__expired_inboxes_still_contain_their_emails_but_can_no_longer_send_or_receive_emails__an_expired_inbox_record_is_created_when_an_inbox_and_the_email_address_and_inbox_id_are_recorded__the_expires_at_property_is_a_timestamp_string_in_iso_date_time_format_yyyy_mm_dd_th_hmmss_sssxxx_:
-        :param int number_of_milliseconds_that_inbox_should_exist_for:
-        :param bool deprecated__team_access_is_always_true__grant_team_access_to_this_inbox_and_the_emails_that_belong_to_it_for_team_members_of_your_organization_:
-        :param str http__default_or_smtp_inbox_type__http_inboxes_are_default_and_best_solution_for_most_cases__smtp_inboxes_are_more_reliable_for_public_inbound_email_consumption__but_do_not_support_sending_emails__when_using_custom_domains_the_domain_type_must_match_the_inbox_type__http_inboxes_are_processed_by_aws_ses_while_smtp_inboxes_use_a_custom_mail_server_running_at_mx_mailslurp_com_:
+        :param str email_address: A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as `123@mailslurp.com`. If you use the `useDomainPool` option when the email address is null it will generate an email address with a more varied domain ending such as `123@mailslurp.info` or `123@mailslurp.biz`. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Note domain types must match the inbox type - so `SMTP` inboxes will only work with `SMTP` type domains. Avoid `SMTP` inboxes if you need to send emails as they can only receive. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.
+        :param list[str] tags: Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI.
+        :param str name: Optional name of the inbox. Displayed in the dashboard for easier search and used as the sender name when sending emails.
+        :param str description: Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with
+        :param bool use_domain_pool: Use the MailSlurp domain name pool with this inbox when creating the email address. Defaults to null. If enabled the inbox will be an email address with a domain randomly chosen from a list of the MailSlurp domains. This is useful when the default `@mailslurp.com` email addresses used with inboxes are blocked or considered spam by a provider or receiving service. When domain pool is enabled an email address will be generated ending in `@mailslurp.{world,info,xyz,...}` . This means a TLD is randomly selecting from a list of `.biz`, `.info`, `.xyz` etc to add variance to the generated email addresses. When null or false MailSlurp uses the default behavior of `@mailslurp.com` or custom email address provided by the emailAddress field. Note this feature is only available for `HTTP` inbox types.
+        :param bool favourite: Is the inbox a favorite. Marking an inbox as a favorite is typically done in the dashboard for quick access or filtering
+        :param datetime expires_at: Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX.
+        :param int expires_in: Number of milliseconds that inbox should exist for
+        :param bool allow_team_access: DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.
+        :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -108,16 +108,16 @@ class InboxControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'a_custom_email_address_to_use_with_the_inbox__defaults_to_null__when_null_mail_slurp_will_assign_a_random_email_address_to_the_inbox_such_as_123mailslurp_com__if_you_use_the_use_domain_pool_option_when_the_email_address_is_null_it_will_generate_an_email_address_with_a_more_varied_domain_ending_such_as_123mailslurp_info_or_123mailslurp_biz__when_a_custom_email_address_is_provided_the_address_is_split_into_a_domain_and_the_domain_is_queried_against_your_user__if_you_have_created_the_domain_in_the_mail_slurp_dashboard_and_verified_it_you_can_use_any_email_address_that_ends_with_the_domain__note_domain_types_must_match_the_inbox_type___so_smtp_inboxes_will_only_work_with_smtp_type_domains__avoid_smtp_inboxes_if_you_need_to_send_emails_as_they_can_only_receive__send_an_email_to_this_address_and_the_inbox_will_receive_and_store_it_for_you__to_retrieve_the_email_use_the_inbox_and_email_controller_endpoints_with_the_inbox_id_',
-            'tags_that_inbox_has_been_tagged_with__tags_can_be_added_to_inboxes_to_group_different_inboxes_within_an_account__you_can_also_search_for_inboxes_by_tag_in_the_dashboard_ui_',
-            'optional_name_of_the_inbox__displayed_in_the_dashboard_for_easier_search_and_used_as_the_sender_name_when_sending_emails_',
-            'optional_description_of_the_inbox_for_labelling_purposes__is_shown_in_the_dashboard_and_can_be_used_with',
-            'use_the_mail_slurp_domain_name_pool_with_this_inbox_when_creating_the_email_address__defaults_to_null__if_enabled_the_inbox_will_be_an_email_address_with_a_domain_randomly_chosen_from_a_list_of_the_mail_slurp_domains__this_is_useful_when_the_default_mailslurp_com_email_addresses_used_with_inboxes_are_blocked_or_considered_spam_by_a_provider_or_receiving_service__when_domain_pool_is_enabled_an_email_address_will_be_generated_ending_in_mailslurp_worldinfoxyz______this_means_a_tld_is_randomly_selecting_from_a_list_of__biz__info__xyz_etc_to_add_variance_to_the_generated_email_addresses__when_null_or_false_mail_slurp_uses_the_default_behavior_of_mailslurp_com_or_custom_email_address_provided_by_the_email_address_field__note_this_feature_is_only_available_for_http_inbox_types_',
-            'is_the_inbox_a_favorite__marking_an_inbox_as_a_favorite_is_typically_done_in_the_dashboard_for_quick_access_or_filtering',
-            'optional_inbox_expiration_date__if_null_then_this_inbox_is_permanent_and_the_emails_in_it_wont_be_deleted__if_an_expiration_date_is_provided_or_is_required_by_your_plan_the_inbox_will_be_closed_when_the_expiration_time_is_reached__expired_inboxes_still_contain_their_emails_but_can_no_longer_send_or_receive_emails__an_expired_inbox_record_is_created_when_an_inbox_and_the_email_address_and_inbox_id_are_recorded__the_expires_at_property_is_a_timestamp_string_in_iso_date_time_format_yyyy_mm_dd_th_hmmss_sssxxx_',
-            'number_of_milliseconds_that_inbox_should_exist_for',
-            'deprecated__team_access_is_always_true__grant_team_access_to_this_inbox_and_the_emails_that_belong_to_it_for_team_members_of_your_organization_',
-            'http__default_or_smtp_inbox_type__http_inboxes_are_default_and_best_solution_for_most_cases__smtp_inboxes_are_more_reliable_for_public_inbound_email_consumption__but_do_not_support_sending_emails__when_using_custom_domains_the_domain_type_must_match_the_inbox_type__http_inboxes_are_processed_by_aws_ses_while_smtp_inboxes_use_a_custom_mail_server_running_at_mx_mailslurp_com_'
+            'email_address',
+            'tags',
+            'name',
+            'description',
+            'use_domain_pool',
+            'favourite',
+            'expires_at',
+            'expires_in',
+            'allow_team_access',
+            'inbox_type'
         ]
         all_params.extend(
             [
@@ -142,27 +142,27 @@ class InboxControllerApi(object):
         path_params = {}
 
         query_params = []
-        if 'a_custom_email_address_to_use_with_the_inbox__defaults_to_null__when_null_mail_slurp_will_assign_a_random_email_address_to_the_inbox_such_as_123mailslurp_com__if_you_use_the_use_domain_pool_option_when_the_email_address_is_null_it_will_generate_an_email_address_with_a_more_varied_domain_ending_such_as_123mailslurp_info_or_123mailslurp_biz__when_a_custom_email_address_is_provided_the_address_is_split_into_a_domain_and_the_domain_is_queried_against_your_user__if_you_have_created_the_domain_in_the_mail_slurp_dashboard_and_verified_it_you_can_use_any_email_address_that_ends_with_the_domain__note_domain_types_must_match_the_inbox_type___so_smtp_inboxes_will_only_work_with_smtp_type_domains__avoid_smtp_inboxes_if_you_need_to_send_emails_as_they_can_only_receive__send_an_email_to_this_address_and_the_inbox_will_receive_and_store_it_for_you__to_retrieve_the_email_use_the_inbox_and_email_controller_endpoints_with_the_inbox_id_' in local_var_params and local_var_params['a_custom_email_address_to_use_with_the_inbox__defaults_to_null__when_null_mail_slurp_will_assign_a_random_email_address_to_the_inbox_such_as_123mailslurp_com__if_you_use_the_use_domain_pool_option_when_the_email_address_is_null_it_will_generate_an_email_address_with_a_more_varied_domain_ending_such_as_123mailslurp_info_or_123mailslurp_biz__when_a_custom_email_address_is_provided_the_address_is_split_into_a_domain_and_the_domain_is_queried_against_your_user__if_you_have_created_the_domain_in_the_mail_slurp_dashboard_and_verified_it_you_can_use_any_email_address_that_ends_with_the_domain__note_domain_types_must_match_the_inbox_type___so_smtp_inboxes_will_only_work_with_smtp_type_domains__avoid_smtp_inboxes_if_you_need_to_send_emails_as_they_can_only_receive__send_an_email_to_this_address_and_the_inbox_will_receive_and_store_it_for_you__to_retrieve_the_email_use_the_inbox_and_email_controller_endpoints_with_the_inbox_id_'] is not None:  # noqa: E501
-            query_params.append(('A custom email address to use with the inbox. Defaults to null. When null MailSlurp will assign a random email address to the inbox such as &#x60;123@mailslurp.com&#x60;. If you use the &#x60;useDomainPool&#x60; option when the email address is null it will generate an email address with a more varied domain ending such as &#x60;123@mailslurp.info&#x60; or &#x60;123@mailslurp.biz&#x60;. When a custom email address is provided the address is split into a domain and the domain is queried against your user. If you have created the domain in the MailSlurp dashboard and verified it you can use any email address that ends with the domain. Note domain types must match the inbox type - so &#x60;SMTP&#x60; inboxes will only work with &#x60;SMTP&#x60; type domains. Avoid &#x60;SMTP&#x60; inboxes if you need to send emails as they can only receive. Send an email to this address and the inbox will receive and store it for you. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.', local_var_params['a_custom_email_address_to_use_with_the_inbox__defaults_to_null__when_null_mail_slurp_will_assign_a_random_email_address_to_the_inbox_such_as_123mailslurp_com__if_you_use_the_use_domain_pool_option_when_the_email_address_is_null_it_will_generate_an_email_address_with_a_more_varied_domain_ending_such_as_123mailslurp_info_or_123mailslurp_biz__when_a_custom_email_address_is_provided_the_address_is_split_into_a_domain_and_the_domain_is_queried_against_your_user__if_you_have_created_the_domain_in_the_mail_slurp_dashboard_and_verified_it_you_can_use_any_email_address_that_ends_with_the_domain__note_domain_types_must_match_the_inbox_type___so_smtp_inboxes_will_only_work_with_smtp_type_domains__avoid_smtp_inboxes_if_you_need_to_send_emails_as_they_can_only_receive__send_an_email_to_this_address_and_the_inbox_will_receive_and_store_it_for_you__to_retrieve_the_email_use_the_inbox_and_email_controller_endpoints_with_the_inbox_id_']))  # noqa: E501
-        if 'tags_that_inbox_has_been_tagged_with__tags_can_be_added_to_inboxes_to_group_different_inboxes_within_an_account__you_can_also_search_for_inboxes_by_tag_in_the_dashboard_ui_' in local_var_params and local_var_params['tags_that_inbox_has_been_tagged_with__tags_can_be_added_to_inboxes_to_group_different_inboxes_within_an_account__you_can_also_search_for_inboxes_by_tag_in_the_dashboard_ui_'] is not None:  # noqa: E501
-            query_params.append(('Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI.', local_var_params['tags_that_inbox_has_been_tagged_with__tags_can_be_added_to_inboxes_to_group_different_inboxes_within_an_account__you_can_also_search_for_inboxes_by_tag_in_the_dashboard_ui_']))  # noqa: E501
-            collection_formats['Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI.'] = 'multi'  # noqa: E501
-        if 'optional_name_of_the_inbox__displayed_in_the_dashboard_for_easier_search_and_used_as_the_sender_name_when_sending_emails_' in local_var_params and local_var_params['optional_name_of_the_inbox__displayed_in_the_dashboard_for_easier_search_and_used_as_the_sender_name_when_sending_emails_'] is not None:  # noqa: E501
-            query_params.append(('Optional name of the inbox. Displayed in the dashboard for easier search and used as the sender name when sending emails.', local_var_params['optional_name_of_the_inbox__displayed_in_the_dashboard_for_easier_search_and_used_as_the_sender_name_when_sending_emails_']))  # noqa: E501
-        if 'optional_description_of_the_inbox_for_labelling_purposes__is_shown_in_the_dashboard_and_can_be_used_with' in local_var_params and local_var_params['optional_description_of_the_inbox_for_labelling_purposes__is_shown_in_the_dashboard_and_can_be_used_with'] is not None:  # noqa: E501
-            query_params.append(('Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with', local_var_params['optional_description_of_the_inbox_for_labelling_purposes__is_shown_in_the_dashboard_and_can_be_used_with']))  # noqa: E501
-        if 'use_the_mail_slurp_domain_name_pool_with_this_inbox_when_creating_the_email_address__defaults_to_null__if_enabled_the_inbox_will_be_an_email_address_with_a_domain_randomly_chosen_from_a_list_of_the_mail_slurp_domains__this_is_useful_when_the_default_mailslurp_com_email_addresses_used_with_inboxes_are_blocked_or_considered_spam_by_a_provider_or_receiving_service__when_domain_pool_is_enabled_an_email_address_will_be_generated_ending_in_mailslurp_worldinfoxyz______this_means_a_tld_is_randomly_selecting_from_a_list_of__biz__info__xyz_etc_to_add_variance_to_the_generated_email_addresses__when_null_or_false_mail_slurp_uses_the_default_behavior_of_mailslurp_com_or_custom_email_address_provided_by_the_email_address_field__note_this_feature_is_only_available_for_http_inbox_types_' in local_var_params and local_var_params['use_the_mail_slurp_domain_name_pool_with_this_inbox_when_creating_the_email_address__defaults_to_null__if_enabled_the_inbox_will_be_an_email_address_with_a_domain_randomly_chosen_from_a_list_of_the_mail_slurp_domains__this_is_useful_when_the_default_mailslurp_com_email_addresses_used_with_inboxes_are_blocked_or_considered_spam_by_a_provider_or_receiving_service__when_domain_pool_is_enabled_an_email_address_will_be_generated_ending_in_mailslurp_worldinfoxyz______this_means_a_tld_is_randomly_selecting_from_a_list_of__biz__info__xyz_etc_to_add_variance_to_the_generated_email_addresses__when_null_or_false_mail_slurp_uses_the_default_behavior_of_mailslurp_com_or_custom_email_address_provided_by_the_email_address_field__note_this_feature_is_only_available_for_http_inbox_types_'] is not None:  # noqa: E501
-            query_params.append(('Use the MailSlurp domain name pool with this inbox when creating the email address. Defaults to null. If enabled the inbox will be an email address with a domain randomly chosen from a list of the MailSlurp domains. This is useful when the default &#x60;@mailslurp.com&#x60; email addresses used with inboxes are blocked or considered spam by a provider or receiving service. When domain pool is enabled an email address will be generated ending in &#x60;@mailslurp.{world,info,xyz,...}&#x60; . This means a TLD is randomly selecting from a list of &#x60;.biz&#x60;, &#x60;.info&#x60;, &#x60;.xyz&#x60; etc to add variance to the generated email addresses. When null or false MailSlurp uses the default behavior of &#x60;@mailslurp.com&#x60; or custom email address provided by the emailAddress field. Note this feature is only available for &#x60;HTTP&#x60; inbox types.', local_var_params['use_the_mail_slurp_domain_name_pool_with_this_inbox_when_creating_the_email_address__defaults_to_null__if_enabled_the_inbox_will_be_an_email_address_with_a_domain_randomly_chosen_from_a_list_of_the_mail_slurp_domains__this_is_useful_when_the_default_mailslurp_com_email_addresses_used_with_inboxes_are_blocked_or_considered_spam_by_a_provider_or_receiving_service__when_domain_pool_is_enabled_an_email_address_will_be_generated_ending_in_mailslurp_worldinfoxyz______this_means_a_tld_is_randomly_selecting_from_a_list_of__biz__info__xyz_etc_to_add_variance_to_the_generated_email_addresses__when_null_or_false_mail_slurp_uses_the_default_behavior_of_mailslurp_com_or_custom_email_address_provided_by_the_email_address_field__note_this_feature_is_only_available_for_http_inbox_types_']))  # noqa: E501
-        if 'is_the_inbox_a_favorite__marking_an_inbox_as_a_favorite_is_typically_done_in_the_dashboard_for_quick_access_or_filtering' in local_var_params and local_var_params['is_the_inbox_a_favorite__marking_an_inbox_as_a_favorite_is_typically_done_in_the_dashboard_for_quick_access_or_filtering'] is not None:  # noqa: E501
-            query_params.append(('Is the inbox a favorite. Marking an inbox as a favorite is typically done in the dashboard for quick access or filtering', local_var_params['is_the_inbox_a_favorite__marking_an_inbox_as_a_favorite_is_typically_done_in_the_dashboard_for_quick_access_or_filtering']))  # noqa: E501
-        if 'optional_inbox_expiration_date__if_null_then_this_inbox_is_permanent_and_the_emails_in_it_wont_be_deleted__if_an_expiration_date_is_provided_or_is_required_by_your_plan_the_inbox_will_be_closed_when_the_expiration_time_is_reached__expired_inboxes_still_contain_their_emails_but_can_no_longer_send_or_receive_emails__an_expired_inbox_record_is_created_when_an_inbox_and_the_email_address_and_inbox_id_are_recorded__the_expires_at_property_is_a_timestamp_string_in_iso_date_time_format_yyyy_mm_dd_th_hmmss_sssxxx_' in local_var_params and local_var_params['optional_inbox_expiration_date__if_null_then_this_inbox_is_permanent_and_the_emails_in_it_wont_be_deleted__if_an_expiration_date_is_provided_or_is_required_by_your_plan_the_inbox_will_be_closed_when_the_expiration_time_is_reached__expired_inboxes_still_contain_their_emails_but_can_no_longer_send_or_receive_emails__an_expired_inbox_record_is_created_when_an_inbox_and_the_email_address_and_inbox_id_are_recorded__the_expires_at_property_is_a_timestamp_string_in_iso_date_time_format_yyyy_mm_dd_th_hmmss_sssxxx_'] is not None:  # noqa: E501
-            query_params.append(('Optional inbox expiration date. If null then this inbox is permanent and the emails in it won&#39;t be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSXXX.', local_var_params['optional_inbox_expiration_date__if_null_then_this_inbox_is_permanent_and_the_emails_in_it_wont_be_deleted__if_an_expiration_date_is_provided_or_is_required_by_your_plan_the_inbox_will_be_closed_when_the_expiration_time_is_reached__expired_inboxes_still_contain_their_emails_but_can_no_longer_send_or_receive_emails__an_expired_inbox_record_is_created_when_an_inbox_and_the_email_address_and_inbox_id_are_recorded__the_expires_at_property_is_a_timestamp_string_in_iso_date_time_format_yyyy_mm_dd_th_hmmss_sssxxx_']))  # noqa: E501
-        if 'number_of_milliseconds_that_inbox_should_exist_for' in local_var_params and local_var_params['number_of_milliseconds_that_inbox_should_exist_for'] is not None:  # noqa: E501
-            query_params.append(('Number of milliseconds that inbox should exist for', local_var_params['number_of_milliseconds_that_inbox_should_exist_for']))  # noqa: E501
-        if 'deprecated__team_access_is_always_true__grant_team_access_to_this_inbox_and_the_emails_that_belong_to_it_for_team_members_of_your_organization_' in local_var_params and local_var_params['deprecated__team_access_is_always_true__grant_team_access_to_this_inbox_and_the_emails_that_belong_to_it_for_team_members_of_your_organization_'] is not None:  # noqa: E501
-            query_params.append(('DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.', local_var_params['deprecated__team_access_is_always_true__grant_team_access_to_this_inbox_and_the_emails_that_belong_to_it_for_team_members_of_your_organization_']))  # noqa: E501
-        if 'http__default_or_smtp_inbox_type__http_inboxes_are_default_and_best_solution_for_most_cases__smtp_inboxes_are_more_reliable_for_public_inbound_email_consumption__but_do_not_support_sending_emails__when_using_custom_domains_the_domain_type_must_match_the_inbox_type__http_inboxes_are_processed_by_aws_ses_while_smtp_inboxes_use_a_custom_mail_server_running_at_mx_mailslurp_com_' in local_var_params and local_var_params['http__default_or_smtp_inbox_type__http_inboxes_are_default_and_best_solution_for_most_cases__smtp_inboxes_are_more_reliable_for_public_inbound_email_consumption__but_do_not_support_sending_emails__when_using_custom_domains_the_domain_type_must_match_the_inbox_type__http_inboxes_are_processed_by_aws_ses_while_smtp_inboxes_use_a_custom_mail_server_running_at_mx_mailslurp_com_'] is not None:  # noqa: E501
-            query_params.append(('HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at &#x60;mx.mailslurp.com&#x60;.', local_var_params['http__default_or_smtp_inbox_type__http_inboxes_are_default_and_best_solution_for_most_cases__smtp_inboxes_are_more_reliable_for_public_inbound_email_consumption__but_do_not_support_sending_emails__when_using_custom_domains_the_domain_type_must_match_the_inbox_type__http_inboxes_are_processed_by_aws_ses_while_smtp_inboxes_use_a_custom_mail_server_running_at_mx_mailslurp_com_']))  # noqa: E501
+        if 'email_address' in local_var_params and local_var_params['email_address'] is not None:  # noqa: E501
+            query_params.append(('emailAddress', local_var_params['email_address']))  # noqa: E501
+        if 'tags' in local_var_params and local_var_params['tags'] is not None:  # noqa: E501
+            query_params.append(('tags', local_var_params['tags']))  # noqa: E501
+            collection_formats['tags'] = 'multi'  # noqa: E501
+        if 'name' in local_var_params and local_var_params['name'] is not None:  # noqa: E501
+            query_params.append(('name', local_var_params['name']))  # noqa: E501
+        if 'description' in local_var_params and local_var_params['description'] is not None:  # noqa: E501
+            query_params.append(('description', local_var_params['description']))  # noqa: E501
+        if 'use_domain_pool' in local_var_params and local_var_params['use_domain_pool'] is not None:  # noqa: E501
+            query_params.append(('useDomainPool', local_var_params['use_domain_pool']))  # noqa: E501
+        if 'favourite' in local_var_params and local_var_params['favourite'] is not None:  # noqa: E501
+            query_params.append(('favourite', local_var_params['favourite']))  # noqa: E501
+        if 'expires_at' in local_var_params and local_var_params['expires_at'] is not None:  # noqa: E501
+            query_params.append(('expiresAt', local_var_params['expires_at']))  # noqa: E501
+        if 'expires_in' in local_var_params and local_var_params['expires_in'] is not None:  # noqa: E501
+            query_params.append(('expiresIn', local_var_params['expires_in']))  # noqa: E501
+        if 'allow_team_access' in local_var_params and local_var_params['allow_team_access'] is not None:  # noqa: E501
+            query_params.append(('allowTeamAccess', local_var_params['allow_team_access']))  # noqa: E501
+        if 'inbox_type' in local_var_params and local_var_params['inbox_type'] is not None:  # noqa: E501
+            query_params.append(('inboxType', local_var_params['inbox_type']))  # noqa: E501
 
         header_params = {}
 
@@ -203,7 +203,7 @@ class InboxControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: (required)
+        :param str inbox_id: inboxId (required)
         :param CreateInboxRulesetOptions create_inbox_ruleset_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -229,7 +229,7 @@ class InboxControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: (required)
+        :param str inbox_id: inboxId (required)
         :param CreateInboxRulesetOptions create_inbox_ruleset_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -992,7 +992,7 @@ class InboxControllerApi(object):
         :param bool favourite: Optionally filter results for favourites only
         :param str search: Optionally filter by search words partial matching ID, tags, name, and email address
         :param str tag: Optionally filter by tags. Will return inboxes that include given tags
-        :param bool deprecated__optionally_filter_by_team_access_:
+        :param bool team_access: DEPRECATED. Optionally filter by team access.
         :param datetime since: Optional filter by created after given date time
         :param datetime before: Optional filter by created before given date time
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1025,7 +1025,7 @@ class InboxControllerApi(object):
         :param bool favourite: Optionally filter results for favourites only
         :param str search: Optionally filter by search words partial matching ID, tags, name, and email address
         :param str tag: Optionally filter by tags. Will return inboxes that include given tags
-        :param bool deprecated__optionally_filter_by_team_access_:
+        :param bool team_access: DEPRECATED. Optionally filter by team access.
         :param datetime since: Optional filter by created after given date time
         :param datetime before: Optional filter by created before given date time
         :param _return_http_data_only: response data without head status code
@@ -1051,7 +1051,7 @@ class InboxControllerApi(object):
             'favourite',
             'search',
             'tag',
-            'deprecated__optionally_filter_by_team_access_',
+            'team_access',
             'since',
             'before'
         ]
@@ -1090,8 +1090,8 @@ class InboxControllerApi(object):
             query_params.append(('search', local_var_params['search']))  # noqa: E501
         if 'tag' in local_var_params and local_var_params['tag'] is not None:  # noqa: E501
             query_params.append(('tag', local_var_params['tag']))  # noqa: E501
-        if 'deprecated__optionally_filter_by_team_access_' in local_var_params and local_var_params['deprecated__optionally_filter_by_team_access_'] is not None:  # noqa: E501
-            query_params.append(('DEPRECATED. Optionally filter by team access.', local_var_params['deprecated__optionally_filter_by_team_access_']))  # noqa: E501
+        if 'team_access' in local_var_params and local_var_params['team_access'] is not None:  # noqa: E501
+            query_params.append(('teamAccess', local_var_params['team_access']))  # noqa: E501
         if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
             query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
@@ -1126,17 +1126,17 @@ class InboxControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def get_emails(self, id_of_inbox_that_emails_belongs_to, **kwargs):  # noqa: E501
+    def get_emails(self, inbox_id, **kwargs):  # noqa: E501
         """Get emails in an Inbox. This method is not idempotent as it allows retries and waits if you want certain conditions to be met before returning. For simple listing and sorting of known emails use the email controller instead.  # noqa: E501
 
         List emails that an inbox has received. Only emails that are sent to the inbox's email address will appear in the inbox. It may take several seconds for any email you send to an inbox's email address to appear in the inbox. To make this endpoint wait for a minimum number of emails use the `minCount` parameter. The server will retry the inbox database until the `minCount` is satisfied or the `retryTimeout` is reached  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_emails(id_of_inbox_that_emails_belongs_to, async_req=True)
+        >>> thread = api.get_emails(inbox_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id_of_inbox_that_emails_belongs_to: (required)
+        :param str inbox_id: Id of inbox that emails belongs to (required)
         :param int alias_for_limit__assessed_first_before_assessing_any_passed_limit_:
         :param int limit: Limit the result set, ordered by received date time sort direction. Maximum 100. For more listing options see the email controller
         :param str sort_the_results_by_received_date_and_direction_asc_or_desc:
@@ -1144,8 +1144,8 @@ class InboxControllerApi(object):
         :param int delay_timeout:
         :param int min_count: Minimum acceptable email count. Will cause request to hang (and retry) until minCount is satisfied or retryTimeout is reached.
         :param bool unread_only:
-        :param datetime exclude_emails_received_after_this_iso_8601_date_time:
-        :param datetime exclude_emails_received_before_this_iso_8601_date_time:
+        :param datetime before: Exclude emails received after this ISO 8601 date time
+        :param datetime since: Exclude emails received before this ISO 8601 date time
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1158,19 +1158,19 @@ class InboxControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.get_emails_with_http_info(id_of_inbox_that_emails_belongs_to, **kwargs)  # noqa: E501
+        return self.get_emails_with_http_info(inbox_id, **kwargs)  # noqa: E501
 
-    def get_emails_with_http_info(self, id_of_inbox_that_emails_belongs_to, **kwargs):  # noqa: E501
+    def get_emails_with_http_info(self, inbox_id, **kwargs):  # noqa: E501
         """Get emails in an Inbox. This method is not idempotent as it allows retries and waits if you want certain conditions to be met before returning. For simple listing and sorting of known emails use the email controller instead.  # noqa: E501
 
         List emails that an inbox has received. Only emails that are sent to the inbox's email address will appear in the inbox. It may take several seconds for any email you send to an inbox's email address to appear in the inbox. To make this endpoint wait for a minimum number of emails use the `minCount` parameter. The server will retry the inbox database until the `minCount` is satisfied or the `retryTimeout` is reached  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_emails_with_http_info(id_of_inbox_that_emails_belongs_to, async_req=True)
+        >>> thread = api.get_emails_with_http_info(inbox_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id_of_inbox_that_emails_belongs_to: (required)
+        :param str inbox_id: Id of inbox that emails belongs to (required)
         :param int alias_for_limit__assessed_first_before_assessing_any_passed_limit_:
         :param int limit: Limit the result set, ordered by received date time sort direction. Maximum 100. For more listing options see the email controller
         :param str sort_the_results_by_received_date_and_direction_asc_or_desc:
@@ -1178,8 +1178,8 @@ class InboxControllerApi(object):
         :param int delay_timeout:
         :param int min_count: Minimum acceptable email count. Will cause request to hang (and retry) until minCount is satisfied or retryTimeout is reached.
         :param bool unread_only:
-        :param datetime exclude_emails_received_after_this_iso_8601_date_time:
-        :param datetime exclude_emails_received_before_this_iso_8601_date_time:
+        :param datetime before: Exclude emails received after this ISO 8601 date time
+        :param datetime since: Exclude emails received before this ISO 8601 date time
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1197,7 +1197,7 @@ class InboxControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'id_of_inbox_that_emails_belongs_to',
+            'inbox_id',
             'alias_for_limit__assessed_first_before_assessing_any_passed_limit_',
             'limit',
             'sort_the_results_by_received_date_and_direction_asc_or_desc',
@@ -1205,8 +1205,8 @@ class InboxControllerApi(object):
             'delay_timeout',
             'min_count',
             'unread_only',
-            'exclude_emails_received_after_this_iso_8601_date_time',
-            'exclude_emails_received_before_this_iso_8601_date_time'
+            'before',
+            'since'
         ]
         all_params.extend(
             [
@@ -1225,10 +1225,10 @@ class InboxControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'id_of_inbox_that_emails_belongs_to' is set
-        if self.api_client.client_side_validation and ('id_of_inbox_that_emails_belongs_to' not in local_var_params or  # noqa: E501
-                                                        local_var_params['id_of_inbox_that_emails_belongs_to'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `id_of_inbox_that_emails_belongs_to` when calling `get_emails`")  # noqa: E501
+        # verify the required parameter 'inbox_id' is set
+        if self.api_client.client_side_validation and ('inbox_id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['inbox_id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `inbox_id` when calling `get_emails`")  # noqa: E501
 
         if self.api_client.client_side_validation and 'alias_for_limit__assessed_first_before_assessing_any_passed_limit_' in local_var_params and local_var_params['alias_for_limit__assessed_first_before_assessing_any_passed_limit_'] > 100:  # noqa: E501
             raise ApiValueError("Invalid value for parameter `alias_for_limit__assessed_first_before_assessing_any_passed_limit_` when calling `get_emails`, must be a value less than or equal to `100`")  # noqa: E501
@@ -1237,8 +1237,8 @@ class InboxControllerApi(object):
         collection_formats = {}
 
         path_params = {}
-        if 'id_of_inbox_that_emails_belongs_to' in local_var_params:
-            path_params['Id of inbox that emails belongs to'] = local_var_params['id_of_inbox_that_emails_belongs_to']  # noqa: E501
+        if 'inbox_id' in local_var_params:
+            path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
 
         query_params = []
         if 'alias_for_limit__assessed_first_before_assessing_any_passed_limit_' in local_var_params and local_var_params['alias_for_limit__assessed_first_before_assessing_any_passed_limit_'] is not None:  # noqa: E501
@@ -1255,10 +1255,10 @@ class InboxControllerApi(object):
             query_params.append(('minCount', local_var_params['min_count']))  # noqa: E501
         if 'unread_only' in local_var_params and local_var_params['unread_only'] is not None:  # noqa: E501
             query_params.append(('unreadOnly', local_var_params['unread_only']))  # noqa: E501
-        if 'exclude_emails_received_after_this_iso_8601_date_time' in local_var_params and local_var_params['exclude_emails_received_after_this_iso_8601_date_time'] is not None:  # noqa: E501
-            query_params.append(('Exclude emails received after this ISO 8601 date time', local_var_params['exclude_emails_received_after_this_iso_8601_date_time']))  # noqa: E501
-        if 'exclude_emails_received_before_this_iso_8601_date_time' in local_var_params and local_var_params['exclude_emails_received_before_this_iso_8601_date_time'] is not None:  # noqa: E501
-            query_params.append(('Exclude emails received before this ISO 8601 date time', local_var_params['exclude_emails_received_before_this_iso_8601_date_time']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
 
         header_params = {}
 
@@ -1506,16 +1506,16 @@ class InboxControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def get_inbox_email_count(self, id_of_inbox_that_emails_belongs_to, **kwargs):  # noqa: E501
+    def get_inbox_email_count(self, inbox_id, **kwargs):  # noqa: E501
         """Get email count in inbox  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_inbox_email_count(id_of_inbox_that_emails_belongs_to, async_req=True)
+        >>> thread = api.get_inbox_email_count(inbox_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id_of_inbox_that_emails_belongs_to: (required)
+        :param str inbox_id: Id of inbox that emails belongs to (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1528,18 +1528,18 @@ class InboxControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.get_inbox_email_count_with_http_info(id_of_inbox_that_emails_belongs_to, **kwargs)  # noqa: E501
+        return self.get_inbox_email_count_with_http_info(inbox_id, **kwargs)  # noqa: E501
 
-    def get_inbox_email_count_with_http_info(self, id_of_inbox_that_emails_belongs_to, **kwargs):  # noqa: E501
+    def get_inbox_email_count_with_http_info(self, inbox_id, **kwargs):  # noqa: E501
         """Get email count in inbox  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_inbox_email_count_with_http_info(id_of_inbox_that_emails_belongs_to, async_req=True)
+        >>> thread = api.get_inbox_email_count_with_http_info(inbox_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id_of_inbox_that_emails_belongs_to: (required)
+        :param str inbox_id: Id of inbox that emails belongs to (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1557,7 +1557,7 @@ class InboxControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'id_of_inbox_that_emails_belongs_to'
+            'inbox_id'
         ]
         all_params.extend(
             [
@@ -1576,16 +1576,16 @@ class InboxControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'id_of_inbox_that_emails_belongs_to' is set
-        if self.api_client.client_side_validation and ('id_of_inbox_that_emails_belongs_to' not in local_var_params or  # noqa: E501
-                                                        local_var_params['id_of_inbox_that_emails_belongs_to'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `id_of_inbox_that_emails_belongs_to` when calling `get_inbox_email_count`")  # noqa: E501
+        # verify the required parameter 'inbox_id' is set
+        if self.api_client.client_side_validation and ('inbox_id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['inbox_id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `inbox_id` when calling `get_inbox_email_count`")  # noqa: E501
 
         collection_formats = {}
 
         path_params = {}
-        if 'id_of_inbox_that_emails_belongs_to' in local_var_params:
-            path_params['Id of inbox that emails belongs to'] = local_var_params['id_of_inbox_that_emails_belongs_to']  # noqa: E501
+        if 'inbox_id' in local_var_params:
+            path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
 
         query_params = []
 
@@ -1618,17 +1618,17 @@ class InboxControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def get_inbox_emails_paginated(self, id_of_inbox_that_emails_belongs_to, **kwargs):  # noqa: E501
+    def get_inbox_emails_paginated(self, inbox_id, **kwargs):  # noqa: E501
         """Get inbox emails paginated  # noqa: E501
 
         Get a paginated list of emails in an inbox. Does not hold connections open.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_inbox_emails_paginated(id_of_inbox_that_emails_belongs_to, async_req=True)
+        >>> thread = api.get_inbox_emails_paginated(inbox_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id_of_inbox_that_emails_belongs_to: (required)
+        :param str inbox_id: Id of inbox that emails belongs to (required)
         :param int page: Optional page index in inbox emails list pagination
         :param int size: Optional page size in inbox emails list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
@@ -1646,19 +1646,19 @@ class InboxControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.get_inbox_emails_paginated_with_http_info(id_of_inbox_that_emails_belongs_to, **kwargs)  # noqa: E501
+        return self.get_inbox_emails_paginated_with_http_info(inbox_id, **kwargs)  # noqa: E501
 
-    def get_inbox_emails_paginated_with_http_info(self, id_of_inbox_that_emails_belongs_to, **kwargs):  # noqa: E501
+    def get_inbox_emails_paginated_with_http_info(self, inbox_id, **kwargs):  # noqa: E501
         """Get inbox emails paginated  # noqa: E501
 
         Get a paginated list of emails in an inbox. Does not hold connections open.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_inbox_emails_paginated_with_http_info(id_of_inbox_that_emails_belongs_to, async_req=True)
+        >>> thread = api.get_inbox_emails_paginated_with_http_info(inbox_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id_of_inbox_that_emails_belongs_to: (required)
+        :param str inbox_id: Id of inbox that emails belongs to (required)
         :param int page: Optional page index in inbox emails list pagination
         :param int size: Optional page size in inbox emails list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
@@ -1681,7 +1681,7 @@ class InboxControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'id_of_inbox_that_emails_belongs_to',
+            'inbox_id',
             'page',
             'size',
             'sort',
@@ -1705,16 +1705,16 @@ class InboxControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'id_of_inbox_that_emails_belongs_to' is set
-        if self.api_client.client_side_validation and ('id_of_inbox_that_emails_belongs_to' not in local_var_params or  # noqa: E501
-                                                        local_var_params['id_of_inbox_that_emails_belongs_to'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `id_of_inbox_that_emails_belongs_to` when calling `get_inbox_emails_paginated`")  # noqa: E501
+        # verify the required parameter 'inbox_id' is set
+        if self.api_client.client_side_validation and ('inbox_id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['inbox_id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `inbox_id` when calling `get_inbox_emails_paginated`")  # noqa: E501
 
         collection_formats = {}
 
         path_params = {}
-        if 'id_of_inbox_that_emails_belongs_to' in local_var_params:
-            path_params['Id of inbox that emails belongs to'] = local_var_params['id_of_inbox_that_emails_belongs_to']  # noqa: E501
+        if 'inbox_id' in local_var_params:
+            path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
 
         query_params = []
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
@@ -1769,7 +1769,7 @@ class InboxControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param str inbox_id: (required)
         :param int page: Optional page index in inbox sent email list pagination
-        :param int optional_page_size_in_inbox_sent_email_list_pagination:
+        :param int size: Optional page size in inbox sent email list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param str search_filter: Optional sent email search
         :param datetime since: Optional filter by sent after given date time
@@ -1800,7 +1800,7 @@ class InboxControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param str inbox_id: (required)
         :param int page: Optional page index in inbox sent email list pagination
-        :param int optional_page_size_in_inbox_sent_email_list_pagination:
+        :param int size: Optional page size in inbox sent email list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param str search_filter: Optional sent email search
         :param datetime since: Optional filter by sent after given date time
@@ -1824,7 +1824,7 @@ class InboxControllerApi(object):
         all_params = [
             'inbox_id',
             'page',
-            'optional_page_size_in_inbox_sent_email_list_pagination',
+            'size',
             'sort',
             'search_filter',
             'since',
@@ -1861,8 +1861,8 @@ class InboxControllerApi(object):
         query_params = []
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'optional_page_size_in_inbox_sent_email_list_pagination' in local_var_params and local_var_params['optional_page_size_in_inbox_sent_email_list_pagination'] is not None:  # noqa: E501
-            query_params.append(('Optional page size in inbox sent email list pagination', local_var_params['optional_page_size_in_inbox_sent_email_list_pagination']))  # noqa: E501
+        if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
+            query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
         if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
@@ -2424,7 +2424,7 @@ class InboxControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param str inbox_id: (required)
         :param int page: Optional page index in inbox tracking pixel list pagination
-        :param int optional_page_size_in_inbox_tracking_pixel_list_pagination:
+        :param int size: Optional page size in inbox tracking pixel list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param str search_filter: Optional search filter
         :param datetime since: Optional filter by created after given date time
@@ -2455,7 +2455,7 @@ class InboxControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param str inbox_id: (required)
         :param int page: Optional page index in inbox tracking pixel list pagination
-        :param int optional_page_size_in_inbox_tracking_pixel_list_pagination:
+        :param int size: Optional page size in inbox tracking pixel list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param str search_filter: Optional search filter
         :param datetime since: Optional filter by created after given date time
@@ -2479,7 +2479,7 @@ class InboxControllerApi(object):
         all_params = [
             'inbox_id',
             'page',
-            'optional_page_size_in_inbox_tracking_pixel_list_pagination',
+            'size',
             'sort',
             'search_filter',
             'since',
@@ -2516,8 +2516,8 @@ class InboxControllerApi(object):
         query_params = []
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'optional_page_size_in_inbox_tracking_pixel_list_pagination' in local_var_params and local_var_params['optional_page_size_in_inbox_tracking_pixel_list_pagination'] is not None:  # noqa: E501
-            query_params.append(('Optional page size in inbox tracking pixel list pagination', local_var_params['optional_page_size_in_inbox_tracking_pixel_list_pagination']))  # noqa: E501
+        if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
+            query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
         if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
@@ -2556,17 +2556,17 @@ class InboxControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def send_email(self, id_of_the_inbox_you_want_to_send_the_email_from, send_email_options, **kwargs):  # noqa: E501
+    def send_email(self, inbox_id, send_email_options, **kwargs):  # noqa: E501
         """Send Email  # noqa: E501
 
         Send an email from an inbox's email address.  The request body should contain the `SendEmailOptions` that include recipients, attachments, body etc. See `SendEmailOptions` for all available properties. Note the `inboxId` refers to the inbox's id not the inbox's email address. See https://www.mailslurp.com/guides/ for more information on how to send emails. This method does not return a sent email entity due to legacy reasons. To send and get a sent email as returned response use the sister method `sendEmailAndConfirm`.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.send_email(id_of_the_inbox_you_want_to_send_the_email_from, send_email_options, async_req=True)
+        >>> thread = api.send_email(inbox_id, send_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id_of_the_inbox_you_want_to_send_the_email_from: (required)
+        :param str inbox_id: ID of the inbox you want to send the email from (required)
         :param SendEmailOptions send_email_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -2580,19 +2580,19 @@ class InboxControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.send_email_with_http_info(id_of_the_inbox_you_want_to_send_the_email_from, send_email_options, **kwargs)  # noqa: E501
+        return self.send_email_with_http_info(inbox_id, send_email_options, **kwargs)  # noqa: E501
 
-    def send_email_with_http_info(self, id_of_the_inbox_you_want_to_send_the_email_from, send_email_options, **kwargs):  # noqa: E501
+    def send_email_with_http_info(self, inbox_id, send_email_options, **kwargs):  # noqa: E501
         """Send Email  # noqa: E501
 
         Send an email from an inbox's email address.  The request body should contain the `SendEmailOptions` that include recipients, attachments, body etc. See `SendEmailOptions` for all available properties. Note the `inboxId` refers to the inbox's id not the inbox's email address. See https://www.mailslurp.com/guides/ for more information on how to send emails. This method does not return a sent email entity due to legacy reasons. To send and get a sent email as returned response use the sister method `sendEmailAndConfirm`.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.send_email_with_http_info(id_of_the_inbox_you_want_to_send_the_email_from, send_email_options, async_req=True)
+        >>> thread = api.send_email_with_http_info(inbox_id, send_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id_of_the_inbox_you_want_to_send_the_email_from: (required)
+        :param str inbox_id: ID of the inbox you want to send the email from (required)
         :param SendEmailOptions send_email_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -2611,7 +2611,7 @@ class InboxControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'id_of_the_inbox_you_want_to_send_the_email_from',
+            'inbox_id',
             'send_email_options'
         ]
         all_params.extend(
@@ -2631,10 +2631,10 @@ class InboxControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'id_of_the_inbox_you_want_to_send_the_email_from' is set
-        if self.api_client.client_side_validation and ('id_of_the_inbox_you_want_to_send_the_email_from' not in local_var_params or  # noqa: E501
-                                                        local_var_params['id_of_the_inbox_you_want_to_send_the_email_from'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `id_of_the_inbox_you_want_to_send_the_email_from` when calling `send_email`")  # noqa: E501
+        # verify the required parameter 'inbox_id' is set
+        if self.api_client.client_side_validation and ('inbox_id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['inbox_id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `inbox_id` when calling `send_email`")  # noqa: E501
         # verify the required parameter 'send_email_options' is set
         if self.api_client.client_side_validation and ('send_email_options' not in local_var_params or  # noqa: E501
                                                         local_var_params['send_email_options'] is None):  # noqa: E501
@@ -2643,8 +2643,8 @@ class InboxControllerApi(object):
         collection_formats = {}
 
         path_params = {}
-        if 'id_of_the_inbox_you_want_to_send_the_email_from' in local_var_params:
-            path_params['ID of the inbox you want to send the email from'] = local_var_params['id_of_the_inbox_you_want_to_send_the_email_from']  # noqa: E501
+        if 'inbox_id' in local_var_params:
+            path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
 
         query_params = []
 
@@ -2679,17 +2679,17 @@ class InboxControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def send_email_and_confirm(self, id_of_the_inbox_you_want_to_send_the_email_from, send_email_options, **kwargs):  # noqa: E501
+    def send_email_and_confirm(self, inbox_id, send_email_options, **kwargs):  # noqa: E501
         """Send email and return sent confirmation  # noqa: E501
 
         Sister method for standard `sendEmail` method with the benefit of returning a `SentEmail` entity confirming the successful sending of the email with a link to the sent object created for it.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.send_email_and_confirm(id_of_the_inbox_you_want_to_send_the_email_from, send_email_options, async_req=True)
+        >>> thread = api.send_email_and_confirm(inbox_id, send_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id_of_the_inbox_you_want_to_send_the_email_from: (required)
+        :param str inbox_id: ID of the inbox you want to send the email from (required)
         :param SendEmailOptions send_email_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -2703,19 +2703,19 @@ class InboxControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.send_email_and_confirm_with_http_info(id_of_the_inbox_you_want_to_send_the_email_from, send_email_options, **kwargs)  # noqa: E501
+        return self.send_email_and_confirm_with_http_info(inbox_id, send_email_options, **kwargs)  # noqa: E501
 
-    def send_email_and_confirm_with_http_info(self, id_of_the_inbox_you_want_to_send_the_email_from, send_email_options, **kwargs):  # noqa: E501
+    def send_email_and_confirm_with_http_info(self, inbox_id, send_email_options, **kwargs):  # noqa: E501
         """Send email and return sent confirmation  # noqa: E501
 
         Sister method for standard `sendEmail` method with the benefit of returning a `SentEmail` entity confirming the successful sending of the email with a link to the sent object created for it.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.send_email_and_confirm_with_http_info(id_of_the_inbox_you_want_to_send_the_email_from, send_email_options, async_req=True)
+        >>> thread = api.send_email_and_confirm_with_http_info(inbox_id, send_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id_of_the_inbox_you_want_to_send_the_email_from: (required)
+        :param str inbox_id: ID of the inbox you want to send the email from (required)
         :param SendEmailOptions send_email_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -2734,7 +2734,7 @@ class InboxControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'id_of_the_inbox_you_want_to_send_the_email_from',
+            'inbox_id',
             'send_email_options'
         ]
         all_params.extend(
@@ -2754,10 +2754,10 @@ class InboxControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'id_of_the_inbox_you_want_to_send_the_email_from' is set
-        if self.api_client.client_side_validation and ('id_of_the_inbox_you_want_to_send_the_email_from' not in local_var_params or  # noqa: E501
-                                                        local_var_params['id_of_the_inbox_you_want_to_send_the_email_from'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `id_of_the_inbox_you_want_to_send_the_email_from` when calling `send_email_and_confirm`")  # noqa: E501
+        # verify the required parameter 'inbox_id' is set
+        if self.api_client.client_side_validation and ('inbox_id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['inbox_id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `inbox_id` when calling `send_email_and_confirm`")  # noqa: E501
         # verify the required parameter 'send_email_options' is set
         if self.api_client.client_side_validation and ('send_email_options' not in local_var_params or  # noqa: E501
                                                         local_var_params['send_email_options'] is None):  # noqa: E501
@@ -2766,8 +2766,8 @@ class InboxControllerApi(object):
         collection_formats = {}
 
         path_params = {}
-        if 'id_of_the_inbox_you_want_to_send_the_email_from' in local_var_params:
-            path_params['ID of the inbox you want to send the email from'] = local_var_params['id_of_the_inbox_you_want_to_send_the_email_from']  # noqa: E501
+        if 'inbox_id' in local_var_params:
+            path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
 
         query_params = []
 

@@ -53,10 +53,8 @@ class FlushExpiredInboxesResult(object):
         self._expire_before = None
         self.discriminator = None
 
-        if inbox_ids is not None:
-            self.inbox_ids = inbox_ids
-        if expire_before is not None:
-            self.expire_before = expire_before
+        self.inbox_ids = inbox_ids
+        self.expire_before = expire_before
 
     @property
     def inbox_ids(self):
@@ -76,6 +74,8 @@ class FlushExpiredInboxesResult(object):
         :param inbox_ids: The inbox_ids of this FlushExpiredInboxesResult.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and inbox_ids is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_ids`, must not be `None`")  # noqa: E501
 
         self._inbox_ids = inbox_ids
 
@@ -97,6 +97,8 @@ class FlushExpiredInboxesResult(object):
         :param expire_before: The expire_before of this FlushExpiredInboxesResult.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and expire_before is None:  # noqa: E501
+            raise ValueError("Invalid value for `expire_before`, must not be `None`")  # noqa: E501
 
         self._expire_before = expire_before
 

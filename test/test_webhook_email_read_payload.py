@@ -48,6 +48,13 @@ class TestWebhookEmailReadPayload(unittest.TestCase):
             )
         else :
             return WebhookEmailReadPayload(
+                message_id = '0',
+                webhook_id = '0',
+                event_name = 'EMAIL_RECEIVED',
+                email_id = '0',
+                inbox_id = '0',
+                email_is_read = True,
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 
     def testWebhookEmailReadPayload(self):

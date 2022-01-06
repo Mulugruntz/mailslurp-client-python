@@ -56,12 +56,9 @@ class DownloadAttachmentDto(object):
         self._size_bytes = None
         self.discriminator = None
 
-        if base64_file_contents is not None:
-            self.base64_file_contents = base64_file_contents
-        if content_type is not None:
-            self.content_type = content_type
-        if size_bytes is not None:
-            self.size_bytes = size_bytes
+        self.base64_file_contents = base64_file_contents
+        self.content_type = content_type
+        self.size_bytes = size_bytes
 
     @property
     def base64_file_contents(self):
@@ -83,6 +80,8 @@ class DownloadAttachmentDto(object):
         :param base64_file_contents: The base64_file_contents of this DownloadAttachmentDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and base64_file_contents is None:  # noqa: E501
+            raise ValueError("Invalid value for `base64_file_contents`, must not be `None`")  # noqa: E501
 
         self._base64_file_contents = base64_file_contents
 
@@ -106,6 +105,8 @@ class DownloadAttachmentDto(object):
         :param content_type: The content_type of this DownloadAttachmentDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and content_type is None:  # noqa: E501
+            raise ValueError("Invalid value for `content_type`, must not be `None`")  # noqa: E501
 
         self._content_type = content_type
 
@@ -129,6 +130,8 @@ class DownloadAttachmentDto(object):
         :param size_bytes: The size_bytes of this DownloadAttachmentDto.  # noqa: E501
         :type: int
         """
+        if self.local_vars_configuration.client_side_validation and size_bytes is None:  # noqa: E501
+            raise ValueError("Invalid value for `size_bytes`, must not be `None`")  # noqa: E501
 
         self._size_bytes = size_bytes
 

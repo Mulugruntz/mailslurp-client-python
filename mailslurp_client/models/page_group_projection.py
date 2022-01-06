@@ -35,33 +35,35 @@ class PageGroupProjection(object):
     """
     openapi_types = {
         'content': 'list[GroupProjection]',
-        'pageable': 'Pageable',
-        'last': 'bool',
-        'total_pages': 'int',
+        'pageable': 'PageableObject',
+        'total': 'int',
         'total_elements': 'int',
+        'total_pages': 'int',
+        'last': 'bool',
         'size': 'int',
         'number': 'int',
         'sort': 'Sort',
-        'first': 'bool',
         'number_of_elements': 'int',
+        'first': 'bool',
         'empty': 'bool'
     }
 
     attribute_map = {
         'content': 'content',
         'pageable': 'pageable',
-        'last': 'last',
-        'total_pages': 'totalPages',
+        'total': 'total',
         'total_elements': 'totalElements',
+        'total_pages': 'totalPages',
+        'last': 'last',
         'size': 'size',
         'number': 'number',
         'sort': 'sort',
-        'first': 'first',
         'number_of_elements': 'numberOfElements',
+        'first': 'first',
         'empty': 'empty'
     }
 
-    def __init__(self, content=None, pageable=None, last=None, total_pages=None, total_elements=None, size=None, number=None, sort=None, first=None, number_of_elements=None, empty=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content=None, pageable=None, total=None, total_elements=None, total_pages=None, last=None, size=None, number=None, sort=None, number_of_elements=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
         """PageGroupProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -69,14 +71,15 @@ class PageGroupProjection(object):
 
         self._content = None
         self._pageable = None
-        self._last = None
-        self._total_pages = None
+        self._total = None
         self._total_elements = None
+        self._total_pages = None
+        self._last = None
         self._size = None
         self._number = None
         self._sort = None
-        self._first = None
         self._number_of_elements = None
+        self._first = None
         self._empty = None
         self.discriminator = None
 
@@ -84,22 +87,24 @@ class PageGroupProjection(object):
             self.content = content
         if pageable is not None:
             self.pageable = pageable
-        if last is not None:
-            self.last = last
-        if total_pages is not None:
-            self.total_pages = total_pages
+        if total is not None:
+            self.total = total
         if total_elements is not None:
             self.total_elements = total_elements
+        if total_pages is not None:
+            self.total_pages = total_pages
+        if last is not None:
+            self.last = last
         if size is not None:
             self.size = size
         if number is not None:
             self.number = number
         if sort is not None:
             self.sort = sort
-        if first is not None:
-            self.first = first
         if number_of_elements is not None:
             self.number_of_elements = number_of_elements
+        if first is not None:
+            self.first = first
         if empty is not None:
             self.empty = empty
 
@@ -130,7 +135,7 @@ class PageGroupProjection(object):
 
 
         :return: The pageable of this PageGroupProjection.  # noqa: E501
-        :rtype: Pageable
+        :rtype: PageableObject
         """
         return self._pageable
 
@@ -140,31 +145,52 @@ class PageGroupProjection(object):
 
 
         :param pageable: The pageable of this PageGroupProjection.  # noqa: E501
-        :type: Pageable
+        :type: PageableObject
         """
 
         self._pageable = pageable
 
     @property
-    def last(self):
-        """Gets the last of this PageGroupProjection.  # noqa: E501
+    def total(self):
+        """Gets the total of this PageGroupProjection.  # noqa: E501
 
 
-        :return: The last of this PageGroupProjection.  # noqa: E501
-        :rtype: bool
+        :return: The total of this PageGroupProjection.  # noqa: E501
+        :rtype: int
         """
-        return self._last
+        return self._total
 
-    @last.setter
-    def last(self, last):
-        """Sets the last of this PageGroupProjection.
+    @total.setter
+    def total(self, total):
+        """Sets the total of this PageGroupProjection.
 
 
-        :param last: The last of this PageGroupProjection.  # noqa: E501
-        :type: bool
+        :param total: The total of this PageGroupProjection.  # noqa: E501
+        :type: int
         """
 
-        self._last = last
+        self._total = total
+
+    @property
+    def total_elements(self):
+        """Gets the total_elements of this PageGroupProjection.  # noqa: E501
+
+
+        :return: The total_elements of this PageGroupProjection.  # noqa: E501
+        :rtype: int
+        """
+        return self._total_elements
+
+    @total_elements.setter
+    def total_elements(self, total_elements):
+        """Sets the total_elements of this PageGroupProjection.
+
+
+        :param total_elements: The total_elements of this PageGroupProjection.  # noqa: E501
+        :type: int
+        """
+
+        self._total_elements = total_elements
 
     @property
     def total_pages(self):
@@ -188,25 +214,25 @@ class PageGroupProjection(object):
         self._total_pages = total_pages
 
     @property
-    def total_elements(self):
-        """Gets the total_elements of this PageGroupProjection.  # noqa: E501
+    def last(self):
+        """Gets the last of this PageGroupProjection.  # noqa: E501
 
 
-        :return: The total_elements of this PageGroupProjection.  # noqa: E501
-        :rtype: int
+        :return: The last of this PageGroupProjection.  # noqa: E501
+        :rtype: bool
         """
-        return self._total_elements
+        return self._last
 
-    @total_elements.setter
-    def total_elements(self, total_elements):
-        """Sets the total_elements of this PageGroupProjection.
+    @last.setter
+    def last(self, last):
+        """Sets the last of this PageGroupProjection.
 
 
-        :param total_elements: The total_elements of this PageGroupProjection.  # noqa: E501
-        :type: int
+        :param last: The last of this PageGroupProjection.  # noqa: E501
+        :type: bool
         """
 
-        self._total_elements = total_elements
+        self._last = last
 
     @property
     def size(self):
@@ -272,27 +298,6 @@ class PageGroupProjection(object):
         self._sort = sort
 
     @property
-    def first(self):
-        """Gets the first of this PageGroupProjection.  # noqa: E501
-
-
-        :return: The first of this PageGroupProjection.  # noqa: E501
-        :rtype: bool
-        """
-        return self._first
-
-    @first.setter
-    def first(self, first):
-        """Sets the first of this PageGroupProjection.
-
-
-        :param first: The first of this PageGroupProjection.  # noqa: E501
-        :type: bool
-        """
-
-        self._first = first
-
-    @property
     def number_of_elements(self):
         """Gets the number_of_elements of this PageGroupProjection.  # noqa: E501
 
@@ -312,6 +317,27 @@ class PageGroupProjection(object):
         """
 
         self._number_of_elements = number_of_elements
+
+    @property
+    def first(self):
+        """Gets the first of this PageGroupProjection.  # noqa: E501
+
+
+        :return: The first of this PageGroupProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._first
+
+    @first.setter
+    def first(self, first):
+        """Sets the first of this PageGroupProjection.
+
+
+        :param first: The first of this PageGroupProjection.  # noqa: E501
+        :type: bool
+        """
+
+        self._first = first
 
     @property
     def empty(self):

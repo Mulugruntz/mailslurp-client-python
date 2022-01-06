@@ -4,15 +4,15 @@ A compact representation of a full email. Used in list endpoints to keep respons
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] 
+**id** | **str** |  | 
 **_from** | **str** |  | [optional] 
 **subject** | **str** |  | [optional] 
-**inbox_id** | **str** |  | [optional] 
-**to** | **list[str]** |  | [optional] 
+**inbox_id** | **str** |  | 
+**to** | **list[str]** |  | 
 **attachments** | **list[str]** |  | [optional] 
+**created_at** | **datetime** |  | 
 **bcc** | **list[str]** |  | [optional] 
 **cc** | **list[str]** |  | [optional] 
-**created_at** | **datetime** |  | [optional] 
 **team_access** | **bool** |  | [optional] 
 **read** | **bool** |  | [optional] 
 **body_md5_hash** | **str** |  | [optional] 

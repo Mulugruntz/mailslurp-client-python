@@ -73,20 +73,16 @@ class AttachmentEntity(object):
 
         if id is not None:
             self.id = id
-        if attachment_id is not None:
-            self.attachment_id = attachment_id
-        if user_id is not None:
-            self.user_id = user_id
+        self.attachment_id = attachment_id
+        self.user_id = user_id
         if content_type is not None:
             self.content_type = content_type
         if content_length is not None:
             self.content_length = content_length
         if name is not None:
             self.name = name
-        if created_at is not None:
-            self.created_at = created_at
-        if updated_at is not None:
-            self.updated_at = updated_at
+        self.created_at = created_at
+        self.updated_at = updated_at
 
     @property
     def id(self):
@@ -127,6 +123,8 @@ class AttachmentEntity(object):
         :param attachment_id: The attachment_id of this AttachmentEntity.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and attachment_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `attachment_id`, must not be `None`")  # noqa: E501
 
         self._attachment_id = attachment_id
 
@@ -148,6 +146,8 @@ class AttachmentEntity(object):
         :param user_id: The user_id of this AttachmentEntity.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
 
@@ -232,6 +232,8 @@ class AttachmentEntity(object):
         :param created_at: The created_at of this AttachmentEntity.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 
@@ -253,6 +255,8 @@ class AttachmentEntity(object):
         :param updated_at: The updated_at of this AttachmentEntity.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
 
         self._updated_at = updated_at
 

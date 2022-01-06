@@ -80,28 +80,23 @@ class InboxDto(object):
         self._read_only = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
+        self.id = id
         if user_id is not None:
             self.user_id = user_id
-        if created_at is not None:
-            self.created_at = created_at
+        self.created_at = created_at
         if name is not None:
             self.name = name
         if description is not None:
             self.description = description
-        if email_address is not None:
-            self.email_address = email_address
+        self.email_address = email_address
         if expires_at is not None:
             self.expires_at = expires_at
-        if favourite is not None:
-            self.favourite = favourite
+        self.favourite = favourite
         if tags is not None:
             self.tags = tags
         if inbox_type is not None:
             self.inbox_type = inbox_type
-        if read_only is not None:
-            self.read_only = read_only
+        self.read_only = read_only
 
     @property
     def id(self):
@@ -123,6 +118,8 @@ class InboxDto(object):
         :param id: The id of this InboxDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -169,6 +166,8 @@ class InboxDto(object):
         :param created_at: The created_at of this InboxDto.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 
@@ -238,6 +237,8 @@ class InboxDto(object):
         :param email_address: The email_address of this InboxDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and email_address is None:  # noqa: E501
+            raise ValueError("Invalid value for `email_address`, must not be `None`")  # noqa: E501
 
         self._email_address = email_address
 
@@ -284,6 +285,8 @@ class InboxDto(object):
         :param favourite: The favourite of this InboxDto.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and favourite is None:  # noqa: E501
+            raise ValueError("Invalid value for `favourite`, must not be `None`")  # noqa: E501
 
         self._favourite = favourite
 
@@ -359,6 +362,8 @@ class InboxDto(object):
         :param read_only: The read_only of this InboxDto.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and read_only is None:  # noqa: E501
+            raise ValueError("Invalid value for `read_only`, must not be `None`")  # noqa: E501
 
         self._read_only = read_only
 

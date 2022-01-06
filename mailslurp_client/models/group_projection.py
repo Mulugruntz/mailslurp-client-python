@@ -59,14 +59,11 @@ class GroupProjection(object):
         self._created_at = None
         self.discriminator = None
 
-        if name is not None:
-            self.name = name
-        if id is not None:
-            self.id = id
+        self.name = name
+        self.id = id
         if description is not None:
             self.description = description
-        if created_at is not None:
-            self.created_at = created_at
+        self.created_at = created_at
 
     @property
     def name(self):
@@ -86,6 +83,8 @@ class GroupProjection(object):
         :param name: The name of this GroupProjection.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and name is None:  # noqa: E501
+            raise ValueError("Invalid value for `name`, must not be `None`")  # noqa: E501
 
         self._name = name
 
@@ -107,6 +106,8 @@ class GroupProjection(object):
         :param id: The id of this GroupProjection.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -149,6 +150,8 @@ class GroupProjection(object):
         :param created_at: The created_at of this GroupProjection.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 

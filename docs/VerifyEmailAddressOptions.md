@@ -5,7 +5,7 @@ Options for verifying that an email address exists at a remote mail server.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **mail_server_domain** | **str** |  | [optional] 
-**email_address** | **str** |  | [optional] 
+**email_address** | **str** |  | 
 **sender_email_address** | **str** |  | [optional] 
 **port** | **int** |  | [optional] 
 

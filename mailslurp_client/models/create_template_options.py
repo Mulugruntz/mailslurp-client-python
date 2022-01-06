@@ -53,10 +53,8 @@ class CreateTemplateOptions(object):
         self._content = None
         self.discriminator = None
 
-        if name is not None:
-            self.name = name
-        if content is not None:
-            self.content = content
+        self.name = name
+        self.content = content
 
     @property
     def name(self):
@@ -76,6 +74,8 @@ class CreateTemplateOptions(object):
         :param name: The name of this CreateTemplateOptions.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and name is None:  # noqa: E501
+            raise ValueError("Invalid value for `name`, must not be `None`")  # noqa: E501
 
         self._name = name
 
@@ -97,6 +97,8 @@ class CreateTemplateOptions(object):
         :param content: The content of this CreateTemplateOptions.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and content is None:  # noqa: E501
+            raise ValueError("Invalid value for `content`, must not be `None`")  # noqa: E501
 
         self._content = content
 

@@ -43,6 +43,8 @@ class TestRecipient(unittest.TestCase):
             )
         else :
             return Recipient(
+                raw_value = '0',
+                email_address = '0',
         )
 
     def testRecipient(self):

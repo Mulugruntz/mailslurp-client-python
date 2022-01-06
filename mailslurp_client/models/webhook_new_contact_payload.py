@@ -92,16 +92,12 @@ class WebhookNewContactPayload(object):
         self._created_at = None
         self.discriminator = None
 
-        if message_id is not None:
-            self.message_id = message_id
-        if webhook_id is not None:
-            self.webhook_id = webhook_id
+        self.message_id = message_id
+        self.webhook_id = webhook_id
         if webhook_name is not None:
             self.webhook_name = webhook_name
-        if event_name is not None:
-            self.event_name = event_name
-        if contact_id is not None:
-            self.contact_id = contact_id
+        self.event_name = event_name
+        self.contact_id = contact_id
         if group_id is not None:
             self.group_id = group_id
         if first_name is not None:
@@ -112,16 +108,13 @@ class WebhookNewContactPayload(object):
             self.company = company
         if primary_email_address is not None:
             self.primary_email_address = primary_email_address
-        if email_addresses is not None:
-            self.email_addresses = email_addresses
-        if tags is not None:
-            self.tags = tags
+        self.email_addresses = email_addresses
+        self.tags = tags
         if meta_data is not None:
             self.meta_data = meta_data
         if opt_out is not None:
             self.opt_out = opt_out
-        if created_at is not None:
-            self.created_at = created_at
+        self.created_at = created_at
 
     @property
     def message_id(self):
@@ -143,6 +136,8 @@ class WebhookNewContactPayload(object):
         :param message_id: The message_id of this WebhookNewContactPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and message_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `message_id`, must not be `None`")  # noqa: E501
 
         self._message_id = message_id
 
@@ -166,6 +161,8 @@ class WebhookNewContactPayload(object):
         :param webhook_id: The webhook_id of this WebhookNewContactPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and webhook_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `webhook_id`, must not be `None`")  # noqa: E501
 
         self._webhook_id = webhook_id
 
@@ -212,6 +209,8 @@ class WebhookNewContactPayload(object):
         :param event_name: The event_name of this WebhookNewContactPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and event_name is None:  # noqa: E501
+            raise ValueError("Invalid value for `event_name`, must not be `None`")  # noqa: E501
         allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -239,6 +238,8 @@ class WebhookNewContactPayload(object):
         :param contact_id: The contact_id of this WebhookNewContactPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and contact_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `contact_id`, must not be `None`")  # noqa: E501
 
         self._contact_id = contact_id
 
@@ -365,6 +366,8 @@ class WebhookNewContactPayload(object):
         :param email_addresses: The email_addresses of this WebhookNewContactPayload.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and email_addresses is None:  # noqa: E501
+            raise ValueError("Invalid value for `email_addresses`, must not be `None`")  # noqa: E501
 
         self._email_addresses = email_addresses
 
@@ -386,6 +389,8 @@ class WebhookNewContactPayload(object):
         :param tags: The tags of this WebhookNewContactPayload.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and tags is None:  # noqa: E501
+            raise ValueError("Invalid value for `tags`, must not be `None`")  # noqa: E501
 
         self._tags = tags
 
@@ -449,6 +454,8 @@ class WebhookNewContactPayload(object):
         :param created_at: The created_at of this WebhookNewContactPayload.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 

@@ -77,8 +77,7 @@ class WaitForConditions(object):
         self._before = None
         self.discriminator = None
 
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
+        self.inbox_id = inbox_id
         if count is not None:
             self.count = count
         if delay_timeout is not None:
@@ -101,6 +100,7 @@ class WaitForConditions(object):
     def inbox_id(self):
         """Gets the inbox_id of this WaitForConditions.  # noqa: E501
 
+        ID of inbox to search within and apply conditions to. Essentially filtering the emails found to give a count.  # noqa: E501
 
         :return: The inbox_id of this WaitForConditions.  # noqa: E501
         :rtype: str
@@ -111,10 +111,13 @@ class WaitForConditions(object):
     def inbox_id(self, inbox_id):
         """Sets the inbox_id of this WaitForConditions.
 
+        ID of inbox to search within and apply conditions to. Essentially filtering the emails found to give a count.  # noqa: E501
 
         :param inbox_id: The inbox_id of this WaitForConditions.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -245,6 +248,7 @@ class WaitForConditions(object):
     def matches(self):
         """Gets the matches of this WaitForConditions.  # noqa: E501
 
+        Conditions that should be matched for an email to qualify for results. Each condition will be applied in order to each email within an inbox to filter a result list of matching emails you are waiting for.  # noqa: E501
 
         :return: The matches of this WaitForConditions.  # noqa: E501
         :rtype: list[MatchOption]
@@ -255,6 +259,7 @@ class WaitForConditions(object):
     def matches(self, matches):
         """Sets the matches of this WaitForConditions.
 
+        Conditions that should be matched for an email to qualify for results. Each condition will be applied in order to each email within an inbox to filter a result list of matching emails you are waiting for.  # noqa: E501
 
         :param matches: The matches of this WaitForConditions.  # noqa: E501
         :type: list[MatchOption]
@@ -266,6 +271,7 @@ class WaitForConditions(object):
     def sort_direction(self):
         """Gets the sort_direction of this WaitForConditions.  # noqa: E501
 
+        Direction to sort matching emails by created time  # noqa: E501
 
         :return: The sort_direction of this WaitForConditions.  # noqa: E501
         :rtype: str
@@ -276,6 +282,7 @@ class WaitForConditions(object):
     def sort_direction(self, sort_direction):
         """Sets the sort_direction of this WaitForConditions.
 
+        Direction to sort matching emails by created time  # noqa: E501
 
         :param sort_direction: The sort_direction of this WaitForConditions.  # noqa: E501
         :type: str
@@ -293,6 +300,7 @@ class WaitForConditions(object):
     def since(self):
         """Gets the since of this WaitForConditions.  # noqa: E501
 
+        ISO Date Time earliest time of email to consider. Filter for matching emails that were received after this date  # noqa: E501
 
         :return: The since of this WaitForConditions.  # noqa: E501
         :rtype: datetime
@@ -303,6 +311,7 @@ class WaitForConditions(object):
     def since(self, since):
         """Sets the since of this WaitForConditions.
 
+        ISO Date Time earliest time of email to consider. Filter for matching emails that were received after this date  # noqa: E501
 
         :param since: The since of this WaitForConditions.  # noqa: E501
         :type: datetime
@@ -314,6 +323,7 @@ class WaitForConditions(object):
     def before(self):
         """Gets the before of this WaitForConditions.  # noqa: E501
 
+        ISO Date Time latest time of email to consider. Filter for matching emails that were received before this date  # noqa: E501
 
         :return: The before of this WaitForConditions.  # noqa: E501
         :rtype: datetime
@@ -324,6 +334,7 @@ class WaitForConditions(object):
     def before(self, before):
         """Sets the before of this WaitForConditions.
 
+        ISO Date Time latest time of email to consider. Filter for matching emails that were received before this date  # noqa: E501
 
         :param before: The before of this WaitForConditions.  # noqa: E501
         :type: datetime

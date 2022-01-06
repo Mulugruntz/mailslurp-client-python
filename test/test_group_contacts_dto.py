@@ -63,6 +63,29 @@ class TestGroupContactsDto(unittest.TestCase):
             )
         else :
             return GroupContactsDto(
+                group = mailslurp_client.models.group_dto.GroupDto(
+                    id = '0', 
+                    name = '0', 
+                    description = '0', 
+                    created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ),
+                contacts = [
+                    mailslurp_client.models.contact_dto.ContactDto(
+                        id = '0', 
+                        group_id = '0', 
+                        first_name = '0', 
+                        last_name = '0', 
+                        company = '0', 
+                        email_addresses = [
+                            '0'
+                            ], 
+                        primary_email_address = '0', 
+                        tags = [
+                            '0'
+                            ], 
+                        meta_data = mailslurp_client.models.meta_data.metaData(), 
+                        opt_out = True, 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                    ],
         )
 
     def testGroupContactsDto(self):

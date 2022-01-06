@@ -46,6 +46,7 @@ class TestCreateWebhookOptions(unittest.TestCase):
             )
         else :
             return CreateWebhookOptions(
+                url = '0',
         )
 
     def testCreateWebhookOptions(self):

@@ -42,6 +42,8 @@ class TestBasicAuthOptions(unittest.TestCase):
             )
         else :
             return BasicAuthOptions(
+                username = '0',
+                password = '0',
         )
 
     def testBasicAuthOptions(self):

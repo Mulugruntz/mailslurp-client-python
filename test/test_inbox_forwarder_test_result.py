@@ -44,6 +44,10 @@ class TestInboxForwarderTestResult(unittest.TestCase):
             )
         else :
             return InboxForwarderTestResult(
+                matches = {
+                    'key' : True
+                    },
+                does_match = True,
         )
 
     def testInboxForwarderTestResult(self):

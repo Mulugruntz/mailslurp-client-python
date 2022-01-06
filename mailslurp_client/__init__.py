@@ -15,7 +15,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "15.0.6"
+__version__ = "15.0.7"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -146,7 +146,7 @@ from mailslurp_client.models.page_tracking_pixel_projection import PageTrackingP
 from mailslurp_client.models.page_unknown_missed_email_projection import PageUnknownMissedEmailProjection
 from mailslurp_client.models.page_webhook_projection import PageWebhookProjection
 from mailslurp_client.models.page_webhook_result import PageWebhookResult
-from mailslurp_client.models.pageable import Pageable
+from mailslurp_client.models.pageable_object import PageableObject
 from mailslurp_client.models.raw_email_json import RawEmailJson
 from mailslurp_client.models.recipient import Recipient
 from mailslurp_client.models.reply_to_alias_email_options import ReplyToAliasEmailOptions

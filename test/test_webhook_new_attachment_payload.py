@@ -48,6 +48,13 @@ class TestWebhookNewAttachmentPayload(unittest.TestCase):
             )
         else :
             return WebhookNewAttachmentPayload(
+                message_id = '0',
+                webhook_id = '0',
+                event_name = 'EMAIL_RECEIVED',
+                attachment_id = '0',
+                name = '0',
+                content_type = '0',
+                content_length = 56,
         )
 
     def testWebhookNewAttachmentPayload(self):

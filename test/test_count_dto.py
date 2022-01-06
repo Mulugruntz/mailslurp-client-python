@@ -41,6 +41,7 @@ class TestCountDto(unittest.TestCase):
             )
         else :
             return CountDto(
+                total_elements = 56,
         )
 
     def testCountDto(self):

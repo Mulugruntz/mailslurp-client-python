@@ -45,7 +45,11 @@ class TestCreateInboxForwarderOptions(unittest.TestCase):
             )
         else :
             return CreateInboxForwarderOptions(
+                field = 'RECIPIENTS',
                 match = '0',
+                forward_to_recipients = [
+                    '0'
+                    ],
         )
 
     def testCreateInboxForwarderOptions(self):

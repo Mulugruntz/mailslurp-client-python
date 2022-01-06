@@ -50,13 +50,13 @@ class Email(object):
         'body': 'str',
         'body_excerpt': 'str',
         'body_md5_hash': 'str',
+        'is_html': 'bool',
         'charset': 'str',
         'analysis': 'EmailAnalysis',
         'created_at': 'datetime',
         'updated_at': 'datetime',
         'read': 'bool',
-        'team_access': 'bool',
-        'html': 'bool'
+        'team_access': 'bool'
     }
 
     attribute_map = {
@@ -76,16 +76,16 @@ class Email(object):
         'body': 'body',
         'body_excerpt': 'bodyExcerpt',
         'body_md5_hash': 'bodyMD5Hash',
+        'is_html': 'isHTML',
         'charset': 'charset',
         'analysis': 'analysis',
         'created_at': 'createdAt',
         'updated_at': 'updatedAt',
         'read': 'read',
-        'team_access': 'teamAccess',
-        'html': 'html'
+        'team_access': 'teamAccess'
     }
 
-    def __init__(self, id=None, user_id=None, inbox_id=None, to=None, _from=None, sender=None, recipients=None, reply_to=None, cc=None, bcc=None, headers=None, attachments=None, subject=None, body=None, body_excerpt=None, body_md5_hash=None, charset=None, analysis=None, created_at=None, updated_at=None, read=None, team_access=None, html=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, inbox_id=None, to=None, _from=None, sender=None, recipients=None, reply_to=None, cc=None, bcc=None, headers=None, attachments=None, subject=None, body=None, body_excerpt=None, body_md5_hash=None, is_html=None, charset=None, analysis=None, created_at=None, updated_at=None, read=None, team_access=None, local_vars_configuration=None):  # noqa: E501
         """Email - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -107,23 +107,19 @@ class Email(object):
         self._body = None
         self._body_excerpt = None
         self._body_md5_hash = None
+        self._is_html = None
         self._charset = None
         self._analysis = None
         self._created_at = None
         self._updated_at = None
         self._read = None
         self._team_access = None
-        self._html = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
-        if user_id is not None:
-            self.user_id = user_id
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
-        if to is not None:
-            self.to = to
+        self.id = id
+        self.user_id = user_id
+        self.inbox_id = inbox_id
+        self.to = to
         if _from is not None:
             self._from = _from
         if sender is not None:
@@ -148,20 +144,16 @@ class Email(object):
             self.body_excerpt = body_excerpt
         if body_md5_hash is not None:
             self.body_md5_hash = body_md5_hash
+        if is_html is not None:
+            self.is_html = is_html
         if charset is not None:
             self.charset = charset
         if analysis is not None:
             self.analysis = analysis
-        if created_at is not None:
-            self.created_at = created_at
-        if updated_at is not None:
-            self.updated_at = updated_at
-        if read is not None:
-            self.read = read
-        if team_access is not None:
-            self.team_access = team_access
-        if html is not None:
-            self.html = html
+        self.created_at = created_at
+        self.updated_at = updated_at
+        self.read = read
+        self.team_access = team_access
 
     @property
     def id(self):
@@ -183,6 +175,8 @@ class Email(object):
         :param id: The id of this Email.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -206,6 +200,8 @@ class Email(object):
         :param user_id: The user_id of this Email.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
 
@@ -229,6 +225,8 @@ class Email(object):
         :param inbox_id: The inbox_id of this Email.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -252,6 +250,8 @@ class Email(object):
         :param to: The to of this Email.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and to is None:  # noqa: E501
+            raise ValueError("Invalid value for `to`, must not be `None`")  # noqa: E501
 
         self._to = to
 
@@ -528,6 +528,29 @@ class Email(object):
         self._body_md5_hash = body_md5_hash
 
     @property
+    def is_html(self):
+        """Gets the is_html of this Email.  # noqa: E501
+
+        Is the email body content type HTML?  # noqa: E501
+
+        :return: The is_html of this Email.  # noqa: E501
+        :rtype: bool
+        """
+        return self._is_html
+
+    @is_html.setter
+    def is_html(self, is_html):
+        """Sets the is_html of this Email.
+
+        Is the email body content type HTML?  # noqa: E501
+
+        :param is_html: The is_html of this Email.  # noqa: E501
+        :type: bool
+        """
+
+        self._is_html = is_html
+
+    @property
     def charset(self):
         """Gets the charset of this Email.  # noqa: E501
 
@@ -591,6 +614,8 @@ class Email(object):
         :param created_at: The created_at of this Email.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 
@@ -614,6 +639,8 @@ class Email(object):
         :param updated_at: The updated_at of this Email.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
 
         self._updated_at = updated_at
 
@@ -637,6 +664,8 @@ class Email(object):
         :param read: The read of this Email.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and read is None:  # noqa: E501
+            raise ValueError("Invalid value for `read`, must not be `None`")  # noqa: E501
 
         self._read = read
 
@@ -660,29 +689,10 @@ class Email(object):
         :param team_access: The team_access of this Email.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and team_access is None:  # noqa: E501
+            raise ValueError("Invalid value for `team_access`, must not be `None`")  # noqa: E501
 
         self._team_access = team_access
-
-    @property
-    def html(self):
-        """Gets the html of this Email.  # noqa: E501
-
-
-        :return: The html of this Email.  # noqa: E501
-        :rtype: bool
-        """
-        return self._html
-
-    @html.setter
-    def html(self, html):
-        """Sets the html of this Email.
-
-
-        :param html: The html of this Email.  # noqa: E501
-        :type: bool
-        """
-
-        self._html = html
 
     def to_dict(self):
         """Returns the model properties as a dict"""

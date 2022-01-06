@@ -55,6 +55,14 @@ class TestContactDto(unittest.TestCase):
             )
         else :
             return ContactDto(
+                id = '0',
+                email_addresses = [
+                    '0'
+                    ],
+                tags = [
+                    '0'
+                    ],
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 
     def testContactDto(self):

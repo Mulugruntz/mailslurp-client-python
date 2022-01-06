@@ -56,10 +56,8 @@ class WebhookRedriveResult(object):
         self._message = None
         self.discriminator = None
 
-        if webhook_result_id is not None:
-            self.webhook_result_id = webhook_result_id
-        if success is not None:
-            self.success = success
+        self.webhook_result_id = webhook_result_id
+        self.success = success
         if message is not None:
             self.message = message
 
@@ -81,6 +79,8 @@ class WebhookRedriveResult(object):
         :param webhook_result_id: The webhook_result_id of this WebhookRedriveResult.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and webhook_result_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `webhook_result_id`, must not be `None`")  # noqa: E501
 
         self._webhook_result_id = webhook_result_id
 
@@ -102,6 +102,8 @@ class WebhookRedriveResult(object):
         :param success: The success of this WebhookRedriveResult.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and success is None:  # noqa: E501
+            raise ValueError("Invalid value for `success`, must not be `None`")  # noqa: E501
 
         self._success = success
 

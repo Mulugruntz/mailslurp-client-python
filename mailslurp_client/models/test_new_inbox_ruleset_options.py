@@ -53,10 +53,8 @@ class TestNewInboxRulesetOptions(object):
         self._create_inbox_ruleset_options = None
         self.discriminator = None
 
-        if inbox_ruleset_test_options is not None:
-            self.inbox_ruleset_test_options = inbox_ruleset_test_options
-        if create_inbox_ruleset_options is not None:
-            self.create_inbox_ruleset_options = create_inbox_ruleset_options
+        self.inbox_ruleset_test_options = inbox_ruleset_test_options
+        self.create_inbox_ruleset_options = create_inbox_ruleset_options
 
     @property
     def inbox_ruleset_test_options(self):
@@ -76,6 +74,8 @@ class TestNewInboxRulesetOptions(object):
         :param inbox_ruleset_test_options: The inbox_ruleset_test_options of this TestNewInboxRulesetOptions.  # noqa: E501
         :type: InboxRulesetTestOptions
         """
+        if self.local_vars_configuration.client_side_validation and inbox_ruleset_test_options is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_ruleset_test_options`, must not be `None`")  # noqa: E501
 
         self._inbox_ruleset_test_options = inbox_ruleset_test_options
 
@@ -97,6 +97,8 @@ class TestNewInboxRulesetOptions(object):
         :param create_inbox_ruleset_options: The create_inbox_ruleset_options of this TestNewInboxRulesetOptions.  # noqa: E501
         :type: CreateInboxRulesetOptions
         """
+        if self.local_vars_configuration.client_side_validation and create_inbox_ruleset_options is None:  # noqa: E501
+            raise ValueError("Invalid value for `create_inbox_ruleset_options`, must not be `None`")  # noqa: E501
 
         self._create_inbox_ruleset_options = create_inbox_ruleset_options
 

@@ -53,10 +53,8 @@ class GravatarUrl(object):
         self._hash = None
         self.discriminator = None
 
-        if url is not None:
-            self.url = url
-        if hash is not None:
-            self.hash = hash
+        self.url = url
+        self.hash = hash
 
     @property
     def url(self):
@@ -76,6 +74,8 @@ class GravatarUrl(object):
         :param url: The url of this GravatarUrl.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and url is None:  # noqa: E501
+            raise ValueError("Invalid value for `url`, must not be `None`")  # noqa: E501
 
         self._url = url
 
@@ -97,6 +97,8 @@ class GravatarUrl(object):
         :param hash: The hash of this GravatarUrl.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and hash is None:  # noqa: E501
+            raise ValueError("Invalid value for `hash`, must not be `None`")  # noqa: E501
 
         self._hash = hash
 

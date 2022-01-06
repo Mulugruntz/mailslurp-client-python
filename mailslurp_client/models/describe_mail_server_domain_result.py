@@ -56,10 +56,8 @@ class DescribeMailServerDomainResult(object):
         self._message = None
         self.discriminator = None
 
-        if mx_records is not None:
-            self.mx_records = mx_records
-        if domain is not None:
-            self.domain = domain
+        self.mx_records = mx_records
+        self.domain = domain
         if message is not None:
             self.message = message
 
@@ -81,6 +79,8 @@ class DescribeMailServerDomainResult(object):
         :param mx_records: The mx_records of this DescribeMailServerDomainResult.  # noqa: E501
         :type: list[NameServerRecord]
         """
+        if self.local_vars_configuration.client_side_validation and mx_records is None:  # noqa: E501
+            raise ValueError("Invalid value for `mx_records`, must not be `None`")  # noqa: E501
 
         self._mx_records = mx_records
 
@@ -102,6 +102,8 @@ class DescribeMailServerDomainResult(object):
         :param domain: The domain of this DescribeMailServerDomainResult.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and domain is None:  # noqa: E501
+            raise ValueError("Invalid value for `domain`, must not be `None`")  # noqa: E501
 
         self._domain = domain
 

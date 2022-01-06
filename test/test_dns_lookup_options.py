@@ -49,6 +49,7 @@ class TestDNSLookupOptions(unittest.TestCase):
                 record_types = [
                     'A'
                     ],
+                omit_final_dns_dot = True,
         )
 
     def testDNSLookupOptions(self):

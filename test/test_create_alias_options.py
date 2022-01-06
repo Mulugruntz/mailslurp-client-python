@@ -44,6 +44,8 @@ class TestCreateAliasOptions(unittest.TestCase):
             )
         else :
             return CreateAliasOptions(
+                email_address = '0',
+                use_threads = True,
         )
 
     def testCreateAliasOptions(self):

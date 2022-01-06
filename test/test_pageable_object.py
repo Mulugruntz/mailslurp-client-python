@@ -17,11 +17,11 @@ import unittest
 import datetime
 
 import mailslurp_client
-from mailslurp_client.models.pageable import Pageable  # noqa: E501
+from mailslurp_client.models.pageable_object import PageableObject  # noqa: E501
 from mailslurp_client.rest import ApiException
 
-class TestPageable(unittest.TestCase):
-    """Pageable unit test stubs"""
+class TestPageableObject(unittest.TestCase):
+    """PageableObject unit test stubs"""
 
     def setUp(self):
         pass
@@ -30,29 +30,29 @@ class TestPageable(unittest.TestCase):
         pass
 
     def make_instance(self, include_optional):
-        """Test Pageable
+        """Test PageableObject
             include_option is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # model = mailslurp_client.models.pageable.Pageable()  # noqa: E501
+        # model = mailslurp_client.models.pageable_object.PageableObject()  # noqa: E501
         if include_optional :
-            return Pageable(
+            return PageableObject(
                 offset = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
-                    unsorted = True, 
-                    sorted = True, ), 
+                    sorted = True, 
+                    unsorted = True, ), 
                 paged = True, 
                 unpaged = True, 
                 page_number = 56, 
                 page_size = 56
             )
         else :
-            return Pageable(
+            return PageableObject(
         )
 
-    def testPageable(self):
-        """Test Pageable"""
+    def testPageableObject(self):
+        """Test PageableObject"""
         inst_req_only = self.make_instance(include_optional=False)
         inst_req_and_optional = self.make_instance(include_optional=True)
 

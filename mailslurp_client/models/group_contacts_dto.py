@@ -53,10 +53,8 @@ class GroupContactsDto(object):
         self._contacts = None
         self.discriminator = None
 
-        if group is not None:
-            self.group = group
-        if contacts is not None:
-            self.contacts = contacts
+        self.group = group
+        self.contacts = contacts
 
     @property
     def group(self):
@@ -76,6 +74,8 @@ class GroupContactsDto(object):
         :param group: The group of this GroupContactsDto.  # noqa: E501
         :type: GroupDto
         """
+        if self.local_vars_configuration.client_side_validation and group is None:  # noqa: E501
+            raise ValueError("Invalid value for `group`, must not be `None`")  # noqa: E501
 
         self._group = group
 
@@ -97,6 +97,8 @@ class GroupContactsDto(object):
         :param contacts: The contacts of this GroupContactsDto.  # noqa: E501
         :type: list[ContactDto]
         """
+        if self.local_vars_configuration.client_side_validation and contacts is None:  # noqa: E501
+            raise ValueError("Invalid value for `contacts`, must not be `None`")  # noqa: E501
 
         self._contacts = contacts
 

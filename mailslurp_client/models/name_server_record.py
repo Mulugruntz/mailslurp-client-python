@@ -59,14 +59,10 @@ class NameServerRecord(object):
         self._value = None
         self.discriminator = None
 
-        if raw is not None:
-            self.raw = raw
-        if record_type is not None:
-            self.record_type = record_type
-        if priority is not None:
-            self.priority = priority
-        if value is not None:
-            self.value = value
+        self.raw = raw
+        self.record_type = record_type
+        self.priority = priority
+        self.value = value
 
     @property
     def raw(self):
@@ -86,6 +82,8 @@ class NameServerRecord(object):
         :param raw: The raw of this NameServerRecord.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and raw is None:  # noqa: E501
+            raise ValueError("Invalid value for `raw`, must not be `None`")  # noqa: E501
 
         self._raw = raw
 
@@ -107,6 +105,8 @@ class NameServerRecord(object):
         :param record_type: The record_type of this NameServerRecord.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and record_type is None:  # noqa: E501
+            raise ValueError("Invalid value for `record_type`, must not be `None`")  # noqa: E501
 
         self._record_type = record_type
 
@@ -128,6 +128,8 @@ class NameServerRecord(object):
         :param priority: The priority of this NameServerRecord.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and priority is None:  # noqa: E501
+            raise ValueError("Invalid value for `priority`, must not be `None`")  # noqa: E501
 
         self._priority = priority
 
@@ -149,6 +151,8 @@ class NameServerRecord(object):
         :param value: The value of this NameServerRecord.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and value is None:  # noqa: E501
+            raise ValueError("Invalid value for `value`, must not be `None`")  # noqa: E501
 
         self._value = value
 

@@ -74,24 +74,19 @@ class OrganizationInboxProjection(object):
         self._read_only = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
-        if created_at is not None:
-            self.created_at = created_at
+        self.id = id
+        self.created_at = created_at
         if name is not None:
             self.name = name
         if email_address is not None:
             self.email_address = email_address
-        if favourite is not None:
-            self.favourite = favourite
+        self.favourite = favourite
         if tags is not None:
             self.tags = tags
-        if team_access is not None:
-            self.team_access = team_access
+        self.team_access = team_access
         if inbox_type is not None:
             self.inbox_type = inbox_type
-        if read_only is not None:
-            self.read_only = read_only
+        self.read_only = read_only
 
     @property
     def id(self):
@@ -113,6 +108,8 @@ class OrganizationInboxProjection(object):
         :param id: The id of this OrganizationInboxProjection.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -136,6 +133,8 @@ class OrganizationInboxProjection(object):
         :param created_at: The created_at of this OrganizationInboxProjection.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 
@@ -205,6 +204,8 @@ class OrganizationInboxProjection(object):
         :param favourite: The favourite of this OrganizationInboxProjection.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and favourite is None:  # noqa: E501
+            raise ValueError("Invalid value for `favourite`, must not be `None`")  # noqa: E501
 
         self._favourite = favourite
 
@@ -251,6 +252,8 @@ class OrganizationInboxProjection(object):
         :param team_access: The team_access of this OrganizationInboxProjection.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and team_access is None:  # noqa: E501
+            raise ValueError("Invalid value for `team_access`, must not be `None`")  # noqa: E501
 
         self._team_access = team_access
 
@@ -303,6 +306,8 @@ class OrganizationInboxProjection(object):
         :param read_only: The read_only of this OrganizationInboxProjection.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and read_only is None:  # noqa: E501
+            raise ValueError("Invalid value for `read_only`, must not be `None`")  # noqa: E501
 
         self._read_only = read_only
 

@@ -2076,7 +2076,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **send_email_source_optional**
-> send_email_source_optional(send_email_options, inbox_id=inbox_id, use_domain_pool=use_domain_pool)
+> send_email_source_optional(inbox_id, send_email_options, use_domain_pool=use_domain_pool)
 
 Send email
 
@@ -2116,13 +2116,13 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.EmailControllerApi(api_client)
-    send_email_options = mailslurp_client.SendEmailOptions() # SendEmailOptions | 
-inbox_id = 'inbox_id_example' # str | ID of the inbox you want to send the email from (optional)
+    inbox_id = 'inbox_id_example' # str | ID of the inbox you want to send the email from
+send_email_options = mailslurp_client.SendEmailOptions() # SendEmailOptions | 
 use_domain_pool = True # bool | Use domain pool. Optionally create inbox to send from using the mailslurp domain pool. (optional)
 
     try:
         # Send email
-        api_instance.send_email_source_optional(send_email_options, inbox_id=inbox_id, use_domain_pool=use_domain_pool)
+        api_instance.send_email_source_optional(inbox_id, send_email_options, use_domain_pool=use_domain_pool)
     except ApiException as e:
         print("Exception when calling EmailControllerApi->send_email_source_optional: %s\n" % e)
 ```
@@ -2131,8 +2131,8 @@ use_domain_pool = True # bool | Use domain pool. Optionally create inbox to send
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **inbox_id** | [**str**]()| ID of the inbox you want to send the email from | 
  **send_email_options** | [**SendEmailOptions**](SendEmailOptions)|  | 
- **inbox_id** | [**str**]()| ID of the inbox you want to send the email from | [optional] 
  **use_domain_pool** | **bool**| Use domain pool. Optionally create inbox to send from using the mailslurp domain pool. | [optional] 
 
 ### Return type

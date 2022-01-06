@@ -1,4 +1,4 @@
-# Pageable
+# PageableObject
 
 ## Properties
 Name | Type | Description | Notes

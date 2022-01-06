@@ -53,10 +53,8 @@ class InboxForwarderTestResult(object):
         self._does_match = None
         self.discriminator = None
 
-        if matches is not None:
-            self.matches = matches
-        if does_match is not None:
-            self.does_match = does_match
+        self.matches = matches
+        self.does_match = does_match
 
     @property
     def matches(self):
@@ -76,6 +74,8 @@ class InboxForwarderTestResult(object):
         :param matches: The matches of this InboxForwarderTestResult.  # noqa: E501
         :type: dict(str, bool)
         """
+        if self.local_vars_configuration.client_side_validation and matches is None:  # noqa: E501
+            raise ValueError("Invalid value for `matches`, must not be `None`")  # noqa: E501
 
         self._matches = matches
 
@@ -97,6 +97,8 @@ class InboxForwarderTestResult(object):
         :param does_match: The does_match of this InboxForwarderTestResult.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and does_match is None:  # noqa: E501
+            raise ValueError("Invalid value for `does_match`, must not be `None`")  # noqa: E501
 
         self._does_match = does_match
 

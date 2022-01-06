@@ -35,6 +35,7 @@ class ReplyToEmailOptions(object):
     """
     openapi_types = {
         'body': 'str',
+        'is_html': 'bool',
         '_from': 'str',
         'reply_to': 'str',
         'charset': 'str',
@@ -42,12 +43,12 @@ class ReplyToEmailOptions(object):
         'template_variables': 'dict(str, object)',
         'template': 'str',
         'send_strategy': 'str',
-        'use_inbox_name': 'bool',
-        'html': 'bool'
+        'use_inbox_name': 'bool'
     }
 
     attribute_map = {
         'body': 'body',
+        'is_html': 'isHTML',
         '_from': 'from',
         'reply_to': 'replyTo',
         'charset': 'charset',
@@ -55,17 +56,17 @@ class ReplyToEmailOptions(object):
         'template_variables': 'templateVariables',
         'template': 'template',
         'send_strategy': 'sendStrategy',
-        'use_inbox_name': 'useInboxName',
-        'html': 'html'
+        'use_inbox_name': 'useInboxName'
     }
 
-    def __init__(self, body=None, _from=None, reply_to=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, html=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, body=None, is_html=None, _from=None, reply_to=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, local_vars_configuration=None):  # noqa: E501
         """ReplyToEmailOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._body = None
+        self._is_html = None
         self.__from = None
         self._reply_to = None
         self._charset = None
@@ -74,11 +75,10 @@ class ReplyToEmailOptions(object):
         self._template = None
         self._send_strategy = None
         self._use_inbox_name = None
-        self._html = None
         self.discriminator = None
 
-        if body is not None:
-            self.body = body
+        self.body = body
+        self.is_html = is_html
         if _from is not None:
             self._from = _from
         if reply_to is not None:
@@ -95,8 +95,6 @@ class ReplyToEmailOptions(object):
             self.send_strategy = send_strategy
         if use_inbox_name is not None:
             self.use_inbox_name = use_inbox_name
-        if html is not None:
-            self.html = html
 
     @property
     def body(self):
@@ -118,8 +116,35 @@ class ReplyToEmailOptions(object):
         :param body: The body of this ReplyToEmailOptions.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and body is None:  # noqa: E501
+            raise ValueError("Invalid value for `body`, must not be `None`")  # noqa: E501
 
         self._body = body
+
+    @property
+    def is_html(self):
+        """Gets the is_html of this ReplyToEmailOptions.  # noqa: E501
+
+        Is the reply HTML  # noqa: E501
+
+        :return: The is_html of this ReplyToEmailOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._is_html
+
+    @is_html.setter
+    def is_html(self, is_html):
+        """Sets the is_html of this ReplyToEmailOptions.
+
+        Is the reply HTML  # noqa: E501
+
+        :param is_html: The is_html of this ReplyToEmailOptions.  # noqa: E501
+        :type: bool
+        """
+        if self.local_vars_configuration.client_side_validation and is_html is None:  # noqa: E501
+            raise ValueError("Invalid value for `is_html`, must not be `None`")  # noqa: E501
+
+        self._is_html = is_html
 
     @property
     def _from(self):
@@ -310,27 +335,6 @@ class ReplyToEmailOptions(object):
         """
 
         self._use_inbox_name = use_inbox_name
-
-    @property
-    def html(self):
-        """Gets the html of this ReplyToEmailOptions.  # noqa: E501
-
-
-        :return: The html of this ReplyToEmailOptions.  # noqa: E501
-        :rtype: bool
-        """
-        return self._html
-
-    @html.setter
-    def html(self, html):
-        """Sets the html of this ReplyToEmailOptions.
-
-
-        :param html: The html of this ReplyToEmailOptions.  # noqa: E501
-        :type: bool
-        """
-
-        self._html = html
 
     def to_dict(self):
         """Returns the model properties as a dict"""

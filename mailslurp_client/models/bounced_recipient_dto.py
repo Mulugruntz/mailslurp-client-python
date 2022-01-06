@@ -61,12 +61,9 @@ class BouncedRecipientDto(object):
 
         if id is not None:
             self.id = id
-        if user_id is not None:
-            self.user_id = user_id
-        if recipient is not None:
-            self.recipient = recipient
-        if created_at is not None:
-            self.created_at = created_at
+        self.user_id = user_id
+        self.recipient = recipient
+        self.created_at = created_at
 
     @property
     def id(self):
@@ -107,6 +104,8 @@ class BouncedRecipientDto(object):
         :param user_id: The user_id of this BouncedRecipientDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
 
@@ -128,6 +127,8 @@ class BouncedRecipientDto(object):
         :param recipient: The recipient of this BouncedRecipientDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and recipient is None:  # noqa: E501
+            raise ValueError("Invalid value for `recipient`, must not be `None`")  # noqa: E501
 
         self._recipient = recipient
 
@@ -149,6 +150,8 @@ class BouncedRecipientDto(object):
         :param created_at: The created_at of this BouncedRecipientDto.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 

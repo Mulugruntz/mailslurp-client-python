@@ -46,6 +46,7 @@ class TestExportOptions(unittest.TestCase):
             )
         else :
             return ExportOptions(
+                output_format = 'CSV_DEFAULT',
         )
 
     def testExportOptions(self):

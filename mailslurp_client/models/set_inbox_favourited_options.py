@@ -50,8 +50,7 @@ class SetInboxFavouritedOptions(object):
         self._state = None
         self.discriminator = None
 
-        if state is not None:
-            self.state = state
+        self.state = state
 
     @property
     def state(self):
@@ -73,6 +72,8 @@ class SetInboxFavouritedOptions(object):
         :param state: The state of this SetInboxFavouritedOptions.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and state is None:  # noqa: E501
+            raise ValueError("Invalid value for `state`, must not be `None`")  # noqa: E501
 
         self._state = state
 

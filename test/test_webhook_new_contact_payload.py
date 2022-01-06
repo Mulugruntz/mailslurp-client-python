@@ -59,6 +59,17 @@ class TestWebhookNewContactPayload(unittest.TestCase):
             )
         else :
             return WebhookNewContactPayload(
+                message_id = '0',
+                webhook_id = '0',
+                event_name = 'EMAIL_RECEIVED',
+                contact_id = '0',
+                email_addresses = [
+                    '0'
+                    ],
+                tags = [
+                    '0'
+                    ],
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 
     def testWebhookNewContactPayload(self):

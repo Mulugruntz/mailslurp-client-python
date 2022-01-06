@@ -4,7 +4,7 @@ Options for exporting user data
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**output_format** | **str** |  | [optional] 
+**output_format** | **str** |  | 
 **exclude_previously_exported** | **bool** |  | [optional] 
 **created_earliest_time** | **datetime** |  | [optional] 
 **created_oldest_time** | **datetime** |  | [optional] 

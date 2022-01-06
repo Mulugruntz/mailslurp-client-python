@@ -59,14 +59,12 @@ class CreateAliasOptions(object):
         self._use_threads = None
         self.discriminator = None
 
-        if email_address is not None:
-            self.email_address = email_address
+        self.email_address = email_address
         if inbox_id is not None:
             self.inbox_id = inbox_id
         if name is not None:
             self.name = name
-        if use_threads is not None:
-            self.use_threads = use_threads
+        self.use_threads = use_threads
 
     @property
     def email_address(self):
@@ -88,6 +86,8 @@ class CreateAliasOptions(object):
         :param email_address: The email_address of this CreateAliasOptions.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and email_address is None:  # noqa: E501
+            raise ValueError("Invalid value for `email_address`, must not be `None`")  # noqa: E501
 
         self._email_address = email_address
 
@@ -157,6 +157,8 @@ class CreateAliasOptions(object):
         :param use_threads: The use_threads of this CreateAliasOptions.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and use_threads is None:  # noqa: E501
+            raise ValueError("Invalid value for `use_threads`, must not be `None`")  # noqa: E501
 
         self._use_threads = use_threads
 

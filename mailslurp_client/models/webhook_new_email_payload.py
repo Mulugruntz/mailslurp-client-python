@@ -86,32 +86,21 @@ class WebhookNewEmailPayload(object):
         self._attachment_meta_datas = None
         self.discriminator = None
 
-        if message_id is not None:
-            self.message_id = message_id
-        if webhook_id is not None:
-            self.webhook_id = webhook_id
-        if event_name is not None:
-            self.event_name = event_name
+        self.message_id = message_id
+        self.webhook_id = webhook_id
+        self.event_name = event_name
         if webhook_name is not None:
             self.webhook_name = webhook_name
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
-        if email_id is not None:
-            self.email_id = email_id
-        if created_at is not None:
-            self.created_at = created_at
-        if to is not None:
-            self.to = to
-        if _from is not None:
-            self._from = _from
-        if cc is not None:
-            self.cc = cc
-        if bcc is not None:
-            self.bcc = bcc
+        self.inbox_id = inbox_id
+        self.email_id = email_id
+        self.created_at = created_at
+        self.to = to
+        self._from = _from
+        self.cc = cc
+        self.bcc = bcc
         if subject is not None:
             self.subject = subject
-        if attachment_meta_datas is not None:
-            self.attachment_meta_datas = attachment_meta_datas
+        self.attachment_meta_datas = attachment_meta_datas
 
     @property
     def message_id(self):
@@ -133,6 +122,8 @@ class WebhookNewEmailPayload(object):
         :param message_id: The message_id of this WebhookNewEmailPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and message_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `message_id`, must not be `None`")  # noqa: E501
 
         self._message_id = message_id
 
@@ -156,6 +147,8 @@ class WebhookNewEmailPayload(object):
         :param webhook_id: The webhook_id of this WebhookNewEmailPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and webhook_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `webhook_id`, must not be `None`")  # noqa: E501
 
         self._webhook_id = webhook_id
 
@@ -179,6 +172,8 @@ class WebhookNewEmailPayload(object):
         :param event_name: The event_name of this WebhookNewEmailPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and event_name is None:  # noqa: E501
+            raise ValueError("Invalid value for `event_name`, must not be `None`")  # noqa: E501
         allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -231,6 +226,8 @@ class WebhookNewEmailPayload(object):
         :param inbox_id: The inbox_id of this WebhookNewEmailPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -254,6 +251,8 @@ class WebhookNewEmailPayload(object):
         :param email_id: The email_id of this WebhookNewEmailPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and email_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `email_id`, must not be `None`")  # noqa: E501
 
         self._email_id = email_id
 
@@ -277,6 +276,8 @@ class WebhookNewEmailPayload(object):
         :param created_at: The created_at of this WebhookNewEmailPayload.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 
@@ -300,6 +301,8 @@ class WebhookNewEmailPayload(object):
         :param to: The to of this WebhookNewEmailPayload.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and to is None:  # noqa: E501
+            raise ValueError("Invalid value for `to`, must not be `None`")  # noqa: E501
 
         self._to = to
 
@@ -323,6 +326,8 @@ class WebhookNewEmailPayload(object):
         :param _from: The _from of this WebhookNewEmailPayload.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and _from is None:  # noqa: E501
+            raise ValueError("Invalid value for `_from`, must not be `None`")  # noqa: E501
 
         self.__from = _from
 
@@ -346,6 +351,8 @@ class WebhookNewEmailPayload(object):
         :param cc: The cc of this WebhookNewEmailPayload.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and cc is None:  # noqa: E501
+            raise ValueError("Invalid value for `cc`, must not be `None`")  # noqa: E501
 
         self._cc = cc
 
@@ -369,6 +376,8 @@ class WebhookNewEmailPayload(object):
         :param bcc: The bcc of this WebhookNewEmailPayload.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and bcc is None:  # noqa: E501
+            raise ValueError("Invalid value for `bcc`, must not be `None`")  # noqa: E501
 
         self._bcc = bcc
 
@@ -415,6 +424,8 @@ class WebhookNewEmailPayload(object):
         :param attachment_meta_datas: The attachment_meta_datas of this WebhookNewEmailPayload.  # noqa: E501
         :type: list[AttachmentMetaData]
         """
+        if self.local_vars_configuration.client_side_validation and attachment_meta_datas is None:  # noqa: E501
+            raise ValueError("Invalid value for `attachment_meta_datas`, must not be `None`")  # noqa: E501
 
         self._attachment_meta_datas = attachment_meta_datas
 

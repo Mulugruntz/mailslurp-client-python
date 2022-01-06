@@ -44,6 +44,7 @@ class SendEmailOptions(object):
         'reply_to': 'str',
         'body': 'str',
         'html': 'bool',
+        'is_html': 'bool',
         'charset': 'str',
         'attachments': 'list[str]',
         'template_variables': 'dict(str, object)',
@@ -64,6 +65,7 @@ class SendEmailOptions(object):
         'reply_to': 'replyTo',
         'body': 'body',
         'html': 'html',
+        'is_html': 'isHTML',
         'charset': 'charset',
         'attachments': 'attachments',
         'template_variables': 'templateVariables',
@@ -73,7 +75,7 @@ class SendEmailOptions(object):
         'add_tracking_pixel': 'addTrackingPixel'
     }
 
-    def __init__(self, to_contacts=None, to_group=None, to=None, _from=None, cc=None, bcc=None, subject=None, reply_to=None, body=None, html=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, add_tracking_pixel=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, to_contacts=None, to_group=None, to=None, _from=None, cc=None, bcc=None, subject=None, reply_to=None, body=None, html=None, is_html=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, add_tracking_pixel=None, local_vars_configuration=None):  # noqa: E501
         """SendEmailOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -89,6 +91,7 @@ class SendEmailOptions(object):
         self._reply_to = None
         self._body = None
         self._html = None
+        self._is_html = None
         self._charset = None
         self._attachments = None
         self._template_variables = None
@@ -118,6 +121,8 @@ class SendEmailOptions(object):
             self.body = body
         if html is not None:
             self.html = html
+        if is_html is not None:
+            self.is_html = is_html
         if charset is not None:
             self.charset = charset
         if attachments is not None:
@@ -362,6 +367,29 @@ class SendEmailOptions(object):
         """
 
         self._html = html
+
+    @property
+    def is_html(self):
+        """Gets the is_html of this SendEmailOptions.  # noqa: E501
+
+        Optional HTML flag. If true the `content-type` of the email will be `text/html`. Set to true when sending HTML to ensure proper rending on email clients  # noqa: E501
+
+        :return: The is_html of this SendEmailOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._is_html
+
+    @is_html.setter
+    def is_html(self, is_html):
+        """Sets the is_html of this SendEmailOptions.
+
+        Optional HTML flag. If true the `content-type` of the email will be `text/html`. Set to true when sending HTML to ensure proper rending on email clients  # noqa: E501
+
+        :param is_html: The is_html of this SendEmailOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._is_html = is_html
 
     @property
     def charset(self):

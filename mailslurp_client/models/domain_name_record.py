@@ -59,14 +59,10 @@ class DomainNameRecord(object):
         self._ttl = None
         self.discriminator = None
 
-        if record_type is not None:
-            self.record_type = record_type
-        if name is not None:
-            self.name = name
-        if record_entries is not None:
-            self.record_entries = record_entries
-        if ttl is not None:
-            self.ttl = ttl
+        self.record_type = record_type
+        self.name = name
+        self.record_entries = record_entries
+        self.ttl = ttl
 
     @property
     def record_type(self):
@@ -88,6 +84,8 @@ class DomainNameRecord(object):
         :param record_type: The record_type of this DomainNameRecord.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and record_type is None:  # noqa: E501
+            raise ValueError("Invalid value for `record_type`, must not be `None`")  # noqa: E501
         allowed_values = ["A", "NS", "MD", "MF", "CNAME", "SOA", "MB", "MG", "MR", "NULL", "WKS", "PTR", "HINFO", "MINFO", "MX", "TXT", "RP", "AFSDB", "X25", "ISDN", "RT", "NSAP", "NSAP_PTR", "SIG", "KEY", "PX", "GPOS", "AAAA", "LOC", "NXT", "EID", "NIMLOC", "SRV", "ATMA", "NAPTR", "KX", "CERT", "A6", "DNAME", "SINK", "OPT", "APL", "DS", "SSHFP", "IPSECKEY", "RRSIG", "NSEC", "DNSKEY", "DHCID", "NSEC3", "NSEC3PARAM", "TLSA", "SMIMEA", "HIP", "NINFO", "RKEY", "TALINK", "CDS", "CDNSKEY", "OPENPGPKEY", "CSYNC", "ZONEMD", "SVCB", "HTTPS", "SPF", "UINFO", "UID", "GID", "UNSPEC", "NID", "L32", "L64", "LP", "EUI48", "EUI64", "TKEY", "TSIG", "IXFR", "AXFR", "MAILB", "MAILA", "ANY", "URI", "CAA", "AVC", "DOA", "AMTRELAY", "TA", "DLV"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and record_type not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -115,6 +113,8 @@ class DomainNameRecord(object):
         :param name: The name of this DomainNameRecord.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and name is None:  # noqa: E501
+            raise ValueError("Invalid value for `name`, must not be `None`")  # noqa: E501
 
         self._name = name
 
@@ -136,6 +136,8 @@ class DomainNameRecord(object):
         :param record_entries: The record_entries of this DomainNameRecord.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and record_entries is None:  # noqa: E501
+            raise ValueError("Invalid value for `record_entries`, must not be `None`")  # noqa: E501
 
         self._record_entries = record_entries
 
@@ -157,6 +159,8 @@ class DomainNameRecord(object):
         :param ttl: The ttl of this DomainNameRecord.  # noqa: E501
         :type: int
         """
+        if self.local_vars_configuration.client_side_validation and ttl is None:  # noqa: E501
+            raise ValueError("Invalid value for `ttl`, must not be `None`")  # noqa: E501
 
         self._ttl = ttl
 

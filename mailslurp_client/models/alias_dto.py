@@ -41,9 +41,9 @@ class AliasDto(object):
         'inbox_id': 'str',
         'name': 'str',
         'use_threads': 'bool',
+        'is_verified': 'bool',
         'created_at': 'datetime',
-        'updated_at': 'datetime',
-        'verified': 'bool'
+        'updated_at': 'datetime'
     }
 
     attribute_map = {
@@ -54,12 +54,12 @@ class AliasDto(object):
         'inbox_id': 'inboxId',
         'name': 'name',
         'use_threads': 'useThreads',
+        'is_verified': 'isVerified',
         'created_at': 'createdAt',
-        'updated_at': 'updatedAt',
-        'verified': 'verified'
+        'updated_at': 'updatedAt'
     }
 
-    def __init__(self, id=None, email_address=None, masked_email_address=None, user_id=None, inbox_id=None, name=None, use_threads=None, created_at=None, updated_at=None, verified=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, email_address=None, masked_email_address=None, user_id=None, inbox_id=None, name=None, use_threads=None, is_verified=None, created_at=None, updated_at=None, local_vars_configuration=None):  # noqa: E501
         """AliasDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -72,31 +72,26 @@ class AliasDto(object):
         self._inbox_id = None
         self._name = None
         self._use_threads = None
+        self._is_verified = None
         self._created_at = None
         self._updated_at = None
-        self._verified = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
-        if email_address is not None:
-            self.email_address = email_address
+        self.id = id
+        self.email_address = email_address
         if masked_email_address is not None:
             self.masked_email_address = masked_email_address
-        if user_id is not None:
-            self.user_id = user_id
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
+        self.user_id = user_id
+        self.inbox_id = inbox_id
         if name is not None:
             self.name = name
         if use_threads is not None:
             self.use_threads = use_threads
+        self.is_verified = is_verified
         if created_at is not None:
             self.created_at = created_at
         if updated_at is not None:
             self.updated_at = updated_at
-        if verified is not None:
-            self.verified = verified
 
     @property
     def id(self):
@@ -116,6 +111,8 @@ class AliasDto(object):
         :param id: The id of this AliasDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -139,6 +136,8 @@ class AliasDto(object):
         :param email_address: The email_address of this AliasDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and email_address is None:  # noqa: E501
+            raise ValueError("Invalid value for `email_address`, must not be `None`")  # noqa: E501
 
         self._email_address = email_address
 
@@ -183,6 +182,8 @@ class AliasDto(object):
         :param user_id: The user_id of this AliasDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
 
@@ -206,6 +207,8 @@ class AliasDto(object):
         :param inbox_id: The inbox_id of this AliasDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -254,6 +257,31 @@ class AliasDto(object):
         self._use_threads = use_threads
 
     @property
+    def is_verified(self):
+        """Gets the is_verified of this AliasDto.  # noqa: E501
+
+        Has the alias been verified. You must verify an alias if the masked email address has not yet been verified by your account  # noqa: E501
+
+        :return: The is_verified of this AliasDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._is_verified
+
+    @is_verified.setter
+    def is_verified(self, is_verified):
+        """Sets the is_verified of this AliasDto.
+
+        Has the alias been verified. You must verify an alias if the masked email address has not yet been verified by your account  # noqa: E501
+
+        :param is_verified: The is_verified of this AliasDto.  # noqa: E501
+        :type: bool
+        """
+        if self.local_vars_configuration.client_side_validation and is_verified is None:  # noqa: E501
+            raise ValueError("Invalid value for `is_verified`, must not be `None`")  # noqa: E501
+
+        self._is_verified = is_verified
+
+    @property
     def created_at(self):
         """Gets the created_at of this AliasDto.  # noqa: E501
 
@@ -294,27 +322,6 @@ class AliasDto(object):
         """
 
         self._updated_at = updated_at
-
-    @property
-    def verified(self):
-        """Gets the verified of this AliasDto.  # noqa: E501
-
-
-        :return: The verified of this AliasDto.  # noqa: E501
-        :rtype: bool
-        """
-        return self._verified
-
-    @verified.setter
-    def verified(self, verified):
-        """Sets the verified of this AliasDto.
-
-
-        :param verified: The verified of this AliasDto.  # noqa: E501
-        :type: bool
-        """
-
-        self._verified = verified
 
     def to_dict(self):
         """Returns the model properties as a dict"""

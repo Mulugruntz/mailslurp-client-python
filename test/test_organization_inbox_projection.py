@@ -51,6 +51,11 @@ class TestOrganizationInboxProjection(unittest.TestCase):
             )
         else :
             return OrganizationInboxProjection(
+                id = '0',
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                favourite = True,
+                team_access = True,
+                read_only = True,
         )
 
     def testOrganizationInboxProjection(self):

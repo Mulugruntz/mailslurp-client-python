@@ -62,16 +62,14 @@ class UnknownMissedEmailProjection(object):
         self._created_at = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
+        self.id = id
         if _from is not None:
             self._from = _from
         if subject is not None:
             self.subject = subject
         if to is not None:
             self.to = to
-        if created_at is not None:
-            self.created_at = created_at
+        self.created_at = created_at
 
     @property
     def id(self):
@@ -91,6 +89,8 @@ class UnknownMissedEmailProjection(object):
         :param id: The id of this UnknownMissedEmailProjection.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -175,6 +175,8 @@ class UnknownMissedEmailProjection(object):
         :param created_at: The created_at of this UnknownMissedEmailProjection.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 

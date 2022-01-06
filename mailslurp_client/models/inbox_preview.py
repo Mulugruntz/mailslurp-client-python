@@ -74,20 +74,16 @@ class InboxPreview(object):
         self._expires_at = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
+        self.id = id
         if email_address is not None:
             self.email_address = email_address
-        if created_at is not None:
-            self.created_at = created_at
-        if favourite is not None:
-            self.favourite = favourite
+        self.created_at = created_at
+        self.favourite = favourite
         if name is not None:
             self.name = name
         if tags is not None:
             self.tags = tags
-        if team_access is not None:
-            self.team_access = team_access
+        self.team_access = team_access
         if inbox_type is not None:
             self.inbox_type = inbox_type
         if expires_at is not None:
@@ -113,6 +109,8 @@ class InboxPreview(object):
         :param id: The id of this InboxPreview.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -159,6 +157,8 @@ class InboxPreview(object):
         :param created_at: The created_at of this InboxPreview.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 
@@ -182,6 +182,8 @@ class InboxPreview(object):
         :param favourite: The favourite of this InboxPreview.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and favourite is None:  # noqa: E501
+            raise ValueError("Invalid value for `favourite`, must not be `None`")  # noqa: E501
 
         self._favourite = favourite
 
@@ -251,6 +253,8 @@ class InboxPreview(object):
         :param team_access: The team_access of this InboxPreview.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and team_access is None:  # noqa: E501
+            raise ValueError("Invalid value for `team_access`, must not be `None`")  # noqa: E501
 
         self._team_access = team_access
 

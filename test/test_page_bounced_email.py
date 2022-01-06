@@ -43,27 +43,28 @@ class TestPageBouncedEmail(unittest.TestCase):
                         sender = '0', 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ], 
-                pageable = mailslurp_client.models.pageable.Pageable(
+                pageable = mailslurp_client.models.pageable_object.PageableObject(
                     offset = 56, 
                     sort = mailslurp_client.models.sort.Sort(
                         empty = True, 
-                        unsorted = True, 
-                        sorted = True, ), 
+                        sorted = True, 
+                        unsorted = True, ), 
                     paged = True, 
                     unpaged = True, 
                     page_number = 56, 
                     page_size = 56, ), 
-                last = True, 
-                total_pages = 56, 
+                total = 56, 
                 total_elements = 56, 
+                total_pages = 56, 
+                last = True, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
-                    unsorted = True, 
-                    sorted = True, ), 
-                first = True, 
+                    sorted = True, 
+                    unsorted = True, ), 
                 number_of_elements = 56, 
+                first = True, 
                 empty = True
             )
         else :

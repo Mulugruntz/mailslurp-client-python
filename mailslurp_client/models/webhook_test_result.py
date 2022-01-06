@@ -58,10 +58,8 @@ class WebhookTestResult(object):
 
         if message is not None:
             self.message = message
-        if response is not None:
-            self.response = response
-        if request is not None:
-            self.request = request
+        self.response = response
+        self.request = request
 
     @property
     def message(self):
@@ -102,6 +100,8 @@ class WebhookTestResult(object):
         :param response: The response of this WebhookTestResult.  # noqa: E501
         :type: WebhookTestResponse
         """
+        if self.local_vars_configuration.client_side_validation and response is None:  # noqa: E501
+            raise ValueError("Invalid value for `response`, must not be `None`")  # noqa: E501
 
         self._response = response
 
@@ -123,6 +123,8 @@ class WebhookTestResult(object):
         :param request: The request of this WebhookTestResult.  # noqa: E501
         :type: WebhookTestRequest
         """
+        if self.local_vars_configuration.client_side_validation and request is None:  # noqa: E501
+            raise ValueError("Invalid value for `request`, must not be `None`")  # noqa: E501
 
         self._request = request
 

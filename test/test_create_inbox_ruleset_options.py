@@ -43,6 +43,9 @@ class TestCreateInboxRulesetOptions(unittest.TestCase):
             )
         else :
             return CreateInboxRulesetOptions(
+                scope = 'RECEIVING_EMAILS',
+                action = 'BLOCK',
+                target = '0',
         )
 
     def testCreateInboxRulesetOptions(self):

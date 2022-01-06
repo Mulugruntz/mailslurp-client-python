@@ -59,12 +59,9 @@ class WebhookTestRequest(object):
         self._payload = None
         self.discriminator = None
 
-        if url is not None:
-            self.url = url
-        if method is not None:
-            self.method = method
-        if headers is not None:
-            self.headers = headers
+        self.url = url
+        self.method = method
+        self.headers = headers
         if payload is not None:
             self.payload = payload
 
@@ -86,6 +83,8 @@ class WebhookTestRequest(object):
         :param url: The url of this WebhookTestRequest.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and url is None:  # noqa: E501
+            raise ValueError("Invalid value for `url`, must not be `None`")  # noqa: E501
 
         self._url = url
 
@@ -107,6 +106,8 @@ class WebhookTestRequest(object):
         :param method: The method of this WebhookTestRequest.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and method is None:  # noqa: E501
+            raise ValueError("Invalid value for `method`, must not be `None`")  # noqa: E501
         allowed_values = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "TRACE"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and method not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -134,6 +135,8 @@ class WebhookTestRequest(object):
         :param headers: The headers of this WebhookTestRequest.  # noqa: E501
         :type: dict(str, str)
         """
+        if self.local_vars_configuration.client_side_validation and headers is None:  # noqa: E501
+            raise ValueError("Invalid value for `headers`, must not be `None`")  # noqa: E501
 
         self._headers = headers
 

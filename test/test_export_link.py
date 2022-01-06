@@ -41,6 +41,7 @@ class TestExportLink(unittest.TestCase):
             )
         else :
             return ExportLink(
+                download_link = '0',
         )
 
     def testExportLink(self):

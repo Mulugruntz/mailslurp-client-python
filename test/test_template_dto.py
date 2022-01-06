@@ -49,6 +49,15 @@ class TestTemplateDto(unittest.TestCase):
             )
         else :
             return TemplateDto(
+                id = '0',
+                name = '0',
+                variables = [
+                    mailslurp_client.models.template_variable.TemplateVariable(
+                        name = '0', 
+                        variable_type = 'STRING', )
+                    ],
+                content = '0',
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 
     def testTemplateDto(self):

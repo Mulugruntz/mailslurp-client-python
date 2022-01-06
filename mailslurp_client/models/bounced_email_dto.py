@@ -79,14 +79,11 @@ class BouncedEmailDto(object):
 
         if id is not None:
             self.id = id
-        if user_id is not None:
-            self.user_id = user_id
-        if notification_type is not None:
-            self.notification_type = notification_type
+        self.user_id = user_id
+        self.notification_type = notification_type
         if sent_to_recipients is not None:
             self.sent_to_recipients = sent_to_recipients
-        if sender is not None:
-            self.sender = sender
+        self.sender = sender
         if bounce_mta is not None:
             self.bounce_mta = bounce_mta
         if bounce_type is not None:
@@ -95,8 +92,7 @@ class BouncedEmailDto(object):
             self.bounce_recipients = bounce_recipients
         if bounce_sub_type is not None:
             self.bounce_sub_type = bounce_sub_type
-        if created_at is not None:
-            self.created_at = created_at
+        self.created_at = created_at
 
     @property
     def id(self):
@@ -137,6 +133,8 @@ class BouncedEmailDto(object):
         :param user_id: The user_id of this BouncedEmailDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
 
@@ -158,6 +156,8 @@ class BouncedEmailDto(object):
         :param notification_type: The notification_type of this BouncedEmailDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and notification_type is None:  # noqa: E501
+            raise ValueError("Invalid value for `notification_type`, must not be `None`")  # noqa: E501
 
         self._notification_type = notification_type
 
@@ -200,6 +200,8 @@ class BouncedEmailDto(object):
         :param sender: The sender of this BouncedEmailDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and sender is None:  # noqa: E501
+            raise ValueError("Invalid value for `sender`, must not be `None`")  # noqa: E501
 
         self._sender = sender
 
@@ -305,6 +307,8 @@ class BouncedEmailDto(object):
         :param created_at: The created_at of this BouncedEmailDto.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 

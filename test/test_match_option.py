@@ -43,6 +43,8 @@ class TestMatchOption(unittest.TestCase):
             )
         else :
             return MatchOption(
+                field = 'SUBJECT',
+                should = 'CONTAIN',
                 value = '0',
         )
 

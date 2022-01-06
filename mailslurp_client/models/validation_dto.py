@@ -53,10 +53,8 @@ class ValidationDto(object):
         self._html = None
         self.discriminator = None
 
-        if email_id is not None:
-            self.email_id = email_id
-        if html is not None:
-            self.html = html
+        self.email_id = email_id
+        self.html = html
 
     @property
     def email_id(self):
@@ -78,6 +76,8 @@ class ValidationDto(object):
         :param email_id: The email_id of this ValidationDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and email_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `email_id`, must not be `None`")  # noqa: E501
 
         self._email_id = email_id
 
@@ -99,6 +99,8 @@ class ValidationDto(object):
         :param html: The html of this ValidationDto.  # noqa: E501
         :type: HTMLValidationResult
         """
+        if self.local_vars_configuration.client_side_validation and html is None:  # noqa: E501
+            raise ValueError("Invalid value for `html`, must not be `None`")  # noqa: E501
 
         self._html = html
 

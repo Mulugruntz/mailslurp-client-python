@@ -74,24 +74,19 @@ class TrackingPixelDto(object):
         self._created_at = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
-        if seen is not None:
-            self.seen = seen
+        self.id = id
+        self.seen = seen
         if recipient is not None:
             self.recipient = recipient
-        if html is not None:
-            self.html = html
-        if url is not None:
-            self.url = url
+        self.html = html
+        self.url = url
         if inbox_id is not None:
             self.inbox_id = inbox_id
         if sent_email_id is not None:
             self.sent_email_id = sent_email_id
         if seen_at is not None:
             self.seen_at = seen_at
-        if created_at is not None:
-            self.created_at = created_at
+        self.created_at = created_at
 
     @property
     def id(self):
@@ -111,6 +106,8 @@ class TrackingPixelDto(object):
         :param id: The id of this TrackingPixelDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -132,6 +129,8 @@ class TrackingPixelDto(object):
         :param seen: The seen of this TrackingPixelDto.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and seen is None:  # noqa: E501
+            raise ValueError("Invalid value for `seen`, must not be `None`")  # noqa: E501
 
         self._seen = seen
 
@@ -174,6 +173,8 @@ class TrackingPixelDto(object):
         :param html: The html of this TrackingPixelDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and html is None:  # noqa: E501
+            raise ValueError("Invalid value for `html`, must not be `None`")  # noqa: E501
 
         self._html = html
 
@@ -195,6 +196,8 @@ class TrackingPixelDto(object):
         :param url: The url of this TrackingPixelDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and url is None:  # noqa: E501
+            raise ValueError("Invalid value for `url`, must not be `None`")  # noqa: E501
 
         self._url = url
 
@@ -279,6 +282,8 @@ class TrackingPixelDto(object):
         :param created_at: The created_at of this TrackingPixelDto.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 

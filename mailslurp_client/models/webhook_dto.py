@@ -80,26 +80,17 @@ class WebhookDto(object):
         self._event_name = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
-        if user_id is not None:
-            self.user_id = user_id
-        if basic_auth is not None:
-            self.basic_auth = basic_auth
+        self.id = id
+        self.user_id = user_id
+        self.basic_auth = basic_auth
         if name is not None:
             self.name = name
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
-        if url is not None:
-            self.url = url
-        if method is not None:
-            self.method = method
-        if payload_json_schema is not None:
-            self.payload_json_schema = payload_json_schema
-        if created_at is not None:
-            self.created_at = created_at
-        if updated_at is not None:
-            self.updated_at = updated_at
+        self.inbox_id = inbox_id
+        self.url = url
+        self.method = method
+        self.payload_json_schema = payload_json_schema
+        self.created_at = created_at
+        self.updated_at = updated_at
         if event_name is not None:
             self.event_name = event_name
 
@@ -123,6 +114,8 @@ class WebhookDto(object):
         :param id: The id of this WebhookDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -146,6 +139,8 @@ class WebhookDto(object):
         :param user_id: The user_id of this WebhookDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
 
@@ -169,6 +164,8 @@ class WebhookDto(object):
         :param basic_auth: The basic_auth of this WebhookDto.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and basic_auth is None:  # noqa: E501
+            raise ValueError("Invalid value for `basic_auth`, must not be `None`")  # noqa: E501
 
         self._basic_auth = basic_auth
 
@@ -215,6 +212,8 @@ class WebhookDto(object):
         :param inbox_id: The inbox_id of this WebhookDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -238,6 +237,8 @@ class WebhookDto(object):
         :param url: The url of this WebhookDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and url is None:  # noqa: E501
+            raise ValueError("Invalid value for `url`, must not be `None`")  # noqa: E501
 
         self._url = url
 
@@ -261,6 +262,8 @@ class WebhookDto(object):
         :param method: The method of this WebhookDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and method is None:  # noqa: E501
+            raise ValueError("Invalid value for `method`, must not be `None`")  # noqa: E501
         allowed_values = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "TRACE"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and method not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -290,6 +293,8 @@ class WebhookDto(object):
         :param payload_json_schema: The payload_json_schema of this WebhookDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and payload_json_schema is None:  # noqa: E501
+            raise ValueError("Invalid value for `payload_json_schema`, must not be `None`")  # noqa: E501
 
         self._payload_json_schema = payload_json_schema
 
@@ -313,6 +318,8 @@ class WebhookDto(object):
         :param created_at: The created_at of this WebhookDto.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 
@@ -334,6 +341,8 @@ class WebhookDto(object):
         :param updated_at: The updated_at of this WebhookDto.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
 
         self._updated_at = updated_at
 

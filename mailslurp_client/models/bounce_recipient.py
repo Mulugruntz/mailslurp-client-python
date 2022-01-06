@@ -64,14 +64,10 @@ class BounceRecipient(object):
 
         if id is not None:
             self.id = id
-        if user_id is not None:
-            self.user_id = user_id
-        if recipient is not None:
-            self.recipient = recipient
-        if created_at is not None:
-            self.created_at = created_at
-        if updated_at is not None:
-            self.updated_at = updated_at
+        self.user_id = user_id
+        self.recipient = recipient
+        self.created_at = created_at
+        self.updated_at = updated_at
 
     @property
     def id(self):
@@ -112,6 +108,8 @@ class BounceRecipient(object):
         :param user_id: The user_id of this BounceRecipient.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
 
@@ -133,6 +131,8 @@ class BounceRecipient(object):
         :param recipient: The recipient of this BounceRecipient.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and recipient is None:  # noqa: E501
+            raise ValueError("Invalid value for `recipient`, must not be `None`")  # noqa: E501
 
         self._recipient = recipient
 
@@ -154,6 +154,8 @@ class BounceRecipient(object):
         :param created_at: The created_at of this BounceRecipient.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 
@@ -175,6 +177,8 @@ class BounceRecipient(object):
         :param updated_at: The updated_at of this BounceRecipient.  # noqa: E501
         :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
 
         self._updated_at = updated_at
 
