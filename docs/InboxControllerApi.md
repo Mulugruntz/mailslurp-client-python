@@ -1,6 +1,6 @@
 # mailslurp_client.InboxControllerApi
 
-All URIs are relative to *http://localhost:8080*
+All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -47,10 +47,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -60,7 +60,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -142,10 +142,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -155,7 +155,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -219,10 +219,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -232,7 +232,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -292,10 +292,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -305,7 +305,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -369,10 +369,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -382,7 +382,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -441,10 +441,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -454,7 +454,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -517,10 +517,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -530,7 +530,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -594,10 +594,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -607,7 +607,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -671,10 +671,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -684,7 +684,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -764,10 +764,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -777,7 +777,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -859,10 +859,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -872,7 +872,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -934,10 +934,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -947,7 +947,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -1005,10 +1005,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1018,7 +1018,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -1082,10 +1082,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1095,7 +1095,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -1169,10 +1169,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1182,7 +1182,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -1258,10 +1258,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1271,7 +1271,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -1331,10 +1331,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1344,7 +1344,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -1414,10 +1414,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1427,7 +1427,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -1501,10 +1501,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1514,7 +1514,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -1590,10 +1590,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1603,7 +1603,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -1679,10 +1679,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1692,7 +1692,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -1757,10 +1757,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1770,7 +1770,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -1836,10 +1836,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1849,7 +1849,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -1912,10 +1912,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -1925,7 +1925,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -1991,10 +1991,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to http://localhost:8080
+# Defining the host is optional and defaults to https://api.mailslurp.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080"
+    host = "https://api.mailslurp.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -2004,7 +2004,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "http://localhost:8080",
+    host = "https://api.mailslurp.com",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
