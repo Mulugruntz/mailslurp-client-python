@@ -46,7 +46,7 @@ class DomainControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id: id (required)
+        :param str id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -71,7 +71,7 @@ class DomainControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id: id (required)
+        :param str id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -129,7 +129,7 @@ class DomainControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -150,17 +150,17 @@ class DomainControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def create_domain(self, domain_options, **kwargs):  # noqa: E501
+    def create_domain(self, create_domain_options, **kwargs):  # noqa: E501
         """Create Domain  # noqa: E501
 
         Link a domain that you own with MailSlurp so you can create email addresses using it. Endpoint returns DNS records used for validation. You must add these verification records to your host provider's DNS setup to verify the domain.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_domain(domain_options, async_req=True)
+        >>> thread = api.create_domain(create_domain_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param CreateDomainOptions domain_options: domainOptions (required)
+        :param CreateDomainOptions create_domain_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -173,19 +173,19 @@ class DomainControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.create_domain_with_http_info(domain_options, **kwargs)  # noqa: E501
+        return self.create_domain_with_http_info(create_domain_options, **kwargs)  # noqa: E501
 
-    def create_domain_with_http_info(self, domain_options, **kwargs):  # noqa: E501
+    def create_domain_with_http_info(self, create_domain_options, **kwargs):  # noqa: E501
         """Create Domain  # noqa: E501
 
         Link a domain that you own with MailSlurp so you can create email addresses using it. Endpoint returns DNS records used for validation. You must add these verification records to your host provider's DNS setup to verify the domain.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_domain_with_http_info(domain_options, async_req=True)
+        >>> thread = api.create_domain_with_http_info(create_domain_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param CreateDomainOptions domain_options: domainOptions (required)
+        :param CreateDomainOptions create_domain_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -203,7 +203,7 @@ class DomainControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'domain_options'
+            'create_domain_options'
         ]
         all_params.extend(
             [
@@ -222,10 +222,10 @@ class DomainControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'domain_options' is set
-        if self.api_client.client_side_validation and ('domain_options' not in local_var_params or  # noqa: E501
-                                                        local_var_params['domain_options'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `domain_options` when calling `create_domain`")  # noqa: E501
+        # verify the required parameter 'create_domain_options' is set
+        if self.api_client.client_side_validation and ('create_domain_options' not in local_var_params or  # noqa: E501
+                                                        local_var_params['create_domain_options'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `create_domain_options` when calling `create_domain`")  # noqa: E501
 
         collection_formats = {}
 
@@ -239,11 +239,11 @@ class DomainControllerApi(object):
         local_var_files = {}
 
         body_params = None
-        if 'domain_options' in local_var_params:
-            body_params = local_var_params['domain_options']
+        if 'create_domain_options' in local_var_params:
+            body_params = local_var_params['create_domain_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -278,7 +278,7 @@ class DomainControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id: id (required)
+        :param str id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -303,7 +303,7 @@ class DomainControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id: id (required)
+        :param str id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -361,7 +361,7 @@ class DomainControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -392,7 +392,7 @@ class DomainControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id: id (required)
+        :param str id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -417,7 +417,7 @@ class DomainControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id: id (required)
+        :param str id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -475,7 +475,7 @@ class DomainControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -580,7 +580,7 @@ class DomainControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -601,18 +601,18 @@ class DomainControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def update_domain(self, id, update_domain_dto, **kwargs):  # noqa: E501
+    def update_domain(self, id, update_domain_options, **kwargs):  # noqa: E501
         """Update a domain  # noqa: E501
 
         Update values on a domain. Note you cannot change the domain name as it is immutable. Recreate the domain if you need to alter this.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.update_domain(id, update_domain_dto, async_req=True)
+        >>> thread = api.update_domain(id, update_domain_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id: id (required)
-        :param UpdateDomainOptions update_domain_dto: updateDomainDto (required)
+        :param str id: (required)
+        :param UpdateDomainOptions update_domain_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -625,20 +625,20 @@ class DomainControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.update_domain_with_http_info(id, update_domain_dto, **kwargs)  # noqa: E501
+        return self.update_domain_with_http_info(id, update_domain_options, **kwargs)  # noqa: E501
 
-    def update_domain_with_http_info(self, id, update_domain_dto, **kwargs):  # noqa: E501
+    def update_domain_with_http_info(self, id, update_domain_options, **kwargs):  # noqa: E501
         """Update a domain  # noqa: E501
 
         Update values on a domain. Note you cannot change the domain name as it is immutable. Recreate the domain if you need to alter this.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.update_domain_with_http_info(id, update_domain_dto, async_req=True)
+        >>> thread = api.update_domain_with_http_info(id, update_domain_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id: id (required)
-        :param UpdateDomainOptions update_domain_dto: updateDomainDto (required)
+        :param str id: (required)
+        :param UpdateDomainOptions update_domain_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -657,7 +657,7 @@ class DomainControllerApi(object):
 
         all_params = [
             'id',
-            'update_domain_dto'
+            'update_domain_options'
         ]
         all_params.extend(
             [
@@ -680,10 +680,10 @@ class DomainControllerApi(object):
         if self.api_client.client_side_validation and ('id' not in local_var_params or  # noqa: E501
                                                         local_var_params['id'] is None):  # noqa: E501
             raise ApiValueError("Missing the required parameter `id` when calling `update_domain`")  # noqa: E501
-        # verify the required parameter 'update_domain_dto' is set
-        if self.api_client.client_side_validation and ('update_domain_dto' not in local_var_params or  # noqa: E501
-                                                        local_var_params['update_domain_dto'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `update_domain_dto` when calling `update_domain`")  # noqa: E501
+        # verify the required parameter 'update_domain_options' is set
+        if self.api_client.client_side_validation and ('update_domain_options' not in local_var_params or  # noqa: E501
+                                                        local_var_params['update_domain_options'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `update_domain_options` when calling `update_domain`")  # noqa: E501
 
         collection_formats = {}
 
@@ -699,11 +699,11 @@ class DomainControllerApi(object):
         local_var_files = {}
 
         body_params = None
-        if 'update_domain_dto' in local_var_params:
-            body_params = local_var_params['update_domain_dto']
+        if 'update_domain_options' in local_var_params:
+            body_params = local_var_params['update_domain_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501

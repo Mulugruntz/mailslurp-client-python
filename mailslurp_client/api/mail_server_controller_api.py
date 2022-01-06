@@ -36,16 +36,16 @@ class MailServerControllerApi(object):
             api_client = ApiClient()
         self.api_client = api_client
 
-    def describe_mail_server_domain(self, describe_options, **kwargs):  # noqa: E501
+    def describe_mail_server_domain(self, describe_domain_options, **kwargs):  # noqa: E501
         """Get DNS Mail Server records for a domain  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.describe_mail_server_domain(describe_options, async_req=True)
+        >>> thread = api.describe_mail_server_domain(describe_domain_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param DescribeDomainOptions describe_options: describeOptions (required)
+        :param DescribeDomainOptions describe_domain_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -58,18 +58,18 @@ class MailServerControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.describe_mail_server_domain_with_http_info(describe_options, **kwargs)  # noqa: E501
+        return self.describe_mail_server_domain_with_http_info(describe_domain_options, **kwargs)  # noqa: E501
 
-    def describe_mail_server_domain_with_http_info(self, describe_options, **kwargs):  # noqa: E501
+    def describe_mail_server_domain_with_http_info(self, describe_domain_options, **kwargs):  # noqa: E501
         """Get DNS Mail Server records for a domain  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.describe_mail_server_domain_with_http_info(describe_options, async_req=True)
+        >>> thread = api.describe_mail_server_domain_with_http_info(describe_domain_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param DescribeDomainOptions describe_options: describeOptions (required)
+        :param DescribeDomainOptions describe_domain_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -87,7 +87,7 @@ class MailServerControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'describe_options'
+            'describe_domain_options'
         ]
         all_params.extend(
             [
@@ -106,10 +106,10 @@ class MailServerControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'describe_options' is set
-        if self.api_client.client_side_validation and ('describe_options' not in local_var_params or  # noqa: E501
-                                                        local_var_params['describe_options'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `describe_options` when calling `describe_mail_server_domain`")  # noqa: E501
+        # verify the required parameter 'describe_domain_options' is set
+        if self.api_client.client_side_validation and ('describe_domain_options' not in local_var_params or  # noqa: E501
+                                                        local_var_params['describe_domain_options'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `describe_domain_options` when calling `describe_mail_server_domain`")  # noqa: E501
 
         collection_formats = {}
 
@@ -123,11 +123,11 @@ class MailServerControllerApi(object):
         local_var_files = {}
 
         body_params = None
-        if 'describe_options' in local_var_params:
-            body_params = local_var_params['describe_options']
+        if 'describe_domain_options' in local_var_params:
+            body_params = local_var_params['describe_domain_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -161,7 +161,7 @@ class MailServerControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param DNSLookupOptions dns_lookup_options: dnsLookupOptions (required)
+        :param DNSLookupOptions dns_lookup_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -185,7 +185,7 @@ class MailServerControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param DNSLookupOptions dns_lookup_options: dnsLookupOptions (required)
+        :param DNSLookupOptions dns_lookup_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -243,7 +243,7 @@ class MailServerControllerApi(object):
             body_params = local_var_params['dns_lookup_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -277,7 +277,7 @@ class MailServerControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str name: name (required)
+        :param str name: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -301,7 +301,7 @@ class MailServerControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str name: name (required)
+        :param str name: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -359,7 +359,7 @@ class MailServerControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -380,16 +380,16 @@ class MailServerControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def verify_email_address(self, verify_options, **kwargs):  # noqa: E501
+    def verify_email_address(self, verify_email_address_options, **kwargs):  # noqa: E501
         """Verify the existence of an email address at a given mail server.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.verify_email_address(verify_options, async_req=True)
+        >>> thread = api.verify_email_address(verify_email_address_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param VerifyEmailAddressOptions verify_options: verifyOptions (required)
+        :param VerifyEmailAddressOptions verify_email_address_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -402,18 +402,18 @@ class MailServerControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.verify_email_address_with_http_info(verify_options, **kwargs)  # noqa: E501
+        return self.verify_email_address_with_http_info(verify_email_address_options, **kwargs)  # noqa: E501
 
-    def verify_email_address_with_http_info(self, verify_options, **kwargs):  # noqa: E501
+    def verify_email_address_with_http_info(self, verify_email_address_options, **kwargs):  # noqa: E501
         """Verify the existence of an email address at a given mail server.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.verify_email_address_with_http_info(verify_options, async_req=True)
+        >>> thread = api.verify_email_address_with_http_info(verify_email_address_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param VerifyEmailAddressOptions verify_options: verifyOptions (required)
+        :param VerifyEmailAddressOptions verify_email_address_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -431,7 +431,7 @@ class MailServerControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'verify_options'
+            'verify_email_address_options'
         ]
         all_params.extend(
             [
@@ -450,10 +450,10 @@ class MailServerControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'verify_options' is set
-        if self.api_client.client_side_validation and ('verify_options' not in local_var_params or  # noqa: E501
-                                                        local_var_params['verify_options'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `verify_options` when calling `verify_email_address`")  # noqa: E501
+        # verify the required parameter 'verify_email_address_options' is set
+        if self.api_client.client_side_validation and ('verify_email_address_options' not in local_var_params or  # noqa: E501
+                                                        local_var_params['verify_email_address_options'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `verify_email_address_options` when calling `verify_email_address`")  # noqa: E501
 
         collection_formats = {}
 
@@ -467,11 +467,11 @@ class MailServerControllerApi(object):
         local_var_files = {}
 
         body_params = None
-        if 'verify_options' in local_var_params:
-            body_params = local_var_params['verify_options']
+        if 'verify_email_address_options' in local_var_params:
+            body_params = local_var_params['verify_email_address_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501

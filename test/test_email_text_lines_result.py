@@ -36,17 +36,13 @@ class TestEmailTextLinesResult(unittest.TestCase):
         # model = mailslurp_client.models.email_text_lines_result.EmailTextLinesResult()  # noqa: E501
         if include_optional :
             return EmailTextLinesResult(
-                body = '0', 
                 lines = [
                     '0'
-                    ]
+                    ], 
+                body = '0'
             )
         else :
             return EmailTextLinesResult(
-                body = '0',
-                lines = [
-                    '0'
-                    ],
         )
 
     def testEmailTextLinesResult(self):

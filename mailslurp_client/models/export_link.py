@@ -49,7 +49,8 @@ class ExportLink(object):
         self._download_link = None
         self.discriminator = None
 
-        self.download_link = download_link
+        if download_link is not None:
+            self.download_link = download_link
 
     @property
     def download_link(self):
@@ -69,8 +70,6 @@ class ExportLink(object):
         :param download_link: The download_link of this ExportLink.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and download_link is None:  # noqa: E501
-            raise ValueError("Invalid value for `download_link`, must not be `None`")  # noqa: E501
 
         self._download_link = download_link
 

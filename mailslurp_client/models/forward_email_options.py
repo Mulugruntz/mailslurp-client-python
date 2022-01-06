@@ -33,118 +33,73 @@ class ForwardEmailOptions(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'bcc': 'list[str]',
-        'cc': 'list[str]',
-        '_from': 'str',
-        'subject': 'str',
         'to': 'list[str]',
+        'subject': 'str',
+        'cc': 'list[str]',
+        'bcc': 'list[str]',
+        '_from': 'str',
         'use_inbox_name': 'bool'
     }
 
     attribute_map = {
-        'bcc': 'bcc',
-        'cc': 'cc',
-        '_from': 'from',
-        'subject': 'subject',
         'to': 'to',
+        'subject': 'subject',
+        'cc': 'cc',
+        'bcc': 'bcc',
+        '_from': 'from',
         'use_inbox_name': 'useInboxName'
     }
 
-    def __init__(self, bcc=None, cc=None, _from=None, subject=None, to=None, use_inbox_name=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, to=None, subject=None, cc=None, bcc=None, _from=None, use_inbox_name=None, local_vars_configuration=None):  # noqa: E501
         """ForwardEmailOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._bcc = None
-        self._cc = None
-        self.__from = None
-        self._subject = None
         self._to = None
+        self._subject = None
+        self._cc = None
+        self._bcc = None
+        self.__from = None
         self._use_inbox_name = None
         self.discriminator = None
 
-        if bcc is not None:
-            self.bcc = bcc
-        if cc is not None:
-            self.cc = cc
-        if _from is not None:
-            self._from = _from
+        self.to = to
         if subject is not None:
             self.subject = subject
-        if to is not None:
-            self.to = to
+        if cc is not None:
+            self.cc = cc
+        if bcc is not None:
+            self.bcc = bcc
+        if _from is not None:
+            self._from = _from
         if use_inbox_name is not None:
             self.use_inbox_name = use_inbox_name
 
     @property
-    def bcc(self):
-        """Gets the bcc of this ForwardEmailOptions.  # noqa: E501
+    def to(self):
+        """Gets the to of this ForwardEmailOptions.  # noqa: E501
 
-        Optional bcc recipients  # noqa: E501
+        To recipients for forwarded email  # noqa: E501
 
-        :return: The bcc of this ForwardEmailOptions.  # noqa: E501
+        :return: The to of this ForwardEmailOptions.  # noqa: E501
         :rtype: list[str]
         """
-        return self._bcc
+        return self._to
 
-    @bcc.setter
-    def bcc(self, bcc):
-        """Sets the bcc of this ForwardEmailOptions.
+    @to.setter
+    def to(self, to):
+        """Sets the to of this ForwardEmailOptions.
 
-        Optional bcc recipients  # noqa: E501
+        To recipients for forwarded email  # noqa: E501
 
-        :param bcc: The bcc of this ForwardEmailOptions.  # noqa: E501
+        :param to: The to of this ForwardEmailOptions.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and to is None:  # noqa: E501
+            raise ValueError("Invalid value for `to`, must not be `None`")  # noqa: E501
 
-        self._bcc = bcc
-
-    @property
-    def cc(self):
-        """Gets the cc of this ForwardEmailOptions.  # noqa: E501
-
-        Optional cc recipients  # noqa: E501
-
-        :return: The cc of this ForwardEmailOptions.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._cc
-
-    @cc.setter
-    def cc(self, cc):
-        """Sets the cc of this ForwardEmailOptions.
-
-        Optional cc recipients  # noqa: E501
-
-        :param cc: The cc of this ForwardEmailOptions.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._cc = cc
-
-    @property
-    def _from(self):
-        """Gets the _from of this ForwardEmailOptions.  # noqa: E501
-
-        Optional from override  # noqa: E501
-
-        :return: The _from of this ForwardEmailOptions.  # noqa: E501
-        :rtype: str
-        """
-        return self.__from
-
-    @_from.setter
-    def _from(self, _from):
-        """Sets the _from of this ForwardEmailOptions.
-
-        Optional from override  # noqa: E501
-
-        :param _from: The _from of this ForwardEmailOptions.  # noqa: E501
-        :type: str
-        """
-
-        self.__from = _from
+        self._to = to
 
     @property
     def subject(self):
@@ -170,27 +125,73 @@ class ForwardEmailOptions(object):
         self._subject = subject
 
     @property
-    def to(self):
-        """Gets the to of this ForwardEmailOptions.  # noqa: E501
+    def cc(self):
+        """Gets the cc of this ForwardEmailOptions.  # noqa: E501
 
-        To recipients for forwarded email  # noqa: E501
+        Optional cc recipients  # noqa: E501
 
-        :return: The to of this ForwardEmailOptions.  # noqa: E501
+        :return: The cc of this ForwardEmailOptions.  # noqa: E501
         :rtype: list[str]
         """
-        return self._to
+        return self._cc
 
-    @to.setter
-    def to(self, to):
-        """Sets the to of this ForwardEmailOptions.
+    @cc.setter
+    def cc(self, cc):
+        """Sets the cc of this ForwardEmailOptions.
 
-        To recipients for forwarded email  # noqa: E501
+        Optional cc recipients  # noqa: E501
 
-        :param to: The to of this ForwardEmailOptions.  # noqa: E501
+        :param cc: The cc of this ForwardEmailOptions.  # noqa: E501
         :type: list[str]
         """
 
-        self._to = to
+        self._cc = cc
+
+    @property
+    def bcc(self):
+        """Gets the bcc of this ForwardEmailOptions.  # noqa: E501
+
+        Optional bcc recipients  # noqa: E501
+
+        :return: The bcc of this ForwardEmailOptions.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._bcc
+
+    @bcc.setter
+    def bcc(self, bcc):
+        """Sets the bcc of this ForwardEmailOptions.
+
+        Optional bcc recipients  # noqa: E501
+
+        :param bcc: The bcc of this ForwardEmailOptions.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._bcc = bcc
+
+    @property
+    def _from(self):
+        """Gets the _from of this ForwardEmailOptions.  # noqa: E501
+
+        Optional from override  # noqa: E501
+
+        :return: The _from of this ForwardEmailOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self.__from
+
+    @_from.setter
+    def _from(self, _from):
+        """Sets the _from of this ForwardEmailOptions.
+
+        Optional from override  # noqa: E501
+
+        :param _from: The _from of this ForwardEmailOptions.  # noqa: E501
+        :type: str
+        """
+
+        self.__from = _from
 
     @property
     def use_inbox_name(self):

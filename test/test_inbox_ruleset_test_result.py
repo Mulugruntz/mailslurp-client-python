@@ -36,14 +36,13 @@ class TestInboxRulesetTestResult(unittest.TestCase):
         # model = mailslurp_client.models.inbox_ruleset_test_result.InboxRulesetTestResult()  # noqa: E501
         if include_optional :
             return InboxRulesetTestResult(
-                matches = True, 
                 ruleset_matches = {
                     'key' : True
-                    }
+                    }, 
+                matches = True
             )
         else :
             return InboxRulesetTestResult(
-                matches = True,
         )
 
     def testInboxRulesetTestResult(self):

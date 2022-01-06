@@ -33,87 +33,156 @@ class EmailPreview(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'attachments': 'list[str]',
+        'id': 'str',
+        'subject': 'str',
+        'to': 'list[str]',
+        '_from': 'str',
         'bcc': 'list[str]',
         'cc': 'list[str]',
         'created_at': 'datetime',
-        '_from': 'str',
-        'id': 'str',
         'read': 'bool',
-        'subject': 'str',
-        'to': 'list[str]'
+        'attachments': 'list[str]'
     }
 
     attribute_map = {
-        'attachments': 'attachments',
+        'id': 'id',
+        'subject': 'subject',
+        'to': 'to',
+        '_from': 'from',
         'bcc': 'bcc',
         'cc': 'cc',
         'created_at': 'createdAt',
-        '_from': 'from',
-        'id': 'id',
         'read': 'read',
-        'subject': 'subject',
-        'to': 'to'
+        'attachments': 'attachments'
     }
 
-    def __init__(self, attachments=None, bcc=None, cc=None, created_at=None, _from=None, id=None, read=None, subject=None, to=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, subject=None, to=None, _from=None, bcc=None, cc=None, created_at=None, read=None, attachments=None, local_vars_configuration=None):  # noqa: E501
         """EmailPreview - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._attachments = None
+        self._id = None
+        self._subject = None
+        self._to = None
+        self.__from = None
         self._bcc = None
         self._cc = None
         self._created_at = None
-        self.__from = None
-        self._id = None
         self._read = None
-        self._subject = None
-        self._to = None
+        self._attachments = None
         self.discriminator = None
 
-        if attachments is not None:
-            self.attachments = attachments
+        if id is not None:
+            self.id = id
+        if subject is not None:
+            self.subject = subject
+        if to is not None:
+            self.to = to
+        if _from is not None:
+            self._from = _from
         if bcc is not None:
             self.bcc = bcc
         if cc is not None:
             self.cc = cc
         if created_at is not None:
             self.created_at = created_at
-        if _from is not None:
-            self._from = _from
-        if id is not None:
-            self.id = id
         if read is not None:
             self.read = read
-        if subject is not None:
-            self.subject = subject
-        if to is not None:
-            self.to = to
+        if attachments is not None:
+            self.attachments = attachments
 
     @property
-    def attachments(self):
-        """Gets the attachments of this EmailPreview.  # noqa: E501
+    def id(self):
+        """Gets the id of this EmailPreview.  # noqa: E501
 
-        List of IDs of attachments found in the email. Use these IDs with the Inbox and Email Controllers to download attachments and attachment meta data such as filesize, name, extension.  # noqa: E501
+        ID of the email entity  # noqa: E501
 
-        :return: The attachments of this EmailPreview.  # noqa: E501
+        :return: The id of this EmailPreview.  # noqa: E501
+        :rtype: str
+        """
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        """Sets the id of this EmailPreview.
+
+        ID of the email entity  # noqa: E501
+
+        :param id: The id of this EmailPreview.  # noqa: E501
+        :type: str
+        """
+
+        self._id = id
+
+    @property
+    def subject(self):
+        """Gets the subject of this EmailPreview.  # noqa: E501
+
+        The subject line of the email message as specified by SMTP subject header  # noqa: E501
+
+        :return: The subject of this EmailPreview.  # noqa: E501
+        :rtype: str
+        """
+        return self._subject
+
+    @subject.setter
+    def subject(self, subject):
+        """Sets the subject of this EmailPreview.
+
+        The subject line of the email message as specified by SMTP subject header  # noqa: E501
+
+        :param subject: The subject of this EmailPreview.  # noqa: E501
+        :type: str
+        """
+
+        self._subject = subject
+
+    @property
+    def to(self):
+        """Gets the to of this EmailPreview.  # noqa: E501
+
+        List of `To` recipient email addresses that the email was addressed to. See recipients object for names.  # noqa: E501
+
+        :return: The to of this EmailPreview.  # noqa: E501
         :rtype: list[str]
         """
-        return self._attachments
+        return self._to
 
-    @attachments.setter
-    def attachments(self, attachments):
-        """Sets the attachments of this EmailPreview.
+    @to.setter
+    def to(self, to):
+        """Sets the to of this EmailPreview.
 
-        List of IDs of attachments found in the email. Use these IDs with the Inbox and Email Controllers to download attachments and attachment meta data such as filesize, name, extension.  # noqa: E501
+        List of `To` recipient email addresses that the email was addressed to. See recipients object for names.  # noqa: E501
 
-        :param attachments: The attachments of this EmailPreview.  # noqa: E501
+        :param to: The to of this EmailPreview.  # noqa: E501
         :type: list[str]
         """
 
-        self._attachments = attachments
+        self._to = to
+
+    @property
+    def _from(self):
+        """Gets the _from of this EmailPreview.  # noqa: E501
+
+        Who the email was sent from. An email address - see fromName for the sender name.  # noqa: E501
+
+        :return: The _from of this EmailPreview.  # noqa: E501
+        :rtype: str
+        """
+        return self.__from
+
+    @_from.setter
+    def _from(self, _from):
+        """Sets the _from of this EmailPreview.
+
+        Who the email was sent from. An email address - see fromName for the sender name.  # noqa: E501
+
+        :param _from: The _from of this EmailPreview.  # noqa: E501
+        :type: str
+        """
+
+        self.__from = _from
 
     @property
     def bcc(self):
@@ -185,52 +254,6 @@ class EmailPreview(object):
         self._created_at = created_at
 
     @property
-    def _from(self):
-        """Gets the _from of this EmailPreview.  # noqa: E501
-
-        Who the email was sent from. An email address - see fromName for the sender name.  # noqa: E501
-
-        :return: The _from of this EmailPreview.  # noqa: E501
-        :rtype: str
-        """
-        return self.__from
-
-    @_from.setter
-    def _from(self, _from):
-        """Sets the _from of this EmailPreview.
-
-        Who the email was sent from. An email address - see fromName for the sender name.  # noqa: E501
-
-        :param _from: The _from of this EmailPreview.  # noqa: E501
-        :type: str
-        """
-
-        self.__from = _from
-
-    @property
-    def id(self):
-        """Gets the id of this EmailPreview.  # noqa: E501
-
-        ID of the email entity  # noqa: E501
-
-        :return: The id of this EmailPreview.  # noqa: E501
-        :rtype: str
-        """
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        """Sets the id of this EmailPreview.
-
-        ID of the email entity  # noqa: E501
-
-        :param id: The id of this EmailPreview.  # noqa: E501
-        :type: str
-        """
-
-        self._id = id
-
-    @property
     def read(self):
         """Gets the read of this EmailPreview.  # noqa: E501
 
@@ -254,50 +277,27 @@ class EmailPreview(object):
         self._read = read
 
     @property
-    def subject(self):
-        """Gets the subject of this EmailPreview.  # noqa: E501
+    def attachments(self):
+        """Gets the attachments of this EmailPreview.  # noqa: E501
 
-        The subject line of the email message as specified by SMTP subject header  # noqa: E501
+        List of IDs of attachments found in the email. Use these IDs with the Inbox and Email Controllers to download attachments and attachment meta data such as filesize, name, extension.  # noqa: E501
 
-        :return: The subject of this EmailPreview.  # noqa: E501
-        :rtype: str
-        """
-        return self._subject
-
-    @subject.setter
-    def subject(self, subject):
-        """Sets the subject of this EmailPreview.
-
-        The subject line of the email message as specified by SMTP subject header  # noqa: E501
-
-        :param subject: The subject of this EmailPreview.  # noqa: E501
-        :type: str
-        """
-
-        self._subject = subject
-
-    @property
-    def to(self):
-        """Gets the to of this EmailPreview.  # noqa: E501
-
-        List of `To` recipient email addresses that the email was addressed to. See recipients object for names.  # noqa: E501
-
-        :return: The to of this EmailPreview.  # noqa: E501
+        :return: The attachments of this EmailPreview.  # noqa: E501
         :rtype: list[str]
         """
-        return self._to
+        return self._attachments
 
-    @to.setter
-    def to(self, to):
-        """Sets the to of this EmailPreview.
+    @attachments.setter
+    def attachments(self, attachments):
+        """Sets the attachments of this EmailPreview.
 
-        List of `To` recipient email addresses that the email was addressed to. See recipients object for names.  # noqa: E501
+        List of IDs of attachments found in the email. Use these IDs with the Inbox and Email Controllers to download attachments and attachment meta data such as filesize, name, extension.  # noqa: E501
 
-        :param to: The to of this EmailPreview.  # noqa: E501
+        :param attachments: The attachments of this EmailPreview.  # noqa: E501
         :type: list[str]
         """
 
-        self._to = to
+        self._attachments = attachments
 
     def to_dict(self):
         """Returns the model properties as a dict"""

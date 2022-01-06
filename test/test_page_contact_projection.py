@@ -38,39 +38,39 @@ class TestPageContactProjection(unittest.TestCase):
             return PageContactProjection(
                 content = [
                     mailslurp_client.models.contact_projection.ContactProjection(
+                        id = '0', 
+                        group_id = '0', 
+                        first_name = '0', 
+                        last_name = '0', 
                         company = '0', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         email_addresses = [
                             '0'
                             ], 
-                        first_name = '0', 
-                        group_id = '0', 
-                        id = '0', 
-                        last_name = '0', 
-                        opt_out = True, )
+                        opt_out = True, 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ], 
-                empty = True, 
-                first = True, 
-                last = True, 
-                number = 56, 
-                number_of_elements = 56, 
                 pageable = mailslurp_client.models.pageable.Pageable(
                     offset = 56, 
-                    page_number = 56, 
-                    page_size = 56, 
-                    paged = True, 
                     sort = mailslurp_client.models.sort.Sort(
                         empty = True, 
                         sorted = True, 
                         unsorted = True, ), 
+                    page_number = 56, 
+                    page_size = 56, 
+                    paged = True, 
                     unpaged = True, ), 
+                total_elements = 56, 
+                total_pages = 56, 
+                last = True, 
                 size = 56, 
+                number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
                     sorted = True, 
                     unsorted = True, ), 
-                total_elements = 56, 
-                total_pages = 56
+                number_of_elements = 56, 
+                first = True, 
+                empty = True
             )
         else :
             return PageContactProjection(

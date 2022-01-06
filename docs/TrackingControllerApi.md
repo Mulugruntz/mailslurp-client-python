@@ -1,6 +1,6 @@
 # mailslurp_client.TrackingControllerApi
 
-All URIs are relative to *https://api.mailslurp.com*
+All URIs are relative to *http://localhost:8080*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -25,10 +25,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -38,7 +38,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -50,7 +50,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.TrackingControllerApi(api_client)
-    create_tracking_pixel_options = mailslurp_client.CreateTrackingPixelOptions() # CreateTrackingPixelOptions | createTrackingPixelOptions
+    create_tracking_pixel_options = mailslurp_client.CreateTrackingPixelOptions() # CreateTrackingPixelOptions | 
 
     try:
         # Create tracking pixel
@@ -64,7 +64,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **create_tracking_pixel_options** | [**CreateTrackingPixelOptions**](CreateTrackingPixelOptions)| createTrackingPixelOptions | 
+ **create_tracking_pixel_options** | [**CreateTrackingPixelOptions**](CreateTrackingPixelOptions)|  | 
 
 ### Return type
 
@@ -77,20 +77,17 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | Created |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_all_tracking_pixels**
-> PageTrackingPixelProjection get_all_tracking_pixels(before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
+> PageTrackingPixelProjection get_all_tracking_pixels(page=page, size=size, sort=sort, search_filter=search_filter, since=since, before=before)
 
 Get tracking pixels
 
@@ -105,10 +102,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -118,7 +115,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -130,16 +127,16 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.TrackingControllerApi(api_client)
-    before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
-page = 0 # int | Optional page index in list pagination (optional) (default to 0)
-search_filter = 'search_filter_example' # str | Optional search filter (optional)
-since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
+    page = 0 # int | Optional page index in list pagination (optional) (default to 0)
 size = 20 # int | Optional page size in list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
+search_filter = 'search_filter_example' # str | Optional search filter (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
+before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
 
     try:
         # Get tracking pixels
-        api_response = api_instance.get_all_tracking_pixels(before=before, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
+        api_response = api_instance.get_all_tracking_pixels(page=page, size=size, sort=sort, search_filter=search_filter, since=since, before=before)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling TrackingControllerApi->get_all_tracking_pixels: %s\n" % e)
@@ -149,12 +146,12 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
- **search_filter** | **str**| Optional search filter | [optional] 
- **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size in list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
+ **search_filter** | **str**| Optional search filter | [optional] 
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
 
 ### Return type
 
@@ -167,15 +164,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -193,10 +187,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -206,7 +200,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -218,7 +212,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.TrackingControllerApi(api_client)
-    id = 'id_example' # str | id
+    id = 'id_example' # str | 
 
     try:
         # Get pixel
@@ -232,7 +226,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | [**str**]()| id | 
+ **id** | [**str**]()|  | 
 
 ### Return type
 
@@ -245,15 +239,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

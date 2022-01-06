@@ -36,18 +36,16 @@ class TestUnknownMissedEmailProjection(unittest.TestCase):
         # model = mailslurp_client.models.unknown_missed_email_projection.UnknownMissedEmailProjection()  # noqa: E501
         if include_optional :
             return UnknownMissedEmailProjection(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                _from = '0', 
                 id = '0', 
+                _from = '0', 
                 subject = '0', 
                 to = [
                     '0'
-                    ]
+                    ], 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return UnknownMissedEmailProjection(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                id = '0',
         )
 
     def testUnknownMissedEmailProjection(self):

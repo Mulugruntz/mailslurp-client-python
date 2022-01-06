@@ -37,13 +37,17 @@ class TestDNSLookupOptions(unittest.TestCase):
         if include_optional :
             return DNSLookupOptions(
                 hostname = '0', 
-                omit_final_dns_dot = True, 
                 record_types = [
                     'A'
-                    ]
+                    ], 
+                omit_final_dns_dot = True
             )
         else :
             return DNSLookupOptions(
+                hostname = '0',
+                record_types = [
+                    'A'
+                    ],
         )
 
     def testDNSLookupOptions(self):

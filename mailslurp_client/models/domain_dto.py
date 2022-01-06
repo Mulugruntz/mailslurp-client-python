@@ -33,70 +33,208 @@ class DomainDto(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'id': 'str',
+        'user_id': 'str',
+        'domain': 'str',
+        'verification_token': 'str',
+        'dkim_tokens': 'list[str]',
+        'domain_name_records': 'list[DomainNameRecord]',
         'catch_all_inbox_id': 'str',
         'created_at': 'datetime',
-        'dkim_tokens': 'list[str]',
-        'domain': 'str',
-        'domain_name_records': 'list[DomainNameRecord]',
-        'domain_type': 'str',
-        'id': 'str',
-        'is_verified': 'bool',
         'updated_at': 'datetime',
-        'user_id': 'str',
-        'verification_token': 'str'
+        'domain_type': 'str',
+        'verified': 'bool'
     }
 
     attribute_map = {
+        'id': 'id',
+        'user_id': 'userId',
+        'domain': 'domain',
+        'verification_token': 'verificationToken',
+        'dkim_tokens': 'dkimTokens',
+        'domain_name_records': 'domainNameRecords',
         'catch_all_inbox_id': 'catchAllInboxId',
         'created_at': 'createdAt',
-        'dkim_tokens': 'dkimTokens',
-        'domain': 'domain',
-        'domain_name_records': 'domainNameRecords',
-        'domain_type': 'domainType',
-        'id': 'id',
-        'is_verified': 'isVerified',
         'updated_at': 'updatedAt',
-        'user_id': 'userId',
-        'verification_token': 'verificationToken'
+        'domain_type': 'domainType',
+        'verified': 'verified'
     }
 
-    def __init__(self, catch_all_inbox_id=None, created_at=None, dkim_tokens=None, domain=None, domain_name_records=None, domain_type=None, id=None, is_verified=None, updated_at=None, user_id=None, verification_token=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, domain=None, verification_token=None, dkim_tokens=None, domain_name_records=None, catch_all_inbox_id=None, created_at=None, updated_at=None, domain_type=None, verified=None, local_vars_configuration=None):  # noqa: E501
         """DomainDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._id = None
+        self._user_id = None
+        self._domain = None
+        self._verification_token = None
+        self._dkim_tokens = None
+        self._domain_name_records = None
         self._catch_all_inbox_id = None
         self._created_at = None
-        self._dkim_tokens = None
-        self._domain = None
-        self._domain_name_records = None
-        self._domain_type = None
-        self._id = None
-        self._is_verified = None
         self._updated_at = None
-        self._user_id = None
-        self._verification_token = None
+        self._domain_type = None
+        self._verified = None
         self.discriminator = None
 
-        if catch_all_inbox_id is not None:
-            self.catch_all_inbox_id = catch_all_inbox_id
-        self.created_at = created_at
-        if dkim_tokens is not None:
-            self.dkim_tokens = dkim_tokens
+        if id is not None:
+            self.id = id
+        if user_id is not None:
+            self.user_id = user_id
         if domain is not None:
             self.domain = domain
-        if domain_name_records is not None:
-            self.domain_name_records = domain_name_records
-        if domain_type is not None:
-            self.domain_type = domain_type
-        self.id = id
-        if is_verified is not None:
-            self.is_verified = is_verified
-        self.updated_at = updated_at
-        self.user_id = user_id
         if verification_token is not None:
             self.verification_token = verification_token
+        if dkim_tokens is not None:
+            self.dkim_tokens = dkim_tokens
+        if domain_name_records is not None:
+            self.domain_name_records = domain_name_records
+        if catch_all_inbox_id is not None:
+            self.catch_all_inbox_id = catch_all_inbox_id
+        if created_at is not None:
+            self.created_at = created_at
+        if updated_at is not None:
+            self.updated_at = updated_at
+        if domain_type is not None:
+            self.domain_type = domain_type
+        if verified is not None:
+            self.verified = verified
+
+    @property
+    def id(self):
+        """Gets the id of this DomainDto.  # noqa: E501
+
+
+        :return: The id of this DomainDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        """Sets the id of this DomainDto.
+
+
+        :param id: The id of this DomainDto.  # noqa: E501
+        :type: str
+        """
+
+        self._id = id
+
+    @property
+    def user_id(self):
+        """Gets the user_id of this DomainDto.  # noqa: E501
+
+
+        :return: The user_id of this DomainDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._user_id
+
+    @user_id.setter
+    def user_id(self, user_id):
+        """Sets the user_id of this DomainDto.
+
+
+        :param user_id: The user_id of this DomainDto.  # noqa: E501
+        :type: str
+        """
+
+        self._user_id = user_id
+
+    @property
+    def domain(self):
+        """Gets the domain of this DomainDto.  # noqa: E501
+
+        Custom domain name  # noqa: E501
+
+        :return: The domain of this DomainDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._domain
+
+    @domain.setter
+    def domain(self, domain):
+        """Sets the domain of this DomainDto.
+
+        Custom domain name  # noqa: E501
+
+        :param domain: The domain of this DomainDto.  # noqa: E501
+        :type: str
+        """
+
+        self._domain = domain
+
+    @property
+    def verification_token(self):
+        """Gets the verification_token of this DomainDto.  # noqa: E501
+
+        Verification tokens  # noqa: E501
+
+        :return: The verification_token of this DomainDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._verification_token
+
+    @verification_token.setter
+    def verification_token(self, verification_token):
+        """Sets the verification_token of this DomainDto.
+
+        Verification tokens  # noqa: E501
+
+        :param verification_token: The verification_token of this DomainDto.  # noqa: E501
+        :type: str
+        """
+
+        self._verification_token = verification_token
+
+    @property
+    def dkim_tokens(self):
+        """Gets the dkim_tokens of this DomainDto.  # noqa: E501
+
+        Unique token DKIM tokens  # noqa: E501
+
+        :return: The dkim_tokens of this DomainDto.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._dkim_tokens
+
+    @dkim_tokens.setter
+    def dkim_tokens(self, dkim_tokens):
+        """Sets the dkim_tokens of this DomainDto.
+
+        Unique token DKIM tokens  # noqa: E501
+
+        :param dkim_tokens: The dkim_tokens of this DomainDto.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._dkim_tokens = dkim_tokens
+
+    @property
+    def domain_name_records(self):
+        """Gets the domain_name_records of this DomainDto.  # noqa: E501
+
+        List of DNS domain name records (C, MX, TXT) etc that you must add to the DNS server associated with your domain provider.  # noqa: E501
+
+        :return: The domain_name_records of this DomainDto.  # noqa: E501
+        :rtype: list[DomainNameRecord]
+        """
+        return self._domain_name_records
+
+    @domain_name_records.setter
+    def domain_name_records(self, domain_name_records):
+        """Sets the domain_name_records of this DomainDto.
+
+        List of DNS domain name records (C, MX, TXT) etc that you must add to the DNS server associated with your domain provider.  # noqa: E501
+
+        :param domain_name_records: The domain_name_records of this DomainDto.  # noqa: E501
+        :type: list[DomainNameRecord]
+        """
+
+        self._domain_name_records = domain_name_records
 
     @property
     def catch_all_inbox_id(self):
@@ -139,154 +277,8 @@ class DomainDto(object):
         :param created_at: The created_at of this DomainDto.  # noqa: E501
         :type: datetime
         """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
-
-    @property
-    def dkim_tokens(self):
-        """Gets the dkim_tokens of this DomainDto.  # noqa: E501
-
-        Unique token DKIM tokens  # noqa: E501
-
-        :return: The dkim_tokens of this DomainDto.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._dkim_tokens
-
-    @dkim_tokens.setter
-    def dkim_tokens(self, dkim_tokens):
-        """Sets the dkim_tokens of this DomainDto.
-
-        Unique token DKIM tokens  # noqa: E501
-
-        :param dkim_tokens: The dkim_tokens of this DomainDto.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._dkim_tokens = dkim_tokens
-
-    @property
-    def domain(self):
-        """Gets the domain of this DomainDto.  # noqa: E501
-
-        Custom domain name  # noqa: E501
-
-        :return: The domain of this DomainDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._domain
-
-    @domain.setter
-    def domain(self, domain):
-        """Sets the domain of this DomainDto.
-
-        Custom domain name  # noqa: E501
-
-        :param domain: The domain of this DomainDto.  # noqa: E501
-        :type: str
-        """
-
-        self._domain = domain
-
-    @property
-    def domain_name_records(self):
-        """Gets the domain_name_records of this DomainDto.  # noqa: E501
-
-        List of DNS domain name records (C, MX, TXT) etc that you must add to the DNS server associated with your domain provider.  # noqa: E501
-
-        :return: The domain_name_records of this DomainDto.  # noqa: E501
-        :rtype: list[DomainNameRecord]
-        """
-        return self._domain_name_records
-
-    @domain_name_records.setter
-    def domain_name_records(self, domain_name_records):
-        """Sets the domain_name_records of this DomainDto.
-
-        List of DNS domain name records (C, MX, TXT) etc that you must add to the DNS server associated with your domain provider.  # noqa: E501
-
-        :param domain_name_records: The domain_name_records of this DomainDto.  # noqa: E501
-        :type: list[DomainNameRecord]
-        """
-
-        self._domain_name_records = domain_name_records
-
-    @property
-    def domain_type(self):
-        """Gets the domain_type of this DomainDto.  # noqa: E501
-
-        The type of domain. SMTP or HTTP domains differ in what inboxes can be used with them.  # noqa: E501
-
-        :return: The domain_type of this DomainDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._domain_type
-
-    @domain_type.setter
-    def domain_type(self, domain_type):
-        """Sets the domain_type of this DomainDto.
-
-        The type of domain. SMTP or HTTP domains differ in what inboxes can be used with them.  # noqa: E501
-
-        :param domain_type: The domain_type of this DomainDto.  # noqa: E501
-        :type: str
-        """
-        allowed_values = ["HTTP_INBOX", "SMTP_DOMAIN"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and domain_type not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `domain_type` ({0}), must be one of {1}"  # noqa: E501
-                .format(domain_type, allowed_values)
-            )
-
-        self._domain_type = domain_type
-
-    @property
-    def id(self):
-        """Gets the id of this DomainDto.  # noqa: E501
-
-
-        :return: The id of this DomainDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        """Sets the id of this DomainDto.
-
-
-        :param id: The id of this DomainDto.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
-            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
-
-        self._id = id
-
-    @property
-    def is_verified(self):
-        """Gets the is_verified of this DomainDto.  # noqa: E501
-
-        Whether domain has been verified or not. If the domain is not verified after 72 hours there is most likely an issue with the domains DNS records.  # noqa: E501
-
-        :return: The is_verified of this DomainDto.  # noqa: E501
-        :rtype: bool
-        """
-        return self._is_verified
-
-    @is_verified.setter
-    def is_verified(self, is_verified):
-        """Sets the is_verified of this DomainDto.
-
-        Whether domain has been verified or not. If the domain is not verified after 72 hours there is most likely an issue with the domains DNS records.  # noqa: E501
-
-        :param is_verified: The is_verified of this DomainDto.  # noqa: E501
-        :type: bool
-        """
-
-        self._is_verified = is_verified
 
     @property
     def updated_at(self):
@@ -306,56 +298,58 @@ class DomainDto(object):
         :param updated_at: The updated_at of this DomainDto.  # noqa: E501
         :type: datetime
         """
-        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
 
         self._updated_at = updated_at
 
     @property
-    def user_id(self):
-        """Gets the user_id of this DomainDto.  # noqa: E501
+    def domain_type(self):
+        """Gets the domain_type of this DomainDto.  # noqa: E501
 
+        Type of domain. Dictates type of inbox that can be created with domain. HTTP means inboxes are processed using SES while SMTP inboxes use a custom SMTP mail server. SMTP does not support sending so use HTTP for sending emails.  # noqa: E501
 
-        :return: The user_id of this DomainDto.  # noqa: E501
+        :return: The domain_type of this DomainDto.  # noqa: E501
         :rtype: str
         """
-        return self._user_id
+        return self._domain_type
 
-    @user_id.setter
-    def user_id(self, user_id):
-        """Sets the user_id of this DomainDto.
+    @domain_type.setter
+    def domain_type(self, domain_type):
+        """Sets the domain_type of this DomainDto.
 
+        Type of domain. Dictates type of inbox that can be created with domain. HTTP means inboxes are processed using SES while SMTP inboxes use a custom SMTP mail server. SMTP does not support sending so use HTTP for sending emails.  # noqa: E501
 
-        :param user_id: The user_id of this DomainDto.  # noqa: E501
+        :param domain_type: The domain_type of this DomainDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
+        allowed_values = ["HTTP_INBOX", "SMTP_DOMAIN"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and domain_type not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `domain_type` ({0}), must be one of {1}"  # noqa: E501
+                .format(domain_type, allowed_values)
+            )
 
-        self._user_id = user_id
+        self._domain_type = domain_type
 
     @property
-    def verification_token(self):
-        """Gets the verification_token of this DomainDto.  # noqa: E501
+    def verified(self):
+        """Gets the verified of this DomainDto.  # noqa: E501
 
-        Verification tokens  # noqa: E501
 
-        :return: The verification_token of this DomainDto.  # noqa: E501
-        :rtype: str
+        :return: The verified of this DomainDto.  # noqa: E501
+        :rtype: bool
         """
-        return self._verification_token
+        return self._verified
 
-    @verification_token.setter
-    def verification_token(self, verification_token):
-        """Sets the verification_token of this DomainDto.
+    @verified.setter
+    def verified(self, verified):
+        """Sets the verified of this DomainDto.
 
-        Verification tokens  # noqa: E501
 
-        :param verification_token: The verification_token of this DomainDto.  # noqa: E501
-        :type: str
+        :param verified: The verified of this DomainDto.  # noqa: E501
+        :type: bool
         """
 
-        self._verification_token = verification_token
+        self._verified = verified
 
     def to_dict(self):
         """Returns the model properties as a dict"""

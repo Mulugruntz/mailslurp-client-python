@@ -36,13 +36,13 @@ class TestUpdateInboxOptions(unittest.TestCase):
         # model = mailslurp_client.models.update_inbox_options.UpdateInboxOptions()  # noqa: E501
         if include_optional :
             return UpdateInboxOptions(
-                description = '0', 
-                expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                favourite = True, 
                 name = '0', 
+                description = '0', 
                 tags = [
                     '0'
-                    ]
+                    ], 
+                expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                favourite = True
             )
         else :
             return UpdateInboxOptions(

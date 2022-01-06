@@ -38,34 +38,34 @@ class TestPageMissedEmailProjection(unittest.TestCase):
             return PageMissedEmailProjection(
                 content = [
                     mailslurp_client.models.missed_email_projection.MissedEmailProjection(
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        from = '0', 
                         id = '0', 
+                        from = '0', 
                         subject = '0', 
-                        user_id = '0', )
+                        user_id = '0', 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ], 
-                empty = True, 
-                first = True, 
-                last = True, 
-                number = 56, 
-                number_of_elements = 56, 
                 pageable = mailslurp_client.models.pageable.Pageable(
                     offset = 56, 
-                    page_number = 56, 
-                    page_size = 56, 
-                    paged = True, 
                     sort = mailslurp_client.models.sort.Sort(
                         empty = True, 
                         sorted = True, 
                         unsorted = True, ), 
+                    page_number = 56, 
+                    page_size = 56, 
+                    paged = True, 
                     unpaged = True, ), 
+                total_elements = 56, 
+                total_pages = 56, 
+                last = True, 
                 size = 56, 
+                number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
                     sorted = True, 
                     unsorted = True, ), 
-                total_elements = 56, 
-                total_pages = 56
+                number_of_elements = 56, 
+                first = True, 
+                empty = True
             )
         else :
             return PageMissedEmailProjection(

@@ -36,15 +36,15 @@ class TestWebhookEmailOpenedPayload(unittest.TestCase):
         # model = mailslurp_client.models.webhook_email_opened_payload.WebhookEmailOpenedPayload()  # noqa: E501
         if include_optional :
             return WebhookEmailOpenedPayload(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                event_name = 'EMAIL_RECEIVED', 
-                inbox_id = '0', 
                 message_id = '0', 
-                pixel_id = '0', 
-                recipient = '0', 
-                sent_email_id = '0', 
                 webhook_id = '0', 
-                webhook_name = '0'
+                event_name = 'EMAIL_RECEIVED', 
+                webhook_name = '0', 
+                inbox_id = '0', 
+                pixel_id = '0', 
+                sent_email_id = '0', 
+                recipient = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return WebhookEmailOpenedPayload(

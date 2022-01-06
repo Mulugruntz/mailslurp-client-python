@@ -49,7 +49,8 @@ class InboxForwarderTestOptions(object):
         self._test_value = None
         self.discriminator = None
 
-        self.test_value = test_value
+        if test_value is not None:
+            self.test_value = test_value
 
     @property
     def test_value(self):
@@ -69,8 +70,6 @@ class InboxForwarderTestOptions(object):
         :param test_value: The test_value of this InboxForwarderTestOptions.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and test_value is None:  # noqa: E501
-            raise ValueError("Invalid value for `test_value`, must not be `None`")  # noqa: E501
 
         self._test_value = test_value
 

@@ -36,32 +36,24 @@ class TestContactDto(unittest.TestCase):
         # model = mailslurp_client.models.contact_dto.ContactDto()  # noqa: E501
         if include_optional :
             return ContactDto(
+                id = '0', 
+                group_id = '0', 
+                first_name = '0', 
+                last_name = '0', 
                 company = '0', 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 email_addresses = [
                     '0'
                     ], 
-                first_name = '0', 
-                group_id = '0', 
-                id = '0', 
-                last_name = '0', 
-                meta_data = mailslurp_client.models.json_node.JsonNode(), 
-                opt_out = True, 
                 primary_email_address = '0', 
                 tags = [
                     '0'
-                    ]
+                    ], 
+                meta_data = None, 
+                opt_out = True, 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return ContactDto(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                email_addresses = [
-                    '0'
-                    ],
-                id = '0',
-                tags = [
-                    '0'
-                    ],
         )
 
     def testContactDto(self):

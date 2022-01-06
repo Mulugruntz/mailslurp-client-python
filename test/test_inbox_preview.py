@@ -36,17 +36,17 @@ class TestInboxPreview(unittest.TestCase):
         # model = mailslurp_client.models.inbox_preview.InboxPreview()  # noqa: E501
         if include_optional :
             return InboxPreview(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                email_address = '0', 
-                expires_at = '0', 
-                favourite = True, 
                 id = '0', 
-                inbox_type = 'HTTP_INBOX', 
+                email_address = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                favourite = True, 
                 name = '0', 
                 tags = [
                     '0'
                     ], 
-                team_access = True
+                team_access = True, 
+                inbox_type = 'HTTP_INBOX', 
+                expires_at = '0'
             )
         else :
             return InboxPreview(

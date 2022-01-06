@@ -36,8 +36,8 @@ class TestCreateInboxRulesetOptions(unittest.TestCase):
         # model = mailslurp_client.models.create_inbox_ruleset_options.CreateInboxRulesetOptions()  # noqa: E501
         if include_optional :
             return CreateInboxRulesetOptions(
-                action = 'BLOCK', 
                 scope = 'RECEIVING_EMAILS', 
+                action = 'BLOCK', 
                 target = '0'
             )
         else :

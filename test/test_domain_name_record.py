@@ -36,21 +36,15 @@ class TestDomainNameRecord(unittest.TestCase):
         # model = mailslurp_client.models.domain_name_record.DomainNameRecord()  # noqa: E501
         if include_optional :
             return DomainNameRecord(
+                record_type = 'A', 
                 name = '0', 
                 record_entries = [
                     '0'
                     ], 
-                record_type = 'A', 
                 ttl = 56
             )
         else :
             return DomainNameRecord(
-                name = '0',
-                record_entries = [
-                    '0'
-                    ],
-                record_type = 'A',
-                ttl = 56,
         )
 
     def testDomainNameRecord(self):

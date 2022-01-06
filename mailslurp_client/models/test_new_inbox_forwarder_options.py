@@ -52,8 +52,10 @@ class TestNewInboxForwarderOptions(object):
         self._create_inbox_forwarder_options = None
         self.discriminator = None
 
-        self.inbox_forwarder_test_options = inbox_forwarder_test_options
-        self.create_inbox_forwarder_options = create_inbox_forwarder_options
+        if inbox_forwarder_test_options is not None:
+            self.inbox_forwarder_test_options = inbox_forwarder_test_options
+        if create_inbox_forwarder_options is not None:
+            self.create_inbox_forwarder_options = create_inbox_forwarder_options
 
     @property
     def inbox_forwarder_test_options(self):
@@ -73,8 +75,6 @@ class TestNewInboxForwarderOptions(object):
         :param inbox_forwarder_test_options: The inbox_forwarder_test_options of this TestNewInboxForwarderOptions.  # noqa: E501
         :type: InboxForwarderTestOptions
         """
-        if self.local_vars_configuration.client_side_validation and inbox_forwarder_test_options is None:  # noqa: E501
-            raise ValueError("Invalid value for `inbox_forwarder_test_options`, must not be `None`")  # noqa: E501
 
         self._inbox_forwarder_test_options = inbox_forwarder_test_options
 
@@ -96,8 +96,6 @@ class TestNewInboxForwarderOptions(object):
         :param create_inbox_forwarder_options: The create_inbox_forwarder_options of this TestNewInboxForwarderOptions.  # noqa: E501
         :type: CreateInboxForwarderOptions
         """
-        if self.local_vars_configuration.client_side_validation and create_inbox_forwarder_options is None:  # noqa: E501
-            raise ValueError("Invalid value for `create_inbox_forwarder_options`, must not be `None`")  # noqa: E501
 
         self._create_inbox_forwarder_options = create_inbox_forwarder_options
 

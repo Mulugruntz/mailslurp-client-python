@@ -33,44 +33,113 @@ class EmailAnalysis(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'dkim_verdict': 'str',
-        'dmarc_verdict': 'str',
         'spam_verdict': 'str',
+        'virus_verdict': 'str',
         'spf_verdict': 'str',
-        'virus_verdict': 'str'
+        'dkim_verdict': 'str',
+        'dmarc_verdict': 'str'
     }
 
     attribute_map = {
-        'dkim_verdict': 'dkimVerdict',
-        'dmarc_verdict': 'dmarcVerdict',
         'spam_verdict': 'spamVerdict',
+        'virus_verdict': 'virusVerdict',
         'spf_verdict': 'spfVerdict',
-        'virus_verdict': 'virusVerdict'
+        'dkim_verdict': 'dkimVerdict',
+        'dmarc_verdict': 'dmarcVerdict'
     }
 
-    def __init__(self, dkim_verdict=None, dmarc_verdict=None, spam_verdict=None, spf_verdict=None, virus_verdict=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, spam_verdict=None, virus_verdict=None, spf_verdict=None, dkim_verdict=None, dmarc_verdict=None, local_vars_configuration=None):  # noqa: E501
         """EmailAnalysis - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._spam_verdict = None
+        self._virus_verdict = None
+        self._spf_verdict = None
         self._dkim_verdict = None
         self._dmarc_verdict = None
-        self._spam_verdict = None
-        self._spf_verdict = None
-        self._virus_verdict = None
         self.discriminator = None
 
+        if spam_verdict is not None:
+            self.spam_verdict = spam_verdict
+        if virus_verdict is not None:
+            self.virus_verdict = virus_verdict
+        if spf_verdict is not None:
+            self.spf_verdict = spf_verdict
         if dkim_verdict is not None:
             self.dkim_verdict = dkim_verdict
         if dmarc_verdict is not None:
             self.dmarc_verdict = dmarc_verdict
-        if spam_verdict is not None:
-            self.spam_verdict = spam_verdict
-        if spf_verdict is not None:
-            self.spf_verdict = spf_verdict
-        if virus_verdict is not None:
-            self.virus_verdict = virus_verdict
+
+    @property
+    def spam_verdict(self):
+        """Gets the spam_verdict of this EmailAnalysis.  # noqa: E501
+
+        Verdict of spam ranking analysis  # noqa: E501
+
+        :return: The spam_verdict of this EmailAnalysis.  # noqa: E501
+        :rtype: str
+        """
+        return self._spam_verdict
+
+    @spam_verdict.setter
+    def spam_verdict(self, spam_verdict):
+        """Sets the spam_verdict of this EmailAnalysis.
+
+        Verdict of spam ranking analysis  # noqa: E501
+
+        :param spam_verdict: The spam_verdict of this EmailAnalysis.  # noqa: E501
+        :type: str
+        """
+
+        self._spam_verdict = spam_verdict
+
+    @property
+    def virus_verdict(self):
+        """Gets the virus_verdict of this EmailAnalysis.  # noqa: E501
+
+        Verdict of virus scan analysis  # noqa: E501
+
+        :return: The virus_verdict of this EmailAnalysis.  # noqa: E501
+        :rtype: str
+        """
+        return self._virus_verdict
+
+    @virus_verdict.setter
+    def virus_verdict(self, virus_verdict):
+        """Sets the virus_verdict of this EmailAnalysis.
+
+        Verdict of virus scan analysis  # noqa: E501
+
+        :param virus_verdict: The virus_verdict of this EmailAnalysis.  # noqa: E501
+        :type: str
+        """
+
+        self._virus_verdict = virus_verdict
+
+    @property
+    def spf_verdict(self):
+        """Gets the spf_verdict of this EmailAnalysis.  # noqa: E501
+
+        Verdict of Send Policy Framework record spoofing analysis  # noqa: E501
+
+        :return: The spf_verdict of this EmailAnalysis.  # noqa: E501
+        :rtype: str
+        """
+        return self._spf_verdict
+
+    @spf_verdict.setter
+    def spf_verdict(self, spf_verdict):
+        """Sets the spf_verdict of this EmailAnalysis.
+
+        Verdict of Send Policy Framework record spoofing analysis  # noqa: E501
+
+        :param spf_verdict: The spf_verdict of this EmailAnalysis.  # noqa: E501
+        :type: str
+        """
+
+        self._spf_verdict = spf_verdict
 
     @property
     def dkim_verdict(self):
@@ -117,75 +186,6 @@ class EmailAnalysis(object):
         """
 
         self._dmarc_verdict = dmarc_verdict
-
-    @property
-    def spam_verdict(self):
-        """Gets the spam_verdict of this EmailAnalysis.  # noqa: E501
-
-        Verdict of spam ranking analysis  # noqa: E501
-
-        :return: The spam_verdict of this EmailAnalysis.  # noqa: E501
-        :rtype: str
-        """
-        return self._spam_verdict
-
-    @spam_verdict.setter
-    def spam_verdict(self, spam_verdict):
-        """Sets the spam_verdict of this EmailAnalysis.
-
-        Verdict of spam ranking analysis  # noqa: E501
-
-        :param spam_verdict: The spam_verdict of this EmailAnalysis.  # noqa: E501
-        :type: str
-        """
-
-        self._spam_verdict = spam_verdict
-
-    @property
-    def spf_verdict(self):
-        """Gets the spf_verdict of this EmailAnalysis.  # noqa: E501
-
-        Verdict of Send Policy Framework record spoofing analysis  # noqa: E501
-
-        :return: The spf_verdict of this EmailAnalysis.  # noqa: E501
-        :rtype: str
-        """
-        return self._spf_verdict
-
-    @spf_verdict.setter
-    def spf_verdict(self, spf_verdict):
-        """Sets the spf_verdict of this EmailAnalysis.
-
-        Verdict of Send Policy Framework record spoofing analysis  # noqa: E501
-
-        :param spf_verdict: The spf_verdict of this EmailAnalysis.  # noqa: E501
-        :type: str
-        """
-
-        self._spf_verdict = spf_verdict
-
-    @property
-    def virus_verdict(self):
-        """Gets the virus_verdict of this EmailAnalysis.  # noqa: E501
-
-        Verdict of virus scan analysis  # noqa: E501
-
-        :return: The virus_verdict of this EmailAnalysis.  # noqa: E501
-        :rtype: str
-        """
-        return self._virus_verdict
-
-    @virus_verdict.setter
-    def virus_verdict(self, virus_verdict):
-        """Sets the virus_verdict of this EmailAnalysis.
-
-        Verdict of virus scan analysis  # noqa: E501
-
-        :param virus_verdict: The virus_verdict of this EmailAnalysis.  # noqa: E501
-        :type: str
-        """
-
-        self._virus_verdict = virus_verdict
 
     def to_dict(self):
         """Returns the model properties as a dict"""

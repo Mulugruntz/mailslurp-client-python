@@ -53,7 +53,7 @@ class BulkActionsControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: list[Inbox]
+        :return: list[InboxDto]
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -79,7 +79,7 @@ class BulkActionsControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: tuple(list[Inbox], status_code(int), headers(HTTPHeaderDict))
+        :return: tuple(list[InboxDto], status_code(int), headers(HTTPHeaderDict))
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -127,7 +127,7 @@ class BulkActionsControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -140,7 +140,7 @@ class BulkActionsControllerApi(object):
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type='list[Inbox]',  # noqa: E501
+            response_type='list[InboxDto]',  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get('async_req'),
             _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
@@ -148,16 +148,16 @@ class BulkActionsControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def bulk_delete_inboxes(self, ids, **kwargs):  # noqa: E501
+    def bulk_delete_inboxes(self, request_body, **kwargs):  # noqa: E501
         """Bulk Delete Inboxes  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.bulk_delete_inboxes(ids, async_req=True)
+        >>> thread = api.bulk_delete_inboxes(request_body, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param list[str] ids: ids (required)
+        :param list[str] request_body: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -170,18 +170,18 @@ class BulkActionsControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.bulk_delete_inboxes_with_http_info(ids, **kwargs)  # noqa: E501
+        return self.bulk_delete_inboxes_with_http_info(request_body, **kwargs)  # noqa: E501
 
-    def bulk_delete_inboxes_with_http_info(self, ids, **kwargs):  # noqa: E501
+    def bulk_delete_inboxes_with_http_info(self, request_body, **kwargs):  # noqa: E501
         """Bulk Delete Inboxes  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.bulk_delete_inboxes_with_http_info(ids, async_req=True)
+        >>> thread = api.bulk_delete_inboxes_with_http_info(request_body, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param list[str] ids: ids (required)
+        :param list[str] request_body: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -199,7 +199,7 @@ class BulkActionsControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'ids'
+            'request_body'
         ]
         all_params.extend(
             [
@@ -218,10 +218,10 @@ class BulkActionsControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'ids' is set
-        if self.api_client.client_side_validation and ('ids' not in local_var_params or  # noqa: E501
-                                                        local_var_params['ids'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `ids` when calling `bulk_delete_inboxes`")  # noqa: E501
+        # verify the required parameter 'request_body' is set
+        if self.api_client.client_side_validation and ('request_body' not in local_var_params or  # noqa: E501
+                                                        local_var_params['request_body'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `request_body` when calling `bulk_delete_inboxes`")  # noqa: E501
 
         collection_formats = {}
 
@@ -235,8 +235,8 @@ class BulkActionsControllerApi(object):
         local_var_files = {}
 
         body_params = None
-        if 'ids' in local_var_params:
-            body_params = local_var_params['ids']
+        if 'request_body' in local_var_params:
+            body_params = local_var_params['request_body']
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
             ['application/json'])  # noqa: E501
@@ -269,7 +269,7 @@ class BulkActionsControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param BulkSendEmailOptions bulk_send_email_options: bulkSendEmailOptions (required)
+        :param BulkSendEmailOptions bulk_send_email_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -293,7 +293,7 @@ class BulkActionsControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param BulkSendEmailOptions bulk_send_email_options: bulkSendEmailOptions (required)
+        :param BulkSendEmailOptions bulk_send_email_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will

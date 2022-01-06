@@ -1,6 +1,6 @@
 # mailslurp_client.InboxForwarderControllerApi
 
-All URIs are relative to *https://api.mailslurp.com*
+All URIs are relative to *http://localhost:8080*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 
 # **create_new_inbox_forwarder**
-> InboxForwarderDto create_new_inbox_forwarder(create_inbox_forwarder_options, inbox_id=inbox_id)
+> InboxForwarderDto create_new_inbox_forwarder(inbox_id, create_inbox_forwarder_options)
 
 Create an inbox forwarder
 
@@ -30,10 +30,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -43,7 +43,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -55,12 +55,12 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxForwarderControllerApi(api_client)
-    create_inbox_forwarder_options = mailslurp_client.CreateInboxForwarderOptions() # CreateInboxForwarderOptions | createInboxForwarderOptions
-inbox_id = 'inbox_id_example' # str | Inbox id to attach forwarder to (optional)
+    inbox_id = 'inbox_id_example' # str | Inbox id to attach forwarder to
+create_inbox_forwarder_options = mailslurp_client.CreateInboxForwarderOptions() # CreateInboxForwarderOptions | 
 
     try:
         # Create an inbox forwarder
-        api_response = api_instance.create_new_inbox_forwarder(create_inbox_forwarder_options, inbox_id=inbox_id)
+        api_response = api_instance.create_new_inbox_forwarder(inbox_id, create_inbox_forwarder_options)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxForwarderControllerApi->create_new_inbox_forwarder: %s\n" % e)
@@ -70,8 +70,8 @@ inbox_id = 'inbox_id_example' # str | Inbox id to attach forwarder to (optional)
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **create_inbox_forwarder_options** | [**CreateInboxForwarderOptions**](CreateInboxForwarderOptions)| createInboxForwarderOptions | 
- **inbox_id** | [**str**]()| Inbox id to attach forwarder to | [optional] 
+ **inbox_id** | [**str**]()| Inbox id to attach forwarder to | 
+ **create_inbox_forwarder_options** | [**CreateInboxForwarderOptions**](CreateInboxForwarderOptions)|  | 
 
 ### Return type
 
@@ -84,16 +84,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**201** | Created |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -113,10 +109,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -126,7 +122,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -170,8 +166,6 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | No Content |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -191,10 +185,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -204,7 +198,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -248,8 +242,6 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | No Content |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -269,10 +261,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -282,7 +274,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -321,20 +313,17 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_inbox_forwarders**
-> PageInboxForwarderDto get_inbox_forwarders(before=before, inbox_id=inbox_id, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
+> PageInboxForwarderDto get_inbox_forwarders(inbox_id=inbox_id, page=page, size=size, sort=sort, search_filter=search_filter, since=since, before=before)
 
 List inbox forwarders
 
@@ -349,10 +338,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -362,7 +351,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -374,17 +363,17 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxForwarderControllerApi(api_client)
-    before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
-inbox_id = 'inbox_id_example' # str | Optional inbox id to get forwarders from (optional)
+    inbox_id = 'inbox_id_example' # str | Optional inbox id to get forwarders from (optional)
 page = 0 # int | Optional page index in inbox forwarder list pagination (optional) (default to 0)
-search_filter = 'search_filter_example' # str | Optional search filter (optional)
-since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 size = 20 # int | Optional page size in inbox forwarder list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
+search_filter = 'search_filter_example' # str | Optional search filter (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
+before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
 
     try:
         # List inbox forwarders
-        api_response = api_instance.get_inbox_forwarders(before=before, inbox_id=inbox_id, page=page, search_filter=search_filter, since=since, size=size, sort=sort)
+        api_response = api_instance.get_inbox_forwarders(inbox_id=inbox_id, page=page, size=size, sort=sort, search_filter=search_filter, since=since, before=before)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxForwarderControllerApi->get_inbox_forwarders: %s\n" % e)
@@ -394,13 +383,13 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **inbox_id** | [**str**]()| Optional inbox id to get forwarders from | [optional] 
  **page** | **int**| Optional page index in inbox forwarder list pagination | [optional] [default to 0]
- **search_filter** | **str**| Optional search filter | [optional] 
- **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size in inbox forwarder list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
+ **search_filter** | **str**| Optional search filter | [optional] 
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
 
 ### Return type
 
@@ -413,15 +402,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -441,10 +427,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -454,7 +440,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -467,7 +453,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxForwarderControllerApi(api_client)
     id = 'id_example' # str | ID of inbox forwarder
-inbox_forwarder_test_options = mailslurp_client.InboxForwarderTestOptions() # InboxForwarderTestOptions | inboxForwarderTestOptions
+inbox_forwarder_test_options = mailslurp_client.InboxForwarderTestOptions() # InboxForwarderTestOptions | 
 
     try:
         # Test an inbox forwarder
@@ -482,7 +468,7 @@ inbox_forwarder_test_options = mailslurp_client.InboxForwarderTestOptions() # In
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | [**str**]()| ID of inbox forwarder | 
- **inbox_forwarder_test_options** | [**InboxForwarderTestOptions**](InboxForwarderTestOptions)| inboxForwarderTestOptions | 
+ **inbox_forwarder_test_options** | [**InboxForwarderTestOptions**](InboxForwarderTestOptions)|  | 
 
 ### Return type
 
@@ -495,16 +481,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**201** | Created |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -524,10 +506,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -537,7 +519,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -550,7 +532,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxForwarderControllerApi(api_client)
     inbox_id = 'inbox_id_example' # str | ID of inbox
-inbox_forwarder_test_options = mailslurp_client.InboxForwarderTestOptions() # InboxForwarderTestOptions | inboxForwarderTestOptions
+inbox_forwarder_test_options = mailslurp_client.InboxForwarderTestOptions() # InboxForwarderTestOptions | 
 
     try:
         # Test inbox forwarders for inbox
@@ -565,7 +547,7 @@ inbox_forwarder_test_options = mailslurp_client.InboxForwarderTestOptions() # In
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inbox_id** | [**str**]()| ID of inbox | 
- **inbox_forwarder_test_options** | [**InboxForwarderTestOptions**](InboxForwarderTestOptions)| inboxForwarderTestOptions | 
+ **inbox_forwarder_test_options** | [**InboxForwarderTestOptions**](InboxForwarderTestOptions)|  | 
 
 ### Return type
 
@@ -578,16 +560,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**201** | Created |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -607,10 +585,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -620,7 +598,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -632,7 +610,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxForwarderControllerApi(api_client)
-    test_new_inbox_forwarder_options = mailslurp_client.TestNewInboxForwarderOptions() # TestNewInboxForwarderOptions | testNewInboxForwarderOptions
+    test_new_inbox_forwarder_options = mailslurp_client.TestNewInboxForwarderOptions() # TestNewInboxForwarderOptions | 
 
     try:
         # Test new inbox forwarder
@@ -646,7 +624,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **test_new_inbox_forwarder_options** | [**TestNewInboxForwarderOptions**](TestNewInboxForwarderOptions)| testNewInboxForwarderOptions | 
+ **test_new_inbox_forwarder_options** | [**TestNewInboxForwarderOptions**](TestNewInboxForwarderOptions)|  | 
 
 ### Return type
 
@@ -659,15 +637,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**204** | No Content |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

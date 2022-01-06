@@ -45,7 +45,7 @@ class ContactControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param CreateContactOptions create_contact_options: createContactOptions (required)
+        :param CreateContactOptions create_contact_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -69,7 +69,7 @@ class ContactControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param CreateContactOptions create_contact_options: createContactOptions (required)
+        :param CreateContactOptions create_contact_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -127,7 +127,7 @@ class ContactControllerApi(object):
             body_params = local_var_params['create_contact_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -161,7 +161,7 @@ class ContactControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str contact_id: contactId (required)
+        :param str contact_id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -185,7 +185,7 @@ class ContactControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str contact_id: contactId (required)
+        :param str contact_id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -269,11 +269,11 @@ class ContactControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
         :param int page: Optional page index in list pagination
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -297,11 +297,11 @@ class ContactControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
         :param int page: Optional page index in list pagination
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -319,11 +319,11 @@ class ContactControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'before',
             'page',
-            'since',
             'size',
-            'sort'
+            'sort',
+            'since',
+            'before'
         ]
         all_params.extend(
             [
@@ -348,16 +348,16 @@ class ContactControllerApi(object):
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
 
         header_params = {}
 
@@ -367,7 +367,7 @@ class ContactControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -397,7 +397,7 @@ class ContactControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str contact_id: contactId (required)
+        :param str contact_id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -421,7 +421,7 @@ class ContactControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str contact_id: contactId (required)
+        :param str contact_id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -479,7 +479,7 @@ class ContactControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -509,7 +509,7 @@ class ContactControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str contact_id: contactId (required)
+        :param str contact_id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -517,7 +517,7 @@ class ContactControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: str
+        :return: list[str]
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -533,7 +533,7 @@ class ContactControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str contact_id: contactId (required)
+        :param str contact_id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -543,7 +543,7 @@ class ContactControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: tuple(str, status_code(int), headers(HTTPHeaderDict))
+        :return: tuple(list[str], status_code(int), headers(HTTPHeaderDict))
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -591,7 +591,7 @@ class ContactControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/octet-stream'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -604,7 +604,7 @@ class ContactControllerApi(object):
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type='str',  # noqa: E501
+            response_type='list[str]',  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get('async_req'),
             _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
@@ -694,7 +694,7 @@ class ContactControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501

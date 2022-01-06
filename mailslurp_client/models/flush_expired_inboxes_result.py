@@ -33,50 +33,29 @@ class FlushExpiredInboxesResult(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'expire_before': 'datetime',
-        'inbox_ids': 'list[str]'
+        'inbox_ids': 'list[str]',
+        'expire_before': 'datetime'
     }
 
     attribute_map = {
-        'expire_before': 'expireBefore',
-        'inbox_ids': 'inboxIds'
+        'inbox_ids': 'inboxIds',
+        'expire_before': 'expireBefore'
     }
 
-    def __init__(self, expire_before=None, inbox_ids=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, inbox_ids=None, expire_before=None, local_vars_configuration=None):  # noqa: E501
         """FlushExpiredInboxesResult - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._expire_before = None
         self._inbox_ids = None
+        self._expire_before = None
         self.discriminator = None
 
-        self.expire_before = expire_before
-        self.inbox_ids = inbox_ids
-
-    @property
-    def expire_before(self):
-        """Gets the expire_before of this FlushExpiredInboxesResult.  # noqa: E501
-
-
-        :return: The expire_before of this FlushExpiredInboxesResult.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._expire_before
-
-    @expire_before.setter
-    def expire_before(self, expire_before):
-        """Sets the expire_before of this FlushExpiredInboxesResult.
-
-
-        :param expire_before: The expire_before of this FlushExpiredInboxesResult.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and expire_before is None:  # noqa: E501
-            raise ValueError("Invalid value for `expire_before`, must not be `None`")  # noqa: E501
-
-        self._expire_before = expire_before
+        if inbox_ids is not None:
+            self.inbox_ids = inbox_ids
+        if expire_before is not None:
+            self.expire_before = expire_before
 
     @property
     def inbox_ids(self):
@@ -96,10 +75,29 @@ class FlushExpiredInboxesResult(object):
         :param inbox_ids: The inbox_ids of this FlushExpiredInboxesResult.  # noqa: E501
         :type: list[str]
         """
-        if self.local_vars_configuration.client_side_validation and inbox_ids is None:  # noqa: E501
-            raise ValueError("Invalid value for `inbox_ids`, must not be `None`")  # noqa: E501
 
         self._inbox_ids = inbox_ids
+
+    @property
+    def expire_before(self):
+        """Gets the expire_before of this FlushExpiredInboxesResult.  # noqa: E501
+
+
+        :return: The expire_before of this FlushExpiredInboxesResult.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._expire_before
+
+    @expire_before.setter
+    def expire_before(self, expire_before):
+        """Sets the expire_before of this FlushExpiredInboxesResult.
+
+
+        :param expire_before: The expire_before of this FlushExpiredInboxesResult.  # noqa: E501
+        :type: datetime
+        """
+
+        self._expire_before = expire_before
 
     def to_dict(self):
         """Returns the model properties as a dict"""

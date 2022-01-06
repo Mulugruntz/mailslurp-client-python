@@ -40,7 +40,6 @@ class TestUnseenErrorCountDto(unittest.TestCase):
             )
         else :
             return UnseenErrorCountDto(
-                count = 56,
         )
 
     def testUnseenErrorCountDto(self):

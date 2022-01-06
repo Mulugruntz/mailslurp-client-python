@@ -1,6 +1,6 @@
 # mailslurp_client.WaitForControllerApi
 
-All URIs are relative to *https://api.mailslurp.com*
+All URIs are relative to *http://localhost:8080*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 
 # **wait_for**
-> list[EmailPreview] wait_for(wait_for_conditions=wait_for_conditions)
+> list[EmailPreview] wait_for(wait_for_conditions)
 
 Wait for an email to match the provided filter conditions such as subject contains keyword.
 
@@ -28,10 +28,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -41,7 +41,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -53,11 +53,11 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.WaitForControllerApi(api_client)
-    wait_for_conditions = mailslurp_client.WaitForConditions() # WaitForConditions | Conditions to apply to emails that you are waiting for (optional)
+    wait_for_conditions = mailslurp_client.WaitForConditions() # WaitForConditions | 
 
     try:
         # Wait for an email to match the provided filter conditions such as subject contains keyword.
-        api_response = api_instance.wait_for(wait_for_conditions=wait_for_conditions)
+        api_response = api_instance.wait_for(wait_for_conditions)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling WaitForControllerApi->wait_for: %s\n" % e)
@@ -67,7 +67,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **wait_for_conditions** | [**WaitForConditions**](WaitForConditions)| Conditions to apply to emails that you are waiting for | [optional] 
+ **wait_for_conditions** | [**WaitForConditions**](WaitForConditions)|  | 
 
 ### Return type
 
@@ -80,21 +80,17 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**201** | Created |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **wait_for_email_count**
-> list[EmailPreview] wait_for_email_count(before=before, count=count, delay=delay, inbox_id=inbox_id, since=since, sort=sort, timeout=timeout, unread_only=unread_only)
+> list[EmailPreview] wait_for_email_count(inbox_id, count, timeout=timeout, unread_only=unread_only, before=before, since=since, sort=sort, delay=delay)
 
 Wait for and return count number of emails. Hold connection until inbox count matches expected or timeout occurs
 
@@ -109,10 +105,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -122,7 +118,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -134,18 +130,18 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.WaitForControllerApi(api_client)
-    before = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were received before the given timestamp (optional)
-count = 56 # int | Number of emails to wait for. Must be greater that 1 (optional)
-delay = 56 # int | Max milliseconds delay between calls (optional)
-inbox_id = 'inbox_id_example' # str | Id of the inbox we are fetching emails from (optional)
-since = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were received after the given timestamp (optional)
-sort = 'sort_example' # str | Sort direction (optional)
+    inbox_id = 'inbox_id_example' # str | Id of the inbox we are fetching emails from
+count = 56 # int | Number of emails to wait for. Must be greater that 1
 timeout = 56 # int | Max milliseconds to wait (optional)
 unread_only = False # bool | Optional filter for unread only (optional) (default to False)
+before = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were received before the given timestamp (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were received after the given timestamp (optional)
+sort = 'sort_example' # str | Sort direction (optional)
+delay = 56 # int | Max milliseconds delay between calls (optional)
 
     try:
         # Wait for and return count number of emails. Hold connection until inbox count matches expected or timeout occurs
-        api_response = api_instance.wait_for_email_count(before=before, count=count, delay=delay, inbox_id=inbox_id, since=since, sort=sort, timeout=timeout, unread_only=unread_only)
+        api_response = api_instance.wait_for_email_count(inbox_id, count, timeout=timeout, unread_only=unread_only, before=before, since=since, sort=sort, delay=delay)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling WaitForControllerApi->wait_for_email_count: %s\n" % e)
@@ -155,14 +151,14 @@ unread_only = False # bool | Optional filter for unread only (optional) (default
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **before** | **datetime**| Filter for emails that were received before the given timestamp | [optional] 
- **count** | **int**| Number of emails to wait for. Must be greater that 1 | [optional] 
- **delay** | **int**| Max milliseconds delay between calls | [optional] 
- **inbox_id** | [**str**]()| Id of the inbox we are fetching emails from | [optional] 
- **since** | **datetime**| Filter for emails that were received after the given timestamp | [optional] 
- **sort** | **str**| Sort direction | [optional] 
+ **inbox_id** | [**str**]()| Id of the inbox we are fetching emails from | 
+ **count** | **int**| Number of emails to wait for. Must be greater that 1 | 
  **timeout** | **int**| Max milliseconds to wait | [optional] 
  **unread_only** | **bool**| Optional filter for unread only | [optional] [default to False]
+ **before** | **datetime**| Filter for emails that were received before the given timestamp | [optional] 
+ **since** | **datetime**| Filter for emails that were received after the given timestamp | [optional] 
+ **sort** | **str**| Sort direction | [optional] 
+ **delay** | **int**| Max milliseconds delay between calls | [optional] 
 
 ### Return type
 
@@ -175,20 +171,17 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **wait_for_latest_email**
-> Email wait_for_latest_email(before=before, delay=delay, inbox_id=inbox_id, since=since, sort=sort, timeout=timeout, unread_only=unread_only)
+> Email wait_for_latest_email(inbox_id=inbox_id, timeout=timeout, unread_only=unread_only, before=before, since=since, sort=sort, delay=delay)
 
 Fetch inbox's latest email or if empty wait for an email to arrive
 
@@ -203,10 +196,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -216,7 +209,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -228,17 +221,17 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.WaitForControllerApi(api_client)
-    before = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were before after the given timestamp (optional)
-delay = 56 # int | Max milliseconds delay between calls (optional)
-inbox_id = 'inbox_id_example' # str | Id of the inbox we are fetching emails from (optional)
-since = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were received after the given timestamp (optional)
-sort = 'sort_example' # str | Sort direction (optional)
+    inbox_id = 'inbox_id_example' # str | Id of the inbox we are fetching emails from (optional)
 timeout = 56 # int | Max milliseconds to wait (optional)
 unread_only = False # bool | Optional filter for unread only. (optional) (default to False)
+before = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were before after the given timestamp (optional)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were received after the given timestamp (optional)
+sort = 'sort_example' # str | Sort direction (optional)
+delay = 56 # int | Max milliseconds delay between calls (optional)
 
     try:
         # Fetch inbox's latest email or if empty wait for an email to arrive
-        api_response = api_instance.wait_for_latest_email(before=before, delay=delay, inbox_id=inbox_id, since=since, sort=sort, timeout=timeout, unread_only=unread_only)
+        api_response = api_instance.wait_for_latest_email(inbox_id=inbox_id, timeout=timeout, unread_only=unread_only, before=before, since=since, sort=sort, delay=delay)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling WaitForControllerApi->wait_for_latest_email: %s\n" % e)
@@ -248,13 +241,13 @@ unread_only = False # bool | Optional filter for unread only. (optional) (defaul
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **before** | **datetime**| Filter for emails that were before after the given timestamp | [optional] 
- **delay** | **int**| Max milliseconds delay between calls | [optional] 
  **inbox_id** | [**str**]()| Id of the inbox we are fetching emails from | [optional] 
- **since** | **datetime**| Filter for emails that were received after the given timestamp | [optional] 
- **sort** | **str**| Sort direction | [optional] 
  **timeout** | **int**| Max milliseconds to wait | [optional] 
  **unread_only** | **bool**| Optional filter for unread only. | [optional] [default to False]
+ **before** | **datetime**| Filter for emails that were before after the given timestamp | [optional] 
+ **since** | **datetime**| Filter for emails that were received after the given timestamp | [optional] 
+ **sort** | **str**| Sort direction | [optional] 
+ **delay** | **int**| Max milliseconds delay between calls | [optional] 
 
 ### Return type
 
@@ -267,20 +260,17 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **wait_for_matching_emails**
-> list[EmailPreview] wait_for_matching_emails(match_options, before=before, count=count, delay=delay, inbox_id=inbox_id, since=since, sort=sort, timeout=timeout, unread_only=unread_only)
+> list[EmailPreview] wait_for_matching_emails(inbox_id, count, match_options, before=before, since=since, sort=sort, delay=delay, timeout=timeout, unread_only=unread_only)
 
 Wait or return list of emails that match simple matching patterns
 
@@ -295,10 +285,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -308,7 +298,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -320,19 +310,19 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.WaitForControllerApi(api_client)
-    match_options = mailslurp_client.MatchOptions() # MatchOptions | matchOptions
+    inbox_id = 'inbox_id_example' # str | Id of the inbox we are fetching emails from
+count = 56 # int | Number of emails to wait for. Must be greater or equal to 1
+match_options = mailslurp_client.MatchOptions() # MatchOptions | 
 before = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were received before the given timestamp (optional)
-count = 56 # int | Number of emails to wait for. Must be greater or equal to 1 (optional)
-delay = 56 # int | Max milliseconds delay between calls (optional)
-inbox_id = 'inbox_id_example' # str | Id of the inbox we are fetching emails from (optional)
 since = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were received after the given timestamp (optional)
 sort = 'sort_example' # str | Sort direction (optional)
+delay = 56 # int | Max milliseconds delay between calls (optional)
 timeout = 56 # int | Max milliseconds to wait (optional)
 unread_only = False # bool | Optional filter for unread only (optional) (default to False)
 
     try:
         # Wait or return list of emails that match simple matching patterns
-        api_response = api_instance.wait_for_matching_emails(match_options, before=before, count=count, delay=delay, inbox_id=inbox_id, since=since, sort=sort, timeout=timeout, unread_only=unread_only)
+        api_response = api_instance.wait_for_matching_emails(inbox_id, count, match_options, before=before, since=since, sort=sort, delay=delay, timeout=timeout, unread_only=unread_only)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling WaitForControllerApi->wait_for_matching_emails: %s\n" % e)
@@ -342,13 +332,13 @@ unread_only = False # bool | Optional filter for unread only (optional) (default
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **match_options** | [**MatchOptions**](MatchOptions)| matchOptions | 
+ **inbox_id** | [**str**]()| Id of the inbox we are fetching emails from | 
+ **count** | **int**| Number of emails to wait for. Must be greater or equal to 1 | 
+ **match_options** | [**MatchOptions**](MatchOptions)|  | 
  **before** | **datetime**| Filter for emails that were received before the given timestamp | [optional] 
- **count** | **int**| Number of emails to wait for. Must be greater or equal to 1 | [optional] 
- **delay** | **int**| Max milliseconds delay between calls | [optional] 
- **inbox_id** | [**str**]()| Id of the inbox we are fetching emails from | [optional] 
  **since** | **datetime**| Filter for emails that were received after the given timestamp | [optional] 
  **sort** | **str**| Sort direction | [optional] 
+ **delay** | **int**| Max milliseconds delay between calls | [optional] 
  **timeout** | **int**| Max milliseconds to wait | [optional] 
  **unread_only** | **bool**| Optional filter for unread only | [optional] [default to False]
 
@@ -363,21 +353,17 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**201** | Created |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **wait_for_matching_first_email**
-> Email wait_for_matching_first_email(match_options, before=before, delay=delay, inbox_id=inbox_id, since=since, sort=sort, timeout=timeout, unread_only=unread_only)
+> Email wait_for_matching_first_email(inbox_id, match_options, timeout=timeout, unread_only=unread_only, since=since, before=before, sort=sort, delay=delay)
 
 Wait for or return the first email that matches provided MatchOptions array
 
@@ -392,10 +378,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -405,7 +391,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -417,18 +403,18 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.WaitForControllerApi(api_client)
-    match_options = mailslurp_client.MatchOptions() # MatchOptions | matchOptions
-before = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were received before the given timestamp (optional)
-delay = 56 # int | Max milliseconds delay between calls (optional)
-inbox_id = 'inbox_id_example' # str | Id of the inbox we are matching an email for (optional)
-since = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were received after the given timestamp (optional)
-sort = 'sort_example' # str | Sort direction (optional)
+    inbox_id = 'inbox_id_example' # str | Id of the inbox we are matching an email for
+match_options = mailslurp_client.MatchOptions() # MatchOptions | 
 timeout = 56 # int | Max milliseconds to wait (optional)
 unread_only = False # bool | Optional filter for unread only (optional) (default to False)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were received after the given timestamp (optional)
+before = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were received before the given timestamp (optional)
+sort = 'sort_example' # str | Sort direction (optional)
+delay = 56 # int | Max milliseconds delay between calls (optional)
 
     try:
         # Wait for or return the first email that matches provided MatchOptions array
-        api_response = api_instance.wait_for_matching_first_email(match_options, before=before, delay=delay, inbox_id=inbox_id, since=since, sort=sort, timeout=timeout, unread_only=unread_only)
+        api_response = api_instance.wait_for_matching_first_email(inbox_id, match_options, timeout=timeout, unread_only=unread_only, since=since, before=before, sort=sort, delay=delay)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling WaitForControllerApi->wait_for_matching_first_email: %s\n" % e)
@@ -438,14 +424,14 @@ unread_only = False # bool | Optional filter for unread only (optional) (default
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **match_options** | [**MatchOptions**](MatchOptions)| matchOptions | 
- **before** | **datetime**| Filter for emails that were received before the given timestamp | [optional] 
- **delay** | **int**| Max milliseconds delay between calls | [optional] 
- **inbox_id** | [**str**]()| Id of the inbox we are matching an email for | [optional] 
- **since** | **datetime**| Filter for emails that were received after the given timestamp | [optional] 
- **sort** | **str**| Sort direction | [optional] 
+ **inbox_id** | [**str**]()| Id of the inbox we are matching an email for | 
+ **match_options** | [**MatchOptions**](MatchOptions)|  | 
  **timeout** | **int**| Max milliseconds to wait | [optional] 
  **unread_only** | **bool**| Optional filter for unread only | [optional] [default to False]
+ **since** | **datetime**| Filter for emails that were received after the given timestamp | [optional] 
+ **before** | **datetime**| Filter for emails that were received before the given timestamp | [optional] 
+ **sort** | **str**| Sort direction | [optional] 
+ **delay** | **int**| Max milliseconds delay between calls | [optional] 
 
 ### Return type
 
@@ -458,21 +444,17 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**201** | Created |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **wait_for_nth_email**
-> Email wait_for_nth_email(before=before, delay=delay, inbox_id=inbox_id, index=index, since=since, sort=sort, timeout=timeout, unread_only=unread_only)
+> Email wait_for_nth_email(inbox_id=inbox_id, index=index, timeout=timeout, unread_only=unread_only, since=since, before=before, sort=sort, delay=delay)
 
 Wait for or fetch the email with a given index in the inbox specified. If index doesn't exist waits for it to exist or timeout to occur.
 
@@ -487,10 +469,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -500,7 +482,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -512,18 +494,18 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.WaitForControllerApi(api_client)
-    before = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were received before the given timestamp (optional)
-delay = 56 # int | Max milliseconds delay between calls (optional)
-inbox_id = 'inbox_id_example' # str | Id of the inbox you are fetching emails from (optional)
+    inbox_id = 'inbox_id_example' # str | Id of the inbox you are fetching emails from (optional)
 index = 0 # int | Zero based index of the email to wait for. If an inbox has 1 email already and you want to wait for the 2nd email pass index=1 (optional) (default to 0)
-since = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were received after the given timestamp (optional)
-sort = 'sort_example' # str | Sort direction (optional)
 timeout = 56 # int | Max milliseconds to wait for the nth email if not already present (optional)
 unread_only = False # bool | Optional filter for unread only (optional) (default to False)
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were received after the given timestamp (optional)
+before = '2013-10-20T19:20:30+01:00' # datetime | Filter for emails that were received before the given timestamp (optional)
+sort = 'sort_example' # str | Sort direction (optional)
+delay = 56 # int | Max milliseconds delay between calls (optional)
 
     try:
         # Wait for or fetch the email with a given index in the inbox specified. If index doesn't exist waits for it to exist or timeout to occur.
-        api_response = api_instance.wait_for_nth_email(before=before, delay=delay, inbox_id=inbox_id, index=index, since=since, sort=sort, timeout=timeout, unread_only=unread_only)
+        api_response = api_instance.wait_for_nth_email(inbox_id=inbox_id, index=index, timeout=timeout, unread_only=unread_only, since=since, before=before, sort=sort, delay=delay)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling WaitForControllerApi->wait_for_nth_email: %s\n" % e)
@@ -533,14 +515,14 @@ unread_only = False # bool | Optional filter for unread only (optional) (default
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **before** | **datetime**| Filter for emails that were received before the given timestamp | [optional] 
- **delay** | **int**| Max milliseconds delay between calls | [optional] 
  **inbox_id** | [**str**]()| Id of the inbox you are fetching emails from | [optional] 
  **index** | **int**| Zero based index of the email to wait for. If an inbox has 1 email already and you want to wait for the 2nd email pass index&#x3D;1 | [optional] [default to 0]
- **since** | **datetime**| Filter for emails that were received after the given timestamp | [optional] 
- **sort** | **str**| Sort direction | [optional] 
  **timeout** | **int**| Max milliseconds to wait for the nth email if not already present | [optional] 
  **unread_only** | **bool**| Optional filter for unread only | [optional] [default to False]
+ **since** | **datetime**| Filter for emails that were received after the given timestamp | [optional] 
+ **before** | **datetime**| Filter for emails that were received before the given timestamp | [optional] 
+ **sort** | **str**| Sort direction | [optional] 
+ **delay** | **int**| Max milliseconds delay between calls | [optional] 
 
 ### Return type
 
@@ -553,15 +535,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

@@ -36,10 +36,10 @@ class TestAttachmentMetaData(unittest.TestCase):
         # model = mailslurp_client.models.attachment_meta_data.AttachmentMetaData()  # noqa: E501
         if include_optional :
             return AttachmentMetaData(
-                content_length = 56, 
+                name = '0', 
                 content_type = '0', 
-                id = '0', 
-                name = '0'
+                content_length = 56, 
+                id = '0'
             )
         else :
             return AttachmentMetaData(

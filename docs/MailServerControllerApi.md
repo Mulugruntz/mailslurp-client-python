@@ -1,6 +1,6 @@
 # mailslurp_client.MailServerControllerApi
 
-All URIs are relative to *https://api.mailslurp.com*
+All URIs are relative to *http://localhost:8080*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 
 # **describe_mail_server_domain**
-> DescribeMailServerDomainResult describe_mail_server_domain(describe_options)
+> DescribeMailServerDomainResult describe_mail_server_domain(describe_domain_options)
 
 Get DNS Mail Server records for a domain
 
@@ -24,10 +24,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -37,7 +37,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -49,11 +49,11 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.MailServerControllerApi(api_client)
-    describe_options = mailslurp_client.DescribeDomainOptions() # DescribeDomainOptions | describeOptions
+    describe_domain_options = mailslurp_client.DescribeDomainOptions() # DescribeDomainOptions | 
 
     try:
         # Get DNS Mail Server records for a domain
-        api_response = api_instance.describe_mail_server_domain(describe_options)
+        api_response = api_instance.describe_mail_server_domain(describe_domain_options)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling MailServerControllerApi->describe_mail_server_domain: %s\n" % e)
@@ -63,7 +63,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **describe_options** | [**DescribeDomainOptions**](DescribeDomainOptions)| describeOptions | 
+ **describe_domain_options** | [**DescribeDomainOptions**](DescribeDomainOptions)|  | 
 
 ### Return type
 
@@ -76,16 +76,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**201** | Created |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -103,10 +99,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -116,7 +112,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -128,7 +124,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.MailServerControllerApi(api_client)
-    dns_lookup_options = mailslurp_client.DNSLookupOptions() # DNSLookupOptions | dnsLookupOptions
+    dns_lookup_options = mailslurp_client.DNSLookupOptions() # DNSLookupOptions | 
 
     try:
         # Lookup DNS records for a domain
@@ -142,7 +138,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **dns_lookup_options** | [**DNSLookupOptions**](DNSLookupOptions)| dnsLookupOptions | 
+ **dns_lookup_options** | [**DNSLookupOptions**](DNSLookupOptions)|  | 
 
 ### Return type
 
@@ -155,16 +151,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**201** | Created |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -182,10 +174,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -195,7 +187,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -207,7 +199,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.MailServerControllerApi(api_client)
-    name = 'name_example' # str | name
+    name = 'name_example' # str | 
 
     try:
         # Get IP address for a domain
@@ -221,7 +213,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **str**| name | 
+ **name** | **str**|  | 
 
 ### Return type
 
@@ -234,21 +226,17 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**201** | Created |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **verify_email_address**
-> EmailVerificationResult verify_email_address(verify_options)
+> EmailVerificationResult verify_email_address(verify_email_address_options)
 
 Verify the existence of an email address at a given mail server.
 
@@ -261,10 +249,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -274,7 +262,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -286,11 +274,11 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.MailServerControllerApi(api_client)
-    verify_options = mailslurp_client.VerifyEmailAddressOptions() # VerifyEmailAddressOptions | verifyOptions
+    verify_email_address_options = mailslurp_client.VerifyEmailAddressOptions() # VerifyEmailAddressOptions | 
 
     try:
         # Verify the existence of an email address at a given mail server.
-        api_response = api_instance.verify_email_address(verify_options)
+        api_response = api_instance.verify_email_address(verify_email_address_options)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling MailServerControllerApi->verify_email_address: %s\n" % e)
@@ -300,7 +288,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **verify_options** | [**VerifyEmailAddressOptions**](VerifyEmailAddressOptions)| verifyOptions | 
+ **verify_email_address_options** | [**VerifyEmailAddressOptions**](VerifyEmailAddressOptions)|  | 
 
 ### Return type
 
@@ -313,16 +301,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**201** | Created |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

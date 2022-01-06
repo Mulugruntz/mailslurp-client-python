@@ -36,55 +36,32 @@ class TestGroupContactsDto(unittest.TestCase):
         # model = mailslurp_client.models.group_contacts_dto.GroupContactsDto()  # noqa: E501
         if include_optional :
             return GroupContactsDto(
+                group = mailslurp_client.models.group_dto.GroupDto(
+                    id = '0', 
+                    name = '0', 
+                    description = '0', 
+                    created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ), 
                 contacts = [
                     mailslurp_client.models.contact_dto.ContactDto(
+                        id = '0', 
+                        group_id = '0', 
+                        first_name = '0', 
+                        last_name = '0', 
                         company = '0', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         email_addresses = [
                             '0'
                             ], 
-                        first_name = '0', 
-                        group_id = '0', 
-                        id = '0', 
-                        last_name = '0', 
-                        meta_data = mailslurp_client.models.json_node.JsonNode(), 
-                        opt_out = True, 
                         primary_email_address = '0', 
                         tags = [
                             '0'
-                            ], )
-                    ], 
-                group = mailslurp_client.models.group_dto.GroupDto(
-                    created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                    description = '0', 
-                    id = '0', 
-                    name = '0', )
+                            ], 
+                        meta_data = mailslurp_client.models.meta_data.metaData(), 
+                        opt_out = True, 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                    ]
             )
         else :
             return GroupContactsDto(
-                contacts = [
-                    mailslurp_client.models.contact_dto.ContactDto(
-                        company = '0', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        email_addresses = [
-                            '0'
-                            ], 
-                        first_name = '0', 
-                        group_id = '0', 
-                        id = '0', 
-                        last_name = '0', 
-                        meta_data = mailslurp_client.models.json_node.JsonNode(), 
-                        opt_out = True, 
-                        primary_email_address = '0', 
-                        tags = [
-                            '0'
-                            ], )
-                    ],
-                group = mailslurp_client.models.group_dto.GroupDto(
-                    created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                    description = '0', 
-                    id = '0', 
-                    name = '0', ),
         )
 
     def testGroupContactsDto(self):

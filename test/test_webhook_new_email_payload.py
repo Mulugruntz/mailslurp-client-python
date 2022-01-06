@@ -36,31 +36,31 @@ class TestWebhookNewEmailPayload(unittest.TestCase):
         # model = mailslurp_client.models.webhook_new_email_payload.WebhookNewEmailPayload()  # noqa: E501
         if include_optional :
             return WebhookNewEmailPayload(
-                attachment_meta_datas = [
-                    mailslurp_client.models.attachment_meta_data.AttachmentMetaData(
-                        content_length = 56, 
-                        content_type = '0', 
-                        id = '0', 
-                        name = '0', )
+                message_id = '0', 
+                webhook_id = '0', 
+                event_name = 'EMAIL_RECEIVED', 
+                webhook_name = '0', 
+                inbox_id = '0', 
+                email_id = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                to = [
+                    '0'
+                    ], 
+                _from = '0', 
+                cc = [
+                    '0'
                     ], 
                 bcc = [
                     '0'
                     ], 
-                cc = [
-                    '0'
-                    ], 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                email_id = '0', 
-                event_name = 'EMAIL_RECEIVED', 
-                _from = '0', 
-                inbox_id = '0', 
-                message_id = '0', 
                 subject = '0', 
-                to = [
-                    '0'
-                    ], 
-                webhook_id = '0', 
-                webhook_name = '0'
+                attachment_meta_datas = [
+                    mailslurp_client.models.attachment_meta_data.Attachment meta data(
+                        name = '0', 
+                        content_type = '0', 
+                        content_length = 56, 
+                        id = '0', )
+                    ]
             )
         else :
             return WebhookNewEmailPayload(

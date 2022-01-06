@@ -33,50 +33,29 @@ class InboxForwarderTestResult(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'does_match': 'bool',
-        'matches': 'dict(str, bool)'
+        'matches': 'dict(str, bool)',
+        'does_match': 'bool'
     }
 
     attribute_map = {
-        'does_match': 'doesMatch',
-        'matches': 'matches'
+        'matches': 'matches',
+        'does_match': 'doesMatch'
     }
 
-    def __init__(self, does_match=None, matches=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, matches=None, does_match=None, local_vars_configuration=None):  # noqa: E501
         """InboxForwarderTestResult - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._does_match = None
         self._matches = None
+        self._does_match = None
         self.discriminator = None
 
-        self.does_match = does_match
-        self.matches = matches
-
-    @property
-    def does_match(self):
-        """Gets the does_match of this InboxForwarderTestResult.  # noqa: E501
-
-
-        :return: The does_match of this InboxForwarderTestResult.  # noqa: E501
-        :rtype: bool
-        """
-        return self._does_match
-
-    @does_match.setter
-    def does_match(self, does_match):
-        """Sets the does_match of this InboxForwarderTestResult.
-
-
-        :param does_match: The does_match of this InboxForwarderTestResult.  # noqa: E501
-        :type: bool
-        """
-        if self.local_vars_configuration.client_side_validation and does_match is None:  # noqa: E501
-            raise ValueError("Invalid value for `does_match`, must not be `None`")  # noqa: E501
-
-        self._does_match = does_match
+        if matches is not None:
+            self.matches = matches
+        if does_match is not None:
+            self.does_match = does_match
 
     @property
     def matches(self):
@@ -96,10 +75,29 @@ class InboxForwarderTestResult(object):
         :param matches: The matches of this InboxForwarderTestResult.  # noqa: E501
         :type: dict(str, bool)
         """
-        if self.local_vars_configuration.client_side_validation and matches is None:  # noqa: E501
-            raise ValueError("Invalid value for `matches`, must not be `None`")  # noqa: E501
 
         self._matches = matches
+
+    @property
+    def does_match(self):
+        """Gets the does_match of this InboxForwarderTestResult.  # noqa: E501
+
+
+        :return: The does_match of this InboxForwarderTestResult.  # noqa: E501
+        :rtype: bool
+        """
+        return self._does_match
+
+    @does_match.setter
+    def does_match(self, does_match):
+        """Sets the does_match of this InboxForwarderTestResult.
+
+
+        :param does_match: The does_match of this InboxForwarderTestResult.  # noqa: E501
+        :type: bool
+        """
+
+        self._does_match = does_match
 
     def to_dict(self):
         """Returns the model properties as a dict"""

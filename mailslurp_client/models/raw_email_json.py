@@ -49,7 +49,8 @@ class RawEmailJson(object):
         self._content = None
         self.discriminator = None
 
-        self.content = content
+        if content is not None:
+            self.content = content
 
     @property
     def content(self):
@@ -69,8 +70,6 @@ class RawEmailJson(object):
         :param content: The content of this RawEmailJson.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and content is None:  # noqa: E501
-            raise ValueError("Invalid value for `content`, must not be `None`")  # noqa: E501
 
         self._content = content
 

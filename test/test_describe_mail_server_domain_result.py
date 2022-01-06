@@ -36,26 +36,18 @@ class TestDescribeMailServerDomainResult(unittest.TestCase):
         # model = mailslurp_client.models.describe_mail_server_domain_result.DescribeMailServerDomainResult()  # noqa: E501
         if include_optional :
             return DescribeMailServerDomainResult(
-                domain = '0', 
-                message = '0', 
                 mx_records = [
                     mailslurp_client.models.name_server_record.NameServerRecord(
-                        priority = '0', 
                         raw = '0', 
                         record_type = '0', 
+                        priority = '0', 
                         value = '0', )
-                    ]
+                    ], 
+                domain = '0', 
+                message = '0'
             )
         else :
             return DescribeMailServerDomainResult(
-                domain = '0',
-                mx_records = [
-                    mailslurp_client.models.name_server_record.NameServerRecord(
-                        priority = '0', 
-                        raw = '0', 
-                        record_type = '0', 
-                        value = '0', )
-                    ],
         )
 
     def testDescribeMailServerDomainResult(self):

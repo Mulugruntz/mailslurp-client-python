@@ -37,29 +37,19 @@ class TestWebhookTestResult(unittest.TestCase):
         if include_optional :
             return WebhookTestResult(
                 message = '0', 
+                response = mailslurp_client.models.webhook_test_response.WebhookTestResponse(
+                    status_code = 56, 
+                    message = '0', ), 
                 request = mailslurp_client.models.webhook_test_request.WebhookTestRequest(
+                    url = '0', 
+                    method = 'GET', 
                     headers = {
                         'key' : '0'
                         }, 
-                    method = 'GET', 
-                    payload = '0', 
-                    url = '0', ), 
-                response = mailslurp_client.models.webhook_test_response.WebhookTestResponse(
-                    message = '0', 
-                    status_code = 56, )
+                    payload = '0', )
             )
         else :
             return WebhookTestResult(
-                request = mailslurp_client.models.webhook_test_request.WebhookTestRequest(
-                    headers = {
-                        'key' : '0'
-                        }, 
-                    method = 'GET', 
-                    payload = '0', 
-                    url = '0', ),
-                response = mailslurp_client.models.webhook_test_response.WebhookTestResponse(
-                    message = '0', 
-                    status_code = 56, ),
         )
 
     def testWebhookTestResult(self):

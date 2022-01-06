@@ -36,17 +36,13 @@ class TestNameServerRecord(unittest.TestCase):
         # model = mailslurp_client.models.name_server_record.NameServerRecord()  # noqa: E501
         if include_optional :
             return NameServerRecord(
-                priority = '0', 
                 raw = '0', 
                 record_type = '0', 
+                priority = '0', 
                 value = '0'
             )
         else :
             return NameServerRecord(
-                priority = '0',
-                raw = '0',
-                record_type = '0',
-                value = '0',
         )
 
     def testNameServerRecord(self):

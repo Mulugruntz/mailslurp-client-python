@@ -36,21 +36,24 @@ class TestForwardEmailOptions(unittest.TestCase):
         # model = mailslurp_client.models.forward_email_options.ForwardEmailOptions()  # noqa: E501
         if include_optional :
             return ForwardEmailOptions(
-                bcc = [
-                    '0'
-                    ], 
-                cc = [
-                    '0'
-                    ], 
-                _from = '0', 
-                subject = '0', 
                 to = [
                     '0'
                     ], 
+                subject = '0', 
+                cc = [
+                    '0'
+                    ], 
+                bcc = [
+                    '0'
+                    ], 
+                _from = '0', 
                 use_inbox_name = True
             )
         else :
             return ForwardEmailOptions(
+                to = [
+                    '0'
+                    ],
         )
 
     def testForwardEmailOptions(self):

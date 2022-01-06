@@ -37,13 +37,14 @@ class TestCreateInboxForwarderOptions(unittest.TestCase):
         if include_optional :
             return CreateInboxForwarderOptions(
                 field = 'RECIPIENTS', 
+                match = '0', 
                 forward_to_recipients = [
                     '0'
-                    ], 
-                match = '0'
+                    ]
             )
         else :
             return CreateInboxForwarderOptions(
+                match = '0',
         )
 
     def testCreateInboxForwarderOptions(self):

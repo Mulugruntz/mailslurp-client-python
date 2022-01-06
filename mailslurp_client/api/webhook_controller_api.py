@@ -36,18 +36,18 @@ class WebhookControllerApi(object):
             api_client = ApiClient()
         self.api_client = api_client
 
-    def create_webhook(self, inbox_id, webhook_options, **kwargs):  # noqa: E501
+    def create_webhook(self, inbox_id, create_webhook_options, **kwargs):  # noqa: E501
         """Attach a WebHook URL to an inbox  # noqa: E501
 
         Get notified whenever an inbox receives an email via a WebHook URL. An emailID will be posted to this URL every time an email is received for this inbox. The URL must be publicly reachable by the MailSlurp server. You can provide basicAuth values if you wish to secure this endpoint.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_webhook(inbox_id, webhook_options, async_req=True)
+        >>> thread = api.create_webhook(inbox_id, create_webhook_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: inboxId (required)
-        :param CreateWebhookOptions webhook_options: webhookOptions (required)
+        :param str inbox_id: (required)
+        :param CreateWebhookOptions create_webhook_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -60,20 +60,20 @@ class WebhookControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.create_webhook_with_http_info(inbox_id, webhook_options, **kwargs)  # noqa: E501
+        return self.create_webhook_with_http_info(inbox_id, create_webhook_options, **kwargs)  # noqa: E501
 
-    def create_webhook_with_http_info(self, inbox_id, webhook_options, **kwargs):  # noqa: E501
+    def create_webhook_with_http_info(self, inbox_id, create_webhook_options, **kwargs):  # noqa: E501
         """Attach a WebHook URL to an inbox  # noqa: E501
 
         Get notified whenever an inbox receives an email via a WebHook URL. An emailID will be posted to this URL every time an email is received for this inbox. The URL must be publicly reachable by the MailSlurp server. You can provide basicAuth values if you wish to secure this endpoint.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_webhook_with_http_info(inbox_id, webhook_options, async_req=True)
+        >>> thread = api.create_webhook_with_http_info(inbox_id, create_webhook_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: inboxId (required)
-        :param CreateWebhookOptions webhook_options: webhookOptions (required)
+        :param str inbox_id: (required)
+        :param CreateWebhookOptions create_webhook_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -92,7 +92,7 @@ class WebhookControllerApi(object):
 
         all_params = [
             'inbox_id',
-            'webhook_options'
+            'create_webhook_options'
         ]
         all_params.extend(
             [
@@ -115,10 +115,10 @@ class WebhookControllerApi(object):
         if self.api_client.client_side_validation and ('inbox_id' not in local_var_params or  # noqa: E501
                                                         local_var_params['inbox_id'] is None):  # noqa: E501
             raise ApiValueError("Missing the required parameter `inbox_id` when calling `create_webhook`")  # noqa: E501
-        # verify the required parameter 'webhook_options' is set
-        if self.api_client.client_side_validation and ('webhook_options' not in local_var_params or  # noqa: E501
-                                                        local_var_params['webhook_options'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `webhook_options` when calling `create_webhook`")  # noqa: E501
+        # verify the required parameter 'create_webhook_options' is set
+        if self.api_client.client_side_validation and ('create_webhook_options' not in local_var_params or  # noqa: E501
+                                                        local_var_params['create_webhook_options'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `create_webhook_options` when calling `create_webhook`")  # noqa: E501
 
         collection_formats = {}
 
@@ -134,11 +134,11 @@ class WebhookControllerApi(object):
         local_var_files = {}
 
         body_params = None
-        if 'webhook_options' in local_var_params:
-            body_params = local_var_params['webhook_options']
+        if 'create_webhook_options' in local_var_params:
+            body_params = local_var_params['create_webhook_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -271,8 +271,8 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: inboxId (required)
-        :param str webhook_id: webhookId (required)
+        :param str inbox_id: (required)
+        :param str webhook_id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -296,8 +296,8 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: inboxId (required)
-        :param str webhook_id: webhookId (required)
+        :param str inbox_id: (required)
+        :param str webhook_id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -388,12 +388,12 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
         :param int page: Optional page index in list pagination
-        :param str search_filter: Optional search filter
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str search_filter: Optional search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param bool unseen_only: Filter for unseen exceptions only
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -418,12 +418,12 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
         :param int page: Optional page index in list pagination
-        :param str search_filter: Optional search filter
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str search_filter: Optional search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param bool unseen_only: Filter for unseen exceptions only
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -442,12 +442,12 @@ class WebhookControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'before',
             'page',
-            'search_filter',
-            'since',
             'size',
             'sort',
+            'search_filter',
+            'since',
+            'before',
             'unseen_only'
         ]
         all_params.extend(
@@ -473,18 +473,18 @@ class WebhookControllerApi(object):
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
-            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
+            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'unseen_only' in local_var_params and local_var_params['unseen_only'] is not None:  # noqa: E501
             query_params.append(('unseenOnly', local_var_params['unseen_only']))  # noqa: E501
 
@@ -496,7 +496,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -527,12 +527,12 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
         :param int page: Optional page index in list pagination
-        :param str search_filter: Optional search filter
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size for paginated result list.
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str search_filter: Optional search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -557,12 +557,12 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
         :param int page: Optional page index in list pagination
-        :param str search_filter: Optional search filter
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size for paginated result list.
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str search_filter: Optional search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -580,12 +580,12 @@ class WebhookControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'before',
             'page',
+            'size',
+            'sort',
             'search_filter',
             'since',
-            'size',
-            'sort'
+            'before'
         ]
         all_params.extend(
             [
@@ -605,23 +605,31 @@ class WebhookControllerApi(object):
             local_var_params[key] = val
         del local_var_params['kwargs']
 
+        if self.api_client.client_side_validation and 'page' in local_var_params and local_var_params['page'] > 9223372036854775807:  # noqa: E501
+            raise ApiValueError("Invalid value for parameter `page` when calling `get_all_webhooks`, must be a value less than or equal to `9223372036854775807`")  # noqa: E501
+        if self.api_client.client_side_validation and 'page' in local_var_params and local_var_params['page'] < 0:  # noqa: E501
+            raise ApiValueError("Invalid value for parameter `page` when calling `get_all_webhooks`, must be a value greater than or equal to `0`")  # noqa: E501
+        if self.api_client.client_side_validation and 'size' in local_var_params and local_var_params['size'] > 100:  # noqa: E501
+            raise ApiValueError("Invalid value for parameter `size` when calling `get_all_webhooks`, must be a value less than or equal to `100`")  # noqa: E501
+        if self.api_client.client_side_validation and 'size' in local_var_params and local_var_params['size'] < 1:  # noqa: E501
+            raise ApiValueError("Invalid value for parameter `size` when calling `get_all_webhooks`, must be a value greater than or equal to `1`")  # noqa: E501
         collection_formats = {}
 
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
-            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
+            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
 
         header_params = {}
 
@@ -631,7 +639,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -661,13 +669,13 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: inboxId (required)
-        :param datetime before: Filter by created at before the given timestamp
+        :param str inbox_id: (required)
         :param int page: Optional page index in list pagination
-        :param str search_filter: Optional search filter
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str search_filter: Optional search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -691,13 +699,13 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: inboxId (required)
-        :param datetime before: Filter by created at before the given timestamp
+        :param str inbox_id: (required)
         :param int page: Optional page index in list pagination
-        :param str search_filter: Optional search filter
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str search_filter: Optional search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -716,12 +724,12 @@ class WebhookControllerApi(object):
 
         all_params = [
             'inbox_id',
-            'before',
             'page',
+            'size',
+            'sort',
             'search_filter',
             'since',
-            'size',
-            'sort'
+            'before'
         ]
         all_params.extend(
             [
@@ -752,18 +760,18 @@ class WebhookControllerApi(object):
             path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
-            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
+            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
 
         header_params = {}
 
@@ -773,7 +781,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -795,15 +803,16 @@ class WebhookControllerApi(object):
             collection_formats=collection_formats)
 
     def get_json_schema_for_webhook_payload(self, webhook_id, **kwargs):  # noqa: E501
-        """Get JSON Schema definition for webhook payload  # noqa: E501
+        """get_json_schema_for_webhook_payload  # noqa: E501
 
+        Get JSON Schema definition for webhook payload  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_json_schema_for_webhook_payload(webhook_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str webhook_id: webhookId (required)
+        :param str webhook_id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -819,15 +828,16 @@ class WebhookControllerApi(object):
         return self.get_json_schema_for_webhook_payload_with_http_info(webhook_id, **kwargs)  # noqa: E501
 
     def get_json_schema_for_webhook_payload_with_http_info(self, webhook_id, **kwargs):  # noqa: E501
-        """Get JSON Schema definition for webhook payload  # noqa: E501
+        """get_json_schema_for_webhook_payload  # noqa: E501
 
+        Get JSON Schema definition for webhook payload  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_json_schema_for_webhook_payload_with_http_info(webhook_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str webhook_id: webhookId (required)
+        :param str webhook_id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -885,7 +895,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -907,15 +917,16 @@ class WebhookControllerApi(object):
             collection_formats=collection_formats)
 
     def get_test_webhook_payload(self, **kwargs):  # noqa: E501
-        """Get test webhook payload example. Response content depends on eventName passed. Uses `EMAIL_RECEIVED` as default.  # noqa: E501
+        """get_test_webhook_payload  # noqa: E501
 
+        Get test webhook payload example. Response content depends on eventName passed. Uses `EMAIL_RECEIVED` as default.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_test_webhook_payload(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str event_name: eventName
+        :param str event_name:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -931,15 +942,16 @@ class WebhookControllerApi(object):
         return self.get_test_webhook_payload_with_http_info(**kwargs)  # noqa: E501
 
     def get_test_webhook_payload_with_http_info(self, **kwargs):  # noqa: E501
-        """Get test webhook payload example. Response content depends on eventName passed. Uses `EMAIL_RECEIVED` as default.  # noqa: E501
+        """get_test_webhook_payload  # noqa: E501
 
+        Get test webhook payload example. Response content depends on eventName passed. Uses `EMAIL_RECEIVED` as default.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_test_webhook_payload_with_http_info(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str event_name: eventName
+        :param str event_name:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -993,7 +1005,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -1015,8 +1027,9 @@ class WebhookControllerApi(object):
             collection_formats=collection_formats)
 
     def get_test_webhook_payload_email_opened(self, **kwargs):  # noqa: E501
-        """Get webhook test payload for email opened event  # noqa: E501
+        """get_test_webhook_payload_email_opened  # noqa: E501
 
+        Get webhook test payload for email opened event  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_test_webhook_payload_email_opened(async_req=True)
@@ -1038,8 +1051,9 @@ class WebhookControllerApi(object):
         return self.get_test_webhook_payload_email_opened_with_http_info(**kwargs)  # noqa: E501
 
     def get_test_webhook_payload_email_opened_with_http_info(self, **kwargs):  # noqa: E501
-        """Get webhook test payload for email opened event  # noqa: E501
+        """get_test_webhook_payload_email_opened  # noqa: E501
 
+        Get webhook test payload for email opened event  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_test_webhook_payload_email_opened_with_http_info(async_req=True)
@@ -1096,7 +1110,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -1118,8 +1132,9 @@ class WebhookControllerApi(object):
             collection_formats=collection_formats)
 
     def get_test_webhook_payload_email_read(self, **kwargs):  # noqa: E501
-        """Get webhook test payload for email opened event  # noqa: E501
+        """get_test_webhook_payload_email_read  # noqa: E501
 
+        Get webhook test payload for email opened event  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_test_webhook_payload_email_read(async_req=True)
@@ -1141,8 +1156,9 @@ class WebhookControllerApi(object):
         return self.get_test_webhook_payload_email_read_with_http_info(**kwargs)  # noqa: E501
 
     def get_test_webhook_payload_email_read_with_http_info(self, **kwargs):  # noqa: E501
-        """Get webhook test payload for email opened event  # noqa: E501
+        """get_test_webhook_payload_email_read  # noqa: E501
 
+        Get webhook test payload for email opened event  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_test_webhook_payload_email_read_with_http_info(async_req=True)
@@ -1199,7 +1215,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -1221,15 +1237,16 @@ class WebhookControllerApi(object):
             collection_formats=collection_formats)
 
     def get_test_webhook_payload_for_webhook(self, webhook_id, **kwargs):  # noqa: E501
-        """Get example payload for webhook  # noqa: E501
+        """get_test_webhook_payload_for_webhook  # noqa: E501
 
+        Get example payload for webhook  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_test_webhook_payload_for_webhook(webhook_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str webhook_id: webhookId (required)
+        :param str webhook_id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1245,15 +1262,16 @@ class WebhookControllerApi(object):
         return self.get_test_webhook_payload_for_webhook_with_http_info(webhook_id, **kwargs)  # noqa: E501
 
     def get_test_webhook_payload_for_webhook_with_http_info(self, webhook_id, **kwargs):  # noqa: E501
-        """Get example payload for webhook  # noqa: E501
+        """get_test_webhook_payload_for_webhook  # noqa: E501
 
+        Get example payload for webhook  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_test_webhook_payload_for_webhook_with_http_info(webhook_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str webhook_id: webhookId (required)
+        :param str webhook_id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1311,7 +1329,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -1414,7 +1432,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -1517,7 +1535,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -1620,7 +1638,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -1650,7 +1668,7 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str webhook_id: webhookId (required)
+        :param str webhook_id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1674,7 +1692,7 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str webhook_id: webhookId (required)
+        :param str webhook_id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1732,7 +1750,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -1844,7 +1862,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -1875,12 +1893,12 @@ class WebhookControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str webhook_id: ID of webhook to get results for (required)
-        :param datetime before: Filter by created at before the given timestamp
         :param int page: Optional page index in list pagination
-        :param str search_filter: Optional search filter
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str search_filter: Optional search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param bool unseen_only: Filter for unseen exceptions only
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -1906,12 +1924,12 @@ class WebhookControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str webhook_id: ID of webhook to get results for (required)
-        :param datetime before: Filter by created at before the given timestamp
         :param int page: Optional page index in list pagination
-        :param str search_filter: Optional search filter
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str search_filter: Optional search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param bool unseen_only: Filter for unseen exceptions only
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -1931,12 +1949,12 @@ class WebhookControllerApi(object):
 
         all_params = [
             'webhook_id',
-            'before',
             'page',
-            'search_filter',
-            'since',
             'size',
             'sort',
+            'search_filter',
+            'since',
+            'before',
             'unseen_only'
         ]
         all_params.extend(
@@ -1968,18 +1986,18 @@ class WebhookControllerApi(object):
             path_params['webhookId'] = local_var_params['webhook_id']  # noqa: E501
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
-            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
+            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'unseen_only' in local_var_params and local_var_params['unseen_only'] is not None:  # noqa: E501
             query_params.append(('unseenOnly', local_var_params['unseen_only']))  # noqa: E501
 
@@ -1991,7 +2009,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -2021,7 +2039,7 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: inboxId (required)
+        :param str inbox_id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -2045,7 +2063,7 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: inboxId (required)
+        :param str inbox_id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -2103,7 +2121,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -2133,7 +2151,7 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: inboxId (required)
+        :param str inbox_id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -2157,7 +2175,7 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: inboxId (required)
+        :param str inbox_id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -2215,7 +2233,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -2329,7 +2347,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -2359,7 +2377,7 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str webhook_id: webhookId (required)
+        :param str webhook_id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -2383,7 +2401,7 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str webhook_id: webhookId (required)
+        :param str webhook_id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -2441,7 +2459,7 @@ class WebhookControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501

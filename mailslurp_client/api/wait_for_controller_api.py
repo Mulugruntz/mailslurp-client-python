@@ -36,17 +36,17 @@ class WaitForControllerApi(object):
             api_client = ApiClient()
         self.api_client = api_client
 
-    def wait_for(self, **kwargs):  # noqa: E501
+    def wait_for(self, wait_for_conditions, **kwargs):  # noqa: E501
         """Wait for an email to match the provided filter conditions such as subject contains keyword.  # noqa: E501
 
         Generic waitFor method that will wait until an inbox meets given conditions or return immediately if already met  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.wait_for(async_req=True)
+        >>> thread = api.wait_for(wait_for_conditions, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param WaitForConditions wait_for_conditions: Conditions to apply to emails that you are waiting for
+        :param WaitForConditions wait_for_conditions: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -59,19 +59,19 @@ class WaitForControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.wait_for_with_http_info(**kwargs)  # noqa: E501
+        return self.wait_for_with_http_info(wait_for_conditions, **kwargs)  # noqa: E501
 
-    def wait_for_with_http_info(self, **kwargs):  # noqa: E501
+    def wait_for_with_http_info(self, wait_for_conditions, **kwargs):  # noqa: E501
         """Wait for an email to match the provided filter conditions such as subject contains keyword.  # noqa: E501
 
         Generic waitFor method that will wait until an inbox meets given conditions or return immediately if already met  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.wait_for_with_http_info(async_req=True)
+        >>> thread = api.wait_for_with_http_info(wait_for_conditions, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param WaitForConditions wait_for_conditions: Conditions to apply to emails that you are waiting for
+        :param WaitForConditions wait_for_conditions: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -108,6 +108,10 @@ class WaitForControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
+        # verify the required parameter 'wait_for_conditions' is set
+        if self.api_client.client_side_validation and ('wait_for_conditions' not in local_var_params or  # noqa: E501
+                                                        local_var_params['wait_for_conditions'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `wait_for_conditions` when calling `wait_for`")  # noqa: E501
 
         collection_formats = {}
 
@@ -125,7 +129,7 @@ class WaitForControllerApi(object):
             body_params = local_var_params['wait_for_conditions']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -150,24 +154,24 @@ class WaitForControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def wait_for_email_count(self, **kwargs):  # noqa: E501
+    def wait_for_email_count(self, inbox_id, count, **kwargs):  # noqa: E501
         """Wait for and return count number of emails. Hold connection until inbox count matches expected or timeout occurs  # noqa: E501
 
         If inbox contains count or more emails at time of request then return count worth of emails. If not wait until the count is reached and return those or return an error if timeout is exceeded.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.wait_for_email_count(async_req=True)
+        >>> thread = api.wait_for_email_count(inbox_id, count, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter for emails that were received before the given timestamp
-        :param int count: Number of emails to wait for. Must be greater that 1
-        :param int delay: Max milliseconds delay between calls
-        :param str inbox_id: Id of the inbox we are fetching emails from
-        :param datetime since: Filter for emails that were received after the given timestamp
-        :param str sort: Sort direction
+        :param str inbox_id: Id of the inbox we are fetching emails from (required)
+        :param int count: Number of emails to wait for. Must be greater that 1 (required)
         :param int timeout: Max milliseconds to wait
         :param bool unread_only: Optional filter for unread only
+        :param datetime before: Filter for emails that were received before the given timestamp
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param str sort: Sort direction
+        :param int delay: Max milliseconds delay between calls
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -180,26 +184,26 @@ class WaitForControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.wait_for_email_count_with_http_info(**kwargs)  # noqa: E501
+        return self.wait_for_email_count_with_http_info(inbox_id, count, **kwargs)  # noqa: E501
 
-    def wait_for_email_count_with_http_info(self, **kwargs):  # noqa: E501
+    def wait_for_email_count_with_http_info(self, inbox_id, count, **kwargs):  # noqa: E501
         """Wait for and return count number of emails. Hold connection until inbox count matches expected or timeout occurs  # noqa: E501
 
         If inbox contains count or more emails at time of request then return count worth of emails. If not wait until the count is reached and return those or return an error if timeout is exceeded.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.wait_for_email_count_with_http_info(async_req=True)
+        >>> thread = api.wait_for_email_count_with_http_info(inbox_id, count, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter for emails that were received before the given timestamp
-        :param int count: Number of emails to wait for. Must be greater that 1
-        :param int delay: Max milliseconds delay between calls
-        :param str inbox_id: Id of the inbox we are fetching emails from
-        :param datetime since: Filter for emails that were received after the given timestamp
-        :param str sort: Sort direction
+        :param str inbox_id: Id of the inbox we are fetching emails from (required)
+        :param int count: Number of emails to wait for. Must be greater that 1 (required)
         :param int timeout: Max milliseconds to wait
         :param bool unread_only: Optional filter for unread only
+        :param datetime before: Filter for emails that were received before the given timestamp
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param str sort: Sort direction
+        :param int delay: Max milliseconds delay between calls
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -217,14 +221,14 @@ class WaitForControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'before',
-            'count',
-            'delay',
             'inbox_id',
+            'count',
+            'timeout',
+            'unread_only',
+            'before',
             'since',
             'sort',
-            'timeout',
-            'unread_only'
+            'delay'
         ]
         all_params.extend(
             [
@@ -243,28 +247,38 @@ class WaitForControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
+        # verify the required parameter 'inbox_id' is set
+        if self.api_client.client_side_validation and ('inbox_id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['inbox_id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `inbox_id` when calling `wait_for_email_count`")  # noqa: E501
+        # verify the required parameter 'count' is set
+        if self.api_client.client_side_validation and ('count' not in local_var_params or  # noqa: E501
+                                                        local_var_params['count'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `count` when calling `wait_for_email_count`")  # noqa: E501
 
+        if self.api_client.client_side_validation and 'count' in local_var_params and local_var_params['count'] < 1:  # noqa: E501
+            raise ApiValueError("Invalid value for parameter `count` when calling `wait_for_email_count`, must be a value greater than or equal to `1`")  # noqa: E501
         collection_formats = {}
 
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
-        if 'count' in local_var_params and local_var_params['count'] is not None:  # noqa: E501
-            query_params.append(('count', local_var_params['count']))  # noqa: E501
-        if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
-            query_params.append(('delay', local_var_params['delay']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
-        if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
-            query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'count' in local_var_params and local_var_params['count'] is not None:  # noqa: E501
+            query_params.append(('count', local_var_params['count']))  # noqa: E501
         if 'timeout' in local_var_params and local_var_params['timeout'] is not None:  # noqa: E501
             query_params.append(('timeout', local_var_params['timeout']))  # noqa: E501
         if 'unread_only' in local_var_params and local_var_params['unread_only'] is not None:  # noqa: E501
             query_params.append(('unreadOnly', local_var_params['unread_only']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
+            query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
+            query_params.append(('delay', local_var_params['delay']))  # noqa: E501
 
         header_params = {}
 
@@ -274,7 +288,7 @@ class WaitForControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -305,13 +319,13 @@ class WaitForControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter for emails that were before after the given timestamp
-        :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are fetching emails from
-        :param datetime since: Filter for emails that were received after the given timestamp
-        :param str sort: Sort direction
         :param int timeout: Max milliseconds to wait
         :param bool unread_only: Optional filter for unread only.
+        :param datetime before: Filter for emails that were before after the given timestamp
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param str sort: Sort direction
+        :param int delay: Max milliseconds delay between calls
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -336,13 +350,13 @@ class WaitForControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter for emails that were before after the given timestamp
-        :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox we are fetching emails from
-        :param datetime since: Filter for emails that were received after the given timestamp
-        :param str sort: Sort direction
         :param int timeout: Max milliseconds to wait
         :param bool unread_only: Optional filter for unread only.
+        :param datetime before: Filter for emails that were before after the given timestamp
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param str sort: Sort direction
+        :param int delay: Max milliseconds delay between calls
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -360,13 +374,13 @@ class WaitForControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'before',
-            'delay',
             'inbox_id',
+            'timeout',
+            'unread_only',
+            'before',
             'since',
             'sort',
-            'timeout',
-            'unread_only'
+            'delay'
         ]
         all_params.extend(
             [
@@ -391,20 +405,20 @@ class WaitForControllerApi(object):
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
-        if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
-            query_params.append(('delay', local_var_params['delay']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
-        if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
-            query_params.append(('sort', local_var_params['sort']))  # noqa: E501
         if 'timeout' in local_var_params and local_var_params['timeout'] is not None:  # noqa: E501
             query_params.append(('timeout', local_var_params['timeout']))  # noqa: E501
         if 'unread_only' in local_var_params and local_var_params['unread_only'] is not None:  # noqa: E501
             query_params.append(('unreadOnly', local_var_params['unread_only']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
+            query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
+            query_params.append(('delay', local_var_params['delay']))  # noqa: E501
 
         header_params = {}
 
@@ -414,7 +428,7 @@ class WaitForControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -435,23 +449,23 @@ class WaitForControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def wait_for_matching_emails(self, match_options, **kwargs):  # noqa: E501
+    def wait_for_matching_emails(self, inbox_id, count, match_options, **kwargs):  # noqa: E501
         """Wait or return list of emails that match simple matching patterns  # noqa: E501
 
         Perform a search of emails in an inbox with the given patterns. If results match expected count then return or else retry the search until results are found or timeout is reached. Match options allow simple CONTAINS or EQUALS filtering on SUBJECT, TO, BCC, CC, and FROM. See the `MatchOptions` object for options. An example payload is `{ matches: [{field: 'SUBJECT',should:'CONTAIN',value:'needle'}] }`. You can use an array of matches and they will be applied sequentially to filter out emails. If you want to perform matches and extractions of content using Regex patterns see the EmailController `getEmailContentMatch` method.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.wait_for_matching_emails(match_options, async_req=True)
+        >>> thread = api.wait_for_matching_emails(inbox_id, count, match_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param MatchOptions match_options: matchOptions (required)
+        :param str inbox_id: Id of the inbox we are fetching emails from (required)
+        :param int count: Number of emails to wait for. Must be greater or equal to 1 (required)
+        :param MatchOptions match_options: (required)
         :param datetime before: Filter for emails that were received before the given timestamp
-        :param int count: Number of emails to wait for. Must be greater or equal to 1
-        :param int delay: Max milliseconds delay between calls
-        :param str inbox_id: Id of the inbox we are fetching emails from
         :param datetime since: Filter for emails that were received after the given timestamp
         :param str sort: Sort direction
+        :param int delay: Max milliseconds delay between calls
         :param int timeout: Max milliseconds to wait
         :param bool unread_only: Optional filter for unread only
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -466,25 +480,25 @@ class WaitForControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.wait_for_matching_emails_with_http_info(match_options, **kwargs)  # noqa: E501
+        return self.wait_for_matching_emails_with_http_info(inbox_id, count, match_options, **kwargs)  # noqa: E501
 
-    def wait_for_matching_emails_with_http_info(self, match_options, **kwargs):  # noqa: E501
+    def wait_for_matching_emails_with_http_info(self, inbox_id, count, match_options, **kwargs):  # noqa: E501
         """Wait or return list of emails that match simple matching patterns  # noqa: E501
 
         Perform a search of emails in an inbox with the given patterns. If results match expected count then return or else retry the search until results are found or timeout is reached. Match options allow simple CONTAINS or EQUALS filtering on SUBJECT, TO, BCC, CC, and FROM. See the `MatchOptions` object for options. An example payload is `{ matches: [{field: 'SUBJECT',should:'CONTAIN',value:'needle'}] }`. You can use an array of matches and they will be applied sequentially to filter out emails. If you want to perform matches and extractions of content using Regex patterns see the EmailController `getEmailContentMatch` method.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.wait_for_matching_emails_with_http_info(match_options, async_req=True)
+        >>> thread = api.wait_for_matching_emails_with_http_info(inbox_id, count, match_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param MatchOptions match_options: matchOptions (required)
+        :param str inbox_id: Id of the inbox we are fetching emails from (required)
+        :param int count: Number of emails to wait for. Must be greater or equal to 1 (required)
+        :param MatchOptions match_options: (required)
         :param datetime before: Filter for emails that were received before the given timestamp
-        :param int count: Number of emails to wait for. Must be greater or equal to 1
-        :param int delay: Max milliseconds delay between calls
-        :param str inbox_id: Id of the inbox we are fetching emails from
         :param datetime since: Filter for emails that were received after the given timestamp
         :param str sort: Sort direction
+        :param int delay: Max milliseconds delay between calls
         :param int timeout: Max milliseconds to wait
         :param bool unread_only: Optional filter for unread only
         :param _return_http_data_only: response data without head status code
@@ -504,13 +518,13 @@ class WaitForControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'inbox_id',
+            'count',
             'match_options',
             'before',
-            'count',
-            'delay',
-            'inbox_id',
             'since',
             'sort',
+            'delay',
             'timeout',
             'unread_only'
         ]
@@ -531,28 +545,38 @@ class WaitForControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
+        # verify the required parameter 'inbox_id' is set
+        if self.api_client.client_side_validation and ('inbox_id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['inbox_id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `inbox_id` when calling `wait_for_matching_emails`")  # noqa: E501
+        # verify the required parameter 'count' is set
+        if self.api_client.client_side_validation and ('count' not in local_var_params or  # noqa: E501
+                                                        local_var_params['count'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `count` when calling `wait_for_matching_emails`")  # noqa: E501
         # verify the required parameter 'match_options' is set
         if self.api_client.client_side_validation and ('match_options' not in local_var_params or  # noqa: E501
                                                         local_var_params['match_options'] is None):  # noqa: E501
             raise ApiValueError("Missing the required parameter `match_options` when calling `wait_for_matching_emails`")  # noqa: E501
 
+        if self.api_client.client_side_validation and 'count' in local_var_params and local_var_params['count'] < 1:  # noqa: E501
+            raise ApiValueError("Invalid value for parameter `count` when calling `wait_for_matching_emails`, must be a value greater than or equal to `1`")  # noqa: E501
         collection_formats = {}
 
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
-        if 'count' in local_var_params and local_var_params['count'] is not None:  # noqa: E501
-            query_params.append(('count', local_var_params['count']))  # noqa: E501
-        if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
-            query_params.append(('delay', local_var_params['delay']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
+        if 'count' in local_var_params and local_var_params['count'] is not None:  # noqa: E501
+            query_params.append(('count', local_var_params['count']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
             query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
+            query_params.append(('delay', local_var_params['delay']))  # noqa: E501
         if 'timeout' in local_var_params and local_var_params['timeout'] is not None:  # noqa: E501
             query_params.append(('timeout', local_var_params['timeout']))  # noqa: E501
         if 'unread_only' in local_var_params and local_var_params['unread_only'] is not None:  # noqa: E501
@@ -568,7 +592,7 @@ class WaitForControllerApi(object):
             body_params = local_var_params['match_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -593,24 +617,24 @@ class WaitForControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def wait_for_matching_first_email(self, match_options, **kwargs):  # noqa: E501
+    def wait_for_matching_first_email(self, inbox_id, match_options, **kwargs):  # noqa: E501
         """Wait for or return the first email that matches provided MatchOptions array  # noqa: E501
 
         Perform a search of emails in an inbox with the given patterns. If a result if found then return or else retry the search until a result is found or timeout is reached. Match options allow simple CONTAINS or EQUALS filtering on SUBJECT, TO, BCC, CC, and FROM. See the `MatchOptions` object for options. An example payload is `{ matches: [{field: 'SUBJECT',should:'CONTAIN',value:'needle'}] }`. You can use an array of matches and they will be applied sequentially to filter out emails. If you want to perform matches and extractions of content using Regex patterns see the EmailController `getEmailContentMatch` method.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.wait_for_matching_first_email(match_options, async_req=True)
+        >>> thread = api.wait_for_matching_first_email(inbox_id, match_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param MatchOptions match_options: matchOptions (required)
-        :param datetime before: Filter for emails that were received before the given timestamp
-        :param int delay: Max milliseconds delay between calls
-        :param str inbox_id: Id of the inbox we are matching an email for
-        :param datetime since: Filter for emails that were received after the given timestamp
-        :param str sort: Sort direction
+        :param str inbox_id: Id of the inbox we are matching an email for (required)
+        :param MatchOptions match_options: (required)
         :param int timeout: Max milliseconds to wait
         :param bool unread_only: Optional filter for unread only
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param datetime before: Filter for emails that were received before the given timestamp
+        :param str sort: Sort direction
+        :param int delay: Max milliseconds delay between calls
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -623,26 +647,26 @@ class WaitForControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.wait_for_matching_first_email_with_http_info(match_options, **kwargs)  # noqa: E501
+        return self.wait_for_matching_first_email_with_http_info(inbox_id, match_options, **kwargs)  # noqa: E501
 
-    def wait_for_matching_first_email_with_http_info(self, match_options, **kwargs):  # noqa: E501
+    def wait_for_matching_first_email_with_http_info(self, inbox_id, match_options, **kwargs):  # noqa: E501
         """Wait for or return the first email that matches provided MatchOptions array  # noqa: E501
 
         Perform a search of emails in an inbox with the given patterns. If a result if found then return or else retry the search until a result is found or timeout is reached. Match options allow simple CONTAINS or EQUALS filtering on SUBJECT, TO, BCC, CC, and FROM. See the `MatchOptions` object for options. An example payload is `{ matches: [{field: 'SUBJECT',should:'CONTAIN',value:'needle'}] }`. You can use an array of matches and they will be applied sequentially to filter out emails. If you want to perform matches and extractions of content using Regex patterns see the EmailController `getEmailContentMatch` method.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.wait_for_matching_first_email_with_http_info(match_options, async_req=True)
+        >>> thread = api.wait_for_matching_first_email_with_http_info(inbox_id, match_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param MatchOptions match_options: matchOptions (required)
-        :param datetime before: Filter for emails that were received before the given timestamp
-        :param int delay: Max milliseconds delay between calls
-        :param str inbox_id: Id of the inbox we are matching an email for
-        :param datetime since: Filter for emails that were received after the given timestamp
-        :param str sort: Sort direction
+        :param str inbox_id: Id of the inbox we are matching an email for (required)
+        :param MatchOptions match_options: (required)
         :param int timeout: Max milliseconds to wait
         :param bool unread_only: Optional filter for unread only
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param datetime before: Filter for emails that were received before the given timestamp
+        :param str sort: Sort direction
+        :param int delay: Max milliseconds delay between calls
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -660,14 +684,14 @@ class WaitForControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'match_options',
-            'before',
-            'delay',
             'inbox_id',
-            'since',
-            'sort',
+            'match_options',
             'timeout',
-            'unread_only'
+            'unread_only',
+            'since',
+            'before',
+            'sort',
+            'delay'
         ]
         all_params.extend(
             [
@@ -686,6 +710,10 @@ class WaitForControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
+        # verify the required parameter 'inbox_id' is set
+        if self.api_client.client_side_validation and ('inbox_id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['inbox_id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `inbox_id` when calling `wait_for_matching_first_email`")  # noqa: E501
         # verify the required parameter 'match_options' is set
         if self.api_client.client_side_validation and ('match_options' not in local_var_params or  # noqa: E501
                                                         local_var_params['match_options'] is None):  # noqa: E501
@@ -696,20 +724,20 @@ class WaitForControllerApi(object):
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
-        if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
-            query_params.append(('delay', local_var_params['delay']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
-        if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
-            query_params.append(('sort', local_var_params['sort']))  # noqa: E501
         if 'timeout' in local_var_params and local_var_params['timeout'] is not None:  # noqa: E501
             query_params.append(('timeout', local_var_params['timeout']))  # noqa: E501
         if 'unread_only' in local_var_params and local_var_params['unread_only'] is not None:  # noqa: E501
             query_params.append(('unreadOnly', local_var_params['unread_only']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
+        if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
+            query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
+            query_params.append(('delay', local_var_params['delay']))  # noqa: E501
 
         header_params = {}
 
@@ -721,7 +749,7 @@ class WaitForControllerApi(object):
             body_params = local_var_params['match_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -756,14 +784,14 @@ class WaitForControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter for emails that were received before the given timestamp
-        :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox you are fetching emails from
         :param int index: Zero based index of the email to wait for. If an inbox has 1 email already and you want to wait for the 2nd email pass index=1
-        :param datetime since: Filter for emails that were received after the given timestamp
-        :param str sort: Sort direction
         :param int timeout: Max milliseconds to wait for the nth email if not already present
         :param bool unread_only: Optional filter for unread only
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param datetime before: Filter for emails that were received before the given timestamp
+        :param str sort: Sort direction
+        :param int delay: Max milliseconds delay between calls
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -788,14 +816,14 @@ class WaitForControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter for emails that were received before the given timestamp
-        :param int delay: Max milliseconds delay between calls
         :param str inbox_id: Id of the inbox you are fetching emails from
         :param int index: Zero based index of the email to wait for. If an inbox has 1 email already and you want to wait for the 2nd email pass index=1
-        :param datetime since: Filter for emails that were received after the given timestamp
-        :param str sort: Sort direction
         :param int timeout: Max milliseconds to wait for the nth email if not already present
         :param bool unread_only: Optional filter for unread only
+        :param datetime since: Filter for emails that were received after the given timestamp
+        :param datetime before: Filter for emails that were received before the given timestamp
+        :param str sort: Sort direction
+        :param int delay: Max milliseconds delay between calls
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -813,14 +841,14 @@ class WaitForControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'before',
-            'delay',
             'inbox_id',
             'index',
-            'since',
-            'sort',
             'timeout',
-            'unread_only'
+            'unread_only',
+            'since',
+            'before',
+            'sort',
+            'delay'
         ]
         all_params.extend(
             [
@@ -840,27 +868,31 @@ class WaitForControllerApi(object):
             local_var_params[key] = val
         del local_var_params['kwargs']
 
+        if self.api_client.client_side_validation and 'index' in local_var_params and local_var_params['index'] > 2147483647:  # noqa: E501
+            raise ApiValueError("Invalid value for parameter `index` when calling `wait_for_nth_email`, must be a value less than or equal to `2147483647`")  # noqa: E501
+        if self.api_client.client_side_validation and 'index' in local_var_params and local_var_params['index'] < 0:  # noqa: E501
+            raise ApiValueError("Invalid value for parameter `index` when calling `wait_for_nth_email`, must be a value greater than or equal to `0`")  # noqa: E501
         collection_formats = {}
 
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
-        if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
-            query_params.append(('delay', local_var_params['delay']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
         if 'index' in local_var_params and local_var_params['index'] is not None:  # noqa: E501
             query_params.append(('index', local_var_params['index']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
-        if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
-            query_params.append(('sort', local_var_params['sort']))  # noqa: E501
         if 'timeout' in local_var_params and local_var_params['timeout'] is not None:  # noqa: E501
             query_params.append(('timeout', local_var_params['timeout']))  # noqa: E501
         if 'unread_only' in local_var_params and local_var_params['unread_only'] is not None:  # noqa: E501
             query_params.append(('unreadOnly', local_var_params['unread_only']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
+        if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
+            query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'delay' in local_var_params and local_var_params['delay'] is not None:  # noqa: E501
+            query_params.append(('delay', local_var_params['delay']))  # noqa: E501
 
         header_params = {}
 
@@ -870,7 +902,7 @@ class WaitForControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501

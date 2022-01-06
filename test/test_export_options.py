@@ -41,11 +41,10 @@ class TestExportOptions(unittest.TestCase):
                 created_earliest_time = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 created_oldest_time = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 filter = '0', 
-                list_separator_token = mailslurp_client.models.character.Character()
+                list_separator_token = '0'
             )
         else :
             return ExportOptions(
-                output_format = 'CSV_DEFAULT',
         )
 
     def testExportOptions(self):

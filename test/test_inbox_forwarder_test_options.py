@@ -40,7 +40,6 @@ class TestInboxForwarderTestOptions(unittest.TestCase):
             )
         else :
             return InboxForwarderTestOptions(
-                test_value = '0',
         )
 
     def testInboxForwarderTestOptions(self):

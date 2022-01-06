@@ -36,18 +36,18 @@ class TestCreateInboxDto(unittest.TestCase):
         # model = mailslurp_client.models.create_inbox_dto.CreateInboxDto()  # noqa: E501
         if include_optional :
             return CreateInboxDto(
-                allow_team_access = True, 
-                description = '0', 
                 email_address = '0', 
-                expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                expires_in = 56, 
-                favourite = True, 
-                inbox_type = 'HTTP_INBOX', 
                 name = '0', 
+                description = '0', 
+                use_domain_pool = True, 
                 tags = [
                     '0'
                     ], 
-                use_domain_pool = True
+                expires_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                favourite = True, 
+                expires_in = 56, 
+                allow_team_access = True, 
+                inbox_type = 'HTTP_INBOX'
             )
         else :
             return CreateInboxDto(

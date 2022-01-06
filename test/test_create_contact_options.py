@@ -36,18 +36,18 @@ class TestCreateContactOptions(unittest.TestCase):
         # model = mailslurp_client.models.create_contact_options.CreateContactOptions()  # noqa: E501
         if include_optional :
             return CreateContactOptions(
+                first_name = '0', 
+                last_name = '0', 
+                company = '0', 
                 email_addresses = [
                     '0'
                     ], 
-                first_name = '0', 
-                group_id = '0', 
-                meta_data = mailslurp_client.models.json_node.JsonNode(), 
-                opt_out = True, 
                 tags = [
                     '0'
                     ], 
-                last_name = '0', 
-                company = '0'
+                meta_data = mailslurp_client.models.meta_data.metaData(), 
+                opt_out = True, 
+                group_id = '0'
             )
         else :
             return CreateContactOptions(

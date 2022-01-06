@@ -1,6 +1,6 @@
 # mailslurp_client.FormControllerApi
 
-All URIs are relative to *https://api.mailslurp.com*
+All URIs are relative to *http://localhost:8080*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -8,7 +8,7 @@ Method | HTTP request | Description
 
 
 # **submit_form**
-> str submit_form(email_address=email_address, redirect_to=redirect_to, spam_check=spam_check, subject=subject, success_message=success_message, to=to, other_parameters=other_parameters)
+> str submit_form(to=to, subject=subject, redirect_to=redirect_to, email_address=email_address, success_message=success_message, spam_check=spam_check, other_parameters=other_parameters)
 
 Submit a form to be parsed and sent as an email to an address determined by the form fields
 
@@ -23,10 +23,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -36,7 +36,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -48,17 +48,17 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.FormControllerApi(api_client)
-    email_address = 'email_address_example' # str | Email address of the submitting user. Include this if you wish to record the submitters email address and reply to it later. (optional)
-redirect_to = 'redirect_to_example' # str | Optional URL to redirect form submitter to after submission. If not present user will see a success message. (optional)
+    to = 'test@example.com' # str | The email address that submitted form should be sent to. (optional)
+subject = 'My form submission' # str | Optional subject of the email that will be sent. (optional)
+redirect_to = 'https://mysite.com/form-success' # str | Optional URL to redirect form submitter to after submission. If not present user will see a success message. (optional)
+email_address = 'test@example.com' # str | Email address of the submitting user. Include this if you wish to record the submitters email address and reply to it later. (optional)
+success_message = 'Thanks for submitting' # str | Optional success message to display if no _redirectTo present. (optional)
 spam_check = 'spam_check_example' # str | Optional but recommended field that catches spammers out. Include as a hidden form field but LEAVE EMPTY. Spam-bots will usually fill every field. If the _spamCheck field is filled the form submission will be ignored. (optional)
-subject = 'subject_example' # str | Optional subject of the email that will be sent. (optional)
-success_message = 'success_message_example' # str | Optional success message to display if no _redirectTo present. (optional)
-to = 'to_example' # str | The email address that submitted form should be sent to. (optional)
 other_parameters = 'other_parameters_example' # str | All other parameters or fields will be accepted and attached to the sent email. This includes files and any HTML form field with a name. These fields will become the body of the email that is sent. (optional)
 
     try:
         # Submit a form to be parsed and sent as an email to an address determined by the form fields
-        api_response = api_instance.submit_form(email_address=email_address, redirect_to=redirect_to, spam_check=spam_check, subject=subject, success_message=success_message, to=to, other_parameters=other_parameters)
+        api_response = api_instance.submit_form(to=to, subject=subject, redirect_to=redirect_to, email_address=email_address, success_message=success_message, spam_check=spam_check, other_parameters=other_parameters)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling FormControllerApi->submit_form: %s\n" % e)
@@ -68,12 +68,12 @@ other_parameters = 'other_parameters_example' # str | All other parameters or fi
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **email_address** | **str**| Email address of the submitting user. Include this if you wish to record the submitters email address and reply to it later. | [optional] 
- **redirect_to** | **str**| Optional URL to redirect form submitter to after submission. If not present user will see a success message. | [optional] 
- **spam_check** | **str**| Optional but recommended field that catches spammers out. Include as a hidden form field but LEAVE EMPTY. Spam-bots will usually fill every field. If the _spamCheck field is filled the form submission will be ignored. | [optional] 
- **subject** | **str**| Optional subject of the email that will be sent. | [optional] 
- **success_message** | **str**| Optional success message to display if no _redirectTo present. | [optional] 
  **to** | **str**| The email address that submitted form should be sent to. | [optional] 
+ **subject** | **str**| Optional subject of the email that will be sent. | [optional] 
+ **redirect_to** | **str**| Optional URL to redirect form submitter to after submission. If not present user will see a success message. | [optional] 
+ **email_address** | **str**| Email address of the submitting user. Include this if you wish to record the submitters email address and reply to it later. | [optional] 
+ **success_message** | **str**| Optional success message to display if no _redirectTo present. | [optional] 
+ **spam_check** | **str**| Optional but recommended field that catches spammers out. Include as a hidden form field but LEAVE EMPTY. Spam-bots will usually fill every field. If the _spamCheck field is filled the form submission will be ignored. | [optional] 
  **other_parameters** | **str**| All other parameters or fields will be accepted and attached to the sent email. This includes files and any HTML form field with a name. These fields will become the body of the email that is sent. | [optional] 
 
 ### Return type
@@ -86,17 +86,13 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: multipart/form-data, application/x-www-form-urlencoded
- - **Accept**: application/json
+ - **Content-Type**: Not defined
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**201** | Created |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

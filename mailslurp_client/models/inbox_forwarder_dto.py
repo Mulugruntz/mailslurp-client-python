@@ -33,118 +33,49 @@ class InboxForwarderDto(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'created_at': 'datetime',
-        'field': 'str',
-        'forward_to_recipients': 'list[str]',
         'id': 'str',
         'inbox_id': 'str',
-        'match': 'str'
+        'field': 'str',
+        'match': 'str',
+        'forward_to_recipients': 'list[str]',
+        'created_at': 'datetime'
     }
 
     attribute_map = {
-        'created_at': 'createdAt',
-        'field': 'field',
-        'forward_to_recipients': 'forwardToRecipients',
         'id': 'id',
         'inbox_id': 'inboxId',
-        'match': 'match'
+        'field': 'field',
+        'match': 'match',
+        'forward_to_recipients': 'forwardToRecipients',
+        'created_at': 'createdAt'
     }
 
-    def __init__(self, created_at=None, field=None, forward_to_recipients=None, id=None, inbox_id=None, match=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, inbox_id=None, field=None, match=None, forward_to_recipients=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """InboxForwarderDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._created_at = None
-        self._field = None
-        self._forward_to_recipients = None
         self._id = None
         self._inbox_id = None
+        self._field = None
         self._match = None
+        self._forward_to_recipients = None
+        self._created_at = None
         self.discriminator = None
 
-        self.created_at = created_at
-        self.field = field
-        self.forward_to_recipients = forward_to_recipients
-        self.id = id
-        self.inbox_id = inbox_id
-        self.match = match
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this InboxForwarderDto.  # noqa: E501
-
-
-        :return: The created_at of this InboxForwarderDto.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this InboxForwarderDto.
-
-
-        :param created_at: The created_at of this InboxForwarderDto.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
-
-    @property
-    def field(self):
-        """Gets the field of this InboxForwarderDto.  # noqa: E501
-
-
-        :return: The field of this InboxForwarderDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._field
-
-    @field.setter
-    def field(self, field):
-        """Sets the field of this InboxForwarderDto.
-
-
-        :param field: The field of this InboxForwarderDto.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and field is None:  # noqa: E501
-            raise ValueError("Invalid value for `field`, must not be `None`")  # noqa: E501
-        allowed_values = ["RECIPIENTS", "SENDER", "SUBJECT", "ATTACHMENTS"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and field not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `field` ({0}), must be one of {1}"  # noqa: E501
-                .format(field, allowed_values)
-            )
-
-        self._field = field
-
-    @property
-    def forward_to_recipients(self):
-        """Gets the forward_to_recipients of this InboxForwarderDto.  # noqa: E501
-
-
-        :return: The forward_to_recipients of this InboxForwarderDto.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._forward_to_recipients
-
-    @forward_to_recipients.setter
-    def forward_to_recipients(self, forward_to_recipients):
-        """Sets the forward_to_recipients of this InboxForwarderDto.
-
-
-        :param forward_to_recipients: The forward_to_recipients of this InboxForwarderDto.  # noqa: E501
-        :type: list[str]
-        """
-        if self.local_vars_configuration.client_side_validation and forward_to_recipients is None:  # noqa: E501
-            raise ValueError("Invalid value for `forward_to_recipients`, must not be `None`")  # noqa: E501
-
-        self._forward_to_recipients = forward_to_recipients
+        if id is not None:
+            self.id = id
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
+        if field is not None:
+            self.field = field
+        if match is not None:
+            self.match = match
+        if forward_to_recipients is not None:
+            self.forward_to_recipients = forward_to_recipients
+        if created_at is not None:
+            self.created_at = created_at
 
     @property
     def id(self):
@@ -164,8 +95,6 @@ class InboxForwarderDto(object):
         :param id: The id of this InboxForwarderDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
-            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -187,10 +116,35 @@ class InboxForwarderDto(object):
         :param inbox_id: The inbox_id of this InboxForwarderDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
+
+    @property
+    def field(self):
+        """Gets the field of this InboxForwarderDto.  # noqa: E501
+
+
+        :return: The field of this InboxForwarderDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._field
+
+    @field.setter
+    def field(self, field):
+        """Sets the field of this InboxForwarderDto.
+
+
+        :param field: The field of this InboxForwarderDto.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["RECIPIENTS", "SENDER", "SUBJECT", "ATTACHMENTS"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and field not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `field` ({0}), must be one of {1}"  # noqa: E501
+                .format(field, allowed_values)
+            )
+
+        self._field = field
 
     @property
     def match(self):
@@ -210,10 +164,50 @@ class InboxForwarderDto(object):
         :param match: The match of this InboxForwarderDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and match is None:  # noqa: E501
-            raise ValueError("Invalid value for `match`, must not be `None`")  # noqa: E501
 
         self._match = match
+
+    @property
+    def forward_to_recipients(self):
+        """Gets the forward_to_recipients of this InboxForwarderDto.  # noqa: E501
+
+
+        :return: The forward_to_recipients of this InboxForwarderDto.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._forward_to_recipients
+
+    @forward_to_recipients.setter
+    def forward_to_recipients(self, forward_to_recipients):
+        """Sets the forward_to_recipients of this InboxForwarderDto.
+
+
+        :param forward_to_recipients: The forward_to_recipients of this InboxForwarderDto.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._forward_to_recipients = forward_to_recipients
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this InboxForwarderDto.  # noqa: E501
+
+
+        :return: The created_at of this InboxForwarderDto.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this InboxForwarderDto.
+
+
+        :param created_at: The created_at of this InboxForwarderDto.  # noqa: E501
+        :type: datetime
+        """
+
+        self._created_at = created_at
 
     def to_dict(self):
         """Returns the model properties as a dict"""

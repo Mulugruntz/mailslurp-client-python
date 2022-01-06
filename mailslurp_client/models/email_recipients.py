@@ -33,55 +33,55 @@ class EmailRecipients(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'bcc': 'list[Recipient]',
+        'to': 'list[Recipient]',
         'cc': 'list[Recipient]',
-        'to': 'list[Recipient]'
+        'bcc': 'list[Recipient]'
     }
 
     attribute_map = {
-        'bcc': 'bcc',
+        'to': 'to',
         'cc': 'cc',
-        'to': 'to'
+        'bcc': 'bcc'
     }
 
-    def __init__(self, bcc=None, cc=None, to=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, to=None, cc=None, bcc=None, local_vars_configuration=None):  # noqa: E501
         """EmailRecipients - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._bcc = None
-        self._cc = None
         self._to = None
+        self._cc = None
+        self._bcc = None
         self.discriminator = None
 
-        if bcc is not None:
-            self.bcc = bcc
-        if cc is not None:
-            self.cc = cc
         if to is not None:
             self.to = to
+        if cc is not None:
+            self.cc = cc
+        if bcc is not None:
+            self.bcc = bcc
 
     @property
-    def bcc(self):
-        """Gets the bcc of this EmailRecipients.  # noqa: E501
+    def to(self):
+        """Gets the to of this EmailRecipients.  # noqa: E501
 
 
-        :return: The bcc of this EmailRecipients.  # noqa: E501
+        :return: The to of this EmailRecipients.  # noqa: E501
         :rtype: list[Recipient]
         """
-        return self._bcc
+        return self._to
 
-    @bcc.setter
-    def bcc(self, bcc):
-        """Sets the bcc of this EmailRecipients.
+    @to.setter
+    def to(self, to):
+        """Sets the to of this EmailRecipients.
 
 
-        :param bcc: The bcc of this EmailRecipients.  # noqa: E501
+        :param to: The to of this EmailRecipients.  # noqa: E501
         :type: list[Recipient]
         """
 
-        self._bcc = bcc
+        self._to = to
 
     @property
     def cc(self):
@@ -105,25 +105,25 @@ class EmailRecipients(object):
         self._cc = cc
 
     @property
-    def to(self):
-        """Gets the to of this EmailRecipients.  # noqa: E501
+    def bcc(self):
+        """Gets the bcc of this EmailRecipients.  # noqa: E501
 
 
-        :return: The to of this EmailRecipients.  # noqa: E501
+        :return: The bcc of this EmailRecipients.  # noqa: E501
         :rtype: list[Recipient]
         """
-        return self._to
+        return self._bcc
 
-    @to.setter
-    def to(self, to):
-        """Sets the to of this EmailRecipients.
+    @bcc.setter
+    def bcc(self, bcc):
+        """Sets the bcc of this EmailRecipients.
 
 
-        :param to: The to of this EmailRecipients.  # noqa: E501
+        :param bcc: The bcc of this EmailRecipients.  # noqa: E501
         :type: list[Recipient]
         """
 
-        self._to = to
+        self._bcc = bcc
 
     def to_dict(self):
         """Returns the model properties as a dict"""

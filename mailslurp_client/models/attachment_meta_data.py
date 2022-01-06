@@ -33,62 +33,62 @@ class AttachmentMetaData(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'content_length': 'int',
+        'name': 'str',
         'content_type': 'str',
-        'id': 'str',
-        'name': 'str'
+        'content_length': 'int',
+        'id': 'str'
     }
 
     attribute_map = {
-        'content_length': 'contentLength',
+        'name': 'name',
         'content_type': 'contentType',
-        'id': 'id',
-        'name': 'name'
+        'content_length': 'contentLength',
+        'id': 'id'
     }
 
-    def __init__(self, content_length=None, content_type=None, id=None, name=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, content_type=None, content_length=None, id=None, local_vars_configuration=None):  # noqa: E501
         """AttachmentMetaData - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._content_length = None
-        self._content_type = None
-        self._id = None
         self._name = None
+        self._content_type = None
+        self._content_length = None
+        self._id = None
         self.discriminator = None
 
-        if content_length is not None:
-            self.content_length = content_length
-        if content_type is not None:
-            self.content_type = content_type
-        if id is not None:
-            self.id = id
         if name is not None:
             self.name = name
+        if content_type is not None:
+            self.content_type = content_type
+        if content_length is not None:
+            self.content_length = content_length
+        if id is not None:
+            self.id = id
 
     @property
-    def content_length(self):
-        """Gets the content_length of this AttachmentMetaData.  # noqa: E501
+    def name(self):
+        """Gets the name of this AttachmentMetaData.  # noqa: E501
 
-        Size of attachment in bytes  # noqa: E501
+        Name of attachment if given  # noqa: E501
 
-        :return: The content_length of this AttachmentMetaData.  # noqa: E501
-        :rtype: int
+        :return: The name of this AttachmentMetaData.  # noqa: E501
+        :rtype: str
         """
-        return self._content_length
+        return self._name
 
-    @content_length.setter
-    def content_length(self, content_length):
-        """Sets the content_length of this AttachmentMetaData.
+    @name.setter
+    def name(self, name):
+        """Sets the name of this AttachmentMetaData.
 
-        Size of attachment in bytes  # noqa: E501
+        Name of attachment if given  # noqa: E501
 
-        :param content_length: The content_length of this AttachmentMetaData.  # noqa: E501
-        :type: int
+        :param name: The name of this AttachmentMetaData.  # noqa: E501
+        :type: str
         """
 
-        self._content_length = content_length
+        self._name = name
 
     @property
     def content_type(self):
@@ -114,6 +114,29 @@ class AttachmentMetaData(object):
         self._content_type = content_type
 
     @property
+    def content_length(self):
+        """Gets the content_length of this AttachmentMetaData.  # noqa: E501
+
+        Size of attachment in bytes  # noqa: E501
+
+        :return: The content_length of this AttachmentMetaData.  # noqa: E501
+        :rtype: int
+        """
+        return self._content_length
+
+    @content_length.setter
+    def content_length(self, content_length):
+        """Sets the content_length of this AttachmentMetaData.
+
+        Size of attachment in bytes  # noqa: E501
+
+        :param content_length: The content_length of this AttachmentMetaData.  # noqa: E501
+        :type: int
+        """
+
+        self._content_length = content_length
+
+    @property
     def id(self):
         """Gets the id of this AttachmentMetaData.  # noqa: E501
 
@@ -135,29 +158,6 @@ class AttachmentMetaData(object):
         """
 
         self._id = id
-
-    @property
-    def name(self):
-        """Gets the name of this AttachmentMetaData.  # noqa: E501
-
-        Name of attachment if given  # noqa: E501
-
-        :return: The name of this AttachmentMetaData.  # noqa: E501
-        :rtype: str
-        """
-        return self._name
-
-    @name.setter
-    def name(self, name):
-        """Sets the name of this AttachmentMetaData.
-
-        Name of attachment if given  # noqa: E501
-
-        :param name: The name of this AttachmentMetaData.  # noqa: E501
-        :type: str
-        """
-
-        self._name = name
 
     def to_dict(self):
         """Returns the model properties as a dict"""

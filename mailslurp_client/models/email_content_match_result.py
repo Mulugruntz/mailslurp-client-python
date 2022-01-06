@@ -33,50 +33,29 @@ class EmailContentMatchResult(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'matches': 'list[str]',
-        'pattern': 'str'
+        'pattern': 'str',
+        'matches': 'list[str]'
     }
 
     attribute_map = {
-        'matches': 'matches',
-        'pattern': 'pattern'
+        'pattern': 'pattern',
+        'matches': 'matches'
     }
 
-    def __init__(self, matches=None, pattern=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, pattern=None, matches=None, local_vars_configuration=None):  # noqa: E501
         """EmailContentMatchResult - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._matches = None
         self._pattern = None
+        self._matches = None
         self.discriminator = None
 
-        self.matches = matches
-        self.pattern = pattern
-
-    @property
-    def matches(self):
-        """Gets the matches of this EmailContentMatchResult.  # noqa: E501
-
-
-        :return: The matches of this EmailContentMatchResult.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._matches
-
-    @matches.setter
-    def matches(self, matches):
-        """Sets the matches of this EmailContentMatchResult.
-
-
-        :param matches: The matches of this EmailContentMatchResult.  # noqa: E501
-        :type: list[str]
-        """
-        if self.local_vars_configuration.client_side_validation and matches is None:  # noqa: E501
-            raise ValueError("Invalid value for `matches`, must not be `None`")  # noqa: E501
-
-        self._matches = matches
+        if pattern is not None:
+            self.pattern = pattern
+        if matches is not None:
+            self.matches = matches
 
     @property
     def pattern(self):
@@ -96,10 +75,29 @@ class EmailContentMatchResult(object):
         :param pattern: The pattern of this EmailContentMatchResult.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and pattern is None:  # noqa: E501
-            raise ValueError("Invalid value for `pattern`, must not be `None`")  # noqa: E501
 
         self._pattern = pattern
+
+    @property
+    def matches(self):
+        """Gets the matches of this EmailContentMatchResult.  # noqa: E501
+
+
+        :return: The matches of this EmailContentMatchResult.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._matches
+
+    @matches.setter
+    def matches(self, matches):
+        """Sets the matches of this EmailContentMatchResult.
+
+
+        :param matches: The matches of this EmailContentMatchResult.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._matches = matches
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -46,7 +46,7 @@ class TrackingControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param CreateTrackingPixelOptions create_tracking_pixel_options: createTrackingPixelOptions (required)
+        :param CreateTrackingPixelOptions create_tracking_pixel_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -71,7 +71,7 @@ class TrackingControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param CreateTrackingPixelOptions create_tracking_pixel_options: createTrackingPixelOptions (required)
+        :param CreateTrackingPixelOptions create_tracking_pixel_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -129,7 +129,7 @@ class TrackingControllerApi(object):
             body_params = local_var_params['create_tracking_pixel_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -164,12 +164,12 @@ class TrackingControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
         :param int page: Optional page index in list pagination
-        :param str search_filter: Optional search filter
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str search_filter: Optional search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -194,12 +194,12 @@ class TrackingControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
         :param int page: Optional page index in list pagination
-        :param str search_filter: Optional search filter
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str search_filter: Optional search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -217,12 +217,12 @@ class TrackingControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'before',
             'page',
+            'size',
+            'sort',
             'search_filter',
             'since',
-            'size',
-            'sort'
+            'before'
         ]
         all_params.extend(
             [
@@ -247,18 +247,18 @@ class TrackingControllerApi(object):
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
-            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
+            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
 
         header_params = {}
 
@@ -268,7 +268,7 @@ class TrackingControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -298,7 +298,7 @@ class TrackingControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id: id (required)
+        :param str id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -322,7 +322,7 @@ class TrackingControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id: id (required)
+        :param str id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -380,7 +380,7 @@ class TrackingControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501

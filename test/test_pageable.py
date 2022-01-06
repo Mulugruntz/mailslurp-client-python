@@ -37,13 +37,13 @@ class TestPageable(unittest.TestCase):
         if include_optional :
             return Pageable(
                 offset = 56, 
-                page_number = 56, 
-                page_size = 56, 
-                paged = True, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
                     sorted = True, 
                     unsorted = True, ), 
+                page_number = 56, 
+                page_size = 56, 
+                paged = True, 
                 unpaged = True
             )
         else :

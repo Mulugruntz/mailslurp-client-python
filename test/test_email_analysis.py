@@ -36,11 +36,11 @@ class TestEmailAnalysis(unittest.TestCase):
         # model = mailslurp_client.models.email_analysis.EmailAnalysis()  # noqa: E501
         if include_optional :
             return EmailAnalysis(
-                dkim_verdict = '0', 
-                dmarc_verdict = '0', 
                 spam_verdict = '0', 
+                virus_verdict = '0', 
                 spf_verdict = '0', 
-                virus_verdict = '0'
+                dkim_verdict = '0', 
+                dmarc_verdict = '0'
             )
         else :
             return EmailAnalysis(

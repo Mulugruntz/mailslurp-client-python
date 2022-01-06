@@ -36,14 +36,12 @@ class TestRecipient(unittest.TestCase):
         # model = mailslurp_client.models.recipient.Recipient()  # noqa: E501
         if include_optional :
             return Recipient(
+                raw_value = '0', 
                 email_address = '0', 
-                name = '0', 
-                raw_value = '0'
+                name = '0'
             )
         else :
             return Recipient(
-                email_address = '0',
-                raw_value = '0',
         )
 
     def testRecipient(self):

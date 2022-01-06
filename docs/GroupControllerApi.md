@@ -1,6 +1,6 @@
 # mailslurp_client.GroupControllerApi
 
-All URIs are relative to *https://api.mailslurp.com*
+All URIs are relative to *http://localhost:8080*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -10,13 +10,13 @@ Method | HTTP request | Description
 [**get_all_groups**](GroupControllerApi#get_all_groups) | **GET** /groups/paginated | Get all Contact Groups in paginated format
 [**get_group**](GroupControllerApi#get_group) | **GET** /groups/{groupId} | Get group
 [**get_group_with_contacts**](GroupControllerApi#get_group_with_contacts) | **GET** /groups/{groupId}/contacts | Get group and contacts belonging to it
-[**get_group_with_contacts_paginated**](GroupControllerApi#get_group_with_contacts_paginated) | **GET** /groups/{groupId}/contacts-paginated | Get group and paginated contacts belonging to it
+[**get_group_with_contacts_paginated**](GroupControllerApi#get_group_with_contacts_paginated) | **GET** /groups/{groupId}/contacts-paginated | 
 [**get_groups**](GroupControllerApi#get_groups) | **GET** /groups | Get all groups
 [**remove_contacts_from_group**](GroupControllerApi#remove_contacts_from_group) | **DELETE** /groups/{groupId}/contacts | Remove contacts from a group
 
 
 # **add_contacts_to_group**
-> GroupContactsDto add_contacts_to_group(group_id, update_group_contacts_option)
+> GroupContactsDto add_contacts_to_group(group_id, update_group_contacts)
 
 Add contacts to a group
 
@@ -29,10 +29,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -42,7 +42,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -54,12 +54,12 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.GroupControllerApi(api_client)
-    group_id = 'group_id_example' # str | groupId
-update_group_contacts_option = mailslurp_client.UpdateGroupContacts() # UpdateGroupContacts | updateGroupContactsOption
+    group_id = 'group_id_example' # str | 
+update_group_contacts = mailslurp_client.UpdateGroupContacts() # UpdateGroupContacts | 
 
     try:
         # Add contacts to a group
-        api_response = api_instance.add_contacts_to_group(group_id, update_group_contacts_option)
+        api_response = api_instance.add_contacts_to_group(group_id, update_group_contacts)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling GroupControllerApi->add_contacts_to_group: %s\n" % e)
@@ -69,8 +69,8 @@ update_group_contacts_option = mailslurp_client.UpdateGroupContacts() # UpdateGr
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **group_id** | [**str**]()| groupId | 
- **update_group_contacts_option** | [**UpdateGroupContacts**](UpdateGroupContacts)| updateGroupContactsOption | 
+ **group_id** | [**str**]()|  | 
+ **update_group_contacts** | [**UpdateGroupContacts**](UpdateGroupContacts)|  | 
 
 ### Return type
 
@@ -83,16 +83,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**201** | Created |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -110,10 +106,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -123,7 +119,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -135,7 +131,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.GroupControllerApi(api_client)
-    create_group_options = mailslurp_client.CreateGroupOptions() # CreateGroupOptions | createGroupOptions
+    create_group_options = mailslurp_client.CreateGroupOptions() # CreateGroupOptions | 
 
     try:
         # Create a group
@@ -149,7 +145,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **create_group_options** | [**CreateGroupOptions**](CreateGroupOptions)| createGroupOptions | 
+ **create_group_options** | [**CreateGroupOptions**](CreateGroupOptions)|  | 
 
 ### Return type
 
@@ -162,15 +158,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | Created |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -188,10 +181,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -201,7 +194,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -213,7 +206,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.GroupControllerApi(api_client)
-    group_id = 'group_id_example' # str | groupId
+    group_id = 'group_id_example' # str | 
 
     try:
         # Delete group
@@ -226,7 +219,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **group_id** | [**str**]()| groupId | 
+ **group_id** | [**str**]()|  | 
 
 ### Return type
 
@@ -245,13 +238,11 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | No Content |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_all_groups**
-> PageGroupProjection get_all_groups(before=before, page=page, since=since, size=size, sort=sort)
+> PageGroupProjection get_all_groups(page=page, size=size, sort=sort, since=since, before=before)
 
 Get all Contact Groups in paginated format
 
@@ -264,10 +255,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -277,7 +268,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -289,15 +280,15 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.GroupControllerApi(api_client)
-    before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
-page = 0 # int | Optional page index in list pagination (optional) (default to 0)
-since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
+    page = 0 # int | Optional page index in list pagination (optional) (default to 0)
 size = 20 # int | Optional page size in list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
+before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
 
     try:
         # Get all Contact Groups in paginated format
-        api_response = api_instance.get_all_groups(before=before, page=page, since=since, size=size, sort=sort)
+        api_response = api_instance.get_all_groups(page=page, size=size, sort=sort, since=since, before=before)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling GroupControllerApi->get_all_groups: %s\n" % e)
@@ -307,11 +298,11 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **page** | **int**| Optional page index in list pagination | [optional] [default to 0]
- **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size in list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
 
 ### Return type
 
@@ -324,15 +315,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -350,10 +338,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -363,7 +351,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -375,7 +363,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.GroupControllerApi(api_client)
-    group_id = 'group_id_example' # str | groupId
+    group_id = 'group_id_example' # str | 
 
     try:
         # Get group
@@ -389,7 +377,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **group_id** | [**str**]()| groupId | 
+ **group_id** | [**str**]()|  | 
 
 ### Return type
 
@@ -402,15 +390,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -428,10 +413,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -441,7 +426,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -453,7 +438,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.GroupControllerApi(api_client)
-    group_id = 'group_id_example' # str | groupId
+    group_id = 'group_id_example' # str | 
 
     try:
         # Get group and contacts belonging to it
@@ -467,7 +452,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **group_id** | [**str**]()| groupId | 
+ **group_id** | [**str**]()|  | 
 
 ### Return type
 
@@ -480,20 +465,19 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_group_with_contacts_paginated**
-> PageContactProjection get_group_with_contacts_paginated(group_id, before=before, page=page, since=since, size=size, sort=sort)
+> PageContactProjection get_group_with_contacts_paginated(group_id, page=page, size=size, sort=sort, since=since, before=before)
+
+
 
 Get group and paginated contacts belonging to it
 
@@ -506,10 +490,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -519,7 +503,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -531,16 +515,15 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.GroupControllerApi(api_client)
-    group_id = 'group_id_example' # str | groupId
-before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
+    group_id = 'group_id_example' # str | 
 page = 0 # int | Optional page index in group contact pagination (optional) (default to 0)
-since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 size = 20 # int | Optional page size in group contact pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
+before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
 
     try:
-        # Get group and paginated contacts belonging to it
-        api_response = api_instance.get_group_with_contacts_paginated(group_id, before=before, page=page, since=since, size=size, sort=sort)
+        api_response = api_instance.get_group_with_contacts_paginated(group_id, page=page, size=size, sort=sort, since=since, before=before)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling GroupControllerApi->get_group_with_contacts_paginated: %s\n" % e)
@@ -550,12 +533,12 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **group_id** | [**str**]()| groupId | 
- **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
+ **group_id** | [**str**]()|  | 
  **page** | **int**| Optional page index in group contact pagination | [optional] [default to 0]
- **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size in group contact pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
 
 ### Return type
 
@@ -568,15 +551,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -594,10 +574,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -607,7 +587,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -642,20 +622,17 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **remove_contacts_from_group**
-> GroupContactsDto remove_contacts_from_group(group_id, update_group_contacts_option)
+> GroupContactsDto remove_contacts_from_group(group_id, update_group_contacts)
 
 Remove contacts from a group
 
@@ -668,10 +645,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -681,7 +658,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -693,12 +670,12 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.GroupControllerApi(api_client)
-    group_id = 'group_id_example' # str | groupId
-update_group_contacts_option = mailslurp_client.UpdateGroupContacts() # UpdateGroupContacts | updateGroupContactsOption
+    group_id = 'group_id_example' # str | 
+update_group_contacts = mailslurp_client.UpdateGroupContacts() # UpdateGroupContacts | 
 
     try:
         # Remove contacts from a group
-        api_response = api_instance.remove_contacts_from_group(group_id, update_group_contacts_option)
+        api_response = api_instance.remove_contacts_from_group(group_id, update_group_contacts)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling GroupControllerApi->remove_contacts_from_group: %s\n" % e)
@@ -708,8 +685,8 @@ update_group_contacts_option = mailslurp_client.UpdateGroupContacts() # UpdateGr
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **group_id** | [**str**]()| groupId | 
- **update_group_contacts_option** | [**UpdateGroupContacts**](UpdateGroupContacts)| updateGroupContactsOption | 
+ **group_id** | [**str**]()|  | 
+ **update_group_contacts** | [**UpdateGroupContacts**](UpdateGroupContacts)|  | 
 
 ### Return type
 
@@ -722,15 +699,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**204** | No Content |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

@@ -33,50 +33,29 @@ class GravatarUrl(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'hash': 'str',
-        'url': 'str'
+        'url': 'str',
+        'hash': 'str'
     }
 
     attribute_map = {
-        'hash': 'hash',
-        'url': 'url'
+        'url': 'url',
+        'hash': 'hash'
     }
 
-    def __init__(self, hash=None, url=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, url=None, hash=None, local_vars_configuration=None):  # noqa: E501
         """GravatarUrl - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._hash = None
         self._url = None
+        self._hash = None
         self.discriminator = None
 
-        self.hash = hash
-        self.url = url
-
-    @property
-    def hash(self):
-        """Gets the hash of this GravatarUrl.  # noqa: E501
-
-
-        :return: The hash of this GravatarUrl.  # noqa: E501
-        :rtype: str
-        """
-        return self._hash
-
-    @hash.setter
-    def hash(self, hash):
-        """Sets the hash of this GravatarUrl.
-
-
-        :param hash: The hash of this GravatarUrl.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and hash is None:  # noqa: E501
-            raise ValueError("Invalid value for `hash`, must not be `None`")  # noqa: E501
-
-        self._hash = hash
+        if url is not None:
+            self.url = url
+        if hash is not None:
+            self.hash = hash
 
     @property
     def url(self):
@@ -96,10 +75,29 @@ class GravatarUrl(object):
         :param url: The url of this GravatarUrl.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and url is None:  # noqa: E501
-            raise ValueError("Invalid value for `url`, must not be `None`")  # noqa: E501
 
         self._url = url
+
+    @property
+    def hash(self):
+        """Gets the hash of this GravatarUrl.  # noqa: E501
+
+
+        :return: The hash of this GravatarUrl.  # noqa: E501
+        :rtype: str
+        """
+        return self._hash
+
+    @hash.setter
+    def hash(self, hash):
+        """Sets the hash of this GravatarUrl.
+
+
+        :param hash: The hash of this GravatarUrl.  # noqa: E501
+        :type: str
+        """
+
+        self._hash = hash
 
     def to_dict(self):
         """Returns the model properties as a dict"""

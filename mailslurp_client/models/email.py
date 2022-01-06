@@ -33,155 +33,383 @@ class Email(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'analysis': 'EmailAnalysis',
-        'attachments': 'list[str]',
+        'id': 'str',
+        'user_id': 'str',
+        'inbox_id': 'str',
+        'to': 'list[str]',
+        '_from': 'str',
+        'sender': 'Sender',
+        'recipients': 'EmailRecipients',
+        'reply_to': 'str',
+        'cc': 'list[str]',
         'bcc': 'list[str]',
+        'headers': 'dict(str, str)',
+        'attachments': 'list[str]',
+        'subject': 'str',
         'body': 'str',
         'body_excerpt': 'str',
         'body_md5_hash': 'str',
-        'cc': 'list[str]',
         'charset': 'str',
+        'analysis': 'EmailAnalysis',
         'created_at': 'datetime',
-        '_from': 'str',
-        'headers': 'dict(str, str)',
-        'id': 'str',
-        'inbox_id': 'str',
-        'is_html': 'bool',
-        'read': 'bool',
-        'recipients': 'EmailRecipients',
-        'reply_to': 'str',
-        'sender': 'Sender',
-        'subject': 'str',
-        'team_access': 'bool',
-        'to': 'list[str]',
         'updated_at': 'datetime',
-        'user_id': 'str'
+        'read': 'bool',
+        'team_access': 'bool',
+        'html': 'bool'
     }
 
     attribute_map = {
-        'analysis': 'analysis',
-        'attachments': 'attachments',
+        'id': 'id',
+        'user_id': 'userId',
+        'inbox_id': 'inboxId',
+        'to': 'to',
+        '_from': 'from',
+        'sender': 'sender',
+        'recipients': 'recipients',
+        'reply_to': 'replyTo',
+        'cc': 'cc',
         'bcc': 'bcc',
+        'headers': 'headers',
+        'attachments': 'attachments',
+        'subject': 'subject',
         'body': 'body',
         'body_excerpt': 'bodyExcerpt',
         'body_md5_hash': 'bodyMD5Hash',
-        'cc': 'cc',
         'charset': 'charset',
+        'analysis': 'analysis',
         'created_at': 'createdAt',
-        '_from': 'from',
-        'headers': 'headers',
-        'id': 'id',
-        'inbox_id': 'inboxId',
-        'is_html': 'isHTML',
-        'read': 'read',
-        'recipients': 'recipients',
-        'reply_to': 'replyTo',
-        'sender': 'sender',
-        'subject': 'subject',
-        'team_access': 'teamAccess',
-        'to': 'to',
         'updated_at': 'updatedAt',
-        'user_id': 'userId'
+        'read': 'read',
+        'team_access': 'teamAccess',
+        'html': 'html'
     }
 
-    def __init__(self, analysis=None, attachments=None, bcc=None, body=None, body_excerpt=None, body_md5_hash=None, cc=None, charset=None, created_at=None, _from=None, headers=None, id=None, inbox_id=None, is_html=None, read=None, recipients=None, reply_to=None, sender=None, subject=None, team_access=None, to=None, updated_at=None, user_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, inbox_id=None, to=None, _from=None, sender=None, recipients=None, reply_to=None, cc=None, bcc=None, headers=None, attachments=None, subject=None, body=None, body_excerpt=None, body_md5_hash=None, charset=None, analysis=None, created_at=None, updated_at=None, read=None, team_access=None, html=None, local_vars_configuration=None):  # noqa: E501
         """Email - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._analysis = None
-        self._attachments = None
+        self._id = None
+        self._user_id = None
+        self._inbox_id = None
+        self._to = None
+        self.__from = None
+        self._sender = None
+        self._recipients = None
+        self._reply_to = None
+        self._cc = None
         self._bcc = None
+        self._headers = None
+        self._attachments = None
+        self._subject = None
         self._body = None
         self._body_excerpt = None
         self._body_md5_hash = None
-        self._cc = None
         self._charset = None
+        self._analysis = None
         self._created_at = None
-        self.__from = None
-        self._headers = None
-        self._id = None
-        self._inbox_id = None
-        self._is_html = None
-        self._read = None
-        self._recipients = None
-        self._reply_to = None
-        self._sender = None
-        self._subject = None
-        self._team_access = None
-        self._to = None
         self._updated_at = None
-        self._user_id = None
+        self._read = None
+        self._team_access = None
+        self._html = None
         self.discriminator = None
 
-        if analysis is not None:
-            self.analysis = analysis
-        if attachments is not None:
-            self.attachments = attachments
+        if id is not None:
+            self.id = id
+        if user_id is not None:
+            self.user_id = user_id
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
+        if to is not None:
+            self.to = to
+        if _from is not None:
+            self._from = _from
+        if sender is not None:
+            self.sender = sender
+        if recipients is not None:
+            self.recipients = recipients
+        if reply_to is not None:
+            self.reply_to = reply_to
+        if cc is not None:
+            self.cc = cc
         if bcc is not None:
             self.bcc = bcc
+        if headers is not None:
+            self.headers = headers
+        if attachments is not None:
+            self.attachments = attachments
+        if subject is not None:
+            self.subject = subject
         if body is not None:
             self.body = body
         if body_excerpt is not None:
             self.body_excerpt = body_excerpt
         if body_md5_hash is not None:
             self.body_md5_hash = body_md5_hash
-        if cc is not None:
-            self.cc = cc
         if charset is not None:
             self.charset = charset
+        if analysis is not None:
+            self.analysis = analysis
         if created_at is not None:
             self.created_at = created_at
-        if _from is not None:
-            self._from = _from
-        if headers is not None:
-            self.headers = headers
-        if id is not None:
-            self.id = id
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
-        if is_html is not None:
-            self.is_html = is_html
-        if read is not None:
-            self.read = read
-        if recipients is not None:
-            self.recipients = recipients
-        if reply_to is not None:
-            self.reply_to = reply_to
-        if sender is not None:
-            self.sender = sender
-        if subject is not None:
-            self.subject = subject
-        if team_access is not None:
-            self.team_access = team_access
-        if to is not None:
-            self.to = to
         if updated_at is not None:
             self.updated_at = updated_at
-        if user_id is not None:
-            self.user_id = user_id
+        if read is not None:
+            self.read = read
+        if team_access is not None:
+            self.team_access = team_access
+        if html is not None:
+            self.html = html
 
     @property
-    def analysis(self):
-        """Gets the analysis of this Email.  # noqa: E501
+    def id(self):
+        """Gets the id of this Email.  # noqa: E501
 
+        ID of the email entity  # noqa: E501
 
-        :return: The analysis of this Email.  # noqa: E501
-        :rtype: EmailAnalysis
+        :return: The id of this Email.  # noqa: E501
+        :rtype: str
         """
-        return self._analysis
+        return self._id
 
-    @analysis.setter
-    def analysis(self, analysis):
-        """Sets the analysis of this Email.
+    @id.setter
+    def id(self, id):
+        """Sets the id of this Email.
 
+        ID of the email entity  # noqa: E501
 
-        :param analysis: The analysis of this Email.  # noqa: E501
-        :type: EmailAnalysis
+        :param id: The id of this Email.  # noqa: E501
+        :type: str
         """
 
-        self._analysis = analysis
+        self._id = id
+
+    @property
+    def user_id(self):
+        """Gets the user_id of this Email.  # noqa: E501
+
+        ID of user that email belongs to  # noqa: E501
+
+        :return: The user_id of this Email.  # noqa: E501
+        :rtype: str
+        """
+        return self._user_id
+
+    @user_id.setter
+    def user_id(self, user_id):
+        """Sets the user_id of this Email.
+
+        ID of user that email belongs to  # noqa: E501
+
+        :param user_id: The user_id of this Email.  # noqa: E501
+        :type: str
+        """
+
+        self._user_id = user_id
+
+    @property
+    def inbox_id(self):
+        """Gets the inbox_id of this Email.  # noqa: E501
+
+        ID of the inbox that received the email  # noqa: E501
+
+        :return: The inbox_id of this Email.  # noqa: E501
+        :rtype: str
+        """
+        return self._inbox_id
+
+    @inbox_id.setter
+    def inbox_id(self, inbox_id):
+        """Sets the inbox_id of this Email.
+
+        ID of the inbox that received the email  # noqa: E501
+
+        :param inbox_id: The inbox_id of this Email.  # noqa: E501
+        :type: str
+        """
+
+        self._inbox_id = inbox_id
+
+    @property
+    def to(self):
+        """Gets the to of this Email.  # noqa: E501
+
+        List of `To` recipient email addresses that the email was addressed to. See recipients object for names.  # noqa: E501
+
+        :return: The to of this Email.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._to
+
+    @to.setter
+    def to(self, to):
+        """Sets the to of this Email.
+
+        List of `To` recipient email addresses that the email was addressed to. See recipients object for names.  # noqa: E501
+
+        :param to: The to of this Email.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._to = to
+
+    @property
+    def _from(self):
+        """Gets the _from of this Email.  # noqa: E501
+
+        Who the email was sent from. An email address - see fromName for the sender name.  # noqa: E501
+
+        :return: The _from of this Email.  # noqa: E501
+        :rtype: str
+        """
+        return self.__from
+
+    @_from.setter
+    def _from(self, _from):
+        """Sets the _from of this Email.
+
+        Who the email was sent from. An email address - see fromName for the sender name.  # noqa: E501
+
+        :param _from: The _from of this Email.  # noqa: E501
+        :type: str
+        """
+
+        self.__from = _from
+
+    @property
+    def sender(self):
+        """Gets the sender of this Email.  # noqa: E501
+
+
+        :return: The sender of this Email.  # noqa: E501
+        :rtype: Sender
+        """
+        return self._sender
+
+    @sender.setter
+    def sender(self, sender):
+        """Sets the sender of this Email.
+
+
+        :param sender: The sender of this Email.  # noqa: E501
+        :type: Sender
+        """
+
+        self._sender = sender
+
+    @property
+    def recipients(self):
+        """Gets the recipients of this Email.  # noqa: E501
+
+
+        :return: The recipients of this Email.  # noqa: E501
+        :rtype: EmailRecipients
+        """
+        return self._recipients
+
+    @recipients.setter
+    def recipients(self, recipients):
+        """Sets the recipients of this Email.
+
+
+        :param recipients: The recipients of this Email.  # noqa: E501
+        :type: EmailRecipients
+        """
+
+        self._recipients = recipients
+
+    @property
+    def reply_to(self):
+        """Gets the reply_to of this Email.  # noqa: E501
+
+        The `replyTo` field on the received email message  # noqa: E501
+
+        :return: The reply_to of this Email.  # noqa: E501
+        :rtype: str
+        """
+        return self._reply_to
+
+    @reply_to.setter
+    def reply_to(self, reply_to):
+        """Sets the reply_to of this Email.
+
+        The `replyTo` field on the received email message  # noqa: E501
+
+        :param reply_to: The reply_to of this Email.  # noqa: E501
+        :type: str
+        """
+
+        self._reply_to = reply_to
+
+    @property
+    def cc(self):
+        """Gets the cc of this Email.  # noqa: E501
+
+        List of `CC` recipients email addresses that the email was addressed to. See recipients object for names.  # noqa: E501
+
+        :return: The cc of this Email.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._cc
+
+    @cc.setter
+    def cc(self, cc):
+        """Sets the cc of this Email.
+
+        List of `CC` recipients email addresses that the email was addressed to. See recipients object for names.  # noqa: E501
+
+        :param cc: The cc of this Email.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._cc = cc
+
+    @property
+    def bcc(self):
+        """Gets the bcc of this Email.  # noqa: E501
+
+        List of `BCC` recipients email addresses that the email was addressed to. See recipients object for names.  # noqa: E501
+
+        :return: The bcc of this Email.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._bcc
+
+    @bcc.setter
+    def bcc(self, bcc):
+        """Sets the bcc of this Email.
+
+        List of `BCC` recipients email addresses that the email was addressed to. See recipients object for names.  # noqa: E501
+
+        :param bcc: The bcc of this Email.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._bcc = bcc
+
+    @property
+    def headers(self):
+        """Gets the headers of this Email.  # noqa: E501
+
+        Collection of SMTP headers attached to email  # noqa: E501
+
+        :return: The headers of this Email.  # noqa: E501
+        :rtype: dict(str, str)
+        """
+        return self._headers
+
+    @headers.setter
+    def headers(self, headers):
+        """Sets the headers of this Email.
+
+        Collection of SMTP headers attached to email  # noqa: E501
+
+        :param headers: The headers of this Email.  # noqa: E501
+        :type: dict(str, str)
+        """
+
+        self._headers = headers
 
     @property
     def attachments(self):
@@ -207,27 +435,27 @@ class Email(object):
         self._attachments = attachments
 
     @property
-    def bcc(self):
-        """Gets the bcc of this Email.  # noqa: E501
+    def subject(self):
+        """Gets the subject of this Email.  # noqa: E501
 
-        List of `BCC` recipients email addresses that the email was addressed to. See recipients object for names.  # noqa: E501
+        The subject line of the email message as specified by SMTP subject header  # noqa: E501
 
-        :return: The bcc of this Email.  # noqa: E501
-        :rtype: list[str]
+        :return: The subject of this Email.  # noqa: E501
+        :rtype: str
         """
-        return self._bcc
+        return self._subject
 
-    @bcc.setter
-    def bcc(self, bcc):
-        """Sets the bcc of this Email.
+    @subject.setter
+    def subject(self, subject):
+        """Sets the subject of this Email.
 
-        List of `BCC` recipients email addresses that the email was addressed to. See recipients object for names.  # noqa: E501
+        The subject line of the email message as specified by SMTP subject header  # noqa: E501
 
-        :param bcc: The bcc of this Email.  # noqa: E501
-        :type: list[str]
+        :param subject: The subject of this Email.  # noqa: E501
+        :type: str
         """
 
-        self._bcc = bcc
+        self._subject = subject
 
     @property
     def body(self):
@@ -299,29 +527,6 @@ class Email(object):
         self._body_md5_hash = body_md5_hash
 
     @property
-    def cc(self):
-        """Gets the cc of this Email.  # noqa: E501
-
-        List of `CC` recipients email addresses that the email was addressed to. See recipients object for names.  # noqa: E501
-
-        :return: The cc of this Email.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._cc
-
-    @cc.setter
-    def cc(self, cc):
-        """Sets the cc of this Email.
-
-        List of `CC` recipients email addresses that the email was addressed to. See recipients object for names.  # noqa: E501
-
-        :param cc: The cc of this Email.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._cc = cc
-
-    @property
     def charset(self):
         """Gets the charset of this Email.  # noqa: E501
 
@@ -343,6 +548,27 @@ class Email(object):
         """
 
         self._charset = charset
+
+    @property
+    def analysis(self):
+        """Gets the analysis of this Email.  # noqa: E501
+
+
+        :return: The analysis of this Email.  # noqa: E501
+        :rtype: EmailAnalysis
+        """
+        return self._analysis
+
+    @analysis.setter
+    def analysis(self, analysis):
+        """Sets the analysis of this Email.
+
+
+        :param analysis: The analysis of this Email.  # noqa: E501
+        :type: EmailAnalysis
+        """
+
+        self._analysis = analysis
 
     @property
     def created_at(self):
@@ -368,119 +594,27 @@ class Email(object):
         self._created_at = created_at
 
     @property
-    def _from(self):
-        """Gets the _from of this Email.  # noqa: E501
+    def updated_at(self):
+        """Gets the updated_at of this Email.  # noqa: E501
 
-        Who the email was sent from. An email address - see fromName for the sender name.  # noqa: E501
+        When was the email last updated  # noqa: E501
 
-        :return: The _from of this Email.  # noqa: E501
-        :rtype: str
+        :return: The updated_at of this Email.  # noqa: E501
+        :rtype: datetime
         """
-        return self.__from
+        return self._updated_at
 
-    @_from.setter
-    def _from(self, _from):
-        """Sets the _from of this Email.
+    @updated_at.setter
+    def updated_at(self, updated_at):
+        """Sets the updated_at of this Email.
 
-        Who the email was sent from. An email address - see fromName for the sender name.  # noqa: E501
+        When was the email last updated  # noqa: E501
 
-        :param _from: The _from of this Email.  # noqa: E501
-        :type: str
-        """
-
-        self.__from = _from
-
-    @property
-    def headers(self):
-        """Gets the headers of this Email.  # noqa: E501
-
-        Collection of SMTP headers attached to email  # noqa: E501
-
-        :return: The headers of this Email.  # noqa: E501
-        :rtype: dict(str, str)
-        """
-        return self._headers
-
-    @headers.setter
-    def headers(self, headers):
-        """Sets the headers of this Email.
-
-        Collection of SMTP headers attached to email  # noqa: E501
-
-        :param headers: The headers of this Email.  # noqa: E501
-        :type: dict(str, str)
+        :param updated_at: The updated_at of this Email.  # noqa: E501
+        :type: datetime
         """
 
-        self._headers = headers
-
-    @property
-    def id(self):
-        """Gets the id of this Email.  # noqa: E501
-
-        ID of the email entity  # noqa: E501
-
-        :return: The id of this Email.  # noqa: E501
-        :rtype: str
-        """
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        """Sets the id of this Email.
-
-        ID of the email entity  # noqa: E501
-
-        :param id: The id of this Email.  # noqa: E501
-        :type: str
-        """
-
-        self._id = id
-
-    @property
-    def inbox_id(self):
-        """Gets the inbox_id of this Email.  # noqa: E501
-
-        ID of the inbox that received the email  # noqa: E501
-
-        :return: The inbox_id of this Email.  # noqa: E501
-        :rtype: str
-        """
-        return self._inbox_id
-
-    @inbox_id.setter
-    def inbox_id(self, inbox_id):
-        """Sets the inbox_id of this Email.
-
-        ID of the inbox that received the email  # noqa: E501
-
-        :param inbox_id: The inbox_id of this Email.  # noqa: E501
-        :type: str
-        """
-
-        self._inbox_id = inbox_id
-
-    @property
-    def is_html(self):
-        """Gets the is_html of this Email.  # noqa: E501
-
-        Is the email body HTML  # noqa: E501
-
-        :return: The is_html of this Email.  # noqa: E501
-        :rtype: bool
-        """
-        return self._is_html
-
-    @is_html.setter
-    def is_html(self, is_html):
-        """Sets the is_html of this Email.
-
-        Is the email body HTML  # noqa: E501
-
-        :param is_html: The is_html of this Email.  # noqa: E501
-        :type: bool
-        """
-
-        self._is_html = is_html
+        self._updated_at = updated_at
 
     @property
     def read(self):
@@ -506,94 +640,6 @@ class Email(object):
         self._read = read
 
     @property
-    def recipients(self):
-        """Gets the recipients of this Email.  # noqa: E501
-
-
-        :return: The recipients of this Email.  # noqa: E501
-        :rtype: EmailRecipients
-        """
-        return self._recipients
-
-    @recipients.setter
-    def recipients(self, recipients):
-        """Sets the recipients of this Email.
-
-
-        :param recipients: The recipients of this Email.  # noqa: E501
-        :type: EmailRecipients
-        """
-
-        self._recipients = recipients
-
-    @property
-    def reply_to(self):
-        """Gets the reply_to of this Email.  # noqa: E501
-
-        The `replyTo` field on the received email message  # noqa: E501
-
-        :return: The reply_to of this Email.  # noqa: E501
-        :rtype: str
-        """
-        return self._reply_to
-
-    @reply_to.setter
-    def reply_to(self, reply_to):
-        """Sets the reply_to of this Email.
-
-        The `replyTo` field on the received email message  # noqa: E501
-
-        :param reply_to: The reply_to of this Email.  # noqa: E501
-        :type: str
-        """
-
-        self._reply_to = reply_to
-
-    @property
-    def sender(self):
-        """Gets the sender of this Email.  # noqa: E501
-
-
-        :return: The sender of this Email.  # noqa: E501
-        :rtype: Sender
-        """
-        return self._sender
-
-    @sender.setter
-    def sender(self, sender):
-        """Sets the sender of this Email.
-
-
-        :param sender: The sender of this Email.  # noqa: E501
-        :type: Sender
-        """
-
-        self._sender = sender
-
-    @property
-    def subject(self):
-        """Gets the subject of this Email.  # noqa: E501
-
-        The subject line of the email message as specified by SMTP subject header  # noqa: E501
-
-        :return: The subject of this Email.  # noqa: E501
-        :rtype: str
-        """
-        return self._subject
-
-    @subject.setter
-    def subject(self, subject):
-        """Sets the subject of this Email.
-
-        The subject line of the email message as specified by SMTP subject header  # noqa: E501
-
-        :param subject: The subject of this Email.  # noqa: E501
-        :type: str
-        """
-
-        self._subject = subject
-
-    @property
     def team_access(self):
         """Gets the team_access of this Email.  # noqa: E501
 
@@ -617,73 +663,25 @@ class Email(object):
         self._team_access = team_access
 
     @property
-    def to(self):
-        """Gets the to of this Email.  # noqa: E501
+    def html(self):
+        """Gets the html of this Email.  # noqa: E501
 
-        List of `To` recipient email addresses that the email was addressed to. See recipients object for names.  # noqa: E501
 
-        :return: The to of this Email.  # noqa: E501
-        :rtype: list[str]
+        :return: The html of this Email.  # noqa: E501
+        :rtype: bool
         """
-        return self._to
+        return self._html
 
-    @to.setter
-    def to(self, to):
-        """Sets the to of this Email.
+    @html.setter
+    def html(self, html):
+        """Sets the html of this Email.
 
-        List of `To` recipient email addresses that the email was addressed to. See recipients object for names.  # noqa: E501
 
-        :param to: The to of this Email.  # noqa: E501
-        :type: list[str]
+        :param html: The html of this Email.  # noqa: E501
+        :type: bool
         """
 
-        self._to = to
-
-    @property
-    def updated_at(self):
-        """Gets the updated_at of this Email.  # noqa: E501
-
-        When was the email last updated  # noqa: E501
-
-        :return: The updated_at of this Email.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._updated_at
-
-    @updated_at.setter
-    def updated_at(self, updated_at):
-        """Sets the updated_at of this Email.
-
-        When was the email last updated  # noqa: E501
-
-        :param updated_at: The updated_at of this Email.  # noqa: E501
-        :type: datetime
-        """
-
-        self._updated_at = updated_at
-
-    @property
-    def user_id(self):
-        """Gets the user_id of this Email.  # noqa: E501
-
-        ID of user that email belongs to  # noqa: E501
-
-        :return: The user_id of this Email.  # noqa: E501
-        :rtype: str
-        """
-        return self._user_id
-
-    @user_id.setter
-    def user_id(self, user_id):
-        """Sets the user_id of this Email.
-
-        ID of user that email belongs to  # noqa: E501
-
-        :param user_id: The user_id of this Email.  # noqa: E501
-        :type: str
-        """
-
-        self._user_id = user_id
+        self._html = html
 
     def to_dict(self):
         """Returns the model properties as a dict"""

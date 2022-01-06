@@ -36,27 +36,18 @@ class TestTemplateDto(unittest.TestCase):
         # model = mailslurp_client.models.template_dto.TemplateDto()  # noqa: E501
         if include_optional :
             return TemplateDto(
-                content = '0', 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 id = '0', 
                 name = '0', 
                 variables = [
                     mailslurp_client.models.template_variable.TemplateVariable(
                         name = '0', 
                         variable_type = 'STRING', )
-                    ]
+                    ], 
+                content = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return TemplateDto(
-                content = '0',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                id = '0',
-                name = '0',
-                variables = [
-                    mailslurp_client.models.template_variable.TemplateVariable(
-                        name = '0', 
-                        variable_type = 'STRING', )
-                    ],
         )
 
     def testTemplateDto(self):

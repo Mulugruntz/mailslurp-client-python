@@ -33,52 +33,29 @@ class MatchOptions(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'conditions': 'list[ConditionOption]',
-        'matches': 'list[MatchOption]'
+        'matches': 'list[MatchOption]',
+        'conditions': 'list[ConditionOption]'
     }
 
     attribute_map = {
-        'conditions': 'conditions',
-        'matches': 'matches'
+        'matches': 'matches',
+        'conditions': 'conditions'
     }
 
-    def __init__(self, conditions=None, matches=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, matches=None, conditions=None, local_vars_configuration=None):  # noqa: E501
         """MatchOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._conditions = None
         self._matches = None
+        self._conditions = None
         self.discriminator = None
 
-        if conditions is not None:
-            self.conditions = conditions
         if matches is not None:
             self.matches = matches
-
-    @property
-    def conditions(self):
-        """Gets the conditions of this MatchOptions.  # noqa: E501
-
-        Zero or more conditions such as `{ condition: 'HAS_ATTACHMENTS', value: 'TRUE' }`. Note the values are the strings `TRUE|FALSE` not booleans.  # noqa: E501
-
-        :return: The conditions of this MatchOptions.  # noqa: E501
-        :rtype: list[ConditionOption]
-        """
-        return self._conditions
-
-    @conditions.setter
-    def conditions(self, conditions):
-        """Sets the conditions of this MatchOptions.
-
-        Zero or more conditions such as `{ condition: 'HAS_ATTACHMENTS', value: 'TRUE' }`. Note the values are the strings `TRUE|FALSE` not booleans.  # noqa: E501
-
-        :param conditions: The conditions of this MatchOptions.  # noqa: E501
-        :type: list[ConditionOption]
-        """
-
-        self._conditions = conditions
+        if conditions is not None:
+            self.conditions = conditions
 
     @property
     def matches(self):
@@ -102,6 +79,29 @@ class MatchOptions(object):
         """
 
         self._matches = matches
+
+    @property
+    def conditions(self):
+        """Gets the conditions of this MatchOptions.  # noqa: E501
+
+        Zero or more conditions such as `{ condition: 'HAS_ATTACHMENTS', value: 'TRUE' }`. Note the values are the strings `TRUE|FALSE` not booleans.  # noqa: E501
+
+        :return: The conditions of this MatchOptions.  # noqa: E501
+        :rtype: list[ConditionOption]
+        """
+        return self._conditions
+
+    @conditions.setter
+    def conditions(self, conditions):
+        """Sets the conditions of this MatchOptions.
+
+        Zero or more conditions such as `{ condition: 'HAS_ATTACHMENTS', value: 'TRUE' }`. Note the values are the strings `TRUE|FALSE` not booleans.  # noqa: E501
+
+        :param conditions: The conditions of this MatchOptions.  # noqa: E501
+        :type: list[ConditionOption]
+        """
+
+        self._conditions = conditions
 
     def to_dict(self):
         """Returns the model properties as a dict"""

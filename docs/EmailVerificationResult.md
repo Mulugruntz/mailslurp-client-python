@@ -4,11 +4,11 @@ Email verification result. Valid means email address exists according to respons
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**domain_name** | **str** |  | 
-**email_address** | **str** |  | 
+**domain_name** | **str** |  | [optional] 
+**port** | **int** |  | [optional] 
+**email_address** | **str** |  | [optional] 
 **error** | **str** |  | [optional] 
-**is_valid** | **bool** |  | 
-**port** | **int** |  | 
+**valid** | **bool** |  | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

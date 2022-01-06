@@ -52,7 +52,8 @@ class ValidationMessage(object):
         self._message = None
         self.discriminator = None
 
-        self.line_number = line_number
+        if line_number is not None:
+            self.line_number = line_number
         if message is not None:
             self.message = message
 
@@ -74,8 +75,6 @@ class ValidationMessage(object):
         :param line_number: The line_number of this ValidationMessage.  # noqa: E501
         :type: int
         """
-        if self.local_vars_configuration.client_side_validation and line_number is None:  # noqa: E501
-            raise ValueError("Invalid value for `line_number`, must not be `None`")  # noqa: E501
 
         self._line_number = line_number
 

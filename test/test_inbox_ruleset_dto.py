@@ -36,23 +36,16 @@ class TestInboxRulesetDto(unittest.TestCase):
         # model = mailslurp_client.models.inbox_ruleset_dto.InboxRulesetDto()  # noqa: E501
         if include_optional :
             return InboxRulesetDto(
-                action = 'BLOCK', 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                handler = 'EXCEPTION', 
                 id = '0', 
                 inbox_id = '0', 
                 scope = 'RECEIVING_EMAILS', 
-                target = '0'
+                action = 'BLOCK', 
+                target = '0', 
+                handler = 'EXCEPTION', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return InboxRulesetDto(
-                action = 'BLOCK',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                handler = 'EXCEPTION',
-                id = '0',
-                inbox_id = '0',
-                scope = 'RECEIVING_EMAILS',
-                target = '0',
         )
 
     def testInboxRulesetDto(self):

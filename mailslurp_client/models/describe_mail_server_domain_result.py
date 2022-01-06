@@ -33,32 +33,55 @@ class DescribeMailServerDomainResult(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'mx_records': 'list[NameServerRecord]',
         'domain': 'str',
-        'message': 'str',
-        'mx_records': 'list[NameServerRecord]'
+        'message': 'str'
     }
 
     attribute_map = {
+        'mx_records': 'mxRecords',
         'domain': 'domain',
-        'message': 'message',
-        'mx_records': 'mxRecords'
+        'message': 'message'
     }
 
-    def __init__(self, domain=None, message=None, mx_records=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, mx_records=None, domain=None, message=None, local_vars_configuration=None):  # noqa: E501
         """DescribeMailServerDomainResult - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._mx_records = None
         self._domain = None
         self._message = None
-        self._mx_records = None
         self.discriminator = None
 
-        self.domain = domain
+        if mx_records is not None:
+            self.mx_records = mx_records
+        if domain is not None:
+            self.domain = domain
         if message is not None:
             self.message = message
-        self.mx_records = mx_records
+
+    @property
+    def mx_records(self):
+        """Gets the mx_records of this DescribeMailServerDomainResult.  # noqa: E501
+
+
+        :return: The mx_records of this DescribeMailServerDomainResult.  # noqa: E501
+        :rtype: list[NameServerRecord]
+        """
+        return self._mx_records
+
+    @mx_records.setter
+    def mx_records(self, mx_records):
+        """Sets the mx_records of this DescribeMailServerDomainResult.
+
+
+        :param mx_records: The mx_records of this DescribeMailServerDomainResult.  # noqa: E501
+        :type: list[NameServerRecord]
+        """
+
+        self._mx_records = mx_records
 
     @property
     def domain(self):
@@ -78,8 +101,6 @@ class DescribeMailServerDomainResult(object):
         :param domain: The domain of this DescribeMailServerDomainResult.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and domain is None:  # noqa: E501
-            raise ValueError("Invalid value for `domain`, must not be `None`")  # noqa: E501
 
         self._domain = domain
 
@@ -103,29 +124,6 @@ class DescribeMailServerDomainResult(object):
         """
 
         self._message = message
-
-    @property
-    def mx_records(self):
-        """Gets the mx_records of this DescribeMailServerDomainResult.  # noqa: E501
-
-
-        :return: The mx_records of this DescribeMailServerDomainResult.  # noqa: E501
-        :rtype: list[NameServerRecord]
-        """
-        return self._mx_records
-
-    @mx_records.setter
-    def mx_records(self, mx_records):
-        """Sets the mx_records of this DescribeMailServerDomainResult.
-
-
-        :param mx_records: The mx_records of this DescribeMailServerDomainResult.  # noqa: E501
-        :type: list[NameServerRecord]
-        """
-        if self.local_vars_configuration.client_side_validation and mx_records is None:  # noqa: E501
-            raise ValueError("Invalid value for `mx_records`, must not be `None`")  # noqa: E501
-
-        self._mx_records = mx_records
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -49,7 +49,8 @@ class CountDto(object):
         self._total_elements = None
         self.discriminator = None
 
-        self.total_elements = total_elements
+        if total_elements is not None:
+            self.total_elements = total_elements
 
     @property
     def total_elements(self):
@@ -69,8 +70,6 @@ class CountDto(object):
         :param total_elements: The total_elements of this CountDto.  # noqa: E501
         :type: int
         """
-        if self.local_vars_configuration.client_side_validation and total_elements is None:  # noqa: E501
-            raise ValueError("Invalid value for `total_elements`, must not be `None`")  # noqa: E501
 
         self._total_elements = total_elements
 

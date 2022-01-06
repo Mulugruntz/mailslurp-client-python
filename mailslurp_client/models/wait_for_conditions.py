@@ -33,90 +33,89 @@ class WaitForConditions(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'before': 'datetime',
-        'count': 'int',
-        'count_type': 'str',
-        'delay_timeout': 'int',
         'inbox_id': 'str',
-        'matches': 'list[MatchOption]',
-        'since': 'datetime',
-        'sort_direction': 'str',
+        'count': 'int',
+        'delay_timeout': 'int',
         'timeout': 'int',
-        'unread_only': 'bool'
+        'unread_only': 'bool',
+        'count_type': 'str',
+        'matches': 'list[MatchOption]',
+        'sort_direction': 'str',
+        'since': 'datetime',
+        'before': 'datetime'
     }
 
     attribute_map = {
-        'before': 'before',
-        'count': 'count',
-        'count_type': 'countType',
-        'delay_timeout': 'delayTimeout',
         'inbox_id': 'inboxId',
-        'matches': 'matches',
-        'since': 'since',
-        'sort_direction': 'sortDirection',
+        'count': 'count',
+        'delay_timeout': 'delayTimeout',
         'timeout': 'timeout',
-        'unread_only': 'unreadOnly'
+        'unread_only': 'unreadOnly',
+        'count_type': 'countType',
+        'matches': 'matches',
+        'sort_direction': 'sortDirection',
+        'since': 'since',
+        'before': 'before'
     }
 
-    def __init__(self, before=None, count=None, count_type=None, delay_timeout=None, inbox_id=None, matches=None, since=None, sort_direction=None, timeout=None, unread_only=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, inbox_id=None, count=None, delay_timeout=None, timeout=None, unread_only=None, count_type=None, matches=None, sort_direction=None, since=None, before=None, local_vars_configuration=None):  # noqa: E501
         """WaitForConditions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._before = None
-        self._count = None
-        self._count_type = None
-        self._delay_timeout = None
         self._inbox_id = None
-        self._matches = None
-        self._since = None
-        self._sort_direction = None
+        self._count = None
+        self._delay_timeout = None
         self._timeout = None
         self._unread_only = None
+        self._count_type = None
+        self._matches = None
+        self._sort_direction = None
+        self._since = None
+        self._before = None
         self.discriminator = None
 
-        if before is not None:
-            self.before = before
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
         if count is not None:
             self.count = count
-        if count_type is not None:
-            self.count_type = count_type
         if delay_timeout is not None:
             self.delay_timeout = delay_timeout
-        self.inbox_id = inbox_id
-        if matches is not None:
-            self.matches = matches
-        if since is not None:
-            self.since = since
-        if sort_direction is not None:
-            self.sort_direction = sort_direction
         self.timeout = timeout
         if unread_only is not None:
             self.unread_only = unread_only
+        if count_type is not None:
+            self.count_type = count_type
+        if matches is not None:
+            self.matches = matches
+        if sort_direction is not None:
+            self.sort_direction = sort_direction
+        if since is not None:
+            self.since = since
+        if before is not None:
+            self.before = before
 
     @property
-    def before(self):
-        """Gets the before of this WaitForConditions.  # noqa: E501
+    def inbox_id(self):
+        """Gets the inbox_id of this WaitForConditions.  # noqa: E501
 
-        ISO Date Time latest time of email to consider. Filter for matching emails that were received before this date  # noqa: E501
 
-        :return: The before of this WaitForConditions.  # noqa: E501
-        :rtype: datetime
+        :return: The inbox_id of this WaitForConditions.  # noqa: E501
+        :rtype: str
         """
-        return self._before
+        return self._inbox_id
 
-    @before.setter
-    def before(self, before):
-        """Sets the before of this WaitForConditions.
+    @inbox_id.setter
+    def inbox_id(self, inbox_id):
+        """Sets the inbox_id of this WaitForConditions.
 
-        ISO Date Time latest time of email to consider. Filter for matching emails that were received before this date  # noqa: E501
 
-        :param before: The before of this WaitForConditions.  # noqa: E501
-        :type: datetime
+        :param inbox_id: The inbox_id of this WaitForConditions.  # noqa: E501
+        :type: str
         """
 
-        self._before = before
+        self._inbox_id = inbox_id
 
     @property
     def count(self):
@@ -142,35 +141,6 @@ class WaitForConditions(object):
         self._count = count
 
     @property
-    def count_type(self):
-        """Gets the count_type of this WaitForConditions.  # noqa: E501
-
-        How should the found count be compared to the expected count.  # noqa: E501
-
-        :return: The count_type of this WaitForConditions.  # noqa: E501
-        :rtype: str
-        """
-        return self._count_type
-
-    @count_type.setter
-    def count_type(self, count_type):
-        """Sets the count_type of this WaitForConditions.
-
-        How should the found count be compared to the expected count.  # noqa: E501
-
-        :param count_type: The count_type of this WaitForConditions.  # noqa: E501
-        :type: str
-        """
-        allowed_values = ["EXACTLY", "ATLEAST"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and count_type not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `count_type` ({0}), must be one of {1}"  # noqa: E501
-                .format(count_type, allowed_values)
-            )
-
-        self._count_type = count_type
-
-    @property
     def delay_timeout(self):
         """Gets the delay_timeout of this WaitForConditions.  # noqa: E501
 
@@ -192,106 +162,6 @@ class WaitForConditions(object):
         """
 
         self._delay_timeout = delay_timeout
-
-    @property
-    def inbox_id(self):
-        """Gets the inbox_id of this WaitForConditions.  # noqa: E501
-
-        ID of inbox to search within and apply conditions to. Essentially filtering the emails found to give a count.  # noqa: E501
-
-        :return: The inbox_id of this WaitForConditions.  # noqa: E501
-        :rtype: str
-        """
-        return self._inbox_id
-
-    @inbox_id.setter
-    def inbox_id(self, inbox_id):
-        """Sets the inbox_id of this WaitForConditions.
-
-        ID of inbox to search within and apply conditions to. Essentially filtering the emails found to give a count.  # noqa: E501
-
-        :param inbox_id: The inbox_id of this WaitForConditions.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
-
-        self._inbox_id = inbox_id
-
-    @property
-    def matches(self):
-        """Gets the matches of this WaitForConditions.  # noqa: E501
-
-        Conditions that should be matched for an email to qualify for results. Each condition will be applied in order to each email within an inbox to filter a result list of matching emails you are waiting for.  # noqa: E501
-
-        :return: The matches of this WaitForConditions.  # noqa: E501
-        :rtype: list[MatchOption]
-        """
-        return self._matches
-
-    @matches.setter
-    def matches(self, matches):
-        """Sets the matches of this WaitForConditions.
-
-        Conditions that should be matched for an email to qualify for results. Each condition will be applied in order to each email within an inbox to filter a result list of matching emails you are waiting for.  # noqa: E501
-
-        :param matches: The matches of this WaitForConditions.  # noqa: E501
-        :type: list[MatchOption]
-        """
-
-        self._matches = matches
-
-    @property
-    def since(self):
-        """Gets the since of this WaitForConditions.  # noqa: E501
-
-        ISO Date Time earliest time of email to consider. Filter for matching emails that were received after this date  # noqa: E501
-
-        :return: The since of this WaitForConditions.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._since
-
-    @since.setter
-    def since(self, since):
-        """Sets the since of this WaitForConditions.
-
-        ISO Date Time earliest time of email to consider. Filter for matching emails that were received after this date  # noqa: E501
-
-        :param since: The since of this WaitForConditions.  # noqa: E501
-        :type: datetime
-        """
-
-        self._since = since
-
-    @property
-    def sort_direction(self):
-        """Gets the sort_direction of this WaitForConditions.  # noqa: E501
-
-        Direction to sort matching emails by created time  # noqa: E501
-
-        :return: The sort_direction of this WaitForConditions.  # noqa: E501
-        :rtype: str
-        """
-        return self._sort_direction
-
-    @sort_direction.setter
-    def sort_direction(self, sort_direction):
-        """Sets the sort_direction of this WaitForConditions.
-
-        Direction to sort matching emails by created time  # noqa: E501
-
-        :param sort_direction: The sort_direction of this WaitForConditions.  # noqa: E501
-        :type: str
-        """
-        allowed_values = ["ASC", "DESC"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and sort_direction not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `sort_direction` ({0}), must be one of {1}"  # noqa: E501
-                .format(sort_direction, allowed_values)
-            )
-
-        self._sort_direction = sort_direction
 
     @property
     def timeout(self):
@@ -340,6 +210,125 @@ class WaitForConditions(object):
         """
 
         self._unread_only = unread_only
+
+    @property
+    def count_type(self):
+        """Gets the count_type of this WaitForConditions.  # noqa: E501
+
+        How result size should be compared with the expected size. Exactly or at-least matching result?  # noqa: E501
+
+        :return: The count_type of this WaitForConditions.  # noqa: E501
+        :rtype: str
+        """
+        return self._count_type
+
+    @count_type.setter
+    def count_type(self, count_type):
+        """Sets the count_type of this WaitForConditions.
+
+        How result size should be compared with the expected size. Exactly or at-least matching result?  # noqa: E501
+
+        :param count_type: The count_type of this WaitForConditions.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["EXACTLY", "ATLEAST"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and count_type not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `count_type` ({0}), must be one of {1}"  # noqa: E501
+                .format(count_type, allowed_values)
+            )
+
+        self._count_type = count_type
+
+    @property
+    def matches(self):
+        """Gets the matches of this WaitForConditions.  # noqa: E501
+
+
+        :return: The matches of this WaitForConditions.  # noqa: E501
+        :rtype: list[MatchOption]
+        """
+        return self._matches
+
+    @matches.setter
+    def matches(self, matches):
+        """Sets the matches of this WaitForConditions.
+
+
+        :param matches: The matches of this WaitForConditions.  # noqa: E501
+        :type: list[MatchOption]
+        """
+
+        self._matches = matches
+
+    @property
+    def sort_direction(self):
+        """Gets the sort_direction of this WaitForConditions.  # noqa: E501
+
+
+        :return: The sort_direction of this WaitForConditions.  # noqa: E501
+        :rtype: str
+        """
+        return self._sort_direction
+
+    @sort_direction.setter
+    def sort_direction(self, sort_direction):
+        """Sets the sort_direction of this WaitForConditions.
+
+
+        :param sort_direction: The sort_direction of this WaitForConditions.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["ASC", "DESC"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and sort_direction not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `sort_direction` ({0}), must be one of {1}"  # noqa: E501
+                .format(sort_direction, allowed_values)
+            )
+
+        self._sort_direction = sort_direction
+
+    @property
+    def since(self):
+        """Gets the since of this WaitForConditions.  # noqa: E501
+
+
+        :return: The since of this WaitForConditions.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._since
+
+    @since.setter
+    def since(self, since):
+        """Sets the since of this WaitForConditions.
+
+
+        :param since: The since of this WaitForConditions.  # noqa: E501
+        :type: datetime
+        """
+
+        self._since = since
+
+    @property
+    def before(self):
+        """Gets the before of this WaitForConditions.  # noqa: E501
+
+
+        :return: The before of this WaitForConditions.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._before
+
+    @before.setter
+    def before(self, before):
+        """Sets the before of this WaitForConditions.
+
+
+        :param before: The before of this WaitForConditions.  # noqa: E501
+        :type: datetime
+        """
+
+        self._before = before
 
     def to_dict(self):
         """Returns the model properties as a dict"""

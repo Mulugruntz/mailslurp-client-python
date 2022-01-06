@@ -1,6 +1,6 @@
 # mailslurp_client.AliasControllerApi
 
-All URIs are relative to *https://api.mailslurp.com*
+All URIs are relative to *http://localhost:8080*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -31,10 +31,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -44,7 +44,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -56,7 +56,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.AliasControllerApi(api_client)
-    create_alias_options = mailslurp_client.CreateAliasOptions() # CreateAliasOptions | createAliasOptions
+    create_alias_options = mailslurp_client.CreateAliasOptions() # CreateAliasOptions | 
 
     try:
         # Create an email alias. Must be verified by clicking link inside verification email that will be sent to the address. Once verified the alias will be active.
@@ -70,7 +70,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **create_alias_options** | [**CreateAliasOptions**](CreateAliasOptions)| createAliasOptions | 
+ **create_alias_options** | [**CreateAliasOptions**](CreateAliasOptions)|  | 
 
 ### Return type
 
@@ -83,15 +83,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | Created |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -109,10 +106,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -122,7 +119,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -134,7 +131,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.AliasControllerApi(api_client)
-    alias_id = 'alias_id_example' # str | aliasId
+    alias_id = 'alias_id_example' # str | 
 
     try:
         # Delete an email alias
@@ -147,7 +144,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **alias_id** | [**str**]()| aliasId | 
+ **alias_id** | [**str**]()|  | 
 
 ### Return type
 
@@ -166,8 +163,6 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | No Content |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -187,10 +182,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -200,7 +195,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -212,7 +207,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.AliasControllerApi(api_client)
-    alias_id = 'alias_id_example' # str | aliasId
+    alias_id = 'alias_id_example' # str | 
 
     try:
         # Get an email alias
@@ -226,7 +221,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **alias_id** | [**str**]()| aliasId | 
+ **alias_id** | [**str**]()|  | 
 
 ### Return type
 
@@ -239,20 +234,17 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_alias_emails**
-> PageEmailProjection get_alias_emails(alias_id, before=before, page=page, since=since, size=size, sort=sort)
+> PageEmailProjection get_alias_emails(alias_id, page=page, size=size, sort=sort, since=since, before=before)
 
 Get emails for an alias
 
@@ -267,10 +259,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -280,7 +272,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -292,16 +284,16 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.AliasControllerApi(api_client)
-    alias_id = 'alias_id_example' # str | aliasId
-before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by sent before given date time (optional)
+    alias_id = 'alias_id_example' # str | 
 page = 0 # int | Optional page index alias email list pagination (optional) (default to 0)
-since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by sent after given date time (optional)
 size = 20 # int | Optional page size alias email list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
+since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by sent after given date time (optional)
+before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by sent before given date time (optional)
 
     try:
         # Get emails for an alias
-        api_response = api_instance.get_alias_emails(alias_id, before=before, page=page, since=since, size=size, sort=sort)
+        api_response = api_instance.get_alias_emails(alias_id, page=page, size=size, sort=sort, since=since, before=before)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling AliasControllerApi->get_alias_emails: %s\n" % e)
@@ -311,12 +303,12 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **alias_id** | [**str**]()| aliasId | 
- **before** | **datetime**| Optional filter by sent before given date time | [optional] 
+ **alias_id** | [**str**]()|  | 
  **page** | **int**| Optional page index alias email list pagination | [optional] [default to 0]
- **since** | **datetime**| Optional filter by sent after given date time | [optional] 
  **size** | **int**| Optional page size alias email list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
+ **since** | **datetime**| Optional filter by sent after given date time | [optional] 
+ **before** | **datetime**| Optional filter by sent before given date time | [optional] 
 
 ### Return type
 
@@ -329,20 +321,17 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_alias_threads**
-> PageThreadProjection get_alias_threads(alias_id, before=before, page=page, since=since, size=size, sort=sort)
+> PageThreadProjection get_alias_threads(alias_id, page=page, size=size, sort=sort, since=since, before=before)
 
 Get threads created for an alias
 
@@ -357,10 +346,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -370,7 +359,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -382,16 +371,16 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.AliasControllerApi(api_client)
-    alias_id = 'alias_id_example' # str | aliasId
-before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by sent before given date time (optional)
+    alias_id = 'alias_id_example' # str | 
 page = 0 # int | Optional page index in thread list pagination (optional) (default to 0)
-since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by sent after given date time (optional)
 size = 20 # int | Optional page size in thread list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
+since = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by sent after given date time (optional)
+before = '2013-10-20T19:20:30+01:00' # datetime | Optional filter by sent before given date time (optional)
 
     try:
         # Get threads created for an alias
-        api_response = api_instance.get_alias_threads(alias_id, before=before, page=page, since=since, size=size, sort=sort)
+        api_response = api_instance.get_alias_threads(alias_id, page=page, size=size, sort=sort, since=since, before=before)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling AliasControllerApi->get_alias_threads: %s\n" % e)
@@ -401,12 +390,12 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **alias_id** | [**str**]()| aliasId | 
- **before** | **datetime**| Optional filter by sent before given date time | [optional] 
+ **alias_id** | [**str**]()|  | 
  **page** | **int**| Optional page index in thread list pagination | [optional] [default to 0]
- **since** | **datetime**| Optional filter by sent after given date time | [optional] 
  **size** | **int**| Optional page size in thread list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
+ **since** | **datetime**| Optional filter by sent after given date time | [optional] 
+ **before** | **datetime**| Optional filter by sent before given date time | [optional] 
 
 ### Return type
 
@@ -419,20 +408,17 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_aliases**
-> PageAlias get_aliases(before=before, page=page, since=since, size=size, sort=sort)
+> PageAlias get_aliases(page=page, size=size, sort=sort, since=since, before=before)
 
 Get all email aliases you have created
 
@@ -447,10 +433,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -460,7 +446,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -472,15 +458,15 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.AliasControllerApi(api_client)
-    before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
-page = 0 # int | Optional page index in alias list pagination (optional) (default to 0)
-since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
+    page = 0 # int | Optional page index in alias list pagination (optional) (default to 0)
 size = 20 # int | Optional page size in alias list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
+since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
+before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
 
     try:
         # Get all email aliases you have created
-        api_response = api_instance.get_aliases(before=before, page=page, since=since, size=size, sort=sort)
+        api_response = api_instance.get_aliases(page=page, size=size, sort=sort, since=since, before=before)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling AliasControllerApi->get_aliases: %s\n" % e)
@@ -490,11 +476,11 @@ sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (d
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
  **page** | **int**| Optional page index in alias list pagination | [optional] [default to 0]
- **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
  **size** | **int**| Optional page size in alias list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
+ **since** | **datetime**| Filter by created at after the given timestamp | [optional] 
+ **before** | **datetime**| Filter by created at before the given timestamp | [optional] 
 
 ### Return type
 
@@ -507,15 +493,12 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
@@ -535,10 +518,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -548,7 +531,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -562,7 +545,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     api_instance = mailslurp_client.AliasControllerApi(api_client)
     alias_id = 'alias_id_example' # str | ID of the alias that email belongs to
 email_id = 'email_id_example' # str | ID of the email that should be replied to
-reply_to_alias_email_options = mailslurp_client.ReplyToAliasEmailOptions() # ReplyToAliasEmailOptions | replyToAliasEmailOptions
+reply_to_alias_email_options = mailslurp_client.ReplyToAliasEmailOptions() # ReplyToAliasEmailOptions | 
 
     try:
         # Reply to an email
@@ -578,7 +561,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **alias_id** | [**str**]()| ID of the alias that email belongs to | 
  **email_id** | [**str**]()| ID of the email that should be replied to | 
- **reply_to_alias_email_options** | [**ReplyToAliasEmailOptions**](ReplyToAliasEmailOptions)| replyToAliasEmailOptions | 
+ **reply_to_alias_email_options** | [**ReplyToAliasEmailOptions**](ReplyToAliasEmailOptions)|  | 
 
 ### Return type
 
@@ -591,21 +574,17 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**201** | Created |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **send_alias_email**
-> SentEmailDto send_alias_email(alias_id, send_email_options=send_email_options)
+> SentEmailDto send_alias_email(alias_id, send_email_options)
 
 Send an email from an alias inbox
 
@@ -620,10 +599,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -633,7 +612,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -645,12 +624,12 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.AliasControllerApi(api_client)
-    alias_id = 'alias_id_example' # str | aliasId
-send_email_options = mailslurp_client.SendEmailOptions() # SendEmailOptions | Options for the email to be sent (optional)
+    alias_id = 'alias_id_example' # str | 
+send_email_options = mailslurp_client.SendEmailOptions() # SendEmailOptions | 
 
     try:
         # Send an email from an alias inbox
-        api_response = api_instance.send_alias_email(alias_id, send_email_options=send_email_options)
+        api_response = api_instance.send_alias_email(alias_id, send_email_options)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling AliasControllerApi->send_alias_email: %s\n" % e)
@@ -660,8 +639,8 @@ send_email_options = mailslurp_client.SendEmailOptions() # SendEmailOptions | Op
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **alias_id** | [**str**]()| aliasId | 
- **send_email_options** | [**SendEmailOptions**](SendEmailOptions)| Options for the email to be sent | [optional] 
+ **alias_id** | [**str**]()|  | 
+ **send_email_options** | [**SendEmailOptions**](SendEmailOptions)|  | 
 
 ### Return type
 
@@ -674,21 +653,17 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**201** | Created |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **update_alias**
-> update_alias(alias_id, update_alias_options)
+> AliasDto update_alias(alias_id, update_alias_options)
 
 Update an email alias
 
@@ -701,10 +676,10 @@ import time
 import mailslurp_client
 from mailslurp_client.rest import ApiException
 from pprint import pprint
-# Defining the host is optional and defaults to https://api.mailslurp.com
+# Defining the host is optional and defaults to http://localhost:8080
 # See configuration.py for a list of all supported configuration parameters.
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com"
+    host = "http://localhost:8080"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -714,7 +689,7 @@ configuration = mailslurp_client.Configuration(
 
 # Configure API key authorization: API_KEY
 configuration = mailslurp_client.Configuration(
-    host = "https://api.mailslurp.com",
+    host = "http://localhost:8080",
     api_key = {
         'x-api-key': 'YOUR_API_KEY'
     }
@@ -726,12 +701,13 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.AliasControllerApi(api_client)
-    alias_id = 'alias_id_example' # str | aliasId
-update_alias_options = mailslurp_client.UpdateAliasOptions() # UpdateAliasOptions | updateAliasOptions
+    alias_id = 'alias_id_example' # str | 
+update_alias_options = mailslurp_client.UpdateAliasOptions() # UpdateAliasOptions | 
 
     try:
         # Update an email alias
-        api_instance.update_alias(alias_id, update_alias_options)
+        api_response = api_instance.update_alias(alias_id, update_alias_options)
+        pprint(api_response)
     except ApiException as e:
         print("Exception when calling AliasControllerApi->update_alias: %s\n" % e)
 ```
@@ -740,12 +716,12 @@ update_alias_options = mailslurp_client.UpdateAliasOptions() # UpdateAliasOption
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **alias_id** | [**str**]()| aliasId | 
- **update_alias_options** | [**UpdateAliasOptions**](UpdateAliasOptions)| updateAliasOptions | 
+ **alias_id** | [**str**]()|  | 
+ **update_alias_options** | [**UpdateAliasOptions**](UpdateAliasOptions)|  | 
 
 ### Return type
 
-void (empty response body)
+[**AliasDto**](AliasDto)
 
 ### Authorization
 
@@ -754,16 +730,12 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**201** | Created |  -  |
 **202** | Accepted |  -  |
-**401** | Unauthorized |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 

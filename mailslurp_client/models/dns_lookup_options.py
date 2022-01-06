@@ -34,33 +34,31 @@ class DNSLookupOptions(object):
     """
     openapi_types = {
         'hostname': 'str',
-        'omit_final_dns_dot': 'bool',
-        'record_types': 'list[str]'
+        'record_types': 'list[str]',
+        'omit_final_dns_dot': 'bool'
     }
 
     attribute_map = {
         'hostname': 'hostname',
-        'omit_final_dns_dot': 'omitFinalDNSDot',
-        'record_types': 'recordTypes'
+        'record_types': 'recordTypes',
+        'omit_final_dns_dot': 'omitFinalDNSDot'
     }
 
-    def __init__(self, hostname=None, omit_final_dns_dot=None, record_types=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, hostname=None, record_types=None, omit_final_dns_dot=None, local_vars_configuration=None):  # noqa: E501
         """DNSLookupOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._hostname = None
-        self._omit_final_dns_dot = None
         self._record_types = None
+        self._omit_final_dns_dot = None
         self.discriminator = None
 
-        if hostname is not None:
-            self.hostname = hostname
+        self.hostname = hostname
+        self.record_types = record_types
         if omit_final_dns_dot is not None:
             self.omit_final_dns_dot = omit_final_dns_dot
-        if record_types is not None:
-            self.record_types = record_types
 
     @property
     def hostname(self):
@@ -82,8 +80,43 @@ class DNSLookupOptions(object):
         :param hostname: The hostname of this DNSLookupOptions.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and hostname is None:  # noqa: E501
+            raise ValueError("Invalid value for `hostname`, must not be `None`")  # noqa: E501
 
         self._hostname = hostname
+
+    @property
+    def record_types(self):
+        """Gets the record_types of this DNSLookupOptions.  # noqa: E501
+
+        List of record types you wish to query such as MX, DNS, TXT, NS, A etc.  # noqa: E501
+
+        :return: The record_types of this DNSLookupOptions.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._record_types
+
+    @record_types.setter
+    def record_types(self, record_types):
+        """Sets the record_types of this DNSLookupOptions.
+
+        List of record types you wish to query such as MX, DNS, TXT, NS, A etc.  # noqa: E501
+
+        :param record_types: The record_types of this DNSLookupOptions.  # noqa: E501
+        :type: list[str]
+        """
+        if self.local_vars_configuration.client_side_validation and record_types is None:  # noqa: E501
+            raise ValueError("Invalid value for `record_types`, must not be `None`")  # noqa: E501
+        allowed_values = ["A", "NS", "MD", "MF", "CNAME", "SOA", "MB", "MG", "MR", "NULL", "WKS", "PTR", "HINFO", "MINFO", "MX", "TXT", "RP", "AFSDB", "X25", "ISDN", "RT", "NSAP", "NSAP_PTR", "SIG", "KEY", "PX", "GPOS", "AAAA", "LOC", "NXT", "EID", "NIMLOC", "SRV", "ATMA", "NAPTR", "KX", "CERT", "A6", "DNAME", "SINK", "OPT", "APL", "DS", "SSHFP", "IPSECKEY", "RRSIG", "NSEC", "DNSKEY", "DHCID", "NSEC3", "NSEC3PARAM", "TLSA", "SMIMEA", "HIP", "NINFO", "RKEY", "TALINK", "CDS", "CDNSKEY", "OPENPGPKEY", "CSYNC", "ZONEMD", "SVCB", "HTTPS", "SPF", "UINFO", "UID", "GID", "UNSPEC", "NID", "L32", "L64", "LP", "EUI48", "EUI64", "TKEY", "TSIG", "IXFR", "AXFR", "MAILB", "MAILA", "ANY", "URI", "CAA", "AVC", "DOA", "AMTRELAY", "TA", "DLV"]  # noqa: E501
+        if (self.local_vars_configuration.client_side_validation and
+                not set(record_types).issubset(set(allowed_values))):  # noqa: E501
+            raise ValueError(
+                "Invalid values for `record_types` [{0}], must be a subset of [{1}]"  # noqa: E501
+                .format(", ".join(map(str, set(record_types) - set(allowed_values))),  # noqa: E501
+                        ", ".join(map(str, allowed_values)))
+            )
+
+        self._record_types = record_types
 
     @property
     def omit_final_dns_dot(self):
@@ -107,37 +140,6 @@ class DNSLookupOptions(object):
         """
 
         self._omit_final_dns_dot = omit_final_dns_dot
-
-    @property
-    def record_types(self):
-        """Gets the record_types of this DNSLookupOptions.  # noqa: E501
-
-        List of record types you wish to query such as MX, DNS, TXT, NS, A etc.  # noqa: E501
-
-        :return: The record_types of this DNSLookupOptions.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._record_types
-
-    @record_types.setter
-    def record_types(self, record_types):
-        """Sets the record_types of this DNSLookupOptions.
-
-        List of record types you wish to query such as MX, DNS, TXT, NS, A etc.  # noqa: E501
-
-        :param record_types: The record_types of this DNSLookupOptions.  # noqa: E501
-        :type: list[str]
-        """
-        allowed_values = ["A", "NS", "MD", "MF", "CNAME", "SOA", "MB", "MG", "MR", "NULL", "WKS", "PTR", "HINFO", "MINFO", "MX", "TXT", "RP", "AFSDB", "X25", "ISDN", "RT", "NSAP", "NSAP_PTR", "SIG", "KEY", "PX", "GPOS", "AAAA", "LOC", "NXT", "EID", "NIMLOC", "SRV", "ATMA", "NAPTR", "KX", "CERT", "A6", "DNAME", "SINK", "OPT", "APL", "DS", "SSHFP", "IPSECKEY", "RRSIG", "NSEC", "DNSKEY", "DHCID", "NSEC3", "NSEC3PARAM", "TLSA", "SMIMEA", "HIP", "NINFO", "RKEY", "TALINK", "CDS", "CDNSKEY", "OPENPGPKEY", "CSYNC", "ZONEMD", "SVCB", "HTTPS", "SPF", "UINFO", "UID", "GID", "UNSPEC", "NID", "L32", "L64", "LP", "EUI48", "EUI64", "TKEY", "TSIG", "IXFR", "AXFR", "MAILB", "MAILA", "ANY", "URI", "CAA", "AVC", "DOA", "AMTRELAY", "TA", "DLV"]  # noqa: E501
-        if (self.local_vars_configuration.client_side_validation and
-                not set(record_types).issubset(set(allowed_values))):  # noqa: E501
-            raise ValueError(
-                "Invalid values for `record_types` [{0}], must be a subset of [{1}]"  # noqa: E501
-                .format(", ".join(map(str, set(record_types) - set(allowed_values))),  # noqa: E501
-                        ", ".join(map(str, allowed_values)))
-            )
-
-        self._record_types = record_types
 
     def to_dict(self):
         """Returns the model properties as a dict"""

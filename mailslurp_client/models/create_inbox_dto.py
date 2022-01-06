@@ -33,115 +33,69 @@ class CreateInboxDto(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'allow_team_access': 'bool',
-        'description': 'str',
         'email_address': 'str',
-        'expires_at': 'datetime',
-        'expires_in': 'int',
-        'favourite': 'bool',
-        'inbox_type': 'str',
         'name': 'str',
+        'description': 'str',
+        'use_domain_pool': 'bool',
         'tags': 'list[str]',
-        'use_domain_pool': 'bool'
+        'expires_at': 'datetime',
+        'favourite': 'bool',
+        'expires_in': 'int',
+        'allow_team_access': 'bool',
+        'inbox_type': 'str'
     }
 
     attribute_map = {
-        'allow_team_access': 'allowTeamAccess',
-        'description': 'description',
         'email_address': 'emailAddress',
-        'expires_at': 'expiresAt',
-        'expires_in': 'expiresIn',
-        'favourite': 'favourite',
-        'inbox_type': 'inboxType',
         'name': 'name',
+        'description': 'description',
+        'use_domain_pool': 'useDomainPool',
         'tags': 'tags',
-        'use_domain_pool': 'useDomainPool'
+        'expires_at': 'expiresAt',
+        'favourite': 'favourite',
+        'expires_in': 'expiresIn',
+        'allow_team_access': 'allowTeamAccess',
+        'inbox_type': 'inboxType'
     }
 
-    def __init__(self, allow_team_access=None, description=None, email_address=None, expires_at=None, expires_in=None, favourite=None, inbox_type=None, name=None, tags=None, use_domain_pool=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, email_address=None, name=None, description=None, use_domain_pool=None, tags=None, expires_at=None, favourite=None, expires_in=None, allow_team_access=None, inbox_type=None, local_vars_configuration=None):  # noqa: E501
         """CreateInboxDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._allow_team_access = None
-        self._description = None
         self._email_address = None
-        self._expires_at = None
-        self._expires_in = None
-        self._favourite = None
-        self._inbox_type = None
         self._name = None
-        self._tags = None
+        self._description = None
         self._use_domain_pool = None
+        self._tags = None
+        self._expires_at = None
+        self._favourite = None
+        self._expires_in = None
+        self._allow_team_access = None
+        self._inbox_type = None
         self.discriminator = None
 
-        if allow_team_access is not None:
-            self.allow_team_access = allow_team_access
-        if description is not None:
-            self.description = description
         if email_address is not None:
             self.email_address = email_address
-        if expires_at is not None:
-            self.expires_at = expires_at
-        if expires_in is not None:
-            self.expires_in = expires_in
-        if favourite is not None:
-            self.favourite = favourite
-        if inbox_type is not None:
-            self.inbox_type = inbox_type
         if name is not None:
             self.name = name
-        if tags is not None:
-            self.tags = tags
+        if description is not None:
+            self.description = description
         if use_domain_pool is not None:
             self.use_domain_pool = use_domain_pool
-
-    @property
-    def allow_team_access(self):
-        """Gets the allow_team_access of this CreateInboxDto.  # noqa: E501
-
-        DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.  # noqa: E501
-
-        :return: The allow_team_access of this CreateInboxDto.  # noqa: E501
-        :rtype: bool
-        """
-        return self._allow_team_access
-
-    @allow_team_access.setter
-    def allow_team_access(self, allow_team_access):
-        """Sets the allow_team_access of this CreateInboxDto.
-
-        DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.  # noqa: E501
-
-        :param allow_team_access: The allow_team_access of this CreateInboxDto.  # noqa: E501
-        :type: bool
-        """
-
-        self._allow_team_access = allow_team_access
-
-    @property
-    def description(self):
-        """Gets the description of this CreateInboxDto.  # noqa: E501
-
-        Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with  # noqa: E501
-
-        :return: The description of this CreateInboxDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._description
-
-    @description.setter
-    def description(self, description):
-        """Sets the description of this CreateInboxDto.
-
-        Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with  # noqa: E501
-
-        :param description: The description of this CreateInboxDto.  # noqa: E501
-        :type: str
-        """
-
-        self._description = description
+        if tags is not None:
+            self.tags = tags
+        if expires_at is not None:
+            self.expires_at = expires_at
+        if favourite is not None:
+            self.favourite = favourite
+        if expires_in is not None:
+            self.expires_in = expires_in
+        if allow_team_access is not None:
+            self.allow_team_access = allow_team_access
+        if inbox_type is not None:
+            self.inbox_type = inbox_type
 
     @property
     def email_address(self):
@@ -167,104 +121,6 @@ class CreateInboxDto(object):
         self._email_address = email_address
 
     @property
-    def expires_at(self):
-        """Gets the expires_at of this CreateInboxDto.  # noqa: E501
-
-        Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX.  # noqa: E501
-
-        :return: The expires_at of this CreateInboxDto.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._expires_at
-
-    @expires_at.setter
-    def expires_at(self, expires_at):
-        """Sets the expires_at of this CreateInboxDto.
-
-        Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX.  # noqa: E501
-
-        :param expires_at: The expires_at of this CreateInboxDto.  # noqa: E501
-        :type: datetime
-        """
-
-        self._expires_at = expires_at
-
-    @property
-    def expires_in(self):
-        """Gets the expires_in of this CreateInboxDto.  # noqa: E501
-
-        Number of milliseconds that inbox should exist for  # noqa: E501
-
-        :return: The expires_in of this CreateInboxDto.  # noqa: E501
-        :rtype: int
-        """
-        return self._expires_in
-
-    @expires_in.setter
-    def expires_in(self, expires_in):
-        """Sets the expires_in of this CreateInboxDto.
-
-        Number of milliseconds that inbox should exist for  # noqa: E501
-
-        :param expires_in: The expires_in of this CreateInboxDto.  # noqa: E501
-        :type: int
-        """
-
-        self._expires_in = expires_in
-
-    @property
-    def favourite(self):
-        """Gets the favourite of this CreateInboxDto.  # noqa: E501
-
-        Is the inbox a favorite. Marking an inbox as a favorite is typically done in the dashboard for quick access or filtering  # noqa: E501
-
-        :return: The favourite of this CreateInboxDto.  # noqa: E501
-        :rtype: bool
-        """
-        return self._favourite
-
-    @favourite.setter
-    def favourite(self, favourite):
-        """Sets the favourite of this CreateInboxDto.
-
-        Is the inbox a favorite. Marking an inbox as a favorite is typically done in the dashboard for quick access or filtering  # noqa: E501
-
-        :param favourite: The favourite of this CreateInboxDto.  # noqa: E501
-        :type: bool
-        """
-
-        self._favourite = favourite
-
-    @property
-    def inbox_type(self):
-        """Gets the inbox_type of this CreateInboxDto.  # noqa: E501
-
-        HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.  # noqa: E501
-
-        :return: The inbox_type of this CreateInboxDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._inbox_type
-
-    @inbox_type.setter
-    def inbox_type(self, inbox_type):
-        """Sets the inbox_type of this CreateInboxDto.
-
-        HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.  # noqa: E501
-
-        :param inbox_type: The inbox_type of this CreateInboxDto.  # noqa: E501
-        :type: str
-        """
-        allowed_values = ["HTTP_INBOX", "SMTP_INBOX"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and inbox_type not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `inbox_type` ({0}), must be one of {1}"  # noqa: E501
-                .format(inbox_type, allowed_values)
-            )
-
-        self._inbox_type = inbox_type
-
-    @property
     def name(self):
         """Gets the name of this CreateInboxDto.  # noqa: E501
 
@@ -286,6 +142,52 @@ class CreateInboxDto(object):
         """
 
         self._name = name
+
+    @property
+    def description(self):
+        """Gets the description of this CreateInboxDto.  # noqa: E501
+
+        Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with  # noqa: E501
+
+        :return: The description of this CreateInboxDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._description
+
+    @description.setter
+    def description(self, description):
+        """Sets the description of this CreateInboxDto.
+
+        Optional description of the inbox for labelling purposes. Is shown in the dashboard and can be used with  # noqa: E501
+
+        :param description: The description of this CreateInboxDto.  # noqa: E501
+        :type: str
+        """
+
+        self._description = description
+
+    @property
+    def use_domain_pool(self):
+        """Gets the use_domain_pool of this CreateInboxDto.  # noqa: E501
+
+        Use the MailSlurp domain name pool with this inbox when creating the email address. Defaults to null. If enabled the inbox will be an email address with a domain randomly chosen from a list of the MailSlurp domains. This is useful when the default `@mailslurp.com` email addresses used with inboxes are blocked or considered spam by a provider or receiving service. When domain pool is enabled an email address will be generated ending in `@mailslurp.{world,info,xyz,...}` . This means a TLD is randomly selecting from a list of `.biz`, `.info`, `.xyz` etc to add variance to the generated email addresses. When null or false MailSlurp uses the default behavior of `@mailslurp.com` or custom email address provided by the emailAddress field. Note this feature is only available for `HTTP` inbox types.  # noqa: E501
+
+        :return: The use_domain_pool of this CreateInboxDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._use_domain_pool
+
+    @use_domain_pool.setter
+    def use_domain_pool(self, use_domain_pool):
+        """Sets the use_domain_pool of this CreateInboxDto.
+
+        Use the MailSlurp domain name pool with this inbox when creating the email address. Defaults to null. If enabled the inbox will be an email address with a domain randomly chosen from a list of the MailSlurp domains. This is useful when the default `@mailslurp.com` email addresses used with inboxes are blocked or considered spam by a provider or receiving service. When domain pool is enabled an email address will be generated ending in `@mailslurp.{world,info,xyz,...}` . This means a TLD is randomly selecting from a list of `.biz`, `.info`, `.xyz` etc to add variance to the generated email addresses. When null or false MailSlurp uses the default behavior of `@mailslurp.com` or custom email address provided by the emailAddress field. Note this feature is only available for `HTTP` inbox types.  # noqa: E501
+
+        :param use_domain_pool: The use_domain_pool of this CreateInboxDto.  # noqa: E501
+        :type: bool
+        """
+
+        self._use_domain_pool = use_domain_pool
 
     @property
     def tags(self):
@@ -311,27 +213,125 @@ class CreateInboxDto(object):
         self._tags = tags
 
     @property
-    def use_domain_pool(self):
-        """Gets the use_domain_pool of this CreateInboxDto.  # noqa: E501
+    def expires_at(self):
+        """Gets the expires_at of this CreateInboxDto.  # noqa: E501
 
-        Use the MailSlurp domain name pool with this inbox when creating the email address. Defaults to null. If enabled the inbox will be an email address with a domain randomly chosen from a list of the MailSlurp domains. This is useful when the default `@mailslurp.com` email addresses used with inboxes are blocked or considered spam by a provider or receiving service. When domain pool is enabled an email address will be generated ending in `@mailslurp.{world,info,xyz,...}` . This means a TLD is randomly selecting from a list of `.biz`, `.info`, `.xyz` etc to add variance to the generated email addresses. When null or false MailSlurp uses the default behavior of `@mailslurp.com` or custom email address provided by the emailAddress field. Note this feature is only available for `HTTP` inbox types.  # noqa: E501
+        Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX.  # noqa: E501
 
-        :return: The use_domain_pool of this CreateInboxDto.  # noqa: E501
+        :return: The expires_at of this CreateInboxDto.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._expires_at
+
+    @expires_at.setter
+    def expires_at(self, expires_at):
+        """Sets the expires_at of this CreateInboxDto.
+
+        Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX.  # noqa: E501
+
+        :param expires_at: The expires_at of this CreateInboxDto.  # noqa: E501
+        :type: datetime
+        """
+
+        self._expires_at = expires_at
+
+    @property
+    def favourite(self):
+        """Gets the favourite of this CreateInboxDto.  # noqa: E501
+
+        Is the inbox a favorite. Marking an inbox as a favorite is typically done in the dashboard for quick access or filtering  # noqa: E501
+
+        :return: The favourite of this CreateInboxDto.  # noqa: E501
         :rtype: bool
         """
-        return self._use_domain_pool
+        return self._favourite
 
-    @use_domain_pool.setter
-    def use_domain_pool(self, use_domain_pool):
-        """Sets the use_domain_pool of this CreateInboxDto.
+    @favourite.setter
+    def favourite(self, favourite):
+        """Sets the favourite of this CreateInboxDto.
 
-        Use the MailSlurp domain name pool with this inbox when creating the email address. Defaults to null. If enabled the inbox will be an email address with a domain randomly chosen from a list of the MailSlurp domains. This is useful when the default `@mailslurp.com` email addresses used with inboxes are blocked or considered spam by a provider or receiving service. When domain pool is enabled an email address will be generated ending in `@mailslurp.{world,info,xyz,...}` . This means a TLD is randomly selecting from a list of `.biz`, `.info`, `.xyz` etc to add variance to the generated email addresses. When null or false MailSlurp uses the default behavior of `@mailslurp.com` or custom email address provided by the emailAddress field. Note this feature is only available for `HTTP` inbox types.  # noqa: E501
+        Is the inbox a favorite. Marking an inbox as a favorite is typically done in the dashboard for quick access or filtering  # noqa: E501
 
-        :param use_domain_pool: The use_domain_pool of this CreateInboxDto.  # noqa: E501
+        :param favourite: The favourite of this CreateInboxDto.  # noqa: E501
         :type: bool
         """
 
-        self._use_domain_pool = use_domain_pool
+        self._favourite = favourite
+
+    @property
+    def expires_in(self):
+        """Gets the expires_in of this CreateInboxDto.  # noqa: E501
+
+        Number of milliseconds that inbox should exist for  # noqa: E501
+
+        :return: The expires_in of this CreateInboxDto.  # noqa: E501
+        :rtype: int
+        """
+        return self._expires_in
+
+    @expires_in.setter
+    def expires_in(self, expires_in):
+        """Sets the expires_in of this CreateInboxDto.
+
+        Number of milliseconds that inbox should exist for  # noqa: E501
+
+        :param expires_in: The expires_in of this CreateInboxDto.  # noqa: E501
+        :type: int
+        """
+
+        self._expires_in = expires_in
+
+    @property
+    def allow_team_access(self):
+        """Gets the allow_team_access of this CreateInboxDto.  # noqa: E501
+
+        DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.  # noqa: E501
+
+        :return: The allow_team_access of this CreateInboxDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._allow_team_access
+
+    @allow_team_access.setter
+    def allow_team_access(self, allow_team_access):
+        """Sets the allow_team_access of this CreateInboxDto.
+
+        DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.  # noqa: E501
+
+        :param allow_team_access: The allow_team_access of this CreateInboxDto.  # noqa: E501
+        :type: bool
+        """
+
+        self._allow_team_access = allow_team_access
+
+    @property
+    def inbox_type(self):
+        """Gets the inbox_type of this CreateInboxDto.  # noqa: E501
+
+        Type of inbox. HTTP inboxes are faster and better for most cases. SMTP inboxes are more suited for public facing inbound messages (but cannot send).  # noqa: E501
+
+        :return: The inbox_type of this CreateInboxDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._inbox_type
+
+    @inbox_type.setter
+    def inbox_type(self, inbox_type):
+        """Sets the inbox_type of this CreateInboxDto.
+
+        Type of inbox. HTTP inboxes are faster and better for most cases. SMTP inboxes are more suited for public facing inbound messages (but cannot send).  # noqa: E501
+
+        :param inbox_type: The inbox_type of this CreateInboxDto.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["HTTP_INBOX", "SMTP_INBOX"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and inbox_type not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `inbox_type` ({0}), must be one of {1}"  # noqa: E501
+                .format(inbox_type, allowed_values)
+            )
+
+        self._inbox_type = inbox_type
 
     def to_dict(self):
         """Returns the model properties as a dict"""

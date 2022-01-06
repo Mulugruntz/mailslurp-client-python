@@ -46,12 +46,12 @@ class FormControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_address: Email address of the submitting user. Include this if you wish to record the submitters email address and reply to it later.
-        :param str redirect_to: Optional URL to redirect form submitter to after submission. If not present user will see a success message.
-        :param str spam_check: Optional but recommended field that catches spammers out. Include as a hidden form field but LEAVE EMPTY. Spam-bots will usually fill every field. If the _spamCheck field is filled the form submission will be ignored.
-        :param str subject: Optional subject of the email that will be sent.
-        :param str success_message: Optional success message to display if no _redirectTo present.
         :param str to: The email address that submitted form should be sent to.
+        :param str subject: Optional subject of the email that will be sent.
+        :param str redirect_to: Optional URL to redirect form submitter to after submission. If not present user will see a success message.
+        :param str email_address: Email address of the submitting user. Include this if you wish to record the submitters email address and reply to it later.
+        :param str success_message: Optional success message to display if no _redirectTo present.
+        :param str spam_check: Optional but recommended field that catches spammers out. Include as a hidden form field but LEAVE EMPTY. Spam-bots will usually fill every field. If the _spamCheck field is filled the form submission will be ignored.
         :param str other_parameters: All other parameters or fields will be accepted and attached to the sent email. This includes files and any HTML form field with a name. These fields will become the body of the email that is sent.
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -77,12 +77,12 @@ class FormControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_address: Email address of the submitting user. Include this if you wish to record the submitters email address and reply to it later.
-        :param str redirect_to: Optional URL to redirect form submitter to after submission. If not present user will see a success message.
-        :param str spam_check: Optional but recommended field that catches spammers out. Include as a hidden form field but LEAVE EMPTY. Spam-bots will usually fill every field. If the _spamCheck field is filled the form submission will be ignored.
-        :param str subject: Optional subject of the email that will be sent.
-        :param str success_message: Optional success message to display if no _redirectTo present.
         :param str to: The email address that submitted form should be sent to.
+        :param str subject: Optional subject of the email that will be sent.
+        :param str redirect_to: Optional URL to redirect form submitter to after submission. If not present user will see a success message.
+        :param str email_address: Email address of the submitting user. Include this if you wish to record the submitters email address and reply to it later.
+        :param str success_message: Optional success message to display if no _redirectTo present.
+        :param str spam_check: Optional but recommended field that catches spammers out. Include as a hidden form field but LEAVE EMPTY. Spam-bots will usually fill every field. If the _spamCheck field is filled the form submission will be ignored.
         :param str other_parameters: All other parameters or fields will be accepted and attached to the sent email. This includes files and any HTML form field with a name. These fields will become the body of the email that is sent.
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -101,12 +101,12 @@ class FormControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'email_address',
-            'redirect_to',
-            'spam_check',
-            'subject',
-            'success_message',
             'to',
+            'subject',
+            'redirect_to',
+            'email_address',
+            'success_message',
+            'spam_check',
             'other_parameters'
         ]
         all_params.extend(
@@ -132,34 +132,30 @@ class FormControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'to' in local_var_params and local_var_params['to'] is not None:  # noqa: E501
+            query_params.append(('_to', local_var_params['to']))  # noqa: E501
+        if 'subject' in local_var_params and local_var_params['subject'] is not None:  # noqa: E501
+            query_params.append(('_subject', local_var_params['subject']))  # noqa: E501
+        if 'redirect_to' in local_var_params and local_var_params['redirect_to'] is not None:  # noqa: E501
+            query_params.append(('_redirectTo', local_var_params['redirect_to']))  # noqa: E501
+        if 'email_address' in local_var_params and local_var_params['email_address'] is not None:  # noqa: E501
+            query_params.append(('_emailAddress', local_var_params['email_address']))  # noqa: E501
+        if 'success_message' in local_var_params and local_var_params['success_message'] is not None:  # noqa: E501
+            query_params.append(('_successMessage', local_var_params['success_message']))  # noqa: E501
+        if 'spam_check' in local_var_params and local_var_params['spam_check'] is not None:  # noqa: E501
+            query_params.append(('_spamCheck', local_var_params['spam_check']))  # noqa: E501
+        if 'other_parameters' in local_var_params and local_var_params['other_parameters'] is not None:  # noqa: E501
+            query_params.append(('otherParameters', local_var_params['other_parameters']))  # noqa: E501
 
         header_params = {}
 
         form_params = []
         local_var_files = {}
-        if 'email_address' in local_var_params:
-            form_params.append(('_emailAddress', local_var_params['email_address']))  # noqa: E501
-        if 'redirect_to' in local_var_params:
-            form_params.append(('_redirectTo', local_var_params['redirect_to']))  # noqa: E501
-        if 'spam_check' in local_var_params:
-            form_params.append(('_spamCheck', local_var_params['spam_check']))  # noqa: E501
-        if 'subject' in local_var_params:
-            form_params.append(('_subject', local_var_params['subject']))  # noqa: E501
-        if 'success_message' in local_var_params:
-            form_params.append(('_successMessage', local_var_params['success_message']))  # noqa: E501
-        if 'to' in local_var_params:
-            form_params.append(('_to', local_var_params['to']))  # noqa: E501
-        if 'other_parameters' in local_var_params:
-            form_params.append(('otherParameters', local_var_params['other_parameters']))  # noqa: E501
 
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
-
-        # HTTP header `Content-Type`
-        header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
-            ['multipart/form-data', 'application/x-www-form-urlencoded'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501

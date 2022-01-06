@@ -33,88 +33,90 @@ class AliasDto(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'created_at': 'datetime',
-        'email_address': 'str',
         'id': 'str',
-        'inbox_id': 'str',
-        'is_verified': 'bool',
+        'email_address': 'str',
         'masked_email_address': 'str',
+        'user_id': 'str',
+        'inbox_id': 'str',
         'name': 'str',
-        'updated_at': 'datetime',
         'use_threads': 'bool',
-        'user_id': 'str'
+        'created_at': 'datetime',
+        'updated_at': 'datetime',
+        'verified': 'bool'
     }
 
     attribute_map = {
-        'created_at': 'createdAt',
-        'email_address': 'emailAddress',
         'id': 'id',
-        'inbox_id': 'inboxId',
-        'is_verified': 'isVerified',
+        'email_address': 'emailAddress',
         'masked_email_address': 'maskedEmailAddress',
+        'user_id': 'userId',
+        'inbox_id': 'inboxId',
         'name': 'name',
-        'updated_at': 'updatedAt',
         'use_threads': 'useThreads',
-        'user_id': 'userId'
+        'created_at': 'createdAt',
+        'updated_at': 'updatedAt',
+        'verified': 'verified'
     }
 
-    def __init__(self, created_at=None, email_address=None, id=None, inbox_id=None, is_verified=None, masked_email_address=None, name=None, updated_at=None, use_threads=None, user_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, email_address=None, masked_email_address=None, user_id=None, inbox_id=None, name=None, use_threads=None, created_at=None, updated_at=None, verified=None, local_vars_configuration=None):  # noqa: E501
         """AliasDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._created_at = None
-        self._email_address = None
         self._id = None
-        self._inbox_id = None
-        self._is_verified = None
+        self._email_address = None
         self._masked_email_address = None
-        self._name = None
-        self._updated_at = None
-        self._use_threads = None
         self._user_id = None
+        self._inbox_id = None
+        self._name = None
+        self._use_threads = None
+        self._created_at = None
+        self._updated_at = None
+        self._verified = None
         self.discriminator = None
 
-        if created_at is not None:
-            self.created_at = created_at
+        if id is not None:
+            self.id = id
         if email_address is not None:
             self.email_address = email_address
-        self.id = id
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
-        if is_verified is not None:
-            self.is_verified = is_verified
         if masked_email_address is not None:
             self.masked_email_address = masked_email_address
+        if user_id is not None:
+            self.user_id = user_id
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
         if name is not None:
             self.name = name
-        if updated_at is not None:
-            self.updated_at = updated_at
         if use_threads is not None:
             self.use_threads = use_threads
-        self.user_id = user_id
+        if created_at is not None:
+            self.created_at = created_at
+        if updated_at is not None:
+            self.updated_at = updated_at
+        if verified is not None:
+            self.verified = verified
 
     @property
-    def created_at(self):
-        """Gets the created_at of this AliasDto.  # noqa: E501
+    def id(self):
+        """Gets the id of this AliasDto.  # noqa: E501
 
 
-        :return: The created_at of this AliasDto.  # noqa: E501
-        :rtype: datetime
+        :return: The id of this AliasDto.  # noqa: E501
+        :rtype: str
         """
-        return self._created_at
+        return self._id
 
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this AliasDto.
+    @id.setter
+    def id(self, id):
+        """Sets the id of this AliasDto.
 
 
-        :param created_at: The created_at of this AliasDto.  # noqa: E501
-        :type: datetime
+        :param id: The id of this AliasDto.  # noqa: E501
+        :type: str
         """
 
-        self._created_at = created_at
+        self._id = id
 
     @property
     def email_address(self):
@@ -140,27 +142,48 @@ class AliasDto(object):
         self._email_address = email_address
 
     @property
-    def id(self):
-        """Gets the id of this AliasDto.  # noqa: E501
+    def masked_email_address(self):
+        """Gets the masked_email_address of this AliasDto.  # noqa: E501
 
+        The underlying email address that is hidden and will received forwarded email  # noqa: E501
 
-        :return: The id of this AliasDto.  # noqa: E501
+        :return: The masked_email_address of this AliasDto.  # noqa: E501
         :rtype: str
         """
-        return self._id
+        return self._masked_email_address
 
-    @id.setter
-    def id(self, id):
-        """Sets the id of this AliasDto.
+    @masked_email_address.setter
+    def masked_email_address(self, masked_email_address):
+        """Sets the masked_email_address of this AliasDto.
 
+        The underlying email address that is hidden and will received forwarded email  # noqa: E501
 
-        :param id: The id of this AliasDto.  # noqa: E501
+        :param masked_email_address: The masked_email_address of this AliasDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
-            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
-        self._id = id
+        self._masked_email_address = masked_email_address
+
+    @property
+    def user_id(self):
+        """Gets the user_id of this AliasDto.  # noqa: E501
+
+
+        :return: The user_id of this AliasDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._user_id
+
+    @user_id.setter
+    def user_id(self, user_id):
+        """Sets the user_id of this AliasDto.
+
+
+        :param user_id: The user_id of this AliasDto.  # noqa: E501
+        :type: str
+        """
+
+        self._user_id = user_id
 
     @property
     def inbox_id(self):
@@ -186,52 +209,6 @@ class AliasDto(object):
         self._inbox_id = inbox_id
 
     @property
-    def is_verified(self):
-        """Gets the is_verified of this AliasDto.  # noqa: E501
-
-        Has the alias been verified. You must verify an alias if the masked email address has not yet been verified by your account  # noqa: E501
-
-        :return: The is_verified of this AliasDto.  # noqa: E501
-        :rtype: bool
-        """
-        return self._is_verified
-
-    @is_verified.setter
-    def is_verified(self, is_verified):
-        """Sets the is_verified of this AliasDto.
-
-        Has the alias been verified. You must verify an alias if the masked email address has not yet been verified by your account  # noqa: E501
-
-        :param is_verified: The is_verified of this AliasDto.  # noqa: E501
-        :type: bool
-        """
-
-        self._is_verified = is_verified
-
-    @property
-    def masked_email_address(self):
-        """Gets the masked_email_address of this AliasDto.  # noqa: E501
-
-        The underlying email address that is hidden and will received forwarded email  # noqa: E501
-
-        :return: The masked_email_address of this AliasDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._masked_email_address
-
-    @masked_email_address.setter
-    def masked_email_address(self, masked_email_address):
-        """Sets the masked_email_address of this AliasDto.
-
-        The underlying email address that is hidden and will received forwarded email  # noqa: E501
-
-        :param masked_email_address: The masked_email_address of this AliasDto.  # noqa: E501
-        :type: str
-        """
-
-        self._masked_email_address = masked_email_address
-
-    @property
     def name(self):
         """Gets the name of this AliasDto.  # noqa: E501
 
@@ -251,27 +228,6 @@ class AliasDto(object):
         """
 
         self._name = name
-
-    @property
-    def updated_at(self):
-        """Gets the updated_at of this AliasDto.  # noqa: E501
-
-
-        :return: The updated_at of this AliasDto.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._updated_at
-
-    @updated_at.setter
-    def updated_at(self, updated_at):
-        """Sets the updated_at of this AliasDto.
-
-
-        :param updated_at: The updated_at of this AliasDto.  # noqa: E501
-        :type: datetime
-        """
-
-        self._updated_at = updated_at
 
     @property
     def use_threads(self):
@@ -297,27 +253,67 @@ class AliasDto(object):
         self._use_threads = use_threads
 
     @property
-    def user_id(self):
-        """Gets the user_id of this AliasDto.  # noqa: E501
+    def created_at(self):
+        """Gets the created_at of this AliasDto.  # noqa: E501
 
 
-        :return: The user_id of this AliasDto.  # noqa: E501
-        :rtype: str
+        :return: The created_at of this AliasDto.  # noqa: E501
+        :rtype: datetime
         """
-        return self._user_id
+        return self._created_at
 
-    @user_id.setter
-    def user_id(self, user_id):
-        """Sets the user_id of this AliasDto.
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this AliasDto.
 
 
-        :param user_id: The user_id of this AliasDto.  # noqa: E501
-        :type: str
+        :param created_at: The created_at of this AliasDto.  # noqa: E501
+        :type: datetime
         """
-        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
-        self._user_id = user_id
+        self._created_at = created_at
+
+    @property
+    def updated_at(self):
+        """Gets the updated_at of this AliasDto.  # noqa: E501
+
+
+        :return: The updated_at of this AliasDto.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._updated_at
+
+    @updated_at.setter
+    def updated_at(self, updated_at):
+        """Sets the updated_at of this AliasDto.
+
+
+        :param updated_at: The updated_at of this AliasDto.  # noqa: E501
+        :type: datetime
+        """
+
+        self._updated_at = updated_at
+
+    @property
+    def verified(self):
+        """Gets the verified of this AliasDto.  # noqa: E501
+
+
+        :return: The verified of this AliasDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._verified
+
+    @verified.setter
+    def verified(self, verified):
+        """Sets the verified of this AliasDto.
+
+
+        :param verified: The verified of this AliasDto.  # noqa: E501
+        :type: bool
+        """
+
+        self._verified = verified
 
     def to_dict(self):
         """Returns the model properties as a dict"""

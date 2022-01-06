@@ -36,17 +36,13 @@ class TestEmailLinksResult(unittest.TestCase):
         # model = mailslurp_client.models.email_links_result.EmailLinksResult()  # noqa: E501
         if include_optional :
             return EmailLinksResult(
-                body = '0', 
                 links = [
                     '0'
-                    ]
+                    ], 
+                body = '0'
             )
         else :
             return EmailLinksResult(
-                body = '0',
-                links = [
-                    '0'
-                    ],
         )
 
     def testEmailLinksResult(self):

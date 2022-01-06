@@ -42,6 +42,13 @@ class TestCommonActionsControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_delete_email_address(self):
+        """Test case for delete_email_address
+
+        Delete inbox email address by inbox id  # noqa: E501
+        """
+        pass
+
     def test_empty_inbox(self):
         """Test case for empty_inbox
 

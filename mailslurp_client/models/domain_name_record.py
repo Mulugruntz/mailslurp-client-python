@@ -33,35 +33,68 @@ class DomainNameRecord(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'record_type': 'str',
         'name': 'str',
         'record_entries': 'list[str]',
-        'record_type': 'str',
         'ttl': 'int'
     }
 
     attribute_map = {
+        'record_type': 'recordType',
         'name': 'name',
         'record_entries': 'recordEntries',
-        'record_type': 'recordType',
         'ttl': 'ttl'
     }
 
-    def __init__(self, name=None, record_entries=None, record_type=None, ttl=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, record_type=None, name=None, record_entries=None, ttl=None, local_vars_configuration=None):  # noqa: E501
         """DomainNameRecord - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._record_type = None
         self._name = None
         self._record_entries = None
-        self._record_type = None
         self._ttl = None
         self.discriminator = None
 
-        self.name = name
-        self.record_entries = record_entries
-        self.record_type = record_type
-        self.ttl = ttl
+        if record_type is not None:
+            self.record_type = record_type
+        if name is not None:
+            self.name = name
+        if record_entries is not None:
+            self.record_entries = record_entries
+        if ttl is not None:
+            self.ttl = ttl
+
+    @property
+    def record_type(self):
+        """Gets the record_type of this DomainNameRecord.  # noqa: E501
+
+        Domain Name Server Record Types  # noqa: E501
+
+        :return: The record_type of this DomainNameRecord.  # noqa: E501
+        :rtype: str
+        """
+        return self._record_type
+
+    @record_type.setter
+    def record_type(self, record_type):
+        """Sets the record_type of this DomainNameRecord.
+
+        Domain Name Server Record Types  # noqa: E501
+
+        :param record_type: The record_type of this DomainNameRecord.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["A", "NS", "MD", "MF", "CNAME", "SOA", "MB", "MG", "MR", "NULL", "WKS", "PTR", "HINFO", "MINFO", "MX", "TXT", "RP", "AFSDB", "X25", "ISDN", "RT", "NSAP", "NSAP_PTR", "SIG", "KEY", "PX", "GPOS", "AAAA", "LOC", "NXT", "EID", "NIMLOC", "SRV", "ATMA", "NAPTR", "KX", "CERT", "A6", "DNAME", "SINK", "OPT", "APL", "DS", "SSHFP", "IPSECKEY", "RRSIG", "NSEC", "DNSKEY", "DHCID", "NSEC3", "NSEC3PARAM", "TLSA", "SMIMEA", "HIP", "NINFO", "RKEY", "TALINK", "CDS", "CDNSKEY", "OPENPGPKEY", "CSYNC", "ZONEMD", "SVCB", "HTTPS", "SPF", "UINFO", "UID", "GID", "UNSPEC", "NID", "L32", "L64", "LP", "EUI48", "EUI64", "TKEY", "TSIG", "IXFR", "AXFR", "MAILB", "MAILA", "ANY", "URI", "CAA", "AVC", "DOA", "AMTRELAY", "TA", "DLV"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and record_type not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `record_type` ({0}), must be one of {1}"  # noqa: E501
+                .format(record_type, allowed_values)
+            )
+
+        self._record_type = record_type
 
     @property
     def name(self):
@@ -81,8 +114,6 @@ class DomainNameRecord(object):
         :param name: The name of this DomainNameRecord.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and name is None:  # noqa: E501
-            raise ValueError("Invalid value for `name`, must not be `None`")  # noqa: E501
 
         self._name = name
 
@@ -104,39 +135,8 @@ class DomainNameRecord(object):
         :param record_entries: The record_entries of this DomainNameRecord.  # noqa: E501
         :type: list[str]
         """
-        if self.local_vars_configuration.client_side_validation and record_entries is None:  # noqa: E501
-            raise ValueError("Invalid value for `record_entries`, must not be `None`")  # noqa: E501
 
         self._record_entries = record_entries
-
-    @property
-    def record_type(self):
-        """Gets the record_type of this DomainNameRecord.  # noqa: E501
-
-
-        :return: The record_type of this DomainNameRecord.  # noqa: E501
-        :rtype: str
-        """
-        return self._record_type
-
-    @record_type.setter
-    def record_type(self, record_type):
-        """Sets the record_type of this DomainNameRecord.
-
-
-        :param record_type: The record_type of this DomainNameRecord.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and record_type is None:  # noqa: E501
-            raise ValueError("Invalid value for `record_type`, must not be `None`")  # noqa: E501
-        allowed_values = ["A", "NS", "MD", "MF", "CNAME", "SOA", "MB", "MG", "MR", "NULL", "WKS", "PTR", "HINFO", "MINFO", "MX", "TXT", "RP", "AFSDB", "X25", "ISDN", "RT", "NSAP", "NSAP_PTR", "SIG", "KEY", "PX", "GPOS", "AAAA", "LOC", "NXT", "EID", "NIMLOC", "SRV", "ATMA", "NAPTR", "KX", "CERT", "A6", "DNAME", "SINK", "OPT", "APL", "DS", "SSHFP", "IPSECKEY", "RRSIG", "NSEC", "DNSKEY", "DHCID", "NSEC3", "NSEC3PARAM", "TLSA", "SMIMEA", "HIP", "NINFO", "RKEY", "TALINK", "CDS", "CDNSKEY", "OPENPGPKEY", "CSYNC", "ZONEMD", "SVCB", "HTTPS", "SPF", "UINFO", "UID", "GID", "UNSPEC", "NID", "L32", "L64", "LP", "EUI48", "EUI64", "TKEY", "TSIG", "IXFR", "AXFR", "MAILB", "MAILA", "ANY", "URI", "CAA", "AVC", "DOA", "AMTRELAY", "TA", "DLV"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and record_type not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `record_type` ({0}), must be one of {1}"  # noqa: E501
-                .format(record_type, allowed_values)
-            )
-
-        self._record_type = record_type
 
     @property
     def ttl(self):
@@ -156,8 +156,6 @@ class DomainNameRecord(object):
         :param ttl: The ttl of this DomainNameRecord.  # noqa: E501
         :type: int
         """
-        if self.local_vars_configuration.client_side_validation and ttl is None:  # noqa: E501
-            raise ValueError("Invalid value for `ttl`, must not be `None`")  # noqa: E501
 
         self._ttl = ttl
 

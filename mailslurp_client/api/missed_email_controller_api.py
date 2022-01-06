@@ -45,13 +45,13 @@ class MissedEmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
-        :param str inbox_id: Optional inbox ID filter
         :param int page: Optional page index in list pagination
-        :param str search_filter: Optional search filter
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str search_filter: Optional search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
+        :param str inbox_id: Optional inbox ID filter
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -75,13 +75,13 @@ class MissedEmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
-        :param str inbox_id: Optional inbox ID filter
         :param int page: Optional page index in list pagination
-        :param str search_filter: Optional search filter
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str search_filter: Optional search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
+        :param str inbox_id: Optional inbox ID filter
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -99,13 +99,13 @@ class MissedEmailControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'before',
-            'inbox_id',
             'page',
+            'size',
+            'sort',
             'search_filter',
             'since',
-            'size',
-            'sort'
+            'before',
+            'inbox_id'
         ]
         all_params.extend(
             [
@@ -130,20 +130,20 @@ class MissedEmailControllerApi(object):
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
-        if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
-            query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
-            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
+            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
+        if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
+            query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
 
         header_params = {}
 
@@ -153,7 +153,7 @@ class MissedEmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -184,13 +184,13 @@ class MissedEmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
-        :param str inbox_id: Optional inbox ID filter
         :param int page: Optional page index in list pagination
-        :param str search_filter: Optional search filter
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str search_filter: Optional search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
+        :param str inbox_id: Optional inbox ID filter
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -215,13 +215,13 @@ class MissedEmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
-        :param str inbox_id: Optional inbox ID filter
         :param int page: Optional page index in list pagination
-        :param str search_filter: Optional search filter
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str search_filter: Optional search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
+        :param str inbox_id: Optional inbox ID filter
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -239,13 +239,13 @@ class MissedEmailControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'before',
-            'inbox_id',
             'page',
+            'size',
+            'sort',
             'search_filter',
             'since',
-            'size',
-            'sort'
+            'before',
+            'inbox_id'
         ]
         all_params.extend(
             [
@@ -270,20 +270,20 @@ class MissedEmailControllerApi(object):
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
-        if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
-            query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
-            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
+            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
+        if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
+            query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
 
         header_params = {}
 
@@ -293,7 +293,7 @@ class MissedEmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -323,7 +323,7 @@ class MissedEmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str missed_email_id: missedEmailId (required)
+        :param str missed_email_id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -347,7 +347,7 @@ class MissedEmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str missed_email_id: missedEmailId (required)
+        :param str missed_email_id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -405,7 +405,7 @@ class MissedEmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -426,21 +426,21 @@ class MissedEmailControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def wait_for_nth_missed_email(self, **kwargs):  # noqa: E501
+    def wait_for_nth_missed_email(self, index, **kwargs):  # noqa: E501
         """Wait for Nth missed email  # noqa: E501
 
         Wait for 0 based index missed email  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.wait_for_nth_missed_email(async_req=True)
+        >>> thread = api.wait_for_nth_missed_email(index, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
+        :param int index: Zero based index of the email to wait for. If 1 missed email already and you want to wait for the 2nd email pass index=1 (required)
         :param str inbox_id: Optional inbox ID filter
-        :param int index: Zero based index of the email to wait for. If 1 missed email already and you want to wait for the 2nd email pass index=1
-        :param datetime since: Filter by created at after the given timestamp
         :param int timeout: Optional timeout milliseconds
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -453,23 +453,23 @@ class MissedEmailControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.wait_for_nth_missed_email_with_http_info(**kwargs)  # noqa: E501
+        return self.wait_for_nth_missed_email_with_http_info(index, **kwargs)  # noqa: E501
 
-    def wait_for_nth_missed_email_with_http_info(self, **kwargs):  # noqa: E501
+    def wait_for_nth_missed_email_with_http_info(self, index, **kwargs):  # noqa: E501
         """Wait for Nth missed email  # noqa: E501
 
         Wait for 0 based index missed email  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.wait_for_nth_missed_email_with_http_info(async_req=True)
+        >>> thread = api.wait_for_nth_missed_email_with_http_info(index, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
+        :param int index: Zero based index of the email to wait for. If 1 missed email already and you want to wait for the 2nd email pass index=1 (required)
         :param str inbox_id: Optional inbox ID filter
-        :param int index: Zero based index of the email to wait for. If 1 missed email already and you want to wait for the 2nd email pass index=1
-        :param datetime since: Filter by created at after the given timestamp
         :param int timeout: Optional timeout milliseconds
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -487,11 +487,11 @@ class MissedEmailControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'before',
-            'inbox_id',
             'index',
+            'inbox_id',
+            'timeout',
             'since',
-            'timeout'
+            'before'
         ]
         all_params.extend(
             [
@@ -510,22 +510,30 @@ class MissedEmailControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
+        # verify the required parameter 'index' is set
+        if self.api_client.client_side_validation and ('index' not in local_var_params or  # noqa: E501
+                                                        local_var_params['index'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `index` when calling `wait_for_nth_missed_email`")  # noqa: E501
 
+        if self.api_client.client_side_validation and 'index' in local_var_params and local_var_params['index'] > 2147483647:  # noqa: E501
+            raise ApiValueError("Invalid value for parameter `index` when calling `wait_for_nth_missed_email`, must be a value less than or equal to `2147483647`")  # noqa: E501
+        if self.api_client.client_side_validation and 'index' in local_var_params and local_var_params['index'] < 0:  # noqa: E501
+            raise ApiValueError("Invalid value for parameter `index` when calling `wait_for_nth_missed_email`, must be a value greater than or equal to `0`")  # noqa: E501
         collection_formats = {}
 
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
+        if 'timeout' in local_var_params and local_var_params['timeout'] is not None:  # noqa: E501
+            query_params.append(('timeout', local_var_params['timeout']))  # noqa: E501
         if 'index' in local_var_params and local_var_params['index'] is not None:  # noqa: E501
             query_params.append(('index', local_var_params['index']))  # noqa: E501
         if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
             query_params.append(('since', local_var_params['since']))  # noqa: E501
-        if 'timeout' in local_var_params and local_var_params['timeout'] is not None:  # noqa: E501
-            query_params.append(('timeout', local_var_params['timeout']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
 
         header_params = {}
 
@@ -535,7 +543,7 @@ class MissedEmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501

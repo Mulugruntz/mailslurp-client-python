@@ -73,7 +73,6 @@ class TestGroupControllerApi(unittest.TestCase):
     def test_get_group_with_contacts_paginated(self):
         """Test case for get_group_with_contacts_paginated
 
-        Get group and paginated contacts belonging to it  # noqa: E501
         """
         pass
 

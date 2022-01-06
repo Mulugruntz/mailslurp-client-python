@@ -36,25 +36,24 @@ class TestWaitForConditions(unittest.TestCase):
         # model = mailslurp_client.models.wait_for_conditions.WaitForConditions()  # noqa: E501
         if include_optional :
             return WaitForConditions(
-                before = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                count = 56, 
-                count_type = 'EXACTLY', 
-                delay_timeout = 56, 
                 inbox_id = '0', 
+                count = 56, 
+                delay_timeout = 56, 
+                timeout = 56, 
+                unread_only = True, 
+                count_type = 'EXACTLY', 
                 matches = [
                     mailslurp_client.models.match_option.MatchOption(
                         field = 'SUBJECT', 
                         should = 'CONTAIN', 
                         value = '0', )
                     ], 
-                since = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 sort_direction = 'ASC', 
-                timeout = 56, 
-                unread_only = True
+                since = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                before = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return WaitForConditions(
-                inbox_id = '0',
                 timeout = 56,
         )
 

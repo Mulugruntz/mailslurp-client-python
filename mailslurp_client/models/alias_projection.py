@@ -33,145 +33,59 @@ class AliasProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'created_at': 'datetime',
-        'email_address': 'str',
-        'id': 'str',
-        'inbox_id': 'str',
         'name': 'str',
+        'id': 'str',
         'updated_at': 'datetime',
-        'use_threads': 'bool',
-        'user_id': 'str'
+        'user_id': 'str',
+        'email_address': 'str',
+        'inbox_id': 'str',
+        'created_at': 'datetime',
+        'use_threads': 'bool'
     }
 
     attribute_map = {
-        'created_at': 'createdAt',
-        'email_address': 'emailAddress',
-        'id': 'id',
-        'inbox_id': 'inboxId',
         'name': 'name',
+        'id': 'id',
         'updated_at': 'updatedAt',
-        'use_threads': 'useThreads',
-        'user_id': 'userId'
+        'user_id': 'userId',
+        'email_address': 'emailAddress',
+        'inbox_id': 'inboxId',
+        'created_at': 'createdAt',
+        'use_threads': 'useThreads'
     }
 
-    def __init__(self, created_at=None, email_address=None, id=None, inbox_id=None, name=None, updated_at=None, use_threads=None, user_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, id=None, updated_at=None, user_id=None, email_address=None, inbox_id=None, created_at=None, use_threads=None, local_vars_configuration=None):  # noqa: E501
         """AliasProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._created_at = None
-        self._email_address = None
-        self._id = None
-        self._inbox_id = None
         self._name = None
+        self._id = None
         self._updated_at = None
-        self._use_threads = None
         self._user_id = None
+        self._email_address = None
+        self._inbox_id = None
+        self._created_at = None
+        self._use_threads = None
         self.discriminator = None
 
-        self.created_at = created_at
-        self.email_address = email_address
-        self.id = id
-        self.inbox_id = inbox_id
         if name is not None:
             self.name = name
-        self.updated_at = updated_at
+        if id is not None:
+            self.id = id
+        if updated_at is not None:
+            self.updated_at = updated_at
+        if user_id is not None:
+            self.user_id = user_id
+        if email_address is not None:
+            self.email_address = email_address
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
+        if created_at is not None:
+            self.created_at = created_at
         if use_threads is not None:
             self.use_threads = use_threads
-        self.user_id = user_id
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this AliasProjection.  # noqa: E501
-
-
-        :return: The created_at of this AliasProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this AliasProjection.
-
-
-        :param created_at: The created_at of this AliasProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
-
-    @property
-    def email_address(self):
-        """Gets the email_address of this AliasProjection.  # noqa: E501
-
-
-        :return: The email_address of this AliasProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._email_address
-
-    @email_address.setter
-    def email_address(self, email_address):
-        """Sets the email_address of this AliasProjection.
-
-
-        :param email_address: The email_address of this AliasProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and email_address is None:  # noqa: E501
-            raise ValueError("Invalid value for `email_address`, must not be `None`")  # noqa: E501
-
-        self._email_address = email_address
-
-    @property
-    def id(self):
-        """Gets the id of this AliasProjection.  # noqa: E501
-
-
-        :return: The id of this AliasProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        """Sets the id of this AliasProjection.
-
-
-        :param id: The id of this AliasProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
-            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
-
-        self._id = id
-
-    @property
-    def inbox_id(self):
-        """Gets the inbox_id of this AliasProjection.  # noqa: E501
-
-
-        :return: The inbox_id of this AliasProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._inbox_id
-
-    @inbox_id.setter
-    def inbox_id(self, inbox_id):
-        """Sets the inbox_id of this AliasProjection.
-
-
-        :param inbox_id: The inbox_id of this AliasProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
-
-        self._inbox_id = inbox_id
 
     @property
     def name(self):
@@ -195,6 +109,27 @@ class AliasProjection(object):
         self._name = name
 
     @property
+    def id(self):
+        """Gets the id of this AliasProjection.  # noqa: E501
+
+
+        :return: The id of this AliasProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        """Sets the id of this AliasProjection.
+
+
+        :param id: The id of this AliasProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._id = id
+
+    @property
     def updated_at(self):
         """Gets the updated_at of this AliasProjection.  # noqa: E501
 
@@ -212,10 +147,92 @@ class AliasProjection(object):
         :param updated_at: The updated_at of this AliasProjection.  # noqa: E501
         :type: datetime
         """
-        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
 
         self._updated_at = updated_at
+
+    @property
+    def user_id(self):
+        """Gets the user_id of this AliasProjection.  # noqa: E501
+
+
+        :return: The user_id of this AliasProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._user_id
+
+    @user_id.setter
+    def user_id(self, user_id):
+        """Sets the user_id of this AliasProjection.
+
+
+        :param user_id: The user_id of this AliasProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._user_id = user_id
+
+    @property
+    def email_address(self):
+        """Gets the email_address of this AliasProjection.  # noqa: E501
+
+
+        :return: The email_address of this AliasProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._email_address
+
+    @email_address.setter
+    def email_address(self, email_address):
+        """Sets the email_address of this AliasProjection.
+
+
+        :param email_address: The email_address of this AliasProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._email_address = email_address
+
+    @property
+    def inbox_id(self):
+        """Gets the inbox_id of this AliasProjection.  # noqa: E501
+
+
+        :return: The inbox_id of this AliasProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._inbox_id
+
+    @inbox_id.setter
+    def inbox_id(self, inbox_id):
+        """Sets the inbox_id of this AliasProjection.
+
+
+        :param inbox_id: The inbox_id of this AliasProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._inbox_id = inbox_id
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this AliasProjection.  # noqa: E501
+
+
+        :return: The created_at of this AliasProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this AliasProjection.
+
+
+        :param created_at: The created_at of this AliasProjection.  # noqa: E501
+        :type: datetime
+        """
+
+        self._created_at = created_at
 
     @property
     def use_threads(self):
@@ -237,29 +254,6 @@ class AliasProjection(object):
         """
 
         self._use_threads = use_threads
-
-    @property
-    def user_id(self):
-        """Gets the user_id of this AliasProjection.  # noqa: E501
-
-
-        :return: The user_id of this AliasProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._user_id
-
-    @user_id.setter
-    def user_id(self, user_id):
-        """Sets the user_id of this AliasProjection.
-
-
-        :param user_id: The user_id of this AliasProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
-
-        self._user_id = user_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -61,7 +61,7 @@ class ConditionOption(object):
     def condition(self):
         """Gets the condition of this ConditionOption.  # noqa: E501
 
-        The condition to evaluate against the email  # noqa: E501
+        Condition of an email object that can be used to filter results  # noqa: E501
 
         :return: The condition of this ConditionOption.  # noqa: E501
         :rtype: str
@@ -72,7 +72,7 @@ class ConditionOption(object):
     def condition(self, condition):
         """Sets the condition of this ConditionOption.
 
-        The condition to evaluate against the email  # noqa: E501
+        Condition of an email object that can be used to filter results  # noqa: E501
 
         :param condition: The condition of this ConditionOption.  # noqa: E501
         :type: str
@@ -90,7 +90,7 @@ class ConditionOption(object):
     def value(self):
         """Gets the value of this ConditionOption.  # noqa: E501
 
-        What the condition should evaluate to. A string 'TRUE|FALSE' not a boolean.  # noqa: E501
+        Expected condition value  # noqa: E501
 
         :return: The value of this ConditionOption.  # noqa: E501
         :rtype: str
@@ -101,7 +101,7 @@ class ConditionOption(object):
     def value(self, value):
         """Sets the value of this ConditionOption.
 
-        What the condition should evaluate to. A string 'TRUE|FALSE' not a boolean.  # noqa: E501
+        Expected condition value  # noqa: E501
 
         :param value: The value of this ConditionOption.  # noqa: E501
         :type: str

@@ -36,8 +36,8 @@ class TestWebhookTestResponse(unittest.TestCase):
         # model = mailslurp_client.models.webhook_test_response.WebhookTestResponse()  # noqa: E501
         if include_optional :
             return WebhookTestResponse(
-                message = '0', 
-                status_code = 56
+                status_code = 56, 
+                message = '0'
             )
         else :
             return WebhookTestResponse(

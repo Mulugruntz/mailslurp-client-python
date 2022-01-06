@@ -33,32 +33,76 @@ class WebhookRedriveResult(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'message': 'str',
+        'webhook_result_id': 'str',
         'success': 'bool',
-        'webhook_result_id': 'str'
+        'message': 'str'
     }
 
     attribute_map = {
-        'message': 'message',
+        'webhook_result_id': 'webhookResultId',
         'success': 'success',
-        'webhook_result_id': 'webhookResultId'
+        'message': 'message'
     }
 
-    def __init__(self, message=None, success=None, webhook_result_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, webhook_result_id=None, success=None, message=None, local_vars_configuration=None):  # noqa: E501
         """WebhookRedriveResult - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._message = None
-        self._success = None
         self._webhook_result_id = None
+        self._success = None
+        self._message = None
         self.discriminator = None
 
+        if webhook_result_id is not None:
+            self.webhook_result_id = webhook_result_id
+        if success is not None:
+            self.success = success
         if message is not None:
             self.message = message
-        self.success = success
-        self.webhook_result_id = webhook_result_id
+
+    @property
+    def webhook_result_id(self):
+        """Gets the webhook_result_id of this WebhookRedriveResult.  # noqa: E501
+
+
+        :return: The webhook_result_id of this WebhookRedriveResult.  # noqa: E501
+        :rtype: str
+        """
+        return self._webhook_result_id
+
+    @webhook_result_id.setter
+    def webhook_result_id(self, webhook_result_id):
+        """Sets the webhook_result_id of this WebhookRedriveResult.
+
+
+        :param webhook_result_id: The webhook_result_id of this WebhookRedriveResult.  # noqa: E501
+        :type: str
+        """
+
+        self._webhook_result_id = webhook_result_id
+
+    @property
+    def success(self):
+        """Gets the success of this WebhookRedriveResult.  # noqa: E501
+
+
+        :return: The success of this WebhookRedriveResult.  # noqa: E501
+        :rtype: bool
+        """
+        return self._success
+
+    @success.setter
+    def success(self, success):
+        """Sets the success of this WebhookRedriveResult.
+
+
+        :param success: The success of this WebhookRedriveResult.  # noqa: E501
+        :type: bool
+        """
+
+        self._success = success
 
     @property
     def message(self):
@@ -80,52 +124,6 @@ class WebhookRedriveResult(object):
         """
 
         self._message = message
-
-    @property
-    def success(self):
-        """Gets the success of this WebhookRedriveResult.  # noqa: E501
-
-
-        :return: The success of this WebhookRedriveResult.  # noqa: E501
-        :rtype: bool
-        """
-        return self._success
-
-    @success.setter
-    def success(self, success):
-        """Sets the success of this WebhookRedriveResult.
-
-
-        :param success: The success of this WebhookRedriveResult.  # noqa: E501
-        :type: bool
-        """
-        if self.local_vars_configuration.client_side_validation and success is None:  # noqa: E501
-            raise ValueError("Invalid value for `success`, must not be `None`")  # noqa: E501
-
-        self._success = success
-
-    @property
-    def webhook_result_id(self):
-        """Gets the webhook_result_id of this WebhookRedriveResult.  # noqa: E501
-
-
-        :return: The webhook_result_id of this WebhookRedriveResult.  # noqa: E501
-        :rtype: str
-        """
-        return self._webhook_result_id
-
-    @webhook_result_id.setter
-    def webhook_result_id(self, webhook_result_id):
-        """Sets the webhook_result_id of this WebhookRedriveResult.
-
-
-        :param webhook_result_id: The webhook_result_id of this WebhookRedriveResult.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and webhook_result_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `webhook_result_id`, must not be `None`")  # noqa: E501
-
-        self._webhook_result_id = webhook_result_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

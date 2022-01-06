@@ -36,17 +36,17 @@ class TestOrganizationInboxProjection(unittest.TestCase):
         # model = mailslurp_client.models.organization_inbox_projection.OrganizationInboxProjection()  # noqa: E501
         if include_optional :
             return OrganizationInboxProjection(
+                id = '0', 
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                name = '0', 
                 email_address = '0', 
                 favourite = True, 
-                id = '0', 
-                inbox_type = 'HTTP_INBOX', 
-                name = '0', 
-                read_only = True, 
                 tags = [
                     '0'
                     ], 
-                team_access = True
+                team_access = True, 
+                inbox_type = 'HTTP_INBOX', 
+                read_only = True
             )
         else :
             return OrganizationInboxProjection(

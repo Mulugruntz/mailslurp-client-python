@@ -33,51 +33,29 @@ class InboxRulesetTestResult(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'matches': 'bool',
-        'ruleset_matches': 'dict(str, bool)'
+        'ruleset_matches': 'dict(str, bool)',
+        'matches': 'bool'
     }
 
     attribute_map = {
-        'matches': 'matches',
-        'ruleset_matches': 'rulesetMatches'
+        'ruleset_matches': 'rulesetMatches',
+        'matches': 'matches'
     }
 
-    def __init__(self, matches=None, ruleset_matches=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, ruleset_matches=None, matches=None, local_vars_configuration=None):  # noqa: E501
         """InboxRulesetTestResult - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._matches = None
         self._ruleset_matches = None
+        self._matches = None
         self.discriminator = None
 
-        self.matches = matches
         if ruleset_matches is not None:
             self.ruleset_matches = ruleset_matches
-
-    @property
-    def matches(self):
-        """Gets the matches of this InboxRulesetTestResult.  # noqa: E501
-
-
-        :return: The matches of this InboxRulesetTestResult.  # noqa: E501
-        :rtype: bool
-        """
-        return self._matches
-
-    @matches.setter
-    def matches(self, matches):
-        """Sets the matches of this InboxRulesetTestResult.
-
-
-        :param matches: The matches of this InboxRulesetTestResult.  # noqa: E501
-        :type: bool
-        """
-        if self.local_vars_configuration.client_side_validation and matches is None:  # noqa: E501
-            raise ValueError("Invalid value for `matches`, must not be `None`")  # noqa: E501
-
-        self._matches = matches
+        if matches is not None:
+            self.matches = matches
 
     @property
     def ruleset_matches(self):
@@ -101,6 +79,27 @@ class InboxRulesetTestResult(object):
         """
 
         self._ruleset_matches = ruleset_matches
+
+    @property
+    def matches(self):
+        """Gets the matches of this InboxRulesetTestResult.  # noqa: E501
+
+
+        :return: The matches of this InboxRulesetTestResult.  # noqa: E501
+        :rtype: bool
+        """
+        return self._matches
+
+    @matches.setter
+    def matches(self, matches):
+        """Sets the matches of this InboxRulesetTestResult.
+
+
+        :param matches: The matches of this InboxRulesetTestResult.  # noqa: E501
+        :type: bool
+        """
+
+        self._matches = matches
 
     def to_dict(self):
         """Returns the model properties as a dict"""

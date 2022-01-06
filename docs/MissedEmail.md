@@ -3,18 +3,18 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**attachment_count** | **int** |  | 
-**bcc** | **list[str]** |  | 
-**body_excerpt** | **str** |  | [optional] 
-**cc** | **list[str]** |  | 
-**created_at** | **datetime** |  | 
-**_from** | **str** |  | [optional] 
 **id** | **str** |  | [optional] 
-**inbox_ids** | **list[str]** |  | 
-**subject** | **str** |  | [optional] 
-**to** | **list[str]** |  | 
-**updated_at** | **datetime** |  | 
 **user_id** | **str** |  | [optional] 
+**subject** | **str** |  | [optional] 
+**body_excerpt** | **str** |  | [optional] 
+**attachment_count** | **int** |  | [optional] 
+**_from** | **str** |  | [optional] 
+**to** | **list[str]** |  | [optional] 
+**cc** | **list[str]** |  | [optional] 
+**bcc** | **list[str]** |  | [optional] 
+**inbox_ids** | **list[str]** |  | [optional] 
+**created_at** | **datetime** |  | [optional] 
+**updated_at** | **datetime** |  | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

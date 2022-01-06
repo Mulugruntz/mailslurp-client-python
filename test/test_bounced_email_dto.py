@@ -36,27 +36,23 @@ class TestBouncedEmailDto(unittest.TestCase):
         # model = mailslurp_client.models.bounced_email_dto.BouncedEmailDto()  # noqa: E501
         if include_optional :
             return BouncedEmailDto(
+                id = '0', 
+                user_id = '0', 
+                notification_type = '0', 
+                sent_to_recipients = [
+                    '0'
+                    ], 
+                sender = '0', 
                 bounce_mta = '0', 
+                bounce_type = '0', 
                 bounce_recipients = [
                     '0'
                     ], 
                 bounce_sub_type = '0', 
-                bounce_type = '0', 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                id = '0', 
-                notification_type = '0', 
-                sender = '0', 
-                sent_to_recipients = [
-                    '0'
-                    ], 
-                user_id = '0'
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return BouncedEmailDto(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                notification_type = '0',
-                sender = '0',
-                user_id = '0',
         )
 
     def testBouncedEmailDto(self):

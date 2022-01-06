@@ -33,58 +33,33 @@ class UploadAttachmentOptions(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'base64_contents': 'str',
         'content_type': 'str',
-        'filename': 'str'
+        'filename': 'str',
+        'base64_contents': 'str'
     }
 
     attribute_map = {
-        'base64_contents': 'base64Contents',
         'content_type': 'contentType',
-        'filename': 'filename'
+        'filename': 'filename',
+        'base64_contents': 'base64Contents'
     }
 
-    def __init__(self, base64_contents=None, content_type=None, filename=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content_type=None, filename=None, base64_contents=None, local_vars_configuration=None):  # noqa: E501
         """UploadAttachmentOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._base64_contents = None
         self._content_type = None
         self._filename = None
+        self._base64_contents = None
         self.discriminator = None
 
-        self.base64_contents = base64_contents
         if content_type is not None:
             self.content_type = content_type
         if filename is not None:
             self.filename = filename
-
-    @property
-    def base64_contents(self):
-        """Gets the base64_contents of this UploadAttachmentOptions.  # noqa: E501
-
-        Base64 encoded string of file contents. Typically this means reading the bytes or string content of a file and then converting that to a base64 encoded string. For examples of how to do this see https://www.mailslurp.com/guides/base64-file-uploads/  # noqa: E501
-
-        :return: The base64_contents of this UploadAttachmentOptions.  # noqa: E501
-        :rtype: str
-        """
-        return self._base64_contents
-
-    @base64_contents.setter
-    def base64_contents(self, base64_contents):
-        """Sets the base64_contents of this UploadAttachmentOptions.
-
-        Base64 encoded string of file contents. Typically this means reading the bytes or string content of a file and then converting that to a base64 encoded string. For examples of how to do this see https://www.mailslurp.com/guides/base64-file-uploads/  # noqa: E501
-
-        :param base64_contents: The base64_contents of this UploadAttachmentOptions.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and base64_contents is None:  # noqa: E501
-            raise ValueError("Invalid value for `base64_contents`, must not be `None`")  # noqa: E501
-
-        self._base64_contents = base64_contents
+        self.base64_contents = base64_contents
 
     @property
     def content_type(self):
@@ -131,6 +106,31 @@ class UploadAttachmentOptions(object):
         """
 
         self._filename = filename
+
+    @property
+    def base64_contents(self):
+        """Gets the base64_contents of this UploadAttachmentOptions.  # noqa: E501
+
+        Base64 encoded string of file contents. Typically this means reading the bytes or string content of a file and then converting that to a base64 encoded string. For examples of how to do this see https://www.mailslurp.com/guides/base64-file-uploads/  # noqa: E501
+
+        :return: The base64_contents of this UploadAttachmentOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self._base64_contents
+
+    @base64_contents.setter
+    def base64_contents(self, base64_contents):
+        """Sets the base64_contents of this UploadAttachmentOptions.
+
+        Base64 encoded string of file contents. Typically this means reading the bytes or string content of a file and then converting that to a base64 encoded string. For examples of how to do this see https://www.mailslurp.com/guides/base64-file-uploads/  # noqa: E501
+
+        :param base64_contents: The base64_contents of this UploadAttachmentOptions.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and base64_contents is None:  # noqa: E501
+            raise ValueError("Invalid value for `base64_contents`, must not be `None`")  # noqa: E501
+
+        self._base64_contents = base64_contents
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -60,7 +60,8 @@ class VerifyEmailAddressOptions(object):
 
         if mail_server_domain is not None:
             self.mail_server_domain = mail_server_domain
-        self.email_address = email_address
+        if email_address is not None:
+            self.email_address = email_address
         if sender_email_address is not None:
             self.sender_email_address = sender_email_address
         if port is not None:
@@ -105,8 +106,6 @@ class VerifyEmailAddressOptions(object):
         :param email_address: The email_address of this VerifyEmailAddressOptions.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and email_address is None:  # noqa: E501
-            raise ValueError("Invalid value for `email_address`, must not be `None`")  # noqa: E501
 
         self._email_address = email_address
 

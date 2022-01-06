@@ -37,15 +37,12 @@ class TestAbstractWebhookPayload(unittest.TestCase):
         if include_optional :
             return AbstractWebhookPayload(
                 event_name = 'EMAIL_RECEIVED', 
-                message_id = '0', 
                 webhook_id = '0', 
+                message_id = '0', 
                 webhook_name = '0'
             )
         else :
             return AbstractWebhookPayload(
-                event_name = 'EMAIL_RECEIVED',
-                message_id = '0',
-                webhook_id = '0',
         )
 
     def testAbstractWebhookPayload(self):

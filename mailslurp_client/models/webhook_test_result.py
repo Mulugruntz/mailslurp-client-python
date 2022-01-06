@@ -34,31 +34,33 @@ class WebhookTestResult(object):
     """
     openapi_types = {
         'message': 'str',
-        'request': 'WebhookTestRequest',
-        'response': 'WebhookTestResponse'
+        'response': 'WebhookTestResponse',
+        'request': 'WebhookTestRequest'
     }
 
     attribute_map = {
         'message': 'message',
-        'request': 'request',
-        'response': 'response'
+        'response': 'response',
+        'request': 'request'
     }
 
-    def __init__(self, message=None, request=None, response=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, message=None, response=None, request=None, local_vars_configuration=None):  # noqa: E501
         """WebhookTestResult - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._message = None
-        self._request = None
         self._response = None
+        self._request = None
         self.discriminator = None
 
         if message is not None:
             self.message = message
-        self.request = request
-        self.response = response
+        if response is not None:
+            self.response = response
+        if request is not None:
+            self.request = request
 
     @property
     def message(self):
@@ -82,29 +84,6 @@ class WebhookTestResult(object):
         self._message = message
 
     @property
-    def request(self):
-        """Gets the request of this WebhookTestResult.  # noqa: E501
-
-
-        :return: The request of this WebhookTestResult.  # noqa: E501
-        :rtype: WebhookTestRequest
-        """
-        return self._request
-
-    @request.setter
-    def request(self, request):
-        """Sets the request of this WebhookTestResult.
-
-
-        :param request: The request of this WebhookTestResult.  # noqa: E501
-        :type: WebhookTestRequest
-        """
-        if self.local_vars_configuration.client_side_validation and request is None:  # noqa: E501
-            raise ValueError("Invalid value for `request`, must not be `None`")  # noqa: E501
-
-        self._request = request
-
-    @property
     def response(self):
         """Gets the response of this WebhookTestResult.  # noqa: E501
 
@@ -122,10 +101,29 @@ class WebhookTestResult(object):
         :param response: The response of this WebhookTestResult.  # noqa: E501
         :type: WebhookTestResponse
         """
-        if self.local_vars_configuration.client_side_validation and response is None:  # noqa: E501
-            raise ValueError("Invalid value for `response`, must not be `None`")  # noqa: E501
 
         self._response = response
+
+    @property
+    def request(self):
+        """Gets the request of this WebhookTestResult.  # noqa: E501
+
+
+        :return: The request of this WebhookTestResult.  # noqa: E501
+        :rtype: WebhookTestRequest
+        """
+        return self._request
+
+    @request.setter
+    def request(self, request):
+        """Sets the request of this WebhookTestResult.
+
+
+        :param request: The request of this WebhookTestResult.  # noqa: E501
+        :type: WebhookTestRequest
+        """
+
+        self._request = request
 
     def to_dict(self):
         """Returns the model properties as a dict"""

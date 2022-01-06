@@ -52,8 +52,10 @@ class TemplateVariable(object):
         self._variable_type = None
         self.discriminator = None
 
-        self.name = name
-        self.variable_type = variable_type
+        if name is not None:
+            self.name = name
+        if variable_type is not None:
+            self.variable_type = variable_type
 
     @property
     def name(self):
@@ -73,8 +75,6 @@ class TemplateVariable(object):
         :param name: The name of this TemplateVariable.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and name is None:  # noqa: E501
-            raise ValueError("Invalid value for `name`, must not be `None`")  # noqa: E501
 
         self._name = name
 
@@ -96,8 +96,6 @@ class TemplateVariable(object):
         :param variable_type: The variable_type of this TemplateVariable.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and variable_type is None:  # noqa: E501
-            raise ValueError("Invalid value for `variable_type`, must not be `None`")  # noqa: E501
         allowed_values = ["STRING"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and variable_type not in allowed_values:  # noqa: E501
             raise ValueError(

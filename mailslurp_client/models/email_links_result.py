@@ -33,50 +33,29 @@ class EmailLinksResult(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'body': 'str',
-        'links': 'list[str]'
+        'links': 'list[str]',
+        'body': 'str'
     }
 
     attribute_map = {
-        'body': 'body',
-        'links': 'links'
+        'links': 'links',
+        'body': 'body'
     }
 
-    def __init__(self, body=None, links=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, links=None, body=None, local_vars_configuration=None):  # noqa: E501
         """EmailLinksResult - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._body = None
         self._links = None
+        self._body = None
         self.discriminator = None
 
-        self.body = body
-        self.links = links
-
-    @property
-    def body(self):
-        """Gets the body of this EmailLinksResult.  # noqa: E501
-
-
-        :return: The body of this EmailLinksResult.  # noqa: E501
-        :rtype: str
-        """
-        return self._body
-
-    @body.setter
-    def body(self, body):
-        """Sets the body of this EmailLinksResult.
-
-
-        :param body: The body of this EmailLinksResult.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and body is None:  # noqa: E501
-            raise ValueError("Invalid value for `body`, must not be `None`")  # noqa: E501
-
-        self._body = body
+        if links is not None:
+            self.links = links
+        if body is not None:
+            self.body = body
 
     @property
     def links(self):
@@ -96,10 +75,29 @@ class EmailLinksResult(object):
         :param links: The links of this EmailLinksResult.  # noqa: E501
         :type: list[str]
         """
-        if self.local_vars_configuration.client_side_validation and links is None:  # noqa: E501
-            raise ValueError("Invalid value for `links`, must not be `None`")  # noqa: E501
 
         self._links = links
+
+    @property
+    def body(self):
+        """Gets the body of this EmailLinksResult.  # noqa: E501
+
+
+        :return: The body of this EmailLinksResult.  # noqa: E501
+        :rtype: str
+        """
+        return self._body
+
+    @body.setter
+    def body(self, body):
+        """Sets the body of this EmailLinksResult.
+
+
+        :param body: The body of this EmailLinksResult.  # noqa: E501
+        :type: str
+        """
+
+        self._body = body
 
     def to_dict(self):
         """Returns the model properties as a dict"""

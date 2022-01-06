@@ -33,141 +33,99 @@ class WebhookResultDto(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'created_at': 'datetime',
-        'http_method': 'str',
         'id': 'str',
+        'user_id': 'str',
         'inbox_id': 'str',
+        'webhook_id': 'str',
+        'webhook_url': 'str',
         'message_id': 'str',
         'redrive_id': 'str',
-        'response_body_extract': 'str',
+        'http_method': 'str',
+        'webhook_event': 'str',
         'response_status': 'int',
         'response_time_millis': 'int',
+        'response_body_extract': 'str',
         'result_type': 'str',
-        'seen': 'bool',
+        'created_at': 'datetime',
         'updated_at': 'datetime',
-        'user_id': 'str',
-        'webhook_event': 'str',
-        'webhook_id': 'str',
-        'webhook_url': 'str'
+        'seen': 'bool'
     }
 
     attribute_map = {
-        'created_at': 'createdAt',
-        'http_method': 'httpMethod',
         'id': 'id',
+        'user_id': 'userId',
         'inbox_id': 'inboxId',
+        'webhook_id': 'webhookId',
+        'webhook_url': 'webhookUrl',
         'message_id': 'messageId',
         'redrive_id': 'redriveId',
-        'response_body_extract': 'responseBodyExtract',
+        'http_method': 'httpMethod',
+        'webhook_event': 'webhookEvent',
         'response_status': 'responseStatus',
         'response_time_millis': 'responseTimeMillis',
+        'response_body_extract': 'responseBodyExtract',
         'result_type': 'resultType',
-        'seen': 'seen',
+        'created_at': 'createdAt',
         'updated_at': 'updatedAt',
-        'user_id': 'userId',
-        'webhook_event': 'webhookEvent',
-        'webhook_id': 'webhookId',
-        'webhook_url': 'webhookUrl'
+        'seen': 'seen'
     }
 
-    def __init__(self, created_at=None, http_method=None, id=None, inbox_id=None, message_id=None, redrive_id=None, response_body_extract=None, response_status=None, response_time_millis=None, result_type=None, seen=None, updated_at=None, user_id=None, webhook_event=None, webhook_id=None, webhook_url=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, inbox_id=None, webhook_id=None, webhook_url=None, message_id=None, redrive_id=None, http_method=None, webhook_event=None, response_status=None, response_time_millis=None, response_body_extract=None, result_type=None, created_at=None, updated_at=None, seen=None, local_vars_configuration=None):  # noqa: E501
         """WebhookResultDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._created_at = None
-        self._http_method = None
         self._id = None
-        self._inbox_id = None
-        self._message_id = None
-        self._redrive_id = None
-        self._response_body_extract = None
-        self._response_status = None
-        self._response_time_millis = None
-        self._result_type = None
-        self._seen = None
-        self._updated_at = None
         self._user_id = None
-        self._webhook_event = None
+        self._inbox_id = None
         self._webhook_id = None
         self._webhook_url = None
+        self._message_id = None
+        self._redrive_id = None
+        self._http_method = None
+        self._webhook_event = None
+        self._response_status = None
+        self._response_time_millis = None
+        self._response_body_extract = None
+        self._result_type = None
+        self._created_at = None
+        self._updated_at = None
+        self._seen = None
         self.discriminator = None
 
-        self.created_at = created_at
-        self.http_method = http_method
         if id is not None:
             self.id = id
-        self.inbox_id = inbox_id
-        self.message_id = message_id
+        if user_id is not None:
+            self.user_id = user_id
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
+        if webhook_id is not None:
+            self.webhook_id = webhook_id
+        if webhook_url is not None:
+            self.webhook_url = webhook_url
+        if message_id is not None:
+            self.message_id = message_id
         if redrive_id is not None:
             self.redrive_id = redrive_id
-        if response_body_extract is not None:
-            self.response_body_extract = response_body_extract
+        if http_method is not None:
+            self.http_method = http_method
+        if webhook_event is not None:
+            self.webhook_event = webhook_event
         if response_status is not None:
             self.response_status = response_status
-        self.response_time_millis = response_time_millis
+        if response_time_millis is not None:
+            self.response_time_millis = response_time_millis
+        if response_body_extract is not None:
+            self.response_body_extract = response_body_extract
         if result_type is not None:
             self.result_type = result_type
+        if created_at is not None:
+            self.created_at = created_at
+        if updated_at is not None:
+            self.updated_at = updated_at
         if seen is not None:
             self.seen = seen
-        self.updated_at = updated_at
-        self.user_id = user_id
-        self.webhook_event = webhook_event
-        self.webhook_id = webhook_id
-        self.webhook_url = webhook_url
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this WebhookResultDto.  # noqa: E501
-
-
-        :return: The created_at of this WebhookResultDto.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this WebhookResultDto.
-
-
-        :param created_at: The created_at of this WebhookResultDto.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
-
-    @property
-    def http_method(self):
-        """Gets the http_method of this WebhookResultDto.  # noqa: E501
-
-
-        :return: The http_method of this WebhookResultDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._http_method
-
-    @http_method.setter
-    def http_method(self, http_method):
-        """Sets the http_method of this WebhookResultDto.
-
-
-        :param http_method: The http_method of this WebhookResultDto.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and http_method is None:  # noqa: E501
-            raise ValueError("Invalid value for `http_method`, must not be `None`")  # noqa: E501
-        allowed_values = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "TRACE"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and http_method not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `http_method` ({0}), must be one of {1}"  # noqa: E501
-                .format(http_method, allowed_values)
-            )
-
-        self._http_method = http_method
 
     @property
     def id(self):
@@ -191,6 +149,27 @@ class WebhookResultDto(object):
         self._id = id
 
     @property
+    def user_id(self):
+        """Gets the user_id of this WebhookResultDto.  # noqa: E501
+
+
+        :return: The user_id of this WebhookResultDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._user_id
+
+    @user_id.setter
+    def user_id(self, user_id):
+        """Sets the user_id of this WebhookResultDto.
+
+
+        :param user_id: The user_id of this WebhookResultDto.  # noqa: E501
+        :type: str
+        """
+
+        self._user_id = user_id
+
+    @property
     def inbox_id(self):
         """Gets the inbox_id of this WebhookResultDto.  # noqa: E501
 
@@ -208,10 +187,50 @@ class WebhookResultDto(object):
         :param inbox_id: The inbox_id of this WebhookResultDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
+
+    @property
+    def webhook_id(self):
+        """Gets the webhook_id of this WebhookResultDto.  # noqa: E501
+
+
+        :return: The webhook_id of this WebhookResultDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._webhook_id
+
+    @webhook_id.setter
+    def webhook_id(self, webhook_id):
+        """Sets the webhook_id of this WebhookResultDto.
+
+
+        :param webhook_id: The webhook_id of this WebhookResultDto.  # noqa: E501
+        :type: str
+        """
+
+        self._webhook_id = webhook_id
+
+    @property
+    def webhook_url(self):
+        """Gets the webhook_url of this WebhookResultDto.  # noqa: E501
+
+
+        :return: The webhook_url of this WebhookResultDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._webhook_url
+
+    @webhook_url.setter
+    def webhook_url(self, webhook_url):
+        """Sets the webhook_url of this WebhookResultDto.
+
+
+        :param webhook_url: The webhook_url of this WebhookResultDto.  # noqa: E501
+        :type: str
+        """
+
+        self._webhook_url = webhook_url
 
     @property
     def message_id(self):
@@ -231,8 +250,6 @@ class WebhookResultDto(object):
         :param message_id: The message_id of this WebhookResultDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and message_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `message_id`, must not be `None`")  # noqa: E501
 
         self._message_id = message_id
 
@@ -258,25 +275,58 @@ class WebhookResultDto(object):
         self._redrive_id = redrive_id
 
     @property
-    def response_body_extract(self):
-        """Gets the response_body_extract of this WebhookResultDto.  # noqa: E501
+    def http_method(self):
+        """Gets the http_method of this WebhookResultDto.  # noqa: E501
 
 
-        :return: The response_body_extract of this WebhookResultDto.  # noqa: E501
+        :return: The http_method of this WebhookResultDto.  # noqa: E501
         :rtype: str
         """
-        return self._response_body_extract
+        return self._http_method
 
-    @response_body_extract.setter
-    def response_body_extract(self, response_body_extract):
-        """Sets the response_body_extract of this WebhookResultDto.
+    @http_method.setter
+    def http_method(self, http_method):
+        """Sets the http_method of this WebhookResultDto.
 
 
-        :param response_body_extract: The response_body_extract of this WebhookResultDto.  # noqa: E501
+        :param http_method: The http_method of this WebhookResultDto.  # noqa: E501
         :type: str
         """
+        allowed_values = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "TRACE"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and http_method not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `http_method` ({0}), must be one of {1}"  # noqa: E501
+                .format(http_method, allowed_values)
+            )
 
-        self._response_body_extract = response_body_extract
+        self._http_method = http_method
+
+    @property
+    def webhook_event(self):
+        """Gets the webhook_event of this WebhookResultDto.  # noqa: E501
+
+
+        :return: The webhook_event of this WebhookResultDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._webhook_event
+
+    @webhook_event.setter
+    def webhook_event(self, webhook_event):
+        """Sets the webhook_event of this WebhookResultDto.
+
+
+        :param webhook_event: The webhook_event of this WebhookResultDto.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and webhook_event not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `webhook_event` ({0}), must be one of {1}"  # noqa: E501
+                .format(webhook_event, allowed_values)
+            )
+
+        self._webhook_event = webhook_event
 
     @property
     def response_status(self):
@@ -317,10 +367,29 @@ class WebhookResultDto(object):
         :param response_time_millis: The response_time_millis of this WebhookResultDto.  # noqa: E501
         :type: int
         """
-        if self.local_vars_configuration.client_side_validation and response_time_millis is None:  # noqa: E501
-            raise ValueError("Invalid value for `response_time_millis`, must not be `None`")  # noqa: E501
 
         self._response_time_millis = response_time_millis
+
+    @property
+    def response_body_extract(self):
+        """Gets the response_body_extract of this WebhookResultDto.  # noqa: E501
+
+
+        :return: The response_body_extract of this WebhookResultDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._response_body_extract
+
+    @response_body_extract.setter
+    def response_body_extract(self, response_body_extract):
+        """Sets the response_body_extract of this WebhookResultDto.
+
+
+        :param response_body_extract: The response_body_extract of this WebhookResultDto.  # noqa: E501
+        :type: str
+        """
+
+        self._response_body_extract = response_body_extract
 
     @property
     def result_type(self):
@@ -350,25 +419,25 @@ class WebhookResultDto(object):
         self._result_type = result_type
 
     @property
-    def seen(self):
-        """Gets the seen of this WebhookResultDto.  # noqa: E501
+    def created_at(self):
+        """Gets the created_at of this WebhookResultDto.  # noqa: E501
 
 
-        :return: The seen of this WebhookResultDto.  # noqa: E501
-        :rtype: bool
+        :return: The created_at of this WebhookResultDto.  # noqa: E501
+        :rtype: datetime
         """
-        return self._seen
+        return self._created_at
 
-    @seen.setter
-    def seen(self, seen):
-        """Sets the seen of this WebhookResultDto.
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this WebhookResultDto.
 
 
-        :param seen: The seen of this WebhookResultDto.  # noqa: E501
-        :type: bool
+        :param created_at: The created_at of this WebhookResultDto.  # noqa: E501
+        :type: datetime
         """
 
-        self._seen = seen
+        self._created_at = created_at
 
     @property
     def updated_at(self):
@@ -388,108 +457,29 @@ class WebhookResultDto(object):
         :param updated_at: The updated_at of this WebhookResultDto.  # noqa: E501
         :type: datetime
         """
-        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
 
         self._updated_at = updated_at
 
     @property
-    def user_id(self):
-        """Gets the user_id of this WebhookResultDto.  # noqa: E501
+    def seen(self):
+        """Gets the seen of this WebhookResultDto.  # noqa: E501
 
 
-        :return: The user_id of this WebhookResultDto.  # noqa: E501
-        :rtype: str
+        :return: The seen of this WebhookResultDto.  # noqa: E501
+        :rtype: bool
         """
-        return self._user_id
+        return self._seen
 
-    @user_id.setter
-    def user_id(self, user_id):
-        """Sets the user_id of this WebhookResultDto.
+    @seen.setter
+    def seen(self, seen):
+        """Sets the seen of this WebhookResultDto.
 
 
-        :param user_id: The user_id of this WebhookResultDto.  # noqa: E501
-        :type: str
+        :param seen: The seen of this WebhookResultDto.  # noqa: E501
+        :type: bool
         """
-        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
-        self._user_id = user_id
-
-    @property
-    def webhook_event(self):
-        """Gets the webhook_event of this WebhookResultDto.  # noqa: E501
-
-
-        :return: The webhook_event of this WebhookResultDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._webhook_event
-
-    @webhook_event.setter
-    def webhook_event(self, webhook_event):
-        """Sets the webhook_event of this WebhookResultDto.
-
-
-        :param webhook_event: The webhook_event of this WebhookResultDto.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and webhook_event is None:  # noqa: E501
-            raise ValueError("Invalid value for `webhook_event`, must not be `None`")  # noqa: E501
-        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and webhook_event not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `webhook_event` ({0}), must be one of {1}"  # noqa: E501
-                .format(webhook_event, allowed_values)
-            )
-
-        self._webhook_event = webhook_event
-
-    @property
-    def webhook_id(self):
-        """Gets the webhook_id of this WebhookResultDto.  # noqa: E501
-
-
-        :return: The webhook_id of this WebhookResultDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._webhook_id
-
-    @webhook_id.setter
-    def webhook_id(self, webhook_id):
-        """Sets the webhook_id of this WebhookResultDto.
-
-
-        :param webhook_id: The webhook_id of this WebhookResultDto.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and webhook_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `webhook_id`, must not be `None`")  # noqa: E501
-
-        self._webhook_id = webhook_id
-
-    @property
-    def webhook_url(self):
-        """Gets the webhook_url of this WebhookResultDto.  # noqa: E501
-
-
-        :return: The webhook_url of this WebhookResultDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._webhook_url
-
-    @webhook_url.setter
-    def webhook_url(self, webhook_url):
-        """Sets the webhook_url of this WebhookResultDto.
-
-
-        :param webhook_url: The webhook_url of this WebhookResultDto.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and webhook_url is None:  # noqa: E501
-            raise ValueError("Invalid value for `webhook_url`, must not be `None`")  # noqa: E501
-
-        self._webhook_url = webhook_url
+        self._seen = seen
 
     def to_dict(self):
         """Returns the model properties as a dict"""

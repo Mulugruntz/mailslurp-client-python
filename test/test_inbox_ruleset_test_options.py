@@ -40,7 +40,6 @@ class TestInboxRulesetTestOptions(unittest.TestCase):
             )
         else :
             return InboxRulesetTestOptions(
-                test_target = '0',
         )
 
     def testInboxRulesetTestOptions(self):

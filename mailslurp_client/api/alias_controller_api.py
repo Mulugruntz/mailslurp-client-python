@@ -46,7 +46,7 @@ class AliasControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param CreateAliasOptions create_alias_options: createAliasOptions (required)
+        :param CreateAliasOptions create_alias_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -71,7 +71,7 @@ class AliasControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param CreateAliasOptions create_alias_options: createAliasOptions (required)
+        :param CreateAliasOptions create_alias_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -129,7 +129,7 @@ class AliasControllerApi(object):
             body_params = local_var_params['create_alias_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -163,7 +163,7 @@ class AliasControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str alias_id: aliasId (required)
+        :param str alias_id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -187,7 +187,7 @@ class AliasControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str alias_id: aliasId (required)
+        :param str alias_id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -272,7 +272,7 @@ class AliasControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str alias_id: aliasId (required)
+        :param str alias_id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -297,7 +297,7 @@ class AliasControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str alias_id: aliasId (required)
+        :param str alias_id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -355,7 +355,7 @@ class AliasControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -386,12 +386,12 @@ class AliasControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str alias_id: aliasId (required)
-        :param datetime before: Optional filter by sent before given date time
+        :param str alias_id: (required)
         :param int page: Optional page index alias email list pagination
-        :param datetime since: Optional filter by sent after given date time
         :param int size: Optional page size alias email list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param datetime since: Optional filter by sent after given date time
+        :param datetime before: Optional filter by sent before given date time
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -416,12 +416,12 @@ class AliasControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str alias_id: aliasId (required)
-        :param datetime before: Optional filter by sent before given date time
+        :param str alias_id: (required)
         :param int page: Optional page index alias email list pagination
-        :param datetime since: Optional filter by sent after given date time
         :param int size: Optional page size alias email list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param datetime since: Optional filter by sent after given date time
+        :param datetime before: Optional filter by sent before given date time
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -440,11 +440,11 @@ class AliasControllerApi(object):
 
         all_params = [
             'alias_id',
-            'before',
             'page',
-            'since',
             'size',
-            'sort'
+            'sort',
+            'since',
+            'before'
         ]
         all_params.extend(
             [
@@ -475,16 +475,16 @@ class AliasControllerApi(object):
             path_params['aliasId'] = local_var_params['alias_id']  # noqa: E501
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
 
         header_params = {}
 
@@ -494,7 +494,7 @@ class AliasControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -525,12 +525,12 @@ class AliasControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str alias_id: aliasId (required)
-        :param datetime before: Optional filter by sent before given date time
+        :param str alias_id: (required)
         :param int page: Optional page index in thread list pagination
-        :param datetime since: Optional filter by sent after given date time
         :param int size: Optional page size in thread list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param datetime since: Optional filter by sent after given date time
+        :param datetime before: Optional filter by sent before given date time
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -555,12 +555,12 @@ class AliasControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str alias_id: aliasId (required)
-        :param datetime before: Optional filter by sent before given date time
+        :param str alias_id: (required)
         :param int page: Optional page index in thread list pagination
-        :param datetime since: Optional filter by sent after given date time
         :param int size: Optional page size in thread list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param datetime since: Optional filter by sent after given date time
+        :param datetime before: Optional filter by sent before given date time
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -579,11 +579,11 @@ class AliasControllerApi(object):
 
         all_params = [
             'alias_id',
-            'before',
             'page',
-            'since',
             'size',
-            'sort'
+            'sort',
+            'since',
+            'before'
         ]
         all_params.extend(
             [
@@ -614,16 +614,16 @@ class AliasControllerApi(object):
             path_params['aliasId'] = local_var_params['alias_id']  # noqa: E501
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
 
         header_params = {}
 
@@ -633,7 +633,7 @@ class AliasControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -664,11 +664,11 @@ class AliasControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
         :param int page: Optional page index in alias list pagination
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in alias list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -693,11 +693,11 @@ class AliasControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
         :param int page: Optional page index in alias list pagination
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in alias list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -715,11 +715,11 @@ class AliasControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'before',
             'page',
-            'since',
             'size',
-            'sort'
+            'sort',
+            'since',
+            'before'
         ]
         all_params.extend(
             [
@@ -744,16 +744,16 @@ class AliasControllerApi(object):
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
 
         header_params = {}
 
@@ -763,7 +763,7 @@ class AliasControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -796,7 +796,7 @@ class AliasControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param str alias_id: ID of the alias that email belongs to (required)
         :param str email_id: ID of the email that should be replied to (required)
-        :param ReplyToAliasEmailOptions reply_to_alias_email_options: replyToAliasEmailOptions (required)
+        :param ReplyToAliasEmailOptions reply_to_alias_email_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -823,7 +823,7 @@ class AliasControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param str alias_id: ID of the alias that email belongs to (required)
         :param str email_id: ID of the email that should be replied to (required)
-        :param ReplyToAliasEmailOptions reply_to_alias_email_options: replyToAliasEmailOptions (required)
+        :param ReplyToAliasEmailOptions reply_to_alias_email_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -895,7 +895,7 @@ class AliasControllerApi(object):
             body_params = local_var_params['reply_to_alias_email_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -920,18 +920,18 @@ class AliasControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def send_alias_email(self, alias_id, **kwargs):  # noqa: E501
+    def send_alias_email(self, alias_id, send_email_options, **kwargs):  # noqa: E501
         """Send an email from an alias inbox  # noqa: E501
 
         Send an email from an alias. Replies to the email will be forwarded to the alias masked email address  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.send_alias_email(alias_id, async_req=True)
+        >>> thread = api.send_alias_email(alias_id, send_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str alias_id: aliasId (required)
-        :param SendEmailOptions send_email_options: Options for the email to be sent
+        :param str alias_id: (required)
+        :param SendEmailOptions send_email_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -944,20 +944,20 @@ class AliasControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.send_alias_email_with_http_info(alias_id, **kwargs)  # noqa: E501
+        return self.send_alias_email_with_http_info(alias_id, send_email_options, **kwargs)  # noqa: E501
 
-    def send_alias_email_with_http_info(self, alias_id, **kwargs):  # noqa: E501
+    def send_alias_email_with_http_info(self, alias_id, send_email_options, **kwargs):  # noqa: E501
         """Send an email from an alias inbox  # noqa: E501
 
         Send an email from an alias. Replies to the email will be forwarded to the alias masked email address  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.send_alias_email_with_http_info(alias_id, async_req=True)
+        >>> thread = api.send_alias_email_with_http_info(alias_id, send_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str alias_id: aliasId (required)
-        :param SendEmailOptions send_email_options: Options for the email to be sent
+        :param str alias_id: (required)
+        :param SendEmailOptions send_email_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -999,6 +999,10 @@ class AliasControllerApi(object):
         if self.api_client.client_side_validation and ('alias_id' not in local_var_params or  # noqa: E501
                                                         local_var_params['alias_id'] is None):  # noqa: E501
             raise ApiValueError("Missing the required parameter `alias_id` when calling `send_alias_email`")  # noqa: E501
+        # verify the required parameter 'send_email_options' is set
+        if self.api_client.client_side_validation and ('send_email_options' not in local_var_params or  # noqa: E501
+                                                        local_var_params['send_email_options'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `send_email_options` when calling `send_alias_email`")  # noqa: E501
 
         collection_formats = {}
 
@@ -1018,7 +1022,7 @@ class AliasControllerApi(object):
             body_params = local_var_params['send_email_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -1052,8 +1056,8 @@ class AliasControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str alias_id: aliasId (required)
-        :param UpdateAliasOptions update_alias_options: updateAliasOptions (required)
+        :param str alias_id: (required)
+        :param UpdateAliasOptions update_alias_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1061,7 +1065,7 @@ class AliasControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: None
+        :return: AliasDto
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -1077,8 +1081,8 @@ class AliasControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str alias_id: aliasId (required)
-        :param UpdateAliasOptions update_alias_options: updateAliasOptions (required)
+        :param str alias_id: (required)
+        :param UpdateAliasOptions update_alias_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1088,7 +1092,7 @@ class AliasControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: None
+        :return: tuple(AliasDto, status_code(int), headers(HTTPHeaderDict))
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -1143,7 +1147,7 @@ class AliasControllerApi(object):
             body_params = local_var_params['update_alias_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -1160,7 +1164,7 @@ class AliasControllerApi(object):
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type=None,  # noqa: E501
+            response_type='AliasDto',  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get('async_req'),
             _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501

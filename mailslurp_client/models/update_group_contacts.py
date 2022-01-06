@@ -49,7 +49,8 @@ class UpdateGroupContacts(object):
         self._contact_ids = None
         self.discriminator = None
 
-        self.contact_ids = contact_ids
+        if contact_ids is not None:
+            self.contact_ids = contact_ids
 
     @property
     def contact_ids(self):
@@ -69,8 +70,6 @@ class UpdateGroupContacts(object):
         :param contact_ids: The contact_ids of this UpdateGroupContacts.  # noqa: E501
         :type: list[str]
         """
-        if self.local_vars_configuration.client_side_validation and contact_ids is None:  # noqa: E501
-            raise ValueError("Invalid value for `contact_ids`, must not be `None`")  # noqa: E501
 
         self._contact_ids = contact_ids
 

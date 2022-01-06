@@ -247,18 +247,18 @@ class EmailControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def download_attachment(self, attachment_id, email_id, **kwargs):  # noqa: E501
+    def download_attachment(self, email_id, attachment_id, **kwargs):  # noqa: E501
         """Get email attachment bytes. Returned as `octet-stream` with content type header. If you have trouble with byte responses try the `downloadAttachmentBase64` response endpoints and convert the base 64 encoded content to a file or string.  # noqa: E501
 
         Returns the specified attachment for a given email as a stream / array of bytes. You can find attachment ids in email responses endpoint responses. The response type is application/octet-stream.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.download_attachment(attachment_id, email_id, async_req=True)
+        >>> thread = api.download_attachment(email_id, attachment_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str attachment_id: ID of attachment (required)
         :param str email_id: ID of email (required)
+        :param str attachment_id: ID of attachment (required)
         :param str api_key: Can pass apiKey in url for this request if you wish to download the file in a browser. Content type will be set to original content type of the attachment file. This is so that browsers can download the file correctly.
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -267,25 +267,25 @@ class EmailControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: str
+        :return: list[str]
                  If the method is called asynchronously,
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.download_attachment_with_http_info(attachment_id, email_id, **kwargs)  # noqa: E501
+        return self.download_attachment_with_http_info(email_id, attachment_id, **kwargs)  # noqa: E501
 
-    def download_attachment_with_http_info(self, attachment_id, email_id, **kwargs):  # noqa: E501
+    def download_attachment_with_http_info(self, email_id, attachment_id, **kwargs):  # noqa: E501
         """Get email attachment bytes. Returned as `octet-stream` with content type header. If you have trouble with byte responses try the `downloadAttachmentBase64` response endpoints and convert the base 64 encoded content to a file or string.  # noqa: E501
 
         Returns the specified attachment for a given email as a stream / array of bytes. You can find attachment ids in email responses endpoint responses. The response type is application/octet-stream.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.download_attachment_with_http_info(attachment_id, email_id, async_req=True)
+        >>> thread = api.download_attachment_with_http_info(email_id, attachment_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str attachment_id: ID of attachment (required)
         :param str email_id: ID of email (required)
+        :param str attachment_id: ID of attachment (required)
         :param str api_key: Can pass apiKey in url for this request if you wish to download the file in a browser. Content type will be set to original content type of the attachment file. This is so that browsers can download the file correctly.
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -296,7 +296,7 @@ class EmailControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: tuple(str, status_code(int), headers(HTTPHeaderDict))
+        :return: tuple(list[str], status_code(int), headers(HTTPHeaderDict))
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -304,8 +304,8 @@ class EmailControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'attachment_id',
             'email_id',
+            'attachment_id',
             'api_key'
         ]
         all_params.extend(
@@ -325,22 +325,22 @@ class EmailControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'attachment_id' is set
-        if self.api_client.client_side_validation and ('attachment_id' not in local_var_params or  # noqa: E501
-                                                        local_var_params['attachment_id'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `attachment_id` when calling `download_attachment`")  # noqa: E501
         # verify the required parameter 'email_id' is set
         if self.api_client.client_side_validation and ('email_id' not in local_var_params or  # noqa: E501
                                                         local_var_params['email_id'] is None):  # noqa: E501
             raise ApiValueError("Missing the required parameter `email_id` when calling `download_attachment`")  # noqa: E501
+        # verify the required parameter 'attachment_id' is set
+        if self.api_client.client_side_validation and ('attachment_id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['attachment_id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `attachment_id` when calling `download_attachment`")  # noqa: E501
 
         collection_formats = {}
 
         path_params = {}
-        if 'attachment_id' in local_var_params:
-            path_params['attachmentId'] = local_var_params['attachment_id']  # noqa: E501
         if 'email_id' in local_var_params:
             path_params['emailId'] = local_var_params['email_id']  # noqa: E501
+        if 'attachment_id' in local_var_params:
+            path_params['attachmentId'] = local_var_params['attachment_id']  # noqa: E501
 
         query_params = []
         if 'api_key' in local_var_params and local_var_params['api_key'] is not None:  # noqa: E501
@@ -367,7 +367,7 @@ class EmailControllerApi(object):
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type='str',  # noqa: E501
+            response_type='list[str]',  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get('async_req'),
             _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
@@ -375,18 +375,18 @@ class EmailControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def download_attachment_base64(self, attachment_id, email_id, **kwargs):  # noqa: E501
+    def download_attachment_base64(self, email_id, attachment_id, **kwargs):  # noqa: E501
         """Get email attachment as base64 encoded string as an alternative to binary responses. Decode the `base64FileContents` as a `utf-8` encoded string or array of bytes depending on the `contentType`.  # noqa: E501
 
         Returns the specified attachment for a given email as a base 64 encoded string. The response type is application/json. This method is similar to the `downloadAttachment` method but allows some clients to get around issues with binary responses.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.download_attachment_base64(attachment_id, email_id, async_req=True)
+        >>> thread = api.download_attachment_base64(email_id, attachment_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str attachment_id: ID of attachment (required)
         :param str email_id: ID of email (required)
+        :param str attachment_id: ID of attachment (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -399,20 +399,20 @@ class EmailControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.download_attachment_base64_with_http_info(attachment_id, email_id, **kwargs)  # noqa: E501
+        return self.download_attachment_base64_with_http_info(email_id, attachment_id, **kwargs)  # noqa: E501
 
-    def download_attachment_base64_with_http_info(self, attachment_id, email_id, **kwargs):  # noqa: E501
+    def download_attachment_base64_with_http_info(self, email_id, attachment_id, **kwargs):  # noqa: E501
         """Get email attachment as base64 encoded string as an alternative to binary responses. Decode the `base64FileContents` as a `utf-8` encoded string or array of bytes depending on the `contentType`.  # noqa: E501
 
         Returns the specified attachment for a given email as a base 64 encoded string. The response type is application/json. This method is similar to the `downloadAttachment` method but allows some clients to get around issues with binary responses.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.download_attachment_base64_with_http_info(attachment_id, email_id, async_req=True)
+        >>> thread = api.download_attachment_base64_with_http_info(email_id, attachment_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str attachment_id: ID of attachment (required)
         :param str email_id: ID of email (required)
+        :param str attachment_id: ID of attachment (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -430,8 +430,8 @@ class EmailControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'attachment_id',
-            'email_id'
+            'email_id',
+            'attachment_id'
         ]
         all_params.extend(
             [
@@ -450,22 +450,22 @@ class EmailControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'attachment_id' is set
-        if self.api_client.client_side_validation and ('attachment_id' not in local_var_params or  # noqa: E501
-                                                        local_var_params['attachment_id'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `attachment_id` when calling `download_attachment_base64`")  # noqa: E501
         # verify the required parameter 'email_id' is set
         if self.api_client.client_side_validation and ('email_id' not in local_var_params or  # noqa: E501
                                                         local_var_params['email_id'] is None):  # noqa: E501
             raise ApiValueError("Missing the required parameter `email_id` when calling `download_attachment_base64`")  # noqa: E501
+        # verify the required parameter 'attachment_id' is set
+        if self.api_client.client_side_validation and ('attachment_id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['attachment_id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `attachment_id` when calling `download_attachment_base64`")  # noqa: E501
 
         collection_formats = {}
 
         path_params = {}
-        if 'attachment_id' in local_var_params:
-            path_params['attachmentId'] = local_var_params['attachment_id']  # noqa: E501
         if 'email_id' in local_var_params:
             path_params['emailId'] = local_var_params['email_id']  # noqa: E501
+        if 'attachment_id' in local_var_params:
+            path_params['attachmentId'] = local_var_params['attachment_id']  # noqa: E501
 
         query_params = []
 
@@ -477,7 +477,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -591,7 +591,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['text/html', 'text/plain'])  # noqa: E501
+            ['text/plain', 'text/html'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -630,7 +630,7 @@ class EmailControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: str
+        :return: list[str]
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -657,7 +657,7 @@ class EmailControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: tuple(str, status_code(int), headers(HTTPHeaderDict))
+        :return: tuple(list[str], status_code(int), headers(HTTPHeaderDict))
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -718,7 +718,7 @@ class EmailControllerApi(object):
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type='str',  # noqa: E501
+            response_type='list[str]',  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get('async_req'),
             _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
@@ -737,7 +737,7 @@ class EmailControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str email_id: ID of email (required)
-        :param ForwardEmailOptions forward_email_options: forwardEmailOptions (required)
+        :param ForwardEmailOptions forward_email_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -763,7 +763,7 @@ class EmailControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str email_id: ID of email (required)
-        :param ForwardEmailOptions forward_email_options: forwardEmailOptions (required)
+        :param ForwardEmailOptions forward_email_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -828,7 +828,7 @@ class EmailControllerApi(object):
             body_params = local_var_params['forward_email_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -853,18 +853,18 @@ class EmailControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def get_attachment_meta_data(self, attachment_id, email_id, **kwargs):  # noqa: E501
+    def get_attachment_meta_data(self, email_id, attachment_id, **kwargs):  # noqa: E501
         """Get email attachment metadata. This is the `contentType` and `contentLength` of an attachment. To get the individual attachments  use the `downloadAttachment` methods.  # noqa: E501
 
         Returns the metadata such as name and content-type for a given attachment and email.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_attachment_meta_data(attachment_id, email_id, async_req=True)
+        >>> thread = api.get_attachment_meta_data(email_id, attachment_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str attachment_id: ID of attachment (required)
         :param str email_id: ID of email (required)
+        :param str attachment_id: ID of attachment (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -877,20 +877,20 @@ class EmailControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.get_attachment_meta_data_with_http_info(attachment_id, email_id, **kwargs)  # noqa: E501
+        return self.get_attachment_meta_data_with_http_info(email_id, attachment_id, **kwargs)  # noqa: E501
 
-    def get_attachment_meta_data_with_http_info(self, attachment_id, email_id, **kwargs):  # noqa: E501
+    def get_attachment_meta_data_with_http_info(self, email_id, attachment_id, **kwargs):  # noqa: E501
         """Get email attachment metadata. This is the `contentType` and `contentLength` of an attachment. To get the individual attachments  use the `downloadAttachment` methods.  # noqa: E501
 
         Returns the metadata such as name and content-type for a given attachment and email.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_attachment_meta_data_with_http_info(attachment_id, email_id, async_req=True)
+        >>> thread = api.get_attachment_meta_data_with_http_info(email_id, attachment_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str attachment_id: ID of attachment (required)
         :param str email_id: ID of email (required)
+        :param str attachment_id: ID of attachment (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -908,8 +908,8 @@ class EmailControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'attachment_id',
-            'email_id'
+            'email_id',
+            'attachment_id'
         ]
         all_params.extend(
             [
@@ -928,22 +928,22 @@ class EmailControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'attachment_id' is set
-        if self.api_client.client_side_validation and ('attachment_id' not in local_var_params or  # noqa: E501
-                                                        local_var_params['attachment_id'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `attachment_id` when calling `get_attachment_meta_data`")  # noqa: E501
         # verify the required parameter 'email_id' is set
         if self.api_client.client_side_validation and ('email_id' not in local_var_params or  # noqa: E501
                                                         local_var_params['email_id'] is None):  # noqa: E501
             raise ApiValueError("Missing the required parameter `email_id` when calling `get_attachment_meta_data`")  # noqa: E501
+        # verify the required parameter 'attachment_id' is set
+        if self.api_client.client_side_validation and ('attachment_id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['attachment_id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `attachment_id` when calling `get_attachment_meta_data`")  # noqa: E501
 
         collection_formats = {}
 
         path_params = {}
-        if 'attachment_id' in local_var_params:
-            path_params['attachmentId'] = local_var_params['attachment_id']  # noqa: E501
         if 'email_id' in local_var_params:
             path_params['emailId'] = local_var_params['email_id']  # noqa: E501
+        if 'attachment_id' in local_var_params:
+            path_params['attachmentId'] = local_var_params['attachment_id']  # noqa: E501
 
         query_params = []
 
@@ -955,7 +955,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -976,13 +976,13 @@ class EmailControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def get_attachments1(self, email_id, **kwargs):  # noqa: E501
+    def get_attachments(self, email_id, **kwargs):  # noqa: E501
         """Get all email attachment metadata. Metadata includes name and size of attachments.  # noqa: E501
 
         Returns an array of attachment metadata such as name and content-type for a given email if present.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_attachments1(email_id, async_req=True)
+        >>> thread = api.get_attachments(email_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
@@ -999,15 +999,15 @@ class EmailControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.get_attachments1_with_http_info(email_id, **kwargs)  # noqa: E501
+        return self.get_attachments_with_http_info(email_id, **kwargs)  # noqa: E501
 
-    def get_attachments1_with_http_info(self, email_id, **kwargs):  # noqa: E501
+    def get_attachments_with_http_info(self, email_id, **kwargs):  # noqa: E501
         """Get all email attachment metadata. Metadata includes name and size of attachments.  # noqa: E501
 
         Returns an array of attachment metadata such as name and content-type for a given email if present.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_attachments1_with_http_info(email_id, async_req=True)
+        >>> thread = api.get_attachments_with_http_info(email_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
@@ -1044,14 +1044,14 @@ class EmailControllerApi(object):
             if key not in all_params:
                 raise ApiTypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method get_attachments1" % key
+                    " to method get_attachments" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
         # verify the required parameter 'email_id' is set
         if self.api_client.client_side_validation and ('email_id' not in local_var_params or  # noqa: E501
                                                         local_var_params['email_id'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `email_id` when calling `get_attachments1`")  # noqa: E501
+            raise ApiValueError("Missing the required parameter `email_id` when calling `get_attachments`")  # noqa: E501
 
         collection_formats = {}
 
@@ -1069,7 +1069,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -1100,7 +1100,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: (required)
         :param bool decode: Decode email body quoted-printable encoding to plain text. SMTP servers often encode text using quoted-printable format (for instance `=D7`). This can be a pain for testing
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -1126,7 +1126,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: (required)
         :param bool decode: Decode email body quoted-printable encoding to plain text. SMTP servers often encode text using quoted-printable format (for instance `=D7`). This can be a pain for testing
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -1188,7 +1188,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -1220,7 +1220,7 @@ class EmailControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str email_id: ID of email to match against (required)
-        :param ContentMatchOptions content_match_options: contentMatchOptions (required)
+        :param ContentMatchOptions content_match_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1246,7 +1246,7 @@ class EmailControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str email_id: ID of email to match against (required)
-        :param ContentMatchOptions content_match_options: contentMatchOptions (required)
+        :param ContentMatchOptions content_match_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1311,7 +1311,7 @@ class EmailControllerApi(object):
             body_params = local_var_params['content_match_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -1418,7 +1418,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -1449,8 +1449,8 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
-        :param bool decode: decode
+        :param str email_id: (required)
+        :param bool decode:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1475,8 +1475,8 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
-        :param bool decode: decode
+        :param str email_id: (required)
+        :param bool decode:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1558,18 +1558,18 @@ class EmailControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def get_email_html_query(self, email_id, **kwargs):  # noqa: E501
+    def get_email_html_query(self, email_id, html_selector, **kwargs):  # noqa: E501
         """Parse and return text from an email, stripping HTML and decoding encoded characters  # noqa: E501
 
         Parse an email body and return the content as an array of text. HTML parsing uses JSoup which supports JQuery/CSS style selectors  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_email_html_query(email_id, async_req=True)
+        >>> thread = api.get_email_html_query(email_id, html_selector, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
         :param str email_id: ID of email to perform HTML query on (required)
-        :param str html_selector: HTML selector to search for. Uses JQuery/JSoup/CSS style selector like '.my-div' to match content. See https://jsoup.org/apidocs/org/jsoup/select/Selector.html for more information.
+        :param str html_selector: HTML selector to search for. Uses JQuery/JSoup/CSS style selector like '.my-div' to match content. See https://jsoup.org/apidocs/org/jsoup/select/Selector.html for more information. (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1582,20 +1582,20 @@ class EmailControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.get_email_html_query_with_http_info(email_id, **kwargs)  # noqa: E501
+        return self.get_email_html_query_with_http_info(email_id, html_selector, **kwargs)  # noqa: E501
 
-    def get_email_html_query_with_http_info(self, email_id, **kwargs):  # noqa: E501
+    def get_email_html_query_with_http_info(self, email_id, html_selector, **kwargs):  # noqa: E501
         """Parse and return text from an email, stripping HTML and decoding encoded characters  # noqa: E501
 
         Parse an email body and return the content as an array of text. HTML parsing uses JSoup which supports JQuery/CSS style selectors  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_email_html_query_with_http_info(email_id, async_req=True)
+        >>> thread = api.get_email_html_query_with_http_info(email_id, html_selector, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
         :param str email_id: ID of email to perform HTML query on (required)
-        :param str html_selector: HTML selector to search for. Uses JQuery/JSoup/CSS style selector like '.my-div' to match content. See https://jsoup.org/apidocs/org/jsoup/select/Selector.html for more information.
+        :param str html_selector: HTML selector to search for. Uses JQuery/JSoup/CSS style selector like '.my-div' to match content. See https://jsoup.org/apidocs/org/jsoup/select/Selector.html for more information. (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1637,6 +1637,10 @@ class EmailControllerApi(object):
         if self.api_client.client_side_validation and ('email_id' not in local_var_params or  # noqa: E501
                                                         local_var_params['email_id'] is None):  # noqa: E501
             raise ApiValueError("Missing the required parameter `email_id` when calling `get_email_html_query`")  # noqa: E501
+        # verify the required parameter 'html_selector' is set
+        if self.api_client.client_side_validation and ('html_selector' not in local_var_params or  # noqa: E501
+                                                        local_var_params['html_selector'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `html_selector` when calling `get_email_html_query`")  # noqa: E501
 
         collection_formats = {}
 
@@ -1656,7 +1660,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -1770,7 +1774,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -1894,7 +1898,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -1925,14 +1929,14 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Optional filter emails received before given date time
         :param list[str] inbox_id: Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account.
         :param int page: Optional page index in email list pagination
-        :param str search_filter: Optional search filter. Searches email recipients, sender, subject, email address and ID. Does not search email body
-        :param datetime since: Optional filter emails received after given date time
         :param int size: Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param bool unread_only: Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly
+        :param str search_filter: Optional search filter. Searches email recipients, sender, subject, email address and ID. Does not search email body
+        :param datetime since: Optional filter emails received after given date time
+        :param datetime before: Optional filter emails received before given date time
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1957,14 +1961,14 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Optional filter emails received before given date time
         :param list[str] inbox_id: Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account.
         :param int page: Optional page index in email list pagination
-        :param str search_filter: Optional search filter. Searches email recipients, sender, subject, email address and ID. Does not search email body
-        :param datetime since: Optional filter emails received after given date time
         :param int size: Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param bool unread_only: Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly
+        :param str search_filter: Optional search filter. Searches email recipients, sender, subject, email address and ID. Does not search email body
+        :param datetime since: Optional filter emails received after given date time
+        :param datetime before: Optional filter emails received before given date time
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1982,14 +1986,14 @@ class EmailControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'before',
             'inbox_id',
             'page',
-            'search_filter',
-            'since',
             'size',
             'sort',
-            'unread_only'
+            'unread_only',
+            'search_filter',
+            'since',
+            'before'
         ]
         all_params.extend(
             [
@@ -2009,28 +2013,30 @@ class EmailControllerApi(object):
             local_var_params[key] = val
         del local_var_params['kwargs']
 
+        if self.api_client.client_side_validation and 'size' in local_var_params and local_var_params['size'] > 100:  # noqa: E501
+            raise ApiValueError("Invalid value for parameter `size` when calling `get_emails_paginated`, must be a value less than or equal to `100`")  # noqa: E501
         collection_formats = {}
 
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
             collection_formats['inboxId'] = 'multi'  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
-            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
         if 'unread_only' in local_var_params and local_var_params['unread_only'] is not None:  # noqa: E501
             query_params.append(('unreadOnly', local_var_params['unread_only']))  # noqa: E501
+        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
+            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
 
         header_params = {}
 
@@ -2040,7 +2046,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -2062,16 +2068,17 @@ class EmailControllerApi(object):
             collection_formats=collection_formats)
 
     def get_gravatar_url_for_email_address(self, email_address, **kwargs):  # noqa: E501
-        """Get gravatar url for email address  # noqa: E501
+        """get_gravatar_url_for_email_address  # noqa: E501
 
+        Get gravatar url for email address  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_gravatar_url_for_email_address(email_address, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_address: emailAddress (required)
-        :param str size: size
+        :param str email_address: (required)
+        :param str size:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -2087,16 +2094,17 @@ class EmailControllerApi(object):
         return self.get_gravatar_url_for_email_address_with_http_info(email_address, **kwargs)  # noqa: E501
 
     def get_gravatar_url_for_email_address_with_http_info(self, email_address, **kwargs):  # noqa: E501
-        """Get gravatar url for email address  # noqa: E501
+        """get_gravatar_url_for_email_address  # noqa: E501
 
+        Get gravatar url for email address  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_gravatar_url_for_email_address_with_http_info(email_address, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_address: emailAddress (required)
-        :param str size: size
+        :param str email_address: (required)
+        :param str size:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -2157,7 +2165,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -2268,7 +2276,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -2289,17 +2297,17 @@ class EmailControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def get_latest_email_in_inbox(self, **kwargs):  # noqa: E501
+    def get_latest_email_in_inbox(self, inbox_id, **kwargs):  # noqa: E501
         """Get latest email in an inbox. Use `WaitForController` to get emails that may not have arrived yet.  # noqa: E501
 
         Get the newest email in all inboxes or in a passed set of inbox IDs  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_latest_email_in_inbox(async_req=True)
+        >>> thread = api.get_latest_email_in_inbox(inbox_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: ID of the inbox you want to get the latest email from
+        :param str inbox_id: ID of the inbox you want to get the latest email from (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -2312,19 +2320,19 @@ class EmailControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.get_latest_email_in_inbox_with_http_info(**kwargs)  # noqa: E501
+        return self.get_latest_email_in_inbox_with_http_info(inbox_id, **kwargs)  # noqa: E501
 
-    def get_latest_email_in_inbox_with_http_info(self, **kwargs):  # noqa: E501
+    def get_latest_email_in_inbox_with_http_info(self, inbox_id, **kwargs):  # noqa: E501
         """Get latest email in an inbox. Use `WaitForController` to get emails that may not have arrived yet.  # noqa: E501
 
         Get the newest email in all inboxes or in a passed set of inbox IDs  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_latest_email_in_inbox_with_http_info(async_req=True)
+        >>> thread = api.get_latest_email_in_inbox_with_http_info(inbox_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: ID of the inbox you want to get the latest email from
+        :param str inbox_id: ID of the inbox you want to get the latest email from (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -2361,6 +2369,10 @@ class EmailControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
+        # verify the required parameter 'inbox_id' is set
+        if self.api_client.client_side_validation and ('inbox_id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['inbox_id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `inbox_id` when calling `get_latest_email_in_inbox`")  # noqa: E501
 
         collection_formats = {}
 
@@ -2378,7 +2390,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -2409,14 +2421,14 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Optional filter emails received before given date time
         :param list[str] inbox_id: Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account.
         :param int page: Optional page index in email list pagination
-        :param str search_filter: Optional search filter search filter for emails.
-        :param datetime since: Optional filter emails received after given date time
         :param int size: Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param bool unread_only: Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly
+        :param str search_filter: Optional search filter search filter for emails.
+        :param datetime since: Optional filter emails received after given date time
+        :param datetime before: Optional filter emails received before given date time
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -2441,14 +2453,14 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Optional filter emails received before given date time
         :param list[str] inbox_id: Optional inbox ids to filter by. Can be repeated. By default will use all inboxes belonging to your account.
         :param int page: Optional page index in email list pagination
-        :param str search_filter: Optional search filter search filter for emails.
-        :param datetime since: Optional filter emails received after given date time
         :param int size: Optional page size in email list pagination. Maximum size is 100. Use page index and sort to page through larger results
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param bool unread_only: Optional filter for unread emails only. All emails are considered unread until they are viewed in the dashboard or requested directly
+        :param str search_filter: Optional search filter search filter for emails.
+        :param datetime since: Optional filter emails received after given date time
+        :param datetime before: Optional filter emails received before given date time
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -2466,14 +2478,14 @@ class EmailControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'before',
             'inbox_id',
             'page',
-            'search_filter',
-            'since',
             'size',
             'sort',
-            'unread_only'
+            'unread_only',
+            'search_filter',
+            'since',
+            'before'
         ]
         all_params.extend(
             [
@@ -2493,28 +2505,30 @@ class EmailControllerApi(object):
             local_var_params[key] = val
         del local_var_params['kwargs']
 
+        if self.api_client.client_side_validation and 'size' in local_var_params and local_var_params['size'] > 100:  # noqa: E501
+            raise ApiValueError("Invalid value for parameter `size` when calling `get_organization_emails_paginated`, must be a value less than or equal to `100`")  # noqa: E501
         collection_formats = {}
 
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
             collection_formats['inboxId'] = 'multi'  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
-            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
         if 'unread_only' in local_var_params and local_var_params['unread_only'] is not None:  # noqa: E501
             query_params.append(('unreadOnly', local_var_params['unread_only']))  # noqa: E501
+        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
+            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
 
         header_params = {}
 
@@ -2524,7 +2538,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -2752,7 +2766,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -2857,7 +2871,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -2888,7 +2902,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: (required)
         :param bool read: What value to assign to email read property. Default true.
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -2914,7 +2928,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str email_id: emailId (required)
+        :param str email_id: (required)
         :param bool read: What value to assign to email read property. Default true.
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -2976,7 +2990,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -3008,7 +3022,7 @@ class EmailControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str email_id: ID of the email that should be replied to (required)
-        :param ReplyToEmailOptions reply_to_email_options: replyToEmailOptions (required)
+        :param ReplyToEmailOptions reply_to_email_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -3034,7 +3048,7 @@ class EmailControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str email_id: ID of the email that should be replied to (required)
-        :param ReplyToEmailOptions reply_to_email_options: replyToEmailOptions (required)
+        :param ReplyToEmailOptions reply_to_email_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -3099,7 +3113,7 @@ class EmailControllerApi(object):
             body_params = local_var_params['reply_to_email_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -3124,19 +3138,19 @@ class EmailControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def send_email_source_optional(self, **kwargs):  # noqa: E501
+    def send_email_source_optional(self, send_email_options, **kwargs):  # noqa: E501
         """Send email  # noqa: E501
 
         Alias for `InboxController.sendEmail` method - see original method for full details. Sends an email from a given inbox that you have created. If no inbox is supplied a random inbox will be created for you and used to send the email.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.send_email_source_optional(async_req=True)
+        >>> thread = api.send_email_source_optional(send_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param SendEmailOptions send_email_options: (required)
         :param str inbox_id: ID of the inbox you want to send the email from
         :param bool use_domain_pool: Use domain pool. Optionally create inbox to send from using the mailslurp domain pool.
-        :param SendEmailOptions send_email_options: Options for the email
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -3149,21 +3163,21 @@ class EmailControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.send_email_source_optional_with_http_info(**kwargs)  # noqa: E501
+        return self.send_email_source_optional_with_http_info(send_email_options, **kwargs)  # noqa: E501
 
-    def send_email_source_optional_with_http_info(self, **kwargs):  # noqa: E501
+    def send_email_source_optional_with_http_info(self, send_email_options, **kwargs):  # noqa: E501
         """Send email  # noqa: E501
 
         Alias for `InboxController.sendEmail` method - see original method for full details. Sends an email from a given inbox that you have created. If no inbox is supplied a random inbox will be created for you and used to send the email.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.send_email_source_optional_with_http_info(async_req=True)
+        >>> thread = api.send_email_source_optional_with_http_info(send_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param SendEmailOptions send_email_options: (required)
         :param str inbox_id: ID of the inbox you want to send the email from
         :param bool use_domain_pool: Use domain pool. Optionally create inbox to send from using the mailslurp domain pool.
-        :param SendEmailOptions send_email_options: Options for the email
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -3181,9 +3195,9 @@ class EmailControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'send_email_options',
             'inbox_id',
-            'use_domain_pool',
-            'send_email_options'
+            'use_domain_pool'
         ]
         all_params.extend(
             [
@@ -3202,6 +3216,10 @@ class EmailControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
+        # verify the required parameter 'send_email_options' is set
+        if self.api_client.client_side_validation and ('send_email_options' not in local_var_params or  # noqa: E501
+                                                        local_var_params['send_email_options'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `send_email_options` when calling `send_email_source_optional`")  # noqa: E501
 
         collection_formats = {}
 
@@ -3337,7 +3355,7 @@ class EmailControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501

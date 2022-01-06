@@ -38,40 +38,40 @@ class TestPageOrganizationInboxProjection(unittest.TestCase):
             return PageOrganizationInboxProjection(
                 content = [
                     mailslurp_client.models.organization_inbox_projection.OrganizationInboxProjection(
+                        id = '0', 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        name = '0', 
                         email_address = '0', 
                         favourite = True, 
-                        id = '0', 
-                        inbox_type = 'HTTP_INBOX', 
-                        name = '0', 
-                        read_only = True, 
                         tags = [
                             '0'
                             ], 
-                        team_access = True, )
+                        team_access = True, 
+                        inbox_type = 'HTTP_INBOX', 
+                        read_only = True, )
                     ], 
-                empty = True, 
-                first = True, 
-                last = True, 
-                number = 56, 
-                number_of_elements = 56, 
                 pageable = mailslurp_client.models.pageable.Pageable(
                     offset = 56, 
-                    page_number = 56, 
-                    page_size = 56, 
-                    paged = True, 
                     sort = mailslurp_client.models.sort.Sort(
                         empty = True, 
                         sorted = True, 
                         unsorted = True, ), 
+                    page_number = 56, 
+                    page_size = 56, 
+                    paged = True, 
                     unpaged = True, ), 
+                total_elements = 56, 
+                total_pages = 56, 
+                last = True, 
                 size = 56, 
+                number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
                     sorted = True, 
                     unsorted = True, ), 
-                total_elements = 56, 
-                total_pages = 56
+                number_of_elements = 56, 
+                first = True, 
+                empty = True
             )
         else :
             return PageOrganizationInboxProjection(

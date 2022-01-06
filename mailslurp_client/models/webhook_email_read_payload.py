@@ -33,180 +33,59 @@ class WebhookEmailReadPayload(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'created_at': 'datetime',
-        'email_id': 'str',
-        'email_is_read': 'bool',
-        'event_name': 'str',
-        'inbox_id': 'str',
         'message_id': 'str',
         'webhook_id': 'str',
-        'webhook_name': 'str'
+        'event_name': 'str',
+        'webhook_name': 'str',
+        'email_id': 'str',
+        'inbox_id': 'str',
+        'email_is_read': 'bool',
+        'created_at': 'datetime'
     }
 
     attribute_map = {
-        'created_at': 'createdAt',
-        'email_id': 'emailId',
-        'email_is_read': 'emailIsRead',
-        'event_name': 'eventName',
-        'inbox_id': 'inboxId',
         'message_id': 'messageId',
         'webhook_id': 'webhookId',
-        'webhook_name': 'webhookName'
+        'event_name': 'eventName',
+        'webhook_name': 'webhookName',
+        'email_id': 'emailId',
+        'inbox_id': 'inboxId',
+        'email_is_read': 'emailIsRead',
+        'created_at': 'createdAt'
     }
 
-    def __init__(self, created_at=None, email_id=None, email_is_read=None, event_name=None, inbox_id=None, message_id=None, webhook_id=None, webhook_name=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, message_id=None, webhook_id=None, event_name=None, webhook_name=None, email_id=None, inbox_id=None, email_is_read=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """WebhookEmailReadPayload - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._created_at = None
-        self._email_id = None
-        self._email_is_read = None
-        self._event_name = None
-        self._inbox_id = None
         self._message_id = None
         self._webhook_id = None
+        self._event_name = None
         self._webhook_name = None
+        self._email_id = None
+        self._inbox_id = None
+        self._email_is_read = None
+        self._created_at = None
         self.discriminator = None
 
-        if created_at is not None:
-            self.created_at = created_at
-        if email_id is not None:
-            self.email_id = email_id
-        if email_is_read is not None:
-            self.email_is_read = email_is_read
-        if event_name is not None:
-            self.event_name = event_name
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
         if message_id is not None:
             self.message_id = message_id
         if webhook_id is not None:
             self.webhook_id = webhook_id
+        if event_name is not None:
+            self.event_name = event_name
         if webhook_name is not None:
             self.webhook_name = webhook_name
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this WebhookEmailReadPayload.  # noqa: E501
-
-        Date time of event creation  # noqa: E501
-
-        :return: The created_at of this WebhookEmailReadPayload.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this WebhookEmailReadPayload.
-
-        Date time of event creation  # noqa: E501
-
-        :param created_at: The created_at of this WebhookEmailReadPayload.  # noqa: E501
-        :type: datetime
-        """
-
-        self._created_at = created_at
-
-    @property
-    def email_id(self):
-        """Gets the email_id of this WebhookEmailReadPayload.  # noqa: E501
-
-        ID of the email that was received. Use this ID for fetching the email with the `EmailController`.  # noqa: E501
-
-        :return: The email_id of this WebhookEmailReadPayload.  # noqa: E501
-        :rtype: str
-        """
-        return self._email_id
-
-    @email_id.setter
-    def email_id(self, email_id):
-        """Sets the email_id of this WebhookEmailReadPayload.
-
-        ID of the email that was received. Use this ID for fetching the email with the `EmailController`.  # noqa: E501
-
-        :param email_id: The email_id of this WebhookEmailReadPayload.  # noqa: E501
-        :type: str
-        """
-
-        self._email_id = email_id
-
-    @property
-    def email_is_read(self):
-        """Gets the email_is_read of this WebhookEmailReadPayload.  # noqa: E501
-
-        Is the email read  # noqa: E501
-
-        :return: The email_is_read of this WebhookEmailReadPayload.  # noqa: E501
-        :rtype: bool
-        """
-        return self._email_is_read
-
-    @email_is_read.setter
-    def email_is_read(self, email_is_read):
-        """Sets the email_is_read of this WebhookEmailReadPayload.
-
-        Is the email read  # noqa: E501
-
-        :param email_is_read: The email_is_read of this WebhookEmailReadPayload.  # noqa: E501
-        :type: bool
-        """
-
-        self._email_is_read = email_is_read
-
-    @property
-    def event_name(self):
-        """Gets the event_name of this WebhookEmailReadPayload.  # noqa: E501
-
-        Name of the event type webhook is being triggered for.  # noqa: E501
-
-        :return: The event_name of this WebhookEmailReadPayload.  # noqa: E501
-        :rtype: str
-        """
-        return self._event_name
-
-    @event_name.setter
-    def event_name(self, event_name):
-        """Sets the event_name of this WebhookEmailReadPayload.
-
-        Name of the event type webhook is being triggered for.  # noqa: E501
-
-        :param event_name: The event_name of this WebhookEmailReadPayload.  # noqa: E501
-        :type: str
-        """
-        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `event_name` ({0}), must be one of {1}"  # noqa: E501
-                .format(event_name, allowed_values)
-            )
-
-        self._event_name = event_name
-
-    @property
-    def inbox_id(self):
-        """Gets the inbox_id of this WebhookEmailReadPayload.  # noqa: E501
-
-        Id of the inbox that received an email  # noqa: E501
-
-        :return: The inbox_id of this WebhookEmailReadPayload.  # noqa: E501
-        :rtype: str
-        """
-        return self._inbox_id
-
-    @inbox_id.setter
-    def inbox_id(self, inbox_id):
-        """Sets the inbox_id of this WebhookEmailReadPayload.
-
-        Id of the inbox that received an email  # noqa: E501
-
-        :param inbox_id: The inbox_id of this WebhookEmailReadPayload.  # noqa: E501
-        :type: str
-        """
-
-        self._inbox_id = inbox_id
+        if email_id is not None:
+            self.email_id = email_id
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
+        if email_is_read is not None:
+            self.email_is_read = email_is_read
+        if created_at is not None:
+            self.created_at = created_at
 
     @property
     def message_id(self):
@@ -255,6 +134,35 @@ class WebhookEmailReadPayload(object):
         self._webhook_id = webhook_id
 
     @property
+    def event_name(self):
+        """Gets the event_name of this WebhookEmailReadPayload.  # noqa: E501
+
+        Name of the event type webhook is being triggered for.  # noqa: E501
+
+        :return: The event_name of this WebhookEmailReadPayload.  # noqa: E501
+        :rtype: str
+        """
+        return self._event_name
+
+    @event_name.setter
+    def event_name(self, event_name):
+        """Sets the event_name of this WebhookEmailReadPayload.
+
+        Name of the event type webhook is being triggered for.  # noqa: E501
+
+        :param event_name: The event_name of this WebhookEmailReadPayload.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `event_name` ({0}), must be one of {1}"  # noqa: E501
+                .format(event_name, allowed_values)
+            )
+
+        self._event_name = event_name
+
+    @property
     def webhook_name(self):
         """Gets the webhook_name of this WebhookEmailReadPayload.  # noqa: E501
 
@@ -276,6 +184,98 @@ class WebhookEmailReadPayload(object):
         """
 
         self._webhook_name = webhook_name
+
+    @property
+    def email_id(self):
+        """Gets the email_id of this WebhookEmailReadPayload.  # noqa: E501
+
+        ID of the email that was received. Use this ID for fetching the email with the `EmailController`.  # noqa: E501
+
+        :return: The email_id of this WebhookEmailReadPayload.  # noqa: E501
+        :rtype: str
+        """
+        return self._email_id
+
+    @email_id.setter
+    def email_id(self, email_id):
+        """Sets the email_id of this WebhookEmailReadPayload.
+
+        ID of the email that was received. Use this ID for fetching the email with the `EmailController`.  # noqa: E501
+
+        :param email_id: The email_id of this WebhookEmailReadPayload.  # noqa: E501
+        :type: str
+        """
+
+        self._email_id = email_id
+
+    @property
+    def inbox_id(self):
+        """Gets the inbox_id of this WebhookEmailReadPayload.  # noqa: E501
+
+        Id of the inbox that received an email  # noqa: E501
+
+        :return: The inbox_id of this WebhookEmailReadPayload.  # noqa: E501
+        :rtype: str
+        """
+        return self._inbox_id
+
+    @inbox_id.setter
+    def inbox_id(self, inbox_id):
+        """Sets the inbox_id of this WebhookEmailReadPayload.
+
+        Id of the inbox that received an email  # noqa: E501
+
+        :param inbox_id: The inbox_id of this WebhookEmailReadPayload.  # noqa: E501
+        :type: str
+        """
+
+        self._inbox_id = inbox_id
+
+    @property
+    def email_is_read(self):
+        """Gets the email_is_read of this WebhookEmailReadPayload.  # noqa: E501
+
+        Is the email read  # noqa: E501
+
+        :return: The email_is_read of this WebhookEmailReadPayload.  # noqa: E501
+        :rtype: bool
+        """
+        return self._email_is_read
+
+    @email_is_read.setter
+    def email_is_read(self, email_is_read):
+        """Sets the email_is_read of this WebhookEmailReadPayload.
+
+        Is the email read  # noqa: E501
+
+        :param email_is_read: The email_is_read of this WebhookEmailReadPayload.  # noqa: E501
+        :type: bool
+        """
+
+        self._email_is_read = email_is_read
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this WebhookEmailReadPayload.  # noqa: E501
+
+        Date time of event creation  # noqa: E501
+
+        :return: The created_at of this WebhookEmailReadPayload.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this WebhookEmailReadPayload.
+
+        Date time of event creation  # noqa: E501
+
+        :param created_at: The created_at of this WebhookEmailReadPayload.  # noqa: E501
+        :type: datetime
+        """
+
+        self._created_at = created_at
 
     def to_dict(self):
         """Returns the model properties as a dict"""

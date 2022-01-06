@@ -36,20 +36,15 @@ class TestWebhookTestRequest(unittest.TestCase):
         # model = mailslurp_client.models.webhook_test_request.WebhookTestRequest()  # noqa: E501
         if include_optional :
             return WebhookTestRequest(
+                url = '0', 
+                method = 'GET', 
                 headers = {
                     'key' : '0'
                     }, 
-                method = 'GET', 
-                payload = '0', 
-                url = '0'
+                payload = '0'
             )
         else :
             return WebhookTestRequest(
-                headers = {
-                    'key' : '0'
-                    },
-                method = 'GET',
-                url = '0',
         )
 
     def testWebhookTestRequest(self):

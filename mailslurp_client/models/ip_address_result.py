@@ -52,8 +52,10 @@ class IPAddressResult(object):
         self._hostname = None
         self.discriminator = None
 
-        self.address = address
-        self.hostname = hostname
+        if address is not None:
+            self.address = address
+        if hostname is not None:
+            self.hostname = hostname
 
     @property
     def address(self):
@@ -73,8 +75,6 @@ class IPAddressResult(object):
         :param address: The address of this IPAddressResult.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and address is None:  # noqa: E501
-            raise ValueError("Invalid value for `address`, must not be `None`")  # noqa: E501
 
         self._address = address
 
@@ -96,8 +96,6 @@ class IPAddressResult(object):
         :param hostname: The hostname of this IPAddressResult.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and hostname is None:  # noqa: E501
-            raise ValueError("Invalid value for `hostname`, must not be `None`")  # noqa: E501
 
         self._hostname = hostname
 

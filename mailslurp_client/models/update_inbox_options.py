@@ -33,44 +33,67 @@ class UpdateInboxOptions(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'description': 'str',
-        'expires_at': 'datetime',
-        'favourite': 'bool',
         'name': 'str',
-        'tags': 'list[str]'
+        'description': 'str',
+        'tags': 'list[str]',
+        'expires_at': 'datetime',
+        'favourite': 'bool'
     }
 
     attribute_map = {
-        'description': 'description',
-        'expires_at': 'expiresAt',
-        'favourite': 'favourite',
         'name': 'name',
-        'tags': 'tags'
+        'description': 'description',
+        'tags': 'tags',
+        'expires_at': 'expiresAt',
+        'favourite': 'favourite'
     }
 
-    def __init__(self, description=None, expires_at=None, favourite=None, name=None, tags=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, description=None, tags=None, expires_at=None, favourite=None, local_vars_configuration=None):  # noqa: E501
         """UpdateInboxOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._name = None
         self._description = None
+        self._tags = None
         self._expires_at = None
         self._favourite = None
-        self._name = None
-        self._tags = None
         self.discriminator = None
 
+        if name is not None:
+            self.name = name
         if description is not None:
             self.description = description
+        if tags is not None:
+            self.tags = tags
         if expires_at is not None:
             self.expires_at = expires_at
         if favourite is not None:
             self.favourite = favourite
-        if name is not None:
-            self.name = name
-        if tags is not None:
-            self.tags = tags
+
+    @property
+    def name(self):
+        """Gets the name of this UpdateInboxOptions.  # noqa: E501
+
+        Name of the inbox and used as the sender name when sending emails .Displayed in the dashboard for easier search  # noqa: E501
+
+        :return: The name of this UpdateInboxOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self._name
+
+    @name.setter
+    def name(self, name):
+        """Sets the name of this UpdateInboxOptions.
+
+        Name of the inbox and used as the sender name when sending emails .Displayed in the dashboard for easier search  # noqa: E501
+
+        :param name: The name of this UpdateInboxOptions.  # noqa: E501
+        :type: str
+        """
+
+        self._name = name
 
     @property
     def description(self):
@@ -94,6 +117,29 @@ class UpdateInboxOptions(object):
         """
 
         self._description = description
+
+    @property
+    def tags(self):
+        """Gets the tags of this UpdateInboxOptions.  # noqa: E501
+
+        Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI.  # noqa: E501
+
+        :return: The tags of this UpdateInboxOptions.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._tags
+
+    @tags.setter
+    def tags(self, tags):
+        """Sets the tags of this UpdateInboxOptions.
+
+        Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI.  # noqa: E501
+
+        :param tags: The tags of this UpdateInboxOptions.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._tags = tags
 
     @property
     def expires_at(self):
@@ -140,52 +186,6 @@ class UpdateInboxOptions(object):
         """
 
         self._favourite = favourite
-
-    @property
-    def name(self):
-        """Gets the name of this UpdateInboxOptions.  # noqa: E501
-
-        Name of the inbox and used as the sender name when sending emails .Displayed in the dashboard for easier search  # noqa: E501
-
-        :return: The name of this UpdateInboxOptions.  # noqa: E501
-        :rtype: str
-        """
-        return self._name
-
-    @name.setter
-    def name(self, name):
-        """Sets the name of this UpdateInboxOptions.
-
-        Name of the inbox and used as the sender name when sending emails .Displayed in the dashboard for easier search  # noqa: E501
-
-        :param name: The name of this UpdateInboxOptions.  # noqa: E501
-        :type: str
-        """
-
-        self._name = name
-
-    @property
-    def tags(self):
-        """Gets the tags of this UpdateInboxOptions.  # noqa: E501
-
-        Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI.  # noqa: E501
-
-        :return: The tags of this UpdateInboxOptions.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._tags
-
-    @tags.setter
-    def tags(self, tags):
-        """Sets the tags of this UpdateInboxOptions.
-
-        Tags that inbox has been tagged with. Tags can be added to inboxes to group different inboxes within an account. You can also search for inboxes by tag in the dashboard UI.  # noqa: E501
-
-        :param tags: The tags of this UpdateInboxOptions.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._tags = tags
 
     def to_dict(self):
         """Returns the model properties as a dict"""

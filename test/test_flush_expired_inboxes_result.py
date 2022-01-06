@@ -36,17 +36,13 @@ class TestFlushExpiredInboxesResult(unittest.TestCase):
         # model = mailslurp_client.models.flush_expired_inboxes_result.FlushExpiredInboxesResult()  # noqa: E501
         if include_optional :
             return FlushExpiredInboxesResult(
-                expire_before = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 inbox_ids = [
                     '0'
-                    ]
+                    ], 
+                expire_before = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return FlushExpiredInboxesResult(
-                expire_before = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                inbox_ids = [
-                    '0'
-                    ],
         )
 
     def testFlushExpiredInboxesResult(self):

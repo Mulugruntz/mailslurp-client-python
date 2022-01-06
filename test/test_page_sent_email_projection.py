@@ -38,48 +38,48 @@ class TestPageSentEmailProjection(unittest.TestCase):
             return PageSentEmailProjection(
                 content = [
                     mailslurp_client.models.sent_email_projection.SentEmailProjection(
+                        id = '0', 
+                        from = '0', 
+                        user_id = '0', 
+                        subject = '0', 
+                        body_md5_hash = '0', 
+                        inbox_id = '0', 
+                        to = [
+                            '0'
+                            ], 
                         attachments = [
                             '0'
                             ], 
                         bcc = [
                             '0'
                             ], 
-                        body_md5_hash = '0', 
                         cc = [
                             '0'
                             ], 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        from = '0', 
-                        id = '0', 
-                        inbox_id = '0', 
-                        subject = '0', 
-                        to = [
-                            '0'
-                            ], 
-                        user_id = '0', )
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ], 
-                empty = True, 
-                first = True, 
-                last = True, 
-                number = 56, 
-                number_of_elements = 56, 
                 pageable = mailslurp_client.models.pageable.Pageable(
                     offset = 56, 
-                    page_number = 56, 
-                    page_size = 56, 
-                    paged = True, 
                     sort = mailslurp_client.models.sort.Sort(
                         empty = True, 
                         sorted = True, 
                         unsorted = True, ), 
+                    page_number = 56, 
+                    page_size = 56, 
+                    paged = True, 
                     unpaged = True, ), 
                 size = 56, 
+                number = 56, 
+                number_of_elements = 56, 
+                total_elements = 56, 
+                total_pages = 56, 
+                last = True, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
                     sorted = True, 
                     unsorted = True, ), 
-                total_elements = 56, 
-                total_pages = 56
+                first = True, 
+                empty = True
             )
         else :
             return PageSentEmailProjection(

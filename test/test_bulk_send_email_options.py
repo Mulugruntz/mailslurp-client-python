@@ -40,37 +40,41 @@ class TestBulkSendEmailOptions(unittest.TestCase):
                     '0'
                     ], 
                 send_email_options = mailslurp_client.models.send_email_options.SendEmailOptions(
-                    add_tracking_pixel = True, 
-                    attachments = [
+                    to_contacts = [
+                        '0'
+                        ], 
+                    to_group = '0', 
+                    to = [
+                        '0'
+                        ], 
+                    from = '0', 
+                    cc = [
                         '0'
                         ], 
                     bcc = [
                         '0'
                         ], 
-                    body = '0', 
-                    cc = [
-                        '0'
-                        ], 
-                    charset = '0', 
-                    from = '0', 
-                    html = True, 
-                    is_html = True, 
-                    reply_to = '0', 
-                    send_strategy = 'SINGLE_MESSAGE', 
                     subject = '0', 
+                    reply_to = '0', 
+                    body = '0', 
+                    html = True, 
+                    charset = '0', 
+                    attachments = [
+                        '0'
+                        ], 
+                    template_variables = {
+                        'key' : None
+                        }, 
                     template = '0', 
-                    template_variables = mailslurp_client.models.template_variables.templateVariables(), 
-                    to = [
-                        '0'
-                        ], 
-                    to_contacts = [
-                        '0'
-                        ], 
-                    to_group = '0', 
-                    use_inbox_name = True, )
+                    send_strategy = 'SINGLE_MESSAGE', 
+                    use_inbox_name = True, 
+                    add_tracking_pixel = True, )
             )
         else :
             return BulkSendEmailOptions(
+                inbox_ids = [
+                    '0'
+                    ],
         )
 
     def testBulkSendEmailOptions(self):

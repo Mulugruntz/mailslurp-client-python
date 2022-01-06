@@ -33,50 +33,29 @@ class EmailTextLinesResult(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'body': 'str',
-        'lines': 'list[str]'
+        'lines': 'list[str]',
+        'body': 'str'
     }
 
     attribute_map = {
-        'body': 'body',
-        'lines': 'lines'
+        'lines': 'lines',
+        'body': 'body'
     }
 
-    def __init__(self, body=None, lines=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, lines=None, body=None, local_vars_configuration=None):  # noqa: E501
         """EmailTextLinesResult - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._body = None
         self._lines = None
+        self._body = None
         self.discriminator = None
 
-        self.body = body
-        self.lines = lines
-
-    @property
-    def body(self):
-        """Gets the body of this EmailTextLinesResult.  # noqa: E501
-
-
-        :return: The body of this EmailTextLinesResult.  # noqa: E501
-        :rtype: str
-        """
-        return self._body
-
-    @body.setter
-    def body(self, body):
-        """Sets the body of this EmailTextLinesResult.
-
-
-        :param body: The body of this EmailTextLinesResult.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and body is None:  # noqa: E501
-            raise ValueError("Invalid value for `body`, must not be `None`")  # noqa: E501
-
-        self._body = body
+        if lines is not None:
+            self.lines = lines
+        if body is not None:
+            self.body = body
 
     @property
     def lines(self):
@@ -96,10 +75,29 @@ class EmailTextLinesResult(object):
         :param lines: The lines of this EmailTextLinesResult.  # noqa: E501
         :type: list[str]
         """
-        if self.local_vars_configuration.client_side_validation and lines is None:  # noqa: E501
-            raise ValueError("Invalid value for `lines`, must not be `None`")  # noqa: E501
 
         self._lines = lines
+
+    @property
+    def body(self):
+        """Gets the body of this EmailTextLinesResult.  # noqa: E501
+
+
+        :return: The body of this EmailTextLinesResult.  # noqa: E501
+        :rtype: str
+        """
+        return self._body
+
+    @body.setter
+    def body(self, body):
+        """Sets the body of this EmailTextLinesResult.
+
+
+        :param body: The body of this EmailTextLinesResult.  # noqa: E501
+        :type: str
+        """
+
+        self._body = body
 
     def to_dict(self):
         """Returns the model properties as a dict"""

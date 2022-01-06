@@ -36,18 +36,18 @@ class InboxRulesetControllerApi(object):
             api_client = ApiClient()
         self.api_client = api_client
 
-    def create_new_inbox_ruleset(self, create_inbox_ruleset_options, **kwargs):  # noqa: E501
+    def create_new_inbox_ruleset(self, inbox_id, create_inbox_ruleset_options, **kwargs):  # noqa: E501
         """Create an inbox ruleset  # noqa: E501
 
         Create a new inbox rule for forwarding, blocking, and allowing emails when sending and receiving  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_new_inbox_ruleset(create_inbox_ruleset_options, async_req=True)
+        >>> thread = api.create_new_inbox_ruleset(inbox_id, create_inbox_ruleset_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param CreateInboxRulesetOptions create_inbox_ruleset_options: createInboxRulesetOptions (required)
-        :param str inbox_id: Inbox id to attach ruleset to
+        :param str inbox_id: Inbox id to attach ruleset to (required)
+        :param CreateInboxRulesetOptions create_inbox_ruleset_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -60,20 +60,20 @@ class InboxRulesetControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.create_new_inbox_ruleset_with_http_info(create_inbox_ruleset_options, **kwargs)  # noqa: E501
+        return self.create_new_inbox_ruleset_with_http_info(inbox_id, create_inbox_ruleset_options, **kwargs)  # noqa: E501
 
-    def create_new_inbox_ruleset_with_http_info(self, create_inbox_ruleset_options, **kwargs):  # noqa: E501
+    def create_new_inbox_ruleset_with_http_info(self, inbox_id, create_inbox_ruleset_options, **kwargs):  # noqa: E501
         """Create an inbox ruleset  # noqa: E501
 
         Create a new inbox rule for forwarding, blocking, and allowing emails when sending and receiving  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_new_inbox_ruleset_with_http_info(create_inbox_ruleset_options, async_req=True)
+        >>> thread = api.create_new_inbox_ruleset_with_http_info(inbox_id, create_inbox_ruleset_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param CreateInboxRulesetOptions create_inbox_ruleset_options: createInboxRulesetOptions (required)
-        :param str inbox_id: Inbox id to attach ruleset to
+        :param str inbox_id: Inbox id to attach ruleset to (required)
+        :param CreateInboxRulesetOptions create_inbox_ruleset_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -91,8 +91,8 @@ class InboxRulesetControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'create_inbox_ruleset_options',
-            'inbox_id'
+            'inbox_id',
+            'create_inbox_ruleset_options'
         ]
         all_params.extend(
             [
@@ -111,6 +111,10 @@ class InboxRulesetControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
+        # verify the required parameter 'inbox_id' is set
+        if self.api_client.client_side_validation and ('inbox_id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['inbox_id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `inbox_id` when calling `create_new_inbox_ruleset`")  # noqa: E501
         # verify the required parameter 'create_inbox_ruleset_options' is set
         if self.api_client.client_side_validation and ('create_inbox_ruleset_options' not in local_var_params or  # noqa: E501
                                                         local_var_params['create_inbox_ruleset_options'] is None):  # noqa: E501
@@ -134,7 +138,7 @@ class InboxRulesetControllerApi(object):
             body_params = local_var_params['create_inbox_ruleset_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -468,7 +472,7 @@ class InboxRulesetControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -499,13 +503,13 @@ class InboxRulesetControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
         :param str inbox_id: Optional inbox id to get rulesets from
         :param int page: Optional page index in inbox ruleset list pagination
-        :param str search_filter: Optional search filter
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in inbox ruleset list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str search_filter: Optional search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -530,13 +534,13 @@ class InboxRulesetControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
         :param str inbox_id: Optional inbox id to get rulesets from
         :param int page: Optional page index in inbox ruleset list pagination
-        :param str search_filter: Optional search filter
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in inbox ruleset list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str search_filter: Optional search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -554,13 +558,13 @@ class InboxRulesetControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'before',
             'inbox_id',
             'page',
+            'size',
+            'sort',
             'search_filter',
             'since',
-            'size',
-            'sort'
+            'before'
         ]
         all_params.extend(
             [
@@ -585,20 +589,20 @@ class InboxRulesetControllerApi(object):
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
             query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
-            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'search_filter' in local_var_params and local_var_params['search_filter'] is not None:  # noqa: E501
+            query_params.append(('searchFilter', local_var_params['search_filter']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
 
         header_params = {}
 
@@ -608,7 +612,7 @@ class InboxRulesetControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -640,7 +644,7 @@ class InboxRulesetControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str id: ID of inbox ruleset (required)
-        :param InboxRulesetTestOptions inbox_ruleset_test_options: inboxRulesetTestOptions (required)
+        :param InboxRulesetTestOptions inbox_ruleset_test_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -666,7 +670,7 @@ class InboxRulesetControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str id: ID of inbox ruleset (required)
-        :param InboxRulesetTestOptions inbox_ruleset_test_options: inboxRulesetTestOptions (required)
+        :param InboxRulesetTestOptions inbox_ruleset_test_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -731,7 +735,7 @@ class InboxRulesetControllerApi(object):
             body_params = local_var_params['inbox_ruleset_test_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -767,7 +771,7 @@ class InboxRulesetControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: ID of inbox (required)
-        :param InboxRulesetTestOptions inbox_ruleset_test_options: inboxRulesetTestOptions (required)
+        :param InboxRulesetTestOptions inbox_ruleset_test_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -793,7 +797,7 @@ class InboxRulesetControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str inbox_id: ID of inbox (required)
-        :param InboxRulesetTestOptions inbox_ruleset_test_options: inboxRulesetTestOptions (required)
+        :param InboxRulesetTestOptions inbox_ruleset_test_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -858,7 +862,7 @@ class InboxRulesetControllerApi(object):
             body_params = local_var_params['inbox_ruleset_test_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -893,7 +897,7 @@ class InboxRulesetControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param TestNewInboxRulesetOptions test_new_inbox_ruleset_options: testNewInboxRulesetOptions (required)
+        :param TestNewInboxRulesetOptions test_new_inbox_ruleset_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -918,7 +922,7 @@ class InboxRulesetControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param TestNewInboxRulesetOptions test_new_inbox_ruleset_options: testNewInboxRulesetOptions (required)
+        :param TestNewInboxRulesetOptions test_new_inbox_ruleset_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -976,7 +980,7 @@ class InboxRulesetControllerApi(object):
             body_params = local_var_params['test_new_inbox_ruleset_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501

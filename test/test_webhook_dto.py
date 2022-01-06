@@ -36,21 +36,20 @@ class TestWebhookDto(unittest.TestCase):
         # model = mailslurp_client.models.webhook_dto.WebhookDto()  # noqa: E501
         if include_optional :
             return WebhookDto(
-                basic_auth = True, 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                event_name = 'EMAIL_RECEIVED', 
                 id = '0', 
-                inbox_id = '0', 
-                method = 'GET', 
+                user_id = '0', 
+                basic_auth = True, 
                 name = '0', 
-                payload_json_schema = '0', 
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                inbox_id = '0', 
                 url = '0', 
-                user_id = '0'
+                method = 'GET', 
+                payload_json_schema = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                event_name = 'EMAIL_RECEIVED'
             )
         else :
             return WebhookDto(
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 
     def testWebhookDto(self):

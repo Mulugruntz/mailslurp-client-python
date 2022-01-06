@@ -36,15 +36,12 @@ class TestExpiredInboxDto(unittest.TestCase):
         # model = mailslurp_client.models.expired_inbox_dto.ExpiredInboxDto()  # noqa: E501
         if include_optional :
             return ExpiredInboxDto(
-                email_address = '0', 
                 id = '0', 
-                inbox_id = '0'
+                inbox_id = '0', 
+                email_address = '0'
             )
         else :
             return ExpiredInboxDto(
-                email_address = '0',
-                id = '0',
-                inbox_id = '0',
         )
 
     def testExpiredInboxDto(self):

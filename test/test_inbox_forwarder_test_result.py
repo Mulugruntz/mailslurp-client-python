@@ -36,17 +36,13 @@ class TestInboxForwarderTestResult(unittest.TestCase):
         # model = mailslurp_client.models.inbox_forwarder_test_result.InboxForwarderTestResult()  # noqa: E501
         if include_optional :
             return InboxForwarderTestResult(
-                does_match = True, 
                 matches = {
                     'key' : True
-                    }
+                    }, 
+                does_match = True
             )
         else :
             return InboxForwarderTestResult(
-                does_match = True,
-                matches = {
-                    'key' : True
-                    },
         )
 
     def testInboxForwarderTestResult(self):

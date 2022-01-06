@@ -43,7 +43,6 @@ class TestVerifyEmailAddressOptions(unittest.TestCase):
             )
         else :
             return VerifyEmailAddressOptions(
-                email_address = '0',
         )
 
     def testVerifyEmailAddressOptions(self):

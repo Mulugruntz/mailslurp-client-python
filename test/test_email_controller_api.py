@@ -84,8 +84,8 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
-    def test_get_attachments1(self):
-        """Test case for get_attachments1
+    def test_get_attachments(self):
+        """Test case for get_attachments
 
         Get all email attachment metadata. Metadata includes name and size of attachments.  # noqa: E501
         """
@@ -150,7 +150,6 @@ class TestEmailControllerApi(unittest.TestCase):
     def test_get_gravatar_url_for_email_address(self):
         """Test case for get_gravatar_url_for_email_address
 
-        Get gravatar url for email address  # noqa: E501
         """
         pass
 

@@ -36,16 +36,13 @@ class TestBouncedRecipientDto(unittest.TestCase):
         # model = mailslurp_client.models.bounced_recipient_dto.BouncedRecipientDto()  # noqa: E501
         if include_optional :
             return BouncedRecipientDto(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 id = '0', 
+                user_id = '0', 
                 recipient = '0', 
-                user_id = '0'
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return BouncedRecipientDto(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                recipient = '0',
-                user_id = '0',
         )
 
     def testBouncedRecipientDto(self):

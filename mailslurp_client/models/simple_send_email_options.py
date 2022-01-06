@@ -33,62 +33,39 @@ class SimpleSendEmailOptions(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'body': 'str',
         'sender_id': 'str',
-        'subject': 'str',
-        'to': 'str'
+        'to': 'str',
+        'body': 'str',
+        'subject': 'str'
     }
 
     attribute_map = {
-        'body': 'body',
         'sender_id': 'senderId',
-        'subject': 'subject',
-        'to': 'to'
+        'to': 'to',
+        'body': 'body',
+        'subject': 'subject'
     }
 
-    def __init__(self, body=None, sender_id=None, subject=None, to=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, sender_id=None, to=None, body=None, subject=None, local_vars_configuration=None):  # noqa: E501
         """SimpleSendEmailOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._body = None
         self._sender_id = None
-        self._subject = None
         self._to = None
+        self._body = None
+        self._subject = None
         self.discriminator = None
 
-        if body is not None:
-            self.body = body
         if sender_id is not None:
             self.sender_id = sender_id
-        if subject is not None:
-            self.subject = subject
         if to is not None:
             self.to = to
-
-    @property
-    def body(self):
-        """Gets the body of this SimpleSendEmailOptions.  # noqa: E501
-
-        Body of the email message. Supports HTML  # noqa: E501
-
-        :return: The body of this SimpleSendEmailOptions.  # noqa: E501
-        :rtype: str
-        """
-        return self._body
-
-    @body.setter
-    def body(self, body):
-        """Sets the body of this SimpleSendEmailOptions.
-
-        Body of the email message. Supports HTML  # noqa: E501
-
-        :param body: The body of this SimpleSendEmailOptions.  # noqa: E501
-        :type: str
-        """
-
-        self._body = body
+        if body is not None:
+            self.body = body
+        if subject is not None:
+            self.subject = subject
 
     @property
     def sender_id(self):
@@ -114,29 +91,6 @@ class SimpleSendEmailOptions(object):
         self._sender_id = sender_id
 
     @property
-    def subject(self):
-        """Gets the subject of this SimpleSendEmailOptions.  # noqa: E501
-
-        Subject line of the email  # noqa: E501
-
-        :return: The subject of this SimpleSendEmailOptions.  # noqa: E501
-        :rtype: str
-        """
-        return self._subject
-
-    @subject.setter
-    def subject(self, subject):
-        """Sets the subject of this SimpleSendEmailOptions.
-
-        Subject line of the email  # noqa: E501
-
-        :param subject: The subject of this SimpleSendEmailOptions.  # noqa: E501
-        :type: str
-        """
-
-        self._subject = subject
-
-    @property
     def to(self):
         """Gets the to of this SimpleSendEmailOptions.  # noqa: E501
 
@@ -158,6 +112,52 @@ class SimpleSendEmailOptions(object):
         """
 
         self._to = to
+
+    @property
+    def body(self):
+        """Gets the body of this SimpleSendEmailOptions.  # noqa: E501
+
+        Body of the email message. Supports HTML  # noqa: E501
+
+        :return: The body of this SimpleSendEmailOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self._body
+
+    @body.setter
+    def body(self, body):
+        """Sets the body of this SimpleSendEmailOptions.
+
+        Body of the email message. Supports HTML  # noqa: E501
+
+        :param body: The body of this SimpleSendEmailOptions.  # noqa: E501
+        :type: str
+        """
+
+        self._body = body
+
+    @property
+    def subject(self):
+        """Gets the subject of this SimpleSendEmailOptions.  # noqa: E501
+
+        Subject line of the email  # noqa: E501
+
+        :return: The subject of this SimpleSendEmailOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self._subject
+
+    @subject.setter
+    def subject(self, subject):
+        """Sets the subject of this SimpleSendEmailOptions.
+
+        Subject line of the email  # noqa: E501
+
+        :param subject: The subject of this SimpleSendEmailOptions.  # noqa: E501
+        :type: str
+        """
+
+        self._subject = subject
 
     def to_dict(self):
         """Returns the model properties as a dict"""

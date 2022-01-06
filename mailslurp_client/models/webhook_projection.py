@@ -33,72 +33,159 @@ class WebhookProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'created_at': 'datetime',
-        'event_name': 'str',
-        'id': 'str',
-        'inbox_id': 'str',
         'name': 'str',
+        'id': 'str',
         'updated_at': 'datetime',
-        'url': 'str'
+        'url': 'str',
+        'inbox_id': 'str',
+        'event_name': 'str',
+        'created_at': 'datetime'
     }
 
     attribute_map = {
-        'created_at': 'createdAt',
-        'event_name': 'eventName',
-        'id': 'id',
-        'inbox_id': 'inboxId',
         'name': 'name',
+        'id': 'id',
         'updated_at': 'updatedAt',
-        'url': 'url'
+        'url': 'url',
+        'inbox_id': 'inboxId',
+        'event_name': 'eventName',
+        'created_at': 'createdAt'
     }
 
-    def __init__(self, created_at=None, event_name=None, id=None, inbox_id=None, name=None, updated_at=None, url=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, id=None, updated_at=None, url=None, inbox_id=None, event_name=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """WebhookProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._created_at = None
-        self._event_name = None
-        self._id = None
-        self._inbox_id = None
         self._name = None
+        self._id = None
         self._updated_at = None
         self._url = None
+        self._inbox_id = None
+        self._event_name = None
+        self._created_at = None
         self.discriminator = None
 
-        self.created_at = created_at
-        if event_name is not None:
-            self.event_name = event_name
-        self.id = id
-        self.inbox_id = inbox_id
         if name is not None:
             self.name = name
-        self.updated_at = updated_at
-        self.url = url
+        if id is not None:
+            self.id = id
+        if updated_at is not None:
+            self.updated_at = updated_at
+        if url is not None:
+            self.url = url
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
+        if event_name is not None:
+            self.event_name = event_name
+        if created_at is not None:
+            self.created_at = created_at
 
     @property
-    def created_at(self):
-        """Gets the created_at of this WebhookProjection.  # noqa: E501
+    def name(self):
+        """Gets the name of this WebhookProjection.  # noqa: E501
 
 
-        :return: The created_at of this WebhookProjection.  # noqa: E501
+        :return: The name of this WebhookProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._name
+
+    @name.setter
+    def name(self, name):
+        """Sets the name of this WebhookProjection.
+
+
+        :param name: The name of this WebhookProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._name = name
+
+    @property
+    def id(self):
+        """Gets the id of this WebhookProjection.  # noqa: E501
+
+
+        :return: The id of this WebhookProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        """Sets the id of this WebhookProjection.
+
+
+        :param id: The id of this WebhookProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._id = id
+
+    @property
+    def updated_at(self):
+        """Gets the updated_at of this WebhookProjection.  # noqa: E501
+
+
+        :return: The updated_at of this WebhookProjection.  # noqa: E501
         :rtype: datetime
         """
-        return self._created_at
+        return self._updated_at
 
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this WebhookProjection.
+    @updated_at.setter
+    def updated_at(self, updated_at):
+        """Sets the updated_at of this WebhookProjection.
 
 
-        :param created_at: The created_at of this WebhookProjection.  # noqa: E501
+        :param updated_at: The updated_at of this WebhookProjection.  # noqa: E501
         :type: datetime
         """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
-        self._created_at = created_at
+        self._updated_at = updated_at
+
+    @property
+    def url(self):
+        """Gets the url of this WebhookProjection.  # noqa: E501
+
+
+        :return: The url of this WebhookProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._url
+
+    @url.setter
+    def url(self, url):
+        """Sets the url of this WebhookProjection.
+
+
+        :param url: The url of this WebhookProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._url = url
+
+    @property
+    def inbox_id(self):
+        """Gets the inbox_id of this WebhookProjection.  # noqa: E501
+
+
+        :return: The inbox_id of this WebhookProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._inbox_id
+
+    @inbox_id.setter
+    def inbox_id(self, inbox_id):
+        """Sets the inbox_id of this WebhookProjection.
+
+
+        :param inbox_id: The inbox_id of this WebhookProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._inbox_id = inbox_id
 
     @property
     def event_name(self):
@@ -128,117 +215,25 @@ class WebhookProjection(object):
         self._event_name = event_name
 
     @property
-    def id(self):
-        """Gets the id of this WebhookProjection.  # noqa: E501
+    def created_at(self):
+        """Gets the created_at of this WebhookProjection.  # noqa: E501
 
 
-        :return: The id of this WebhookProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        """Sets the id of this WebhookProjection.
-
-
-        :param id: The id of this WebhookProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
-            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
-
-        self._id = id
-
-    @property
-    def inbox_id(self):
-        """Gets the inbox_id of this WebhookProjection.  # noqa: E501
-
-
-        :return: The inbox_id of this WebhookProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._inbox_id
-
-    @inbox_id.setter
-    def inbox_id(self, inbox_id):
-        """Sets the inbox_id of this WebhookProjection.
-
-
-        :param inbox_id: The inbox_id of this WebhookProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
-
-        self._inbox_id = inbox_id
-
-    @property
-    def name(self):
-        """Gets the name of this WebhookProjection.  # noqa: E501
-
-
-        :return: The name of this WebhookProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._name
-
-    @name.setter
-    def name(self, name):
-        """Sets the name of this WebhookProjection.
-
-
-        :param name: The name of this WebhookProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._name = name
-
-    @property
-    def updated_at(self):
-        """Gets the updated_at of this WebhookProjection.  # noqa: E501
-
-
-        :return: The updated_at of this WebhookProjection.  # noqa: E501
+        :return: The created_at of this WebhookProjection.  # noqa: E501
         :rtype: datetime
         """
-        return self._updated_at
+        return self._created_at
 
-    @updated_at.setter
-    def updated_at(self, updated_at):
-        """Sets the updated_at of this WebhookProjection.
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this WebhookProjection.
 
 
-        :param updated_at: The updated_at of this WebhookProjection.  # noqa: E501
+        :param created_at: The created_at of this WebhookProjection.  # noqa: E501
         :type: datetime
         """
-        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
 
-        self._updated_at = updated_at
-
-    @property
-    def url(self):
-        """Gets the url of this WebhookProjection.  # noqa: E501
-
-
-        :return: The url of this WebhookProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._url
-
-    @url.setter
-    def url(self, url):
-        """Sets the url of this WebhookProjection.
-
-
-        :param url: The url of this WebhookProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and url is None:  # noqa: E501
-            raise ValueError("Invalid value for `url`, must not be `None`")  # noqa: E501
-
-        self._url = url
+        self._created_at = created_at
 
     def to_dict(self):
         """Returns the model properties as a dict"""

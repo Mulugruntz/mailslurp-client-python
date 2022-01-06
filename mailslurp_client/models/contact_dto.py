@@ -33,158 +33,95 @@ class ContactDto(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'company': 'str',
-        'created_at': 'datetime',
-        'email_addresses': 'list[str]',
-        'first_name': 'str',
-        'group_id': 'str',
         'id': 'str',
+        'group_id': 'str',
+        'first_name': 'str',
         'last_name': 'str',
+        'company': 'str',
+        'email_addresses': 'list[str]',
+        'primary_email_address': 'str',
+        'tags': 'list[str]',
         'meta_data': 'object',
         'opt_out': 'bool',
-        'primary_email_address': 'str',
-        'tags': 'list[str]'
+        'created_at': 'datetime'
     }
 
     attribute_map = {
-        'company': 'company',
-        'created_at': 'createdAt',
-        'email_addresses': 'emailAddresses',
-        'first_name': 'firstName',
-        'group_id': 'groupId',
         'id': 'id',
+        'group_id': 'groupId',
+        'first_name': 'firstName',
         'last_name': 'lastName',
+        'company': 'company',
+        'email_addresses': 'emailAddresses',
+        'primary_email_address': 'primaryEmailAddress',
+        'tags': 'tags',
         'meta_data': 'metaData',
         'opt_out': 'optOut',
-        'primary_email_address': 'primaryEmailAddress',
-        'tags': 'tags'
+        'created_at': 'createdAt'
     }
 
-    def __init__(self, company=None, created_at=None, email_addresses=None, first_name=None, group_id=None, id=None, last_name=None, meta_data=None, opt_out=None, primary_email_address=None, tags=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, group_id=None, first_name=None, last_name=None, company=None, email_addresses=None, primary_email_address=None, tags=None, meta_data=None, opt_out=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """ContactDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._company = None
-        self._created_at = None
-        self._email_addresses = None
-        self._first_name = None
-        self._group_id = None
         self._id = None
+        self._group_id = None
+        self._first_name = None
         self._last_name = None
-        self._meta_data = None
-        self._opt_out = None
+        self._company = None
+        self._email_addresses = None
         self._primary_email_address = None
         self._tags = None
+        self._meta_data = None
+        self._opt_out = None
+        self._created_at = None
         self.discriminator = None
 
-        if company is not None:
-            self.company = company
-        self.created_at = created_at
-        self.email_addresses = email_addresses
-        if first_name is not None:
-            self.first_name = first_name
+        if id is not None:
+            self.id = id
         if group_id is not None:
             self.group_id = group_id
-        self.id = id
+        if first_name is not None:
+            self.first_name = first_name
         if last_name is not None:
             self.last_name = last_name
+        if company is not None:
+            self.company = company
+        if email_addresses is not None:
+            self.email_addresses = email_addresses
+        if primary_email_address is not None:
+            self.primary_email_address = primary_email_address
+        if tags is not None:
+            self.tags = tags
         if meta_data is not None:
             self.meta_data = meta_data
         if opt_out is not None:
             self.opt_out = opt_out
-        if primary_email_address is not None:
-            self.primary_email_address = primary_email_address
-        self.tags = tags
+        if created_at is not None:
+            self.created_at = created_at
 
     @property
-    def company(self):
-        """Gets the company of this ContactDto.  # noqa: E501
+    def id(self):
+        """Gets the id of this ContactDto.  # noqa: E501
 
 
-        :return: The company of this ContactDto.  # noqa: E501
+        :return: The id of this ContactDto.  # noqa: E501
         :rtype: str
         """
-        return self._company
+        return self._id
 
-    @company.setter
-    def company(self, company):
-        """Sets the company of this ContactDto.
+    @id.setter
+    def id(self, id):
+        """Sets the id of this ContactDto.
 
 
-        :param company: The company of this ContactDto.  # noqa: E501
+        :param id: The id of this ContactDto.  # noqa: E501
         :type: str
         """
 
-        self._company = company
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this ContactDto.  # noqa: E501
-
-
-        :return: The created_at of this ContactDto.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this ContactDto.
-
-
-        :param created_at: The created_at of this ContactDto.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
-
-    @property
-    def email_addresses(self):
-        """Gets the email_addresses of this ContactDto.  # noqa: E501
-
-
-        :return: The email_addresses of this ContactDto.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._email_addresses
-
-    @email_addresses.setter
-    def email_addresses(self, email_addresses):
-        """Sets the email_addresses of this ContactDto.
-
-
-        :param email_addresses: The email_addresses of this ContactDto.  # noqa: E501
-        :type: list[str]
-        """
-        if self.local_vars_configuration.client_side_validation and email_addresses is None:  # noqa: E501
-            raise ValueError("Invalid value for `email_addresses`, must not be `None`")  # noqa: E501
-
-        self._email_addresses = email_addresses
-
-    @property
-    def first_name(self):
-        """Gets the first_name of this ContactDto.  # noqa: E501
-
-
-        :return: The first_name of this ContactDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._first_name
-
-    @first_name.setter
-    def first_name(self, first_name):
-        """Sets the first_name of this ContactDto.
-
-
-        :param first_name: The first_name of this ContactDto.  # noqa: E501
-        :type: str
-        """
-
-        self._first_name = first_name
+        self._id = id
 
     @property
     def group_id(self):
@@ -208,27 +145,25 @@ class ContactDto(object):
         self._group_id = group_id
 
     @property
-    def id(self):
-        """Gets the id of this ContactDto.  # noqa: E501
+    def first_name(self):
+        """Gets the first_name of this ContactDto.  # noqa: E501
 
 
-        :return: The id of this ContactDto.  # noqa: E501
+        :return: The first_name of this ContactDto.  # noqa: E501
         :rtype: str
         """
-        return self._id
+        return self._first_name
 
-    @id.setter
-    def id(self, id):
-        """Sets the id of this ContactDto.
+    @first_name.setter
+    def first_name(self, first_name):
+        """Sets the first_name of this ContactDto.
 
 
-        :param id: The id of this ContactDto.  # noqa: E501
+        :param first_name: The first_name of this ContactDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
-            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
-        self._id = id
+        self._first_name = first_name
 
     @property
     def last_name(self):
@@ -250,6 +185,90 @@ class ContactDto(object):
         """
 
         self._last_name = last_name
+
+    @property
+    def company(self):
+        """Gets the company of this ContactDto.  # noqa: E501
+
+
+        :return: The company of this ContactDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._company
+
+    @company.setter
+    def company(self, company):
+        """Sets the company of this ContactDto.
+
+
+        :param company: The company of this ContactDto.  # noqa: E501
+        :type: str
+        """
+
+        self._company = company
+
+    @property
+    def email_addresses(self):
+        """Gets the email_addresses of this ContactDto.  # noqa: E501
+
+
+        :return: The email_addresses of this ContactDto.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._email_addresses
+
+    @email_addresses.setter
+    def email_addresses(self, email_addresses):
+        """Sets the email_addresses of this ContactDto.
+
+
+        :param email_addresses: The email_addresses of this ContactDto.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._email_addresses = email_addresses
+
+    @property
+    def primary_email_address(self):
+        """Gets the primary_email_address of this ContactDto.  # noqa: E501
+
+
+        :return: The primary_email_address of this ContactDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._primary_email_address
+
+    @primary_email_address.setter
+    def primary_email_address(self, primary_email_address):
+        """Sets the primary_email_address of this ContactDto.
+
+
+        :param primary_email_address: The primary_email_address of this ContactDto.  # noqa: E501
+        :type: str
+        """
+
+        self._primary_email_address = primary_email_address
+
+    @property
+    def tags(self):
+        """Gets the tags of this ContactDto.  # noqa: E501
+
+
+        :return: The tags of this ContactDto.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._tags
+
+    @tags.setter
+    def tags(self, tags):
+        """Sets the tags of this ContactDto.
+
+
+        :param tags: The tags of this ContactDto.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._tags = tags
 
     @property
     def meta_data(self):
@@ -294,48 +313,25 @@ class ContactDto(object):
         self._opt_out = opt_out
 
     @property
-    def primary_email_address(self):
-        """Gets the primary_email_address of this ContactDto.  # noqa: E501
+    def created_at(self):
+        """Gets the created_at of this ContactDto.  # noqa: E501
 
 
-        :return: The primary_email_address of this ContactDto.  # noqa: E501
-        :rtype: str
+        :return: The created_at of this ContactDto.  # noqa: E501
+        :rtype: datetime
         """
-        return self._primary_email_address
+        return self._created_at
 
-    @primary_email_address.setter
-    def primary_email_address(self, primary_email_address):
-        """Sets the primary_email_address of this ContactDto.
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this ContactDto.
 
 
-        :param primary_email_address: The primary_email_address of this ContactDto.  # noqa: E501
-        :type: str
+        :param created_at: The created_at of this ContactDto.  # noqa: E501
+        :type: datetime
         """
 
-        self._primary_email_address = primary_email_address
-
-    @property
-    def tags(self):
-        """Gets the tags of this ContactDto.  # noqa: E501
-
-
-        :return: The tags of this ContactDto.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._tags
-
-    @tags.setter
-    def tags(self, tags):
-        """Sets the tags of this ContactDto.
-
-
-        :param tags: The tags of this ContactDto.  # noqa: E501
-        :type: list[str]
-        """
-        if self.local_vars_configuration.client_side_validation and tags is None:  # noqa: E501
-            raise ValueError("Invalid value for `tags`, must not be `None`")  # noqa: E501
-
-        self._tags = tags
+        self._created_at = created_at
 
     def to_dict(self):
         """Returns the model properties as a dict"""

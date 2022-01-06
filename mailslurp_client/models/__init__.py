@@ -72,7 +72,7 @@ from mailslurp_client.models.group_dto import GroupDto
 from mailslurp_client.models.group_projection import GroupProjection
 from mailslurp_client.models.html_validation_result import HTMLValidationResult
 from mailslurp_client.models.ip_address_result import IPAddressResult
-from mailslurp_client.models.inbox import Inbox
+from mailslurp_client.models.inbox_dto import InboxDto
 from mailslurp_client.models.inbox_exists_dto import InboxExistsDto
 from mailslurp_client.models.inbox_forwarder_dto import InboxForwarderDto
 from mailslurp_client.models.inbox_forwarder_test_options import InboxForwarderTestOptions
@@ -81,6 +81,7 @@ from mailslurp_client.models.inbox_preview import InboxPreview
 from mailslurp_client.models.inbox_ruleset_dto import InboxRulesetDto
 from mailslurp_client.models.inbox_ruleset_test_options import InboxRulesetTestOptions
 from mailslurp_client.models.inbox_ruleset_test_result import InboxRulesetTestResult
+from mailslurp_client.models.inline_object import InlineObject
 from mailslurp_client.models.json_schema_dto import JSONSchemaDto
 from mailslurp_client.models.match_option import MatchOption
 from mailslurp_client.models.match_options import MatchOptions

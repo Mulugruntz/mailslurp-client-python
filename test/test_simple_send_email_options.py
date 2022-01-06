@@ -36,10 +36,10 @@ class TestSimpleSendEmailOptions(unittest.TestCase):
         # model = mailslurp_client.models.simple_send_email_options.SimpleSendEmailOptions()  # noqa: E501
         if include_optional :
             return SimpleSendEmailOptions(
-                body = '0', 
                 sender_id = '0', 
-                subject = '0', 
-                to = '0'
+                to = '0', 
+                body = '0', 
+                subject = '0'
             )
         else :
             return SimpleSendEmailOptions(

@@ -59,14 +59,13 @@ class MatchOption(object):
             self.field = field
         if should is not None:
             self.should = should
-        if value is not None:
-            self.value = value
+        self.value = value
 
     @property
     def field(self):
         """Gets the field of this MatchOption.  # noqa: E501
 
-        The email property to match on. One of SUBJECT, TO, BCC, CC or FROM  # noqa: E501
+        Fields of an email object that can be used to filter results  # noqa: E501
 
         :return: The field of this MatchOption.  # noqa: E501
         :rtype: str
@@ -77,7 +76,7 @@ class MatchOption(object):
     def field(self, field):
         """Sets the field of this MatchOption.
 
-        The email property to match on. One of SUBJECT, TO, BCC, CC or FROM  # noqa: E501
+        Fields of an email object that can be used to filter results  # noqa: E501
 
         :param field: The field of this MatchOption.  # noqa: E501
         :type: str
@@ -95,7 +94,7 @@ class MatchOption(object):
     def should(self):
         """Gets the should of this MatchOption.  # noqa: E501
 
-        What criteria to apply. CONTAIN or EQUAL. Note CONTAIN is recommended due to some SMTP servers adding new lines to fields and body content.  # noqa: E501
+        How the value of the email field specified should be compared to the value given in the match options.  # noqa: E501
 
         :return: The should of this MatchOption.  # noqa: E501
         :rtype: str
@@ -106,7 +105,7 @@ class MatchOption(object):
     def should(self, should):
         """Sets the should of this MatchOption.
 
-        What criteria to apply. CONTAIN or EQUAL. Note CONTAIN is recommended due to some SMTP servers adding new lines to fields and body content.  # noqa: E501
+        How the value of the email field specified should be compared to the value given in the match options.  # noqa: E501
 
         :param should: The should of this MatchOption.  # noqa: E501
         :type: str
@@ -140,6 +139,8 @@ class MatchOption(object):
         :param value: The value of this MatchOption.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and value is None:  # noqa: E501
+            raise ValueError("Invalid value for `value`, must not be `None`")  # noqa: E501
 
         self._value = value
 

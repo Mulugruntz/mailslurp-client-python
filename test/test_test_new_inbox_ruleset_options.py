@@ -39,18 +39,12 @@ class TestTestNewInboxRulesetOptions(unittest.TestCase):
                 inbox_ruleset_test_options = mailslurp_client.models.inbox_ruleset_test_options.InboxRulesetTestOptions(
                     test_target = '0', ), 
                 create_inbox_ruleset_options = mailslurp_client.models.create_inbox_ruleset_options.CreateInboxRulesetOptions(
-                    action = 'BLOCK', 
                     scope = 'RECEIVING_EMAILS', 
+                    action = 'BLOCK', 
                     target = '0', )
             )
         else :
             return TestNewInboxRulesetOptions(
-                inbox_ruleset_test_options = mailslurp_client.models.inbox_ruleset_test_options.InboxRulesetTestOptions(
-                    test_target = '0', ),
-                create_inbox_ruleset_options = mailslurp_client.models.create_inbox_ruleset_options.CreateInboxRulesetOptions(
-                    action = 'BLOCK', 
-                    scope = 'RECEIVING_EMAILS', 
-                    target = '0', ),
         )
 
     def testTestNewInboxRulesetOptions(self):

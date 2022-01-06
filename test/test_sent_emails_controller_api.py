@@ -28,10 +28,23 @@ class TestSentEmailsControllerApi(unittest.TestCase):
     def tearDown(self):
         pass
 
+    def test_delete_all_sent_emails(self):
+        """Test case for delete_all_sent_emails
+
+        Delete all sent email receipts  # noqa: E501
+        """
+        pass
+
+    def test_delete_sent_email(self):
+        """Test case for delete_sent_email
+
+        Delete sent email receipt  # noqa: E501
+        """
+        pass
+
     def test_get_all_sent_tracking_pixels(self):
         """Test case for get_all_sent_tracking_pixels
 
-        Get all sent email tracking pixels in paginated form  # noqa: E501
         """
         pass
 
@@ -52,7 +65,6 @@ class TestSentEmailsControllerApi(unittest.TestCase):
     def test_get_sent_email_tracking_pixels(self):
         """Test case for get_sent_email_tracking_pixels
 
-        Get all tracking pixels for a sent email in paginated form  # noqa: E501
         """
         pass
 
@@ -66,7 +78,6 @@ class TestSentEmailsControllerApi(unittest.TestCase):
     def test_get_sent_organization_emails(self):
         """Test case for get_sent_organization_emails
 
-        Get all sent organization emails in paginated form  # noqa: E501
         """
         pass
 

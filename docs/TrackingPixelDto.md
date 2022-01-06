@@ -3,15 +3,15 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**created_at** | **datetime** |  | 
-**html** | **str** |  | 
-**id** | **str** |  | 
-**inbox_id** | **str** |  | [optional] 
+**id** | **str** |  | [optional] 
+**seen** | **bool** |  | [optional] 
 **recipient** | **str** |  | [optional] 
-**seen** | **bool** |  | 
-**seen_at** | **datetime** |  | [optional] 
+**html** | **str** |  | [optional] 
+**url** | **str** |  | [optional] 
+**inbox_id** | **str** |  | [optional] 
 **sent_email_id** | **str** |  | [optional] 
-**url** | **str** |  | 
+**seen_at** | **datetime** |  | [optional] 
+**created_at** | **datetime** |  | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

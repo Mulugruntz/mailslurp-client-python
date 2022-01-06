@@ -36,17 +36,17 @@ class GroupControllerApi(object):
             api_client = ApiClient()
         self.api_client = api_client
 
-    def add_contacts_to_group(self, group_id, update_group_contacts_option, **kwargs):  # noqa: E501
+    def add_contacts_to_group(self, group_id, update_group_contacts, **kwargs):  # noqa: E501
         """Add contacts to a group  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.add_contacts_to_group(group_id, update_group_contacts_option, async_req=True)
+        >>> thread = api.add_contacts_to_group(group_id, update_group_contacts, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str group_id: groupId (required)
-        :param UpdateGroupContacts update_group_contacts_option: updateGroupContactsOption (required)
+        :param str group_id: (required)
+        :param UpdateGroupContacts update_group_contacts: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -59,19 +59,19 @@ class GroupControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.add_contacts_to_group_with_http_info(group_id, update_group_contacts_option, **kwargs)  # noqa: E501
+        return self.add_contacts_to_group_with_http_info(group_id, update_group_contacts, **kwargs)  # noqa: E501
 
-    def add_contacts_to_group_with_http_info(self, group_id, update_group_contacts_option, **kwargs):  # noqa: E501
+    def add_contacts_to_group_with_http_info(self, group_id, update_group_contacts, **kwargs):  # noqa: E501
         """Add contacts to a group  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.add_contacts_to_group_with_http_info(group_id, update_group_contacts_option, async_req=True)
+        >>> thread = api.add_contacts_to_group_with_http_info(group_id, update_group_contacts, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str group_id: groupId (required)
-        :param UpdateGroupContacts update_group_contacts_option: updateGroupContactsOption (required)
+        :param str group_id: (required)
+        :param UpdateGroupContacts update_group_contacts: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -90,7 +90,7 @@ class GroupControllerApi(object):
 
         all_params = [
             'group_id',
-            'update_group_contacts_option'
+            'update_group_contacts'
         ]
         all_params.extend(
             [
@@ -113,10 +113,10 @@ class GroupControllerApi(object):
         if self.api_client.client_side_validation and ('group_id' not in local_var_params or  # noqa: E501
                                                         local_var_params['group_id'] is None):  # noqa: E501
             raise ApiValueError("Missing the required parameter `group_id` when calling `add_contacts_to_group`")  # noqa: E501
-        # verify the required parameter 'update_group_contacts_option' is set
-        if self.api_client.client_side_validation and ('update_group_contacts_option' not in local_var_params or  # noqa: E501
-                                                        local_var_params['update_group_contacts_option'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `update_group_contacts_option` when calling `add_contacts_to_group`")  # noqa: E501
+        # verify the required parameter 'update_group_contacts' is set
+        if self.api_client.client_side_validation and ('update_group_contacts' not in local_var_params or  # noqa: E501
+                                                        local_var_params['update_group_contacts'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `update_group_contacts` when calling `add_contacts_to_group`")  # noqa: E501
 
         collection_formats = {}
 
@@ -132,11 +132,11 @@ class GroupControllerApi(object):
         local_var_files = {}
 
         body_params = None
-        if 'update_group_contacts_option' in local_var_params:
-            body_params = local_var_params['update_group_contacts_option']
+        if 'update_group_contacts' in local_var_params:
+            body_params = local_var_params['update_group_contacts']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -170,7 +170,7 @@ class GroupControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param CreateGroupOptions create_group_options: createGroupOptions (required)
+        :param CreateGroupOptions create_group_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -194,7 +194,7 @@ class GroupControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param CreateGroupOptions create_group_options: createGroupOptions (required)
+        :param CreateGroupOptions create_group_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -252,7 +252,7 @@ class GroupControllerApi(object):
             body_params = local_var_params['create_group_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -286,7 +286,7 @@ class GroupControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str group_id: groupId (required)
+        :param str group_id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -310,7 +310,7 @@ class GroupControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str group_id: groupId (required)
+        :param str group_id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -394,11 +394,11 @@ class GroupControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
         :param int page: Optional page index in list pagination
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -422,11 +422,11 @@ class GroupControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
         :param int page: Optional page index in list pagination
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -444,11 +444,11 @@ class GroupControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'before',
             'page',
-            'since',
             'size',
-            'sort'
+            'sort',
+            'since',
+            'before'
         ]
         all_params.extend(
             [
@@ -473,16 +473,16 @@ class GroupControllerApi(object):
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
 
         header_params = {}
 
@@ -492,7 +492,7 @@ class GroupControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -522,7 +522,7 @@ class GroupControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str group_id: groupId (required)
+        :param str group_id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -546,7 +546,7 @@ class GroupControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str group_id: groupId (required)
+        :param str group_id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -604,7 +604,7 @@ class GroupControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -634,7 +634,7 @@ class GroupControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str group_id: groupId (required)
+        :param str group_id: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -658,7 +658,7 @@ class GroupControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str group_id: groupId (required)
+        :param str group_id: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -716,7 +716,7 @@ class GroupControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -738,20 +738,21 @@ class GroupControllerApi(object):
             collection_formats=collection_formats)
 
     def get_group_with_contacts_paginated(self, group_id, **kwargs):  # noqa: E501
-        """Get group and paginated contacts belonging to it  # noqa: E501
+        """get_group_with_contacts_paginated  # noqa: E501
 
+        Get group and paginated contacts belonging to it  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_group_with_contacts_paginated(group_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str group_id: groupId (required)
-        :param datetime before: Filter by created at before the given timestamp
+        :param str group_id: (required)
         :param int page: Optional page index in group contact pagination
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in group contact pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -767,20 +768,21 @@ class GroupControllerApi(object):
         return self.get_group_with_contacts_paginated_with_http_info(group_id, **kwargs)  # noqa: E501
 
     def get_group_with_contacts_paginated_with_http_info(self, group_id, **kwargs):  # noqa: E501
-        """Get group and paginated contacts belonging to it  # noqa: E501
+        """get_group_with_contacts_paginated  # noqa: E501
 
+        Get group and paginated contacts belonging to it  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_group_with_contacts_paginated_with_http_info(group_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str group_id: groupId (required)
-        :param datetime before: Filter by created at before the given timestamp
+        :param str group_id: (required)
         :param int page: Optional page index in group contact pagination
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size in group contact pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -799,11 +801,11 @@ class GroupControllerApi(object):
 
         all_params = [
             'group_id',
-            'before',
             'page',
-            'since',
             'size',
-            'sort'
+            'sort',
+            'since',
+            'before'
         ]
         all_params.extend(
             [
@@ -834,16 +836,16 @@ class GroupControllerApi(object):
             path_params['groupId'] = local_var_params['group_id']  # noqa: E501
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
 
         header_params = {}
 
@@ -853,7 +855,7 @@ class GroupControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -956,7 +958,7 @@ class GroupControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -977,17 +979,17 @@ class GroupControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def remove_contacts_from_group(self, group_id, update_group_contacts_option, **kwargs):  # noqa: E501
+    def remove_contacts_from_group(self, group_id, update_group_contacts, **kwargs):  # noqa: E501
         """Remove contacts from a group  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.remove_contacts_from_group(group_id, update_group_contacts_option, async_req=True)
+        >>> thread = api.remove_contacts_from_group(group_id, update_group_contacts, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str group_id: groupId (required)
-        :param UpdateGroupContacts update_group_contacts_option: updateGroupContactsOption (required)
+        :param str group_id: (required)
+        :param UpdateGroupContacts update_group_contacts: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1000,19 +1002,19 @@ class GroupControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.remove_contacts_from_group_with_http_info(group_id, update_group_contacts_option, **kwargs)  # noqa: E501
+        return self.remove_contacts_from_group_with_http_info(group_id, update_group_contacts, **kwargs)  # noqa: E501
 
-    def remove_contacts_from_group_with_http_info(self, group_id, update_group_contacts_option, **kwargs):  # noqa: E501
+    def remove_contacts_from_group_with_http_info(self, group_id, update_group_contacts, **kwargs):  # noqa: E501
         """Remove contacts from a group  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.remove_contacts_from_group_with_http_info(group_id, update_group_contacts_option, async_req=True)
+        >>> thread = api.remove_contacts_from_group_with_http_info(group_id, update_group_contacts, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str group_id: groupId (required)
-        :param UpdateGroupContacts update_group_contacts_option: updateGroupContactsOption (required)
+        :param str group_id: (required)
+        :param UpdateGroupContacts update_group_contacts: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1031,7 +1033,7 @@ class GroupControllerApi(object):
 
         all_params = [
             'group_id',
-            'update_group_contacts_option'
+            'update_group_contacts'
         ]
         all_params.extend(
             [
@@ -1054,10 +1056,10 @@ class GroupControllerApi(object):
         if self.api_client.client_side_validation and ('group_id' not in local_var_params or  # noqa: E501
                                                         local_var_params['group_id'] is None):  # noqa: E501
             raise ApiValueError("Missing the required parameter `group_id` when calling `remove_contacts_from_group`")  # noqa: E501
-        # verify the required parameter 'update_group_contacts_option' is set
-        if self.api_client.client_side_validation and ('update_group_contacts_option' not in local_var_params or  # noqa: E501
-                                                        local_var_params['update_group_contacts_option'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `update_group_contacts_option` when calling `remove_contacts_from_group`")  # noqa: E501
+        # verify the required parameter 'update_group_contacts' is set
+        if self.api_client.client_side_validation and ('update_group_contacts' not in local_var_params or  # noqa: E501
+                                                        local_var_params['update_group_contacts'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `update_group_contacts` when calling `remove_contacts_from_group`")  # noqa: E501
 
         collection_formats = {}
 
@@ -1073,11 +1075,11 @@ class GroupControllerApi(object):
         local_var_files = {}
 
         body_params = None
-        if 'update_group_contacts_option' in local_var_params:
-            body_params = local_var_params['update_group_contacts_option']
+        if 'update_group_contacts' in local_var_params:
+            body_params = local_var_params['update_group_contacts']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501

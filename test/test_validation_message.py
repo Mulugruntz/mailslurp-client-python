@@ -41,7 +41,6 @@ class TestValidationMessage(unittest.TestCase):
             )
         else :
             return ValidationMessage(
-                line_number = 56,
         )
 
     def testValidationMessage(self):

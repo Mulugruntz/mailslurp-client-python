@@ -36,65 +36,65 @@ class TestEmail(unittest.TestCase):
         # model = mailslurp_client.models.email.Email()  # noqa: E501
         if include_optional :
             return Email(
-                analysis = mailslurp_client.models.email_analysis.EmailAnalysis(
-                    dkim_verdict = '0', 
-                    dmarc_verdict = '0', 
-                    spam_verdict = '0', 
-                    spf_verdict = '0', 
-                    virus_verdict = '0', ), 
-                attachments = [
+                id = '0', 
+                user_id = '0', 
+                inbox_id = '0', 
+                to = [
+                    '0'
+                    ], 
+                _from = '0', 
+                sender = mailslurp_client.models.sender.Sender(
+                    raw_value = '0', 
+                    email_address = '0', 
+                    name = '0', ), 
+                recipients = mailslurp_client.models.email_recipients.EmailRecipients(
+                    to = [
+                        mailslurp_client.models.recipient.Recipient(
+                            raw_value = '0', 
+                            email_address = '0', 
+                            name = '0', )
+                        ], 
+                    cc = [
+                        mailslurp_client.models.recipient.Recipient(
+                            raw_value = '0', 
+                            email_address = '0', 
+                            name = '0', )
+                        ], 
+                    bcc = [
+                        mailslurp_client.models.recipient.Recipient(
+                            raw_value = '0', 
+                            email_address = '0', 
+                            name = '0', )
+                        ], ), 
+                reply_to = '0', 
+                cc = [
                     '0'
                     ], 
                 bcc = [
                     '0'
                     ], 
-                body = '0', 
-                body_excerpt = '0', 
-                body_md5_hash = '0', 
-                cc = [
-                    '0'
-                    ], 
-                charset = '0', 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                _from = '0', 
                 headers = {
                     'key' : '0'
                     }, 
-                id = '0', 
-                inbox_id = '0', 
-                is_html = True, 
-                read = True, 
-                recipients = mailslurp_client.models.email_recipients.EmailRecipients(
-                    bcc = [
-                        mailslurp_client.models.recipient.Recipient(
-                            email_address = '0', 
-                            name = '0', 
-                            raw_value = '0', )
-                        ], 
-                    cc = [
-                        mailslurp_client.models.recipient.Recipient(
-                            email_address = '0', 
-                            name = '0', 
-                            raw_value = '0', )
-                        ], 
-                    to = [
-                        mailslurp_client.models.recipient.Recipient(
-                            email_address = '0', 
-                            name = '0', 
-                            raw_value = '0', )
-                        ], ), 
-                reply_to = '0', 
-                sender = mailslurp_client.models.sender.Sender(
-                    email_address = '0', 
-                    name = '0', 
-                    raw_value = '0', ), 
-                subject = '0', 
-                team_access = True, 
-                to = [
+                attachments = [
                     '0'
                     ], 
+                subject = '0', 
+                body = '0', 
+                body_excerpt = '0', 
+                body_md5_hash = '0', 
+                charset = '0', 
+                analysis = mailslurp_client.models.email_analysis.EmailAnalysis(
+                    spam_verdict = '0', 
+                    virus_verdict = '0', 
+                    spf_verdict = '0', 
+                    dkim_verdict = '0', 
+                    dmarc_verdict = '0', ), 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                user_id = '0'
+                read = True, 
+                team_access = True, 
+                html = True
             )
         else :
             return Email(

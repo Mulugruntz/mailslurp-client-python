@@ -33,82 +33,59 @@ class ReplyToAliasEmailOptions(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'attachments': 'list[str]',
         'body': 'str',
         'charset': 'str',
-        'is_html': 'bool',
-        'send_strategy': 'str',
+        'attachments': 'list[str]',
+        'template_variables': 'dict(str, object)',
         'template': 'str',
-        'template_variables': 'object',
-        'use_inbox_name': 'bool'
+        'send_strategy': 'str',
+        'use_inbox_name': 'bool',
+        'html': 'bool'
     }
 
     attribute_map = {
-        'attachments': 'attachments',
         'body': 'body',
         'charset': 'charset',
-        'is_html': 'isHTML',
-        'send_strategy': 'sendStrategy',
-        'template': 'template',
+        'attachments': 'attachments',
         'template_variables': 'templateVariables',
-        'use_inbox_name': 'useInboxName'
+        'template': 'template',
+        'send_strategy': 'sendStrategy',
+        'use_inbox_name': 'useInboxName',
+        'html': 'html'
     }
 
-    def __init__(self, attachments=None, body=None, charset=None, is_html=None, send_strategy=None, template=None, template_variables=None, use_inbox_name=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, body=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, html=None, local_vars_configuration=None):  # noqa: E501
         """ReplyToAliasEmailOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._attachments = None
         self._body = None
         self._charset = None
-        self._is_html = None
-        self._send_strategy = None
-        self._template = None
+        self._attachments = None
         self._template_variables = None
+        self._template = None
+        self._send_strategy = None
         self._use_inbox_name = None
+        self._html = None
         self.discriminator = None
 
-        if attachments is not None:
-            self.attachments = attachments
         if body is not None:
             self.body = body
         if charset is not None:
             self.charset = charset
-        if is_html is not None:
-            self.is_html = is_html
-        if send_strategy is not None:
-            self.send_strategy = send_strategy
-        if template is not None:
-            self.template = template
+        if attachments is not None:
+            self.attachments = attachments
         if template_variables is not None:
             self.template_variables = template_variables
+        if template is not None:
+            self.template = template
+        if send_strategy is not None:
+            self.send_strategy = send_strategy
         if use_inbox_name is not None:
             self.use_inbox_name = use_inbox_name
-
-    @property
-    def attachments(self):
-        """Gets the attachments of this ReplyToAliasEmailOptions.  # noqa: E501
-
-        List of uploaded attachments to send with the reply. Optional.  # noqa: E501
-
-        :return: The attachments of this ReplyToAliasEmailOptions.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._attachments
-
-    @attachments.setter
-    def attachments(self, attachments):
-        """Sets the attachments of this ReplyToAliasEmailOptions.
-
-        List of uploaded attachments to send with the reply. Optional.  # noqa: E501
-
-        :param attachments: The attachments of this ReplyToAliasEmailOptions.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._attachments = attachments
+        if html is not None:
+            self.html = html
 
     @property
     def body(self):
@@ -157,56 +134,50 @@ class ReplyToAliasEmailOptions(object):
         self._charset = charset
 
     @property
-    def is_html(self):
-        """Gets the is_html of this ReplyToAliasEmailOptions.  # noqa: E501
+    def attachments(self):
+        """Gets the attachments of this ReplyToAliasEmailOptions.  # noqa: E501
 
-        Is the reply HTML  # noqa: E501
+        List of uploaded attachments to send with the reply. Optional.  # noqa: E501
 
-        :return: The is_html of this ReplyToAliasEmailOptions.  # noqa: E501
-        :rtype: bool
+        :return: The attachments of this ReplyToAliasEmailOptions.  # noqa: E501
+        :rtype: list[str]
         """
-        return self._is_html
+        return self._attachments
 
-    @is_html.setter
-    def is_html(self, is_html):
-        """Sets the is_html of this ReplyToAliasEmailOptions.
+    @attachments.setter
+    def attachments(self, attachments):
+        """Sets the attachments of this ReplyToAliasEmailOptions.
 
-        Is the reply HTML  # noqa: E501
+        List of uploaded attachments to send with the reply. Optional.  # noqa: E501
 
-        :param is_html: The is_html of this ReplyToAliasEmailOptions.  # noqa: E501
-        :type: bool
+        :param attachments: The attachments of this ReplyToAliasEmailOptions.  # noqa: E501
+        :type: list[str]
         """
 
-        self._is_html = is_html
+        self._attachments = attachments
 
     @property
-    def send_strategy(self):
-        """Gets the send_strategy of this ReplyToAliasEmailOptions.  # noqa: E501
+    def template_variables(self):
+        """Gets the template_variables of this ReplyToAliasEmailOptions.  # noqa: E501
 
-        When to send the email. Typically immediately  # noqa: E501
+        Template variables if using a template  # noqa: E501
 
-        :return: The send_strategy of this ReplyToAliasEmailOptions.  # noqa: E501
-        :rtype: str
+        :return: The template_variables of this ReplyToAliasEmailOptions.  # noqa: E501
+        :rtype: dict(str, object)
         """
-        return self._send_strategy
+        return self._template_variables
 
-    @send_strategy.setter
-    def send_strategy(self, send_strategy):
-        """Sets the send_strategy of this ReplyToAliasEmailOptions.
+    @template_variables.setter
+    def template_variables(self, template_variables):
+        """Sets the template_variables of this ReplyToAliasEmailOptions.
 
-        When to send the email. Typically immediately  # noqa: E501
+        Template variables if using a template  # noqa: E501
 
-        :param send_strategy: The send_strategy of this ReplyToAliasEmailOptions.  # noqa: E501
-        :type: str
+        :param template_variables: The template_variables of this ReplyToAliasEmailOptions.  # noqa: E501
+        :type: dict(str, object)
         """
-        allowed_values = ["SINGLE_MESSAGE"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and send_strategy not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `send_strategy` ({0}), must be one of {1}"  # noqa: E501
-                .format(send_strategy, allowed_values)
-            )
 
-        self._send_strategy = send_strategy
+        self._template_variables = template_variables
 
     @property
     def template(self):
@@ -232,27 +203,33 @@ class ReplyToAliasEmailOptions(object):
         self._template = template
 
     @property
-    def template_variables(self):
-        """Gets the template_variables of this ReplyToAliasEmailOptions.  # noqa: E501
+    def send_strategy(self):
+        """Gets the send_strategy of this ReplyToAliasEmailOptions.  # noqa: E501
 
-        Template variables if using a template  # noqa: E501
+        How an email should be sent based on its recipients  # noqa: E501
 
-        :return: The template_variables of this ReplyToAliasEmailOptions.  # noqa: E501
-        :rtype: object
+        :return: The send_strategy of this ReplyToAliasEmailOptions.  # noqa: E501
+        :rtype: str
         """
-        return self._template_variables
+        return self._send_strategy
 
-    @template_variables.setter
-    def template_variables(self, template_variables):
-        """Sets the template_variables of this ReplyToAliasEmailOptions.
+    @send_strategy.setter
+    def send_strategy(self, send_strategy):
+        """Sets the send_strategy of this ReplyToAliasEmailOptions.
 
-        Template variables if using a template  # noqa: E501
+        How an email should be sent based on its recipients  # noqa: E501
 
-        :param template_variables: The template_variables of this ReplyToAliasEmailOptions.  # noqa: E501
-        :type: object
+        :param send_strategy: The send_strategy of this ReplyToAliasEmailOptions.  # noqa: E501
+        :type: str
         """
+        allowed_values = ["SINGLE_MESSAGE"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and send_strategy not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `send_strategy` ({0}), must be one of {1}"  # noqa: E501
+                .format(send_strategy, allowed_values)
+            )
 
-        self._template_variables = template_variables
+        self._send_strategy = send_strategy
 
     @property
     def use_inbox_name(self):
@@ -276,6 +253,27 @@ class ReplyToAliasEmailOptions(object):
         """
 
         self._use_inbox_name = use_inbox_name
+
+    @property
+    def html(self):
+        """Gets the html of this ReplyToAliasEmailOptions.  # noqa: E501
+
+
+        :return: The html of this ReplyToAliasEmailOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._html
+
+    @html.setter
+    def html(self, html):
+        """Sets the html of this ReplyToAliasEmailOptions.
+
+
+        :param html: The html of this ReplyToAliasEmailOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._html = html
 
     def to_dict(self):
         """Returns the model properties as a dict"""

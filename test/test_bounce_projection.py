@@ -36,14 +36,12 @@ class TestBounceProjection(unittest.TestCase):
         # model = mailslurp_client.models.bounce_projection.BounceProjection()  # noqa: E501
         if include_optional :
             return BounceProjection(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 id = '0', 
-                sender = '0'
+                sender = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return BounceProjection(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                sender = '0',
         )
 
     def testBounceProjection(self):

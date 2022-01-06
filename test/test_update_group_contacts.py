@@ -42,9 +42,6 @@ class TestUpdateGroupContacts(unittest.TestCase):
             )
         else :
             return UpdateGroupContacts(
-                contact_ids = [
-                    '0'
-                    ],
         )
 
     def testUpdateGroupContacts(self):

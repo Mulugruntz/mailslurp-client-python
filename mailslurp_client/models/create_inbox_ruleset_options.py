@@ -33,63 +33,34 @@ class CreateInboxRulesetOptions(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'action': 'str',
         'scope': 'str',
+        'action': 'str',
         'target': 'str'
     }
 
     attribute_map = {
-        'action': 'action',
         'scope': 'scope',
+        'action': 'action',
         'target': 'target'
     }
 
-    def __init__(self, action=None, scope=None, target=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, scope=None, action=None, target=None, local_vars_configuration=None):  # noqa: E501
         """CreateInboxRulesetOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._action = None
         self._scope = None
+        self._action = None
         self._target = None
         self.discriminator = None
 
-        if action is not None:
-            self.action = action
         if scope is not None:
             self.scope = scope
+        if action is not None:
+            self.action = action
         if target is not None:
             self.target = target
-
-    @property
-    def action(self):
-        """Gets the action of this CreateInboxRulesetOptions.  # noqa: E501
-
-        Action to be taken when the ruleset matches an email for the given scope. For example: `BLOCK` action with target `*` and scope `SENDING_EMAILS` blocks sending to all recipients. Note `ALLOW` takes precedent over `BLOCK`. `FILTER_REMOVE` is like block but will remove offending email addresses during a send or receive event instead of blocking the action.  # noqa: E501
-
-        :return: The action of this CreateInboxRulesetOptions.  # noqa: E501
-        :rtype: str
-        """
-        return self._action
-
-    @action.setter
-    def action(self, action):
-        """Sets the action of this CreateInboxRulesetOptions.
-
-        Action to be taken when the ruleset matches an email for the given scope. For example: `BLOCK` action with target `*` and scope `SENDING_EMAILS` blocks sending to all recipients. Note `ALLOW` takes precedent over `BLOCK`. `FILTER_REMOVE` is like block but will remove offending email addresses during a send or receive event instead of blocking the action.  # noqa: E501
-
-        :param action: The action of this CreateInboxRulesetOptions.  # noqa: E501
-        :type: str
-        """
-        allowed_values = ["BLOCK", "ALLOW", "FILTER_REMOVE"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and action not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `action` ({0}), must be one of {1}"  # noqa: E501
-                .format(action, allowed_values)
-            )
-
-        self._action = action
 
     @property
     def scope(self):
@@ -119,6 +90,35 @@ class CreateInboxRulesetOptions(object):
             )
 
         self._scope = scope
+
+    @property
+    def action(self):
+        """Gets the action of this CreateInboxRulesetOptions.  # noqa: E501
+
+        Action to be taken when the ruleset matches an email for the given scope. For example: `BLOCK` action with target `*` and scope `SENDING_EMAILS` blocks sending to all recipients. Note `ALLOW` takes precedent over `BLOCK`. `FILTER_REMOVE` is like block but will remove offending email addresses during a send or receive event instead of blocking the action.  # noqa: E501
+
+        :return: The action of this CreateInboxRulesetOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self._action
+
+    @action.setter
+    def action(self, action):
+        """Sets the action of this CreateInboxRulesetOptions.
+
+        Action to be taken when the ruleset matches an email for the given scope. For example: `BLOCK` action with target `*` and scope `SENDING_EMAILS` blocks sending to all recipients. Note `ALLOW` takes precedent over `BLOCK`. `FILTER_REMOVE` is like block but will remove offending email addresses during a send or receive event instead of blocking the action.  # noqa: E501
+
+        :param action: The action of this CreateInboxRulesetOptions.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["BLOCK", "ALLOW", "FILTER_REMOVE"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and action not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `action` ({0}), must be one of {1}"  # noqa: E501
+                .format(action, allowed_values)
+            )
+
+        self._action = action
 
     @property
     def target(self):

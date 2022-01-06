@@ -36,16 +36,13 @@ class TestGroupDto(unittest.TestCase):
         # model = mailslurp_client.models.group_dto.GroupDto()  # noqa: E501
         if include_optional :
             return GroupDto(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                description = '0', 
                 id = '0', 
-                name = '0'
+                name = '0', 
+                description = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return GroupDto(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                id = '0',
-                name = '0',
         )
 
     def testGroupDto(self):

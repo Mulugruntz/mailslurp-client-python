@@ -34,33 +34,32 @@ class CreateInboxForwarderOptions(object):
     """
     openapi_types = {
         'field': 'str',
-        'forward_to_recipients': 'list[str]',
-        'match': 'str'
+        'match': 'str',
+        'forward_to_recipients': 'list[str]'
     }
 
     attribute_map = {
         'field': 'field',
-        'forward_to_recipients': 'forwardToRecipients',
-        'match': 'match'
+        'match': 'match',
+        'forward_to_recipients': 'forwardToRecipients'
     }
 
-    def __init__(self, field=None, forward_to_recipients=None, match=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, field=None, match=None, forward_to_recipients=None, local_vars_configuration=None):  # noqa: E501
         """CreateInboxForwarderOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._field = None
-        self._forward_to_recipients = None
         self._match = None
+        self._forward_to_recipients = None
         self.discriminator = None
 
         if field is not None:
             self.field = field
+        self.match = match
         if forward_to_recipients is not None:
             self.forward_to_recipients = forward_to_recipients
-        if match is not None:
-            self.match = match
 
     @property
     def field(self):
@@ -92,6 +91,31 @@ class CreateInboxForwarderOptions(object):
         self._field = field
 
     @property
+    def match(self):
+        """Gets the match of this CreateInboxForwarderOptions.  # noqa: E501
+
+        String or wildcard style match for field specified when evaluating forwarding rules  # noqa: E501
+
+        :return: The match of this CreateInboxForwarderOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self._match
+
+    @match.setter
+    def match(self, match):
+        """Sets the match of this CreateInboxForwarderOptions.
+
+        String or wildcard style match for field specified when evaluating forwarding rules  # noqa: E501
+
+        :param match: The match of this CreateInboxForwarderOptions.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and match is None:  # noqa: E501
+            raise ValueError("Invalid value for `match`, must not be `None`")  # noqa: E501
+
+        self._match = match
+
+    @property
     def forward_to_recipients(self):
         """Gets the forward_to_recipients of this CreateInboxForwarderOptions.  # noqa: E501
 
@@ -113,29 +137,6 @@ class CreateInboxForwarderOptions(object):
         """
 
         self._forward_to_recipients = forward_to_recipients
-
-    @property
-    def match(self):
-        """Gets the match of this CreateInboxForwarderOptions.  # noqa: E501
-
-        String or wildcard style match for field specified when evaluating forwarding rules  # noqa: E501
-
-        :return: The match of this CreateInboxForwarderOptions.  # noqa: E501
-        :rtype: str
-        """
-        return self._match
-
-    @match.setter
-    def match(self, match):
-        """Sets the match of this CreateInboxForwarderOptions.
-
-        String or wildcard style match for field specified when evaluating forwarding rules  # noqa: E501
-
-        :param match: The match of this CreateInboxForwarderOptions.  # noqa: E501
-        :type: str
-        """
-
-        self._match = match
 
     def to_dict(self):
         """Returns the model properties as a dict"""

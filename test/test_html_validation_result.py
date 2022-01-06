@@ -41,12 +41,12 @@ class TestHTMLValidationResult(unittest.TestCase):
                         line_number = 56, 
                         message = '0', )
                     ], 
-                is_valid = True, 
                 warnings = [
                     mailslurp_client.models.validation_message.ValidationMessage(
                         line_number = 56, 
                         message = '0', )
-                    ]
+                    ], 
+                valid = True
             )
         else :
             return HTMLValidationResult(

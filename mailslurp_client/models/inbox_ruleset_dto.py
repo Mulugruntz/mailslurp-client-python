@@ -33,128 +33,54 @@ class InboxRulesetDto(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'action': 'str',
-        'created_at': 'datetime',
-        'handler': 'str',
         'id': 'str',
         'inbox_id': 'str',
         'scope': 'str',
-        'target': 'str'
+        'action': 'str',
+        'target': 'str',
+        'handler': 'str',
+        'created_at': 'datetime'
     }
 
     attribute_map = {
-        'action': 'action',
-        'created_at': 'createdAt',
-        'handler': 'handler',
         'id': 'id',
         'inbox_id': 'inboxId',
         'scope': 'scope',
-        'target': 'target'
+        'action': 'action',
+        'target': 'target',
+        'handler': 'handler',
+        'created_at': 'createdAt'
     }
 
-    def __init__(self, action=None, created_at=None, handler=None, id=None, inbox_id=None, scope=None, target=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, inbox_id=None, scope=None, action=None, target=None, handler=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """InboxRulesetDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._action = None
-        self._created_at = None
-        self._handler = None
         self._id = None
         self._inbox_id = None
         self._scope = None
+        self._action = None
         self._target = None
+        self._handler = None
+        self._created_at = None
         self.discriminator = None
 
-        self.action = action
-        self.created_at = created_at
-        self.handler = handler
-        self.id = id
-        self.inbox_id = inbox_id
-        self.scope = scope
-        self.target = target
-
-    @property
-    def action(self):
-        """Gets the action of this InboxRulesetDto.  # noqa: E501
-
-
-        :return: The action of this InboxRulesetDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._action
-
-    @action.setter
-    def action(self, action):
-        """Sets the action of this InboxRulesetDto.
-
-
-        :param action: The action of this InboxRulesetDto.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and action is None:  # noqa: E501
-            raise ValueError("Invalid value for `action`, must not be `None`")  # noqa: E501
-        allowed_values = ["BLOCK", "ALLOW", "FILTER_REMOVE"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and action not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `action` ({0}), must be one of {1}"  # noqa: E501
-                .format(action, allowed_values)
-            )
-
-        self._action = action
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this InboxRulesetDto.  # noqa: E501
-
-
-        :return: The created_at of this InboxRulesetDto.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this InboxRulesetDto.
-
-
-        :param created_at: The created_at of this InboxRulesetDto.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
-
-    @property
-    def handler(self):
-        """Gets the handler of this InboxRulesetDto.  # noqa: E501
-
-
-        :return: The handler of this InboxRulesetDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._handler
-
-    @handler.setter
-    def handler(self, handler):
-        """Sets the handler of this InboxRulesetDto.
-
-
-        :param handler: The handler of this InboxRulesetDto.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and handler is None:  # noqa: E501
-            raise ValueError("Invalid value for `handler`, must not be `None`")  # noqa: E501
-        allowed_values = ["EXCEPTION"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and handler not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `handler` ({0}), must be one of {1}"  # noqa: E501
-                .format(handler, allowed_values)
-            )
-
-        self._handler = handler
+        if id is not None:
+            self.id = id
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
+        if scope is not None:
+            self.scope = scope
+        if action is not None:
+            self.action = action
+        if target is not None:
+            self.target = target
+        if handler is not None:
+            self.handler = handler
+        if created_at is not None:
+            self.created_at = created_at
 
     @property
     def id(self):
@@ -174,8 +100,6 @@ class InboxRulesetDto(object):
         :param id: The id of this InboxRulesetDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
-            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -197,8 +121,6 @@ class InboxRulesetDto(object):
         :param inbox_id: The inbox_id of this InboxRulesetDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -220,8 +142,6 @@ class InboxRulesetDto(object):
         :param scope: The scope of this InboxRulesetDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and scope is None:  # noqa: E501
-            raise ValueError("Invalid value for `scope`, must not be `None`")  # noqa: E501
         allowed_values = ["RECEIVING_EMAILS", "SENDING_EMAILS"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and scope not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -230,6 +150,33 @@ class InboxRulesetDto(object):
             )
 
         self._scope = scope
+
+    @property
+    def action(self):
+        """Gets the action of this InboxRulesetDto.  # noqa: E501
+
+
+        :return: The action of this InboxRulesetDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._action
+
+    @action.setter
+    def action(self, action):
+        """Sets the action of this InboxRulesetDto.
+
+
+        :param action: The action of this InboxRulesetDto.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["BLOCK", "ALLOW", "FILTER_REMOVE"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and action not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `action` ({0}), must be one of {1}"  # noqa: E501
+                .format(action, allowed_values)
+            )
+
+        self._action = action
 
     @property
     def target(self):
@@ -249,10 +196,56 @@ class InboxRulesetDto(object):
         :param target: The target of this InboxRulesetDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and target is None:  # noqa: E501
-            raise ValueError("Invalid value for `target`, must not be `None`")  # noqa: E501
 
         self._target = target
+
+    @property
+    def handler(self):
+        """Gets the handler of this InboxRulesetDto.  # noqa: E501
+
+
+        :return: The handler of this InboxRulesetDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._handler
+
+    @handler.setter
+    def handler(self, handler):
+        """Sets the handler of this InboxRulesetDto.
+
+
+        :param handler: The handler of this InboxRulesetDto.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["EXCEPTION"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and handler not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `handler` ({0}), must be one of {1}"  # noqa: E501
+                .format(handler, allowed_values)
+            )
+
+        self._handler = handler
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this InboxRulesetDto.  # noqa: E501
+
+
+        :return: The created_at of this InboxRulesetDto.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this InboxRulesetDto.
+
+
+        :param created_at: The created_at of this InboxRulesetDto.  # noqa: E501
+        :type: datetime
+        """
+
+        self._created_at = created_at
 
     def to_dict(self):
         """Returns the model properties as a dict"""

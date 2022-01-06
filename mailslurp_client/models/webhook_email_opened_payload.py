@@ -33,87 +33,110 @@ class WebhookEmailOpenedPayload(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'created_at': 'datetime',
-        'event_name': 'str',
-        'inbox_id': 'str',
         'message_id': 'str',
-        'pixel_id': 'str',
-        'recipient': 'str',
-        'sent_email_id': 'str',
         'webhook_id': 'str',
-        'webhook_name': 'str'
+        'event_name': 'str',
+        'webhook_name': 'str',
+        'inbox_id': 'str',
+        'pixel_id': 'str',
+        'sent_email_id': 'str',
+        'recipient': 'str',
+        'created_at': 'datetime'
     }
 
     attribute_map = {
-        'created_at': 'createdAt',
-        'event_name': 'eventName',
-        'inbox_id': 'inboxId',
         'message_id': 'messageId',
-        'pixel_id': 'pixelId',
-        'recipient': 'recipient',
-        'sent_email_id': 'sentEmailId',
         'webhook_id': 'webhookId',
-        'webhook_name': 'webhookName'
+        'event_name': 'eventName',
+        'webhook_name': 'webhookName',
+        'inbox_id': 'inboxId',
+        'pixel_id': 'pixelId',
+        'sent_email_id': 'sentEmailId',
+        'recipient': 'recipient',
+        'created_at': 'createdAt'
     }
 
-    def __init__(self, created_at=None, event_name=None, inbox_id=None, message_id=None, pixel_id=None, recipient=None, sent_email_id=None, webhook_id=None, webhook_name=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, message_id=None, webhook_id=None, event_name=None, webhook_name=None, inbox_id=None, pixel_id=None, sent_email_id=None, recipient=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """WebhookEmailOpenedPayload - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._created_at = None
-        self._event_name = None
-        self._inbox_id = None
         self._message_id = None
-        self._pixel_id = None
-        self._recipient = None
-        self._sent_email_id = None
         self._webhook_id = None
+        self._event_name = None
         self._webhook_name = None
+        self._inbox_id = None
+        self._pixel_id = None
+        self._sent_email_id = None
+        self._recipient = None
+        self._created_at = None
         self.discriminator = None
 
-        if created_at is not None:
-            self.created_at = created_at
-        if event_name is not None:
-            self.event_name = event_name
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
         if message_id is not None:
             self.message_id = message_id
-        if pixel_id is not None:
-            self.pixel_id = pixel_id
-        if recipient is not None:
-            self.recipient = recipient
-        if sent_email_id is not None:
-            self.sent_email_id = sent_email_id
         if webhook_id is not None:
             self.webhook_id = webhook_id
+        if event_name is not None:
+            self.event_name = event_name
         if webhook_name is not None:
             self.webhook_name = webhook_name
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
+        if pixel_id is not None:
+            self.pixel_id = pixel_id
+        if sent_email_id is not None:
+            self.sent_email_id = sent_email_id
+        if recipient is not None:
+            self.recipient = recipient
+        if created_at is not None:
+            self.created_at = created_at
 
     @property
-    def created_at(self):
-        """Gets the created_at of this WebhookEmailOpenedPayload.  # noqa: E501
+    def message_id(self):
+        """Gets the message_id of this WebhookEmailOpenedPayload.  # noqa: E501
 
-        Date time of event creation  # noqa: E501
+        Idempotent message ID. Store this ID locally or in a database to prevent message duplication.  # noqa: E501
 
-        :return: The created_at of this WebhookEmailOpenedPayload.  # noqa: E501
-        :rtype: datetime
+        :return: The message_id of this WebhookEmailOpenedPayload.  # noqa: E501
+        :rtype: str
         """
-        return self._created_at
+        return self._message_id
 
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this WebhookEmailOpenedPayload.
+    @message_id.setter
+    def message_id(self, message_id):
+        """Sets the message_id of this WebhookEmailOpenedPayload.
 
-        Date time of event creation  # noqa: E501
+        Idempotent message ID. Store this ID locally or in a database to prevent message duplication.  # noqa: E501
 
-        :param created_at: The created_at of this WebhookEmailOpenedPayload.  # noqa: E501
-        :type: datetime
+        :param message_id: The message_id of this WebhookEmailOpenedPayload.  # noqa: E501
+        :type: str
         """
 
-        self._created_at = created_at
+        self._message_id = message_id
+
+    @property
+    def webhook_id(self):
+        """Gets the webhook_id of this WebhookEmailOpenedPayload.  # noqa: E501
+
+        ID of webhook entity being triggered  # noqa: E501
+
+        :return: The webhook_id of this WebhookEmailOpenedPayload.  # noqa: E501
+        :rtype: str
+        """
+        return self._webhook_id
+
+    @webhook_id.setter
+    def webhook_id(self, webhook_id):
+        """Sets the webhook_id of this WebhookEmailOpenedPayload.
+
+        ID of webhook entity being triggered  # noqa: E501
+
+        :param webhook_id: The webhook_id of this WebhookEmailOpenedPayload.  # noqa: E501
+        :type: str
+        """
+
+        self._webhook_id = webhook_id
 
     @property
     def event_name(self):
@@ -145,6 +168,29 @@ class WebhookEmailOpenedPayload(object):
         self._event_name = event_name
 
     @property
+    def webhook_name(self):
+        """Gets the webhook_name of this WebhookEmailOpenedPayload.  # noqa: E501
+
+        Name of the webhook being triggered  # noqa: E501
+
+        :return: The webhook_name of this WebhookEmailOpenedPayload.  # noqa: E501
+        :rtype: str
+        """
+        return self._webhook_name
+
+    @webhook_name.setter
+    def webhook_name(self, webhook_name):
+        """Sets the webhook_name of this WebhookEmailOpenedPayload.
+
+        Name of the webhook being triggered  # noqa: E501
+
+        :param webhook_name: The webhook_name of this WebhookEmailOpenedPayload.  # noqa: E501
+        :type: str
+        """
+
+        self._webhook_name = webhook_name
+
+    @property
     def inbox_id(self):
         """Gets the inbox_id of this WebhookEmailOpenedPayload.  # noqa: E501
 
@@ -166,29 +212,6 @@ class WebhookEmailOpenedPayload(object):
         """
 
         self._inbox_id = inbox_id
-
-    @property
-    def message_id(self):
-        """Gets the message_id of this WebhookEmailOpenedPayload.  # noqa: E501
-
-        Idempotent message ID. Store this ID locally or in a database to prevent message duplication.  # noqa: E501
-
-        :return: The message_id of this WebhookEmailOpenedPayload.  # noqa: E501
-        :rtype: str
-        """
-        return self._message_id
-
-    @message_id.setter
-    def message_id(self, message_id):
-        """Sets the message_id of this WebhookEmailOpenedPayload.
-
-        Idempotent message ID. Store this ID locally or in a database to prevent message duplication.  # noqa: E501
-
-        :param message_id: The message_id of this WebhookEmailOpenedPayload.  # noqa: E501
-        :type: str
-        """
-
-        self._message_id = message_id
 
     @property
     def pixel_id(self):
@@ -214,29 +237,6 @@ class WebhookEmailOpenedPayload(object):
         self._pixel_id = pixel_id
 
     @property
-    def recipient(self):
-        """Gets the recipient of this WebhookEmailOpenedPayload.  # noqa: E501
-
-        Email address for the recipient of the tracking pixel  # noqa: E501
-
-        :return: The recipient of this WebhookEmailOpenedPayload.  # noqa: E501
-        :rtype: str
-        """
-        return self._recipient
-
-    @recipient.setter
-    def recipient(self, recipient):
-        """Sets the recipient of this WebhookEmailOpenedPayload.
-
-        Email address for the recipient of the tracking pixel  # noqa: E501
-
-        :param recipient: The recipient of this WebhookEmailOpenedPayload.  # noqa: E501
-        :type: str
-        """
-
-        self._recipient = recipient
-
-    @property
     def sent_email_id(self):
         """Gets the sent_email_id of this WebhookEmailOpenedPayload.  # noqa: E501
 
@@ -260,50 +260,50 @@ class WebhookEmailOpenedPayload(object):
         self._sent_email_id = sent_email_id
 
     @property
-    def webhook_id(self):
-        """Gets the webhook_id of this WebhookEmailOpenedPayload.  # noqa: E501
+    def recipient(self):
+        """Gets the recipient of this WebhookEmailOpenedPayload.  # noqa: E501
 
-        ID of webhook entity being triggered  # noqa: E501
+        Email address for the recipient of the tracking pixel  # noqa: E501
 
-        :return: The webhook_id of this WebhookEmailOpenedPayload.  # noqa: E501
+        :return: The recipient of this WebhookEmailOpenedPayload.  # noqa: E501
         :rtype: str
         """
-        return self._webhook_id
+        return self._recipient
 
-    @webhook_id.setter
-    def webhook_id(self, webhook_id):
-        """Sets the webhook_id of this WebhookEmailOpenedPayload.
+    @recipient.setter
+    def recipient(self, recipient):
+        """Sets the recipient of this WebhookEmailOpenedPayload.
 
-        ID of webhook entity being triggered  # noqa: E501
+        Email address for the recipient of the tracking pixel  # noqa: E501
 
-        :param webhook_id: The webhook_id of this WebhookEmailOpenedPayload.  # noqa: E501
+        :param recipient: The recipient of this WebhookEmailOpenedPayload.  # noqa: E501
         :type: str
         """
 
-        self._webhook_id = webhook_id
+        self._recipient = recipient
 
     @property
-    def webhook_name(self):
-        """Gets the webhook_name of this WebhookEmailOpenedPayload.  # noqa: E501
+    def created_at(self):
+        """Gets the created_at of this WebhookEmailOpenedPayload.  # noqa: E501
 
-        Name of the webhook being triggered  # noqa: E501
+        Date time of event creation  # noqa: E501
 
-        :return: The webhook_name of this WebhookEmailOpenedPayload.  # noqa: E501
-        :rtype: str
+        :return: The created_at of this WebhookEmailOpenedPayload.  # noqa: E501
+        :rtype: datetime
         """
-        return self._webhook_name
+        return self._created_at
 
-    @webhook_name.setter
-    def webhook_name(self, webhook_name):
-        """Sets the webhook_name of this WebhookEmailOpenedPayload.
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this WebhookEmailOpenedPayload.
 
-        Name of the webhook being triggered  # noqa: E501
+        Date time of event creation  # noqa: E501
 
-        :param webhook_name: The webhook_name of this WebhookEmailOpenedPayload.  # noqa: E501
-        :type: str
+        :param created_at: The created_at of this WebhookEmailOpenedPayload.  # noqa: E501
+        :type: datetime
         """
 
-        self._webhook_name = webhook_name
+        self._created_at = created_at
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -33,249 +33,99 @@ class SentEmailDto(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'attachments': 'list[str]',
-        'bcc': 'list[str]',
-        'body': 'str',
-        'body_md5_hash': 'str',
-        'cc': 'list[str]',
-        'charset': 'str',
-        '_from': 'str',
         'id': 'str',
+        'user_id': 'str',
         'inbox_id': 'str',
-        'is_html': 'bool',
-        'pixel_ids': 'list[str]',
-        'reply_to': 'str',
-        'sent_at': 'datetime',
-        'subject': 'str',
         'to': 'list[str]',
-        'user_id': 'str'
+        '_from': 'str',
+        'reply_to': 'str',
+        'cc': 'list[str]',
+        'bcc': 'list[str]',
+        'attachments': 'list[str]',
+        'subject': 'str',
+        'body_md5_hash': 'str',
+        'body': 'str',
+        'charset': 'str',
+        'sent_at': 'datetime',
+        'pixel_ids': 'list[str]',
+        'html': 'bool'
     }
 
     attribute_map = {
-        'attachments': 'attachments',
-        'bcc': 'bcc',
-        'body': 'body',
-        'body_md5_hash': 'bodyMD5Hash',
-        'cc': 'cc',
-        'charset': 'charset',
-        '_from': 'from',
         'id': 'id',
+        'user_id': 'userId',
         'inbox_id': 'inboxId',
-        'is_html': 'isHTML',
-        'pixel_ids': 'pixelIds',
-        'reply_to': 'replyTo',
-        'sent_at': 'sentAt',
-        'subject': 'subject',
         'to': 'to',
-        'user_id': 'userId'
+        '_from': 'from',
+        'reply_to': 'replyTo',
+        'cc': 'cc',
+        'bcc': 'bcc',
+        'attachments': 'attachments',
+        'subject': 'subject',
+        'body_md5_hash': 'bodyMD5Hash',
+        'body': 'body',
+        'charset': 'charset',
+        'sent_at': 'sentAt',
+        'pixel_ids': 'pixelIds',
+        'html': 'html'
     }
 
-    def __init__(self, attachments=None, bcc=None, body=None, body_md5_hash=None, cc=None, charset=None, _from=None, id=None, inbox_id=None, is_html=None, pixel_ids=None, reply_to=None, sent_at=None, subject=None, to=None, user_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, inbox_id=None, to=None, _from=None, reply_to=None, cc=None, bcc=None, attachments=None, subject=None, body_md5_hash=None, body=None, charset=None, sent_at=None, pixel_ids=None, html=None, local_vars_configuration=None):  # noqa: E501
         """SentEmailDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._attachments = None
-        self._bcc = None
-        self._body = None
-        self._body_md5_hash = None
-        self._cc = None
-        self._charset = None
-        self.__from = None
         self._id = None
-        self._inbox_id = None
-        self._is_html = None
-        self._pixel_ids = None
-        self._reply_to = None
-        self._sent_at = None
-        self._subject = None
-        self._to = None
         self._user_id = None
+        self._inbox_id = None
+        self._to = None
+        self.__from = None
+        self._reply_to = None
+        self._cc = None
+        self._bcc = None
+        self._attachments = None
+        self._subject = None
+        self._body_md5_hash = None
+        self._body = None
+        self._charset = None
+        self._sent_at = None
+        self._pixel_ids = None
+        self._html = None
         self.discriminator = None
 
-        if attachments is not None:
-            self.attachments = attachments
-        if bcc is not None:
-            self.bcc = bcc
-        if body is not None:
-            self.body = body
-        if body_md5_hash is not None:
-            self.body_md5_hash = body_md5_hash
-        if cc is not None:
-            self.cc = cc
-        if charset is not None:
-            self.charset = charset
-        if _from is not None:
-            self._from = _from
         if id is not None:
             self.id = id
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
-        if is_html is not None:
-            self.is_html = is_html
-        if pixel_ids is not None:
-            self.pixel_ids = pixel_ids
-        if reply_to is not None:
-            self.reply_to = reply_to
-        self.sent_at = sent_at
-        if subject is not None:
-            self.subject = subject
-        if to is not None:
-            self.to = to
         if user_id is not None:
             self.user_id = user_id
-
-    @property
-    def attachments(self):
-        """Gets the attachments of this SentEmailDto.  # noqa: E501
-
-        Array of IDs of attachments that were sent with this email  # noqa: E501
-
-        :return: The attachments of this SentEmailDto.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._attachments
-
-    @attachments.setter
-    def attachments(self, attachments):
-        """Sets the attachments of this SentEmailDto.
-
-        Array of IDs of attachments that were sent with this email  # noqa: E501
-
-        :param attachments: The attachments of this SentEmailDto.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._attachments = attachments
-
-    @property
-    def bcc(self):
-        """Gets the bcc of this SentEmailDto.  # noqa: E501
-
-
-        :return: The bcc of this SentEmailDto.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._bcc
-
-    @bcc.setter
-    def bcc(self, bcc):
-        """Sets the bcc of this SentEmailDto.
-
-
-        :param bcc: The bcc of this SentEmailDto.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._bcc = bcc
-
-    @property
-    def body(self):
-        """Gets the body of this SentEmailDto.  # noqa: E501
-
-
-        :return: The body of this SentEmailDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._body
-
-    @body.setter
-    def body(self, body):
-        """Sets the body of this SentEmailDto.
-
-
-        :param body: The body of this SentEmailDto.  # noqa: E501
-        :type: str
-        """
-
-        self._body = body
-
-    @property
-    def body_md5_hash(self):
-        """Gets the body_md5_hash of this SentEmailDto.  # noqa: E501
-
-        MD5 Hash  # noqa: E501
-
-        :return: The body_md5_hash of this SentEmailDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._body_md5_hash
-
-    @body_md5_hash.setter
-    def body_md5_hash(self, body_md5_hash):
-        """Sets the body_md5_hash of this SentEmailDto.
-
-        MD5 Hash  # noqa: E501
-
-        :param body_md5_hash: The body_md5_hash of this SentEmailDto.  # noqa: E501
-        :type: str
-        """
-
-        self._body_md5_hash = body_md5_hash
-
-    @property
-    def cc(self):
-        """Gets the cc of this SentEmailDto.  # noqa: E501
-
-
-        :return: The cc of this SentEmailDto.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._cc
-
-    @cc.setter
-    def cc(self, cc):
-        """Sets the cc of this SentEmailDto.
-
-
-        :param cc: The cc of this SentEmailDto.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._cc = cc
-
-    @property
-    def charset(self):
-        """Gets the charset of this SentEmailDto.  # noqa: E501
-
-
-        :return: The charset of this SentEmailDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._charset
-
-    @charset.setter
-    def charset(self, charset):
-        """Sets the charset of this SentEmailDto.
-
-
-        :param charset: The charset of this SentEmailDto.  # noqa: E501
-        :type: str
-        """
-
-        self._charset = charset
-
-    @property
-    def _from(self):
-        """Gets the _from of this SentEmailDto.  # noqa: E501
-
-
-        :return: The _from of this SentEmailDto.  # noqa: E501
-        :rtype: str
-        """
-        return self.__from
-
-    @_from.setter
-    def _from(self, _from):
-        """Sets the _from of this SentEmailDto.
-
-
-        :param _from: The _from of this SentEmailDto.  # noqa: E501
-        :type: str
-        """
-
-        self.__from = _from
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
+        if to is not None:
+            self.to = to
+        if _from is not None:
+            self._from = _from
+        if reply_to is not None:
+            self.reply_to = reply_to
+        if cc is not None:
+            self.cc = cc
+        if bcc is not None:
+            self.bcc = bcc
+        if attachments is not None:
+            self.attachments = attachments
+        if subject is not None:
+            self.subject = subject
+        if body_md5_hash is not None:
+            self.body_md5_hash = body_md5_hash
+        if body is not None:
+            self.body = body
+        if charset is not None:
+            self.charset = charset
+        if sent_at is not None:
+            self.sent_at = sent_at
+        if pixel_ids is not None:
+            self.pixel_ids = pixel_ids
+        if html is not None:
+            self.html = html
 
     @property
     def id(self):
@@ -301,6 +151,29 @@ class SentEmailDto(object):
         self._id = id
 
     @property
+    def user_id(self):
+        """Gets the user_id of this SentEmailDto.  # noqa: E501
+
+        User ID  # noqa: E501
+
+        :return: The user_id of this SentEmailDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._user_id
+
+    @user_id.setter
+    def user_id(self, user_id):
+        """Sets the user_id of this SentEmailDto.
+
+        User ID  # noqa: E501
+
+        :param user_id: The user_id of this SentEmailDto.  # noqa: E501
+        :type: str
+        """
+
+        self._user_id = user_id
+
+    @property
     def inbox_id(self):
         """Gets the inbox_id of this SentEmailDto.  # noqa: E501
 
@@ -322,113 +195,6 @@ class SentEmailDto(object):
         """
 
         self._inbox_id = inbox_id
-
-    @property
-    def is_html(self):
-        """Gets the is_html of this SentEmailDto.  # noqa: E501
-
-
-        :return: The is_html of this SentEmailDto.  # noqa: E501
-        :rtype: bool
-        """
-        return self._is_html
-
-    @is_html.setter
-    def is_html(self, is_html):
-        """Sets the is_html of this SentEmailDto.
-
-
-        :param is_html: The is_html of this SentEmailDto.  # noqa: E501
-        :type: bool
-        """
-
-        self._is_html = is_html
-
-    @property
-    def pixel_ids(self):
-        """Gets the pixel_ids of this SentEmailDto.  # noqa: E501
-
-
-        :return: The pixel_ids of this SentEmailDto.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._pixel_ids
-
-    @pixel_ids.setter
-    def pixel_ids(self, pixel_ids):
-        """Sets the pixel_ids of this SentEmailDto.
-
-
-        :param pixel_ids: The pixel_ids of this SentEmailDto.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._pixel_ids = pixel_ids
-
-    @property
-    def reply_to(self):
-        """Gets the reply_to of this SentEmailDto.  # noqa: E501
-
-
-        :return: The reply_to of this SentEmailDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._reply_to
-
-    @reply_to.setter
-    def reply_to(self, reply_to):
-        """Sets the reply_to of this SentEmailDto.
-
-
-        :param reply_to: The reply_to of this SentEmailDto.  # noqa: E501
-        :type: str
-        """
-
-        self._reply_to = reply_to
-
-    @property
-    def sent_at(self):
-        """Gets the sent_at of this SentEmailDto.  # noqa: E501
-
-
-        :return: The sent_at of this SentEmailDto.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._sent_at
-
-    @sent_at.setter
-    def sent_at(self, sent_at):
-        """Sets the sent_at of this SentEmailDto.
-
-
-        :param sent_at: The sent_at of this SentEmailDto.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and sent_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `sent_at`, must not be `None`")  # noqa: E501
-
-        self._sent_at = sent_at
-
-    @property
-    def subject(self):
-        """Gets the subject of this SentEmailDto.  # noqa: E501
-
-
-        :return: The subject of this SentEmailDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._subject
-
-    @subject.setter
-    def subject(self, subject):
-        """Sets the subject of this SentEmailDto.
-
-
-        :param subject: The subject of this SentEmailDto.  # noqa: E501
-        :type: str
-        """
-
-        self._subject = subject
 
     @property
     def to(self):
@@ -454,27 +220,260 @@ class SentEmailDto(object):
         self._to = to
 
     @property
-    def user_id(self):
-        """Gets the user_id of this SentEmailDto.  # noqa: E501
+    def _from(self):
+        """Gets the _from of this SentEmailDto.  # noqa: E501
 
-        User ID  # noqa: E501
 
-        :return: The user_id of this SentEmailDto.  # noqa: E501
+        :return: The _from of this SentEmailDto.  # noqa: E501
         :rtype: str
         """
-        return self._user_id
+        return self.__from
 
-    @user_id.setter
-    def user_id(self, user_id):
-        """Sets the user_id of this SentEmailDto.
+    @_from.setter
+    def _from(self, _from):
+        """Sets the _from of this SentEmailDto.
 
-        User ID  # noqa: E501
 
-        :param user_id: The user_id of this SentEmailDto.  # noqa: E501
+        :param _from: The _from of this SentEmailDto.  # noqa: E501
         :type: str
         """
 
-        self._user_id = user_id
+        self.__from = _from
+
+    @property
+    def reply_to(self):
+        """Gets the reply_to of this SentEmailDto.  # noqa: E501
+
+
+        :return: The reply_to of this SentEmailDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._reply_to
+
+    @reply_to.setter
+    def reply_to(self, reply_to):
+        """Sets the reply_to of this SentEmailDto.
+
+
+        :param reply_to: The reply_to of this SentEmailDto.  # noqa: E501
+        :type: str
+        """
+
+        self._reply_to = reply_to
+
+    @property
+    def cc(self):
+        """Gets the cc of this SentEmailDto.  # noqa: E501
+
+
+        :return: The cc of this SentEmailDto.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._cc
+
+    @cc.setter
+    def cc(self, cc):
+        """Sets the cc of this SentEmailDto.
+
+
+        :param cc: The cc of this SentEmailDto.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._cc = cc
+
+    @property
+    def bcc(self):
+        """Gets the bcc of this SentEmailDto.  # noqa: E501
+
+
+        :return: The bcc of this SentEmailDto.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._bcc
+
+    @bcc.setter
+    def bcc(self, bcc):
+        """Sets the bcc of this SentEmailDto.
+
+
+        :param bcc: The bcc of this SentEmailDto.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._bcc = bcc
+
+    @property
+    def attachments(self):
+        """Gets the attachments of this SentEmailDto.  # noqa: E501
+
+        Array of IDs of attachments that were sent with this email  # noqa: E501
+
+        :return: The attachments of this SentEmailDto.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._attachments
+
+    @attachments.setter
+    def attachments(self, attachments):
+        """Sets the attachments of this SentEmailDto.
+
+        Array of IDs of attachments that were sent with this email  # noqa: E501
+
+        :param attachments: The attachments of this SentEmailDto.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._attachments = attachments
+
+    @property
+    def subject(self):
+        """Gets the subject of this SentEmailDto.  # noqa: E501
+
+
+        :return: The subject of this SentEmailDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._subject
+
+    @subject.setter
+    def subject(self, subject):
+        """Sets the subject of this SentEmailDto.
+
+
+        :param subject: The subject of this SentEmailDto.  # noqa: E501
+        :type: str
+        """
+
+        self._subject = subject
+
+    @property
+    def body_md5_hash(self):
+        """Gets the body_md5_hash of this SentEmailDto.  # noqa: E501
+
+        MD5 Hash  # noqa: E501
+
+        :return: The body_md5_hash of this SentEmailDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._body_md5_hash
+
+    @body_md5_hash.setter
+    def body_md5_hash(self, body_md5_hash):
+        """Sets the body_md5_hash of this SentEmailDto.
+
+        MD5 Hash  # noqa: E501
+
+        :param body_md5_hash: The body_md5_hash of this SentEmailDto.  # noqa: E501
+        :type: str
+        """
+
+        self._body_md5_hash = body_md5_hash
+
+    @property
+    def body(self):
+        """Gets the body of this SentEmailDto.  # noqa: E501
+
+
+        :return: The body of this SentEmailDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._body
+
+    @body.setter
+    def body(self, body):
+        """Sets the body of this SentEmailDto.
+
+
+        :param body: The body of this SentEmailDto.  # noqa: E501
+        :type: str
+        """
+
+        self._body = body
+
+    @property
+    def charset(self):
+        """Gets the charset of this SentEmailDto.  # noqa: E501
+
+
+        :return: The charset of this SentEmailDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._charset
+
+    @charset.setter
+    def charset(self, charset):
+        """Sets the charset of this SentEmailDto.
+
+
+        :param charset: The charset of this SentEmailDto.  # noqa: E501
+        :type: str
+        """
+
+        self._charset = charset
+
+    @property
+    def sent_at(self):
+        """Gets the sent_at of this SentEmailDto.  # noqa: E501
+
+
+        :return: The sent_at of this SentEmailDto.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._sent_at
+
+    @sent_at.setter
+    def sent_at(self, sent_at):
+        """Sets the sent_at of this SentEmailDto.
+
+
+        :param sent_at: The sent_at of this SentEmailDto.  # noqa: E501
+        :type: datetime
+        """
+
+        self._sent_at = sent_at
+
+    @property
+    def pixel_ids(self):
+        """Gets the pixel_ids of this SentEmailDto.  # noqa: E501
+
+
+        :return: The pixel_ids of this SentEmailDto.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._pixel_ids
+
+    @pixel_ids.setter
+    def pixel_ids(self, pixel_ids):
+        """Sets the pixel_ids of this SentEmailDto.
+
+
+        :param pixel_ids: The pixel_ids of this SentEmailDto.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._pixel_ids = pixel_ids
+
+    @property
+    def html(self):
+        """Gets the html of this SentEmailDto.  # noqa: E501
+
+
+        :return: The html of this SentEmailDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._html
+
+    @html.setter
+    def html(self, html):
+        """Sets the html of this SentEmailDto.
+
+
+        :param html: The html of this SentEmailDto.  # noqa: E501
+        :type: bool
+        """
+
+        self._html = html
 
     def to_dict(self):
         """Returns the model properties as a dict"""

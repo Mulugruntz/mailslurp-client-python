@@ -4,9 +4,9 @@ Options for matching emails in an inbox. Each match option object contains a `fi
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**field** | **str** | The email property to match on. One of SUBJECT, TO, BCC, CC or FROM | [optional] 
-**should** | **str** | What criteria to apply. CONTAIN or EQUAL. Note CONTAIN is recommended due to some SMTP servers adding new lines to fields and body content. | [optional] 
-**value** | **str** | The value you wish to compare with the value of the field specified using the &#x60;should&#x60; value passed. For example &#x60;BODY&#x60; should &#x60;CONTAIN&#x60; a value passed. | [optional] 
+**field** | **str** | Fields of an email object that can be used to filter results | [optional] 
+**should** | **str** | How the value of the email field specified should be compared to the value given in the match options. | [optional] 
+**value** | **str** | The value you wish to compare with the value of the field specified using the &#x60;should&#x60; value passed. For example &#x60;BODY&#x60; should &#x60;CONTAIN&#x60; a value passed. | 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

@@ -38,40 +38,40 @@ class TestPageInboxProjection(unittest.TestCase):
             return PageInboxProjection(
                 content = [
                     mailslurp_client.models.inbox_preview.InboxPreview(
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        email_address = '0', 
-                        expires_at = '0', 
-                        favourite = True, 
                         id = '0', 
-                        inbox_type = 'HTTP_INBOX', 
+                        email_address = '0', 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        favourite = True, 
                         name = '0', 
                         tags = [
                             '0'
                             ], 
-                        team_access = True, )
+                        team_access = True, 
+                        inbox_type = 'HTTP_INBOX', 
+                        expires_at = '0', )
                     ], 
-                empty = True, 
-                first = True, 
-                last = True, 
-                number = 56, 
-                number_of_elements = 56, 
                 pageable = mailslurp_client.models.pageable.Pageable(
                     offset = 56, 
-                    page_number = 56, 
-                    page_size = 56, 
-                    paged = True, 
                     sort = mailslurp_client.models.sort.Sort(
                         empty = True, 
                         sorted = True, 
                         unsorted = True, ), 
+                    page_number = 56, 
+                    page_size = 56, 
+                    paged = True, 
                     unpaged = True, ), 
+                total_elements = 56, 
+                total_pages = 56, 
+                last = True, 
                 size = 56, 
+                number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
                     sorted = True, 
                     unsorted = True, ), 
-                total_elements = 56, 
-                total_pages = 56
+                number_of_elements = 56, 
+                first = True, 
+                empty = True
             )
         else :
             return PageInboxProjection(

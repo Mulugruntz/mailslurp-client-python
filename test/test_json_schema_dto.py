@@ -40,7 +40,6 @@ class TestJSONSchemaDto(unittest.TestCase):
             )
         else :
             return JSONSchemaDto(
-                value = '0',
         )
 
     def testJSONSchemaDto(self):

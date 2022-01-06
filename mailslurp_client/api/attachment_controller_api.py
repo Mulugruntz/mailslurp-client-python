@@ -138,7 +138,6 @@ class AttachmentControllerApi(object):
     def delete_attachment(self, attachment_id, **kwargs):  # noqa: E501
         """Delete an attachment  # noqa: E501
 
-        Email attachments are essentially files with meta data. Files are byte arrays and the meta data is a content type and a filename. These properties allow email clients to display the filename and icon etc. When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment ID and use it with subsequent email sending. For legacy reasons the ID is returned as the first element in an array. Only a single ID is ever returned. To send the attachments pass a list of attachment IDs with `SendEmailOptions` when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.delete_attachment(attachment_id, async_req=True)
@@ -163,7 +162,6 @@ class AttachmentControllerApi(object):
     def delete_attachment_with_http_info(self, attachment_id, **kwargs):  # noqa: E501
         """Delete an attachment  # noqa: E501
 
-        Email attachments are essentially files with meta data. Files are byte arrays and the meta data is a content type and a filename. These properties allow email clients to display the filename and icon etc. When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment ID and use it with subsequent email sending. For legacy reasons the ID is returned as the first element in an array. Only a single ID is ever returned. To send the attachments pass a list of attachment IDs with `SendEmailOptions` when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.delete_attachment_with_http_info(attachment_id, async_req=True)
@@ -338,7 +336,7 @@ class AttachmentControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -377,7 +375,7 @@ class AttachmentControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: str
+        :return: list[str]
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -404,7 +402,7 @@ class AttachmentControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: tuple(str, status_code(int), headers(HTTPHeaderDict))
+        :return: tuple(list[str], status_code(int), headers(HTTPHeaderDict))
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -465,7 +463,7 @@ class AttachmentControllerApi(object):
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type='str',  # noqa: E501
+            response_type='list[str]',  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get('async_req'),
             _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
@@ -476,7 +474,6 @@ class AttachmentControllerApi(object):
     def get_attachment(self, attachment_id, **kwargs):  # noqa: E501
         """Get an attachment entity  # noqa: E501
 
-        Email attachments are essentially files with meta data. Files are byte arrays and the meta data is a content type and a filename. These properties allow email clients to display the filename and icon etc. When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment ID and use it with subsequent email sending. For legacy reasons the ID is returned as the first element in an array. Only a single ID is ever returned. To send the attachments pass a list of attachment IDs with `SendEmailOptions` when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_attachment(attachment_id, async_req=True)
@@ -501,7 +498,6 @@ class AttachmentControllerApi(object):
     def get_attachment_with_http_info(self, attachment_id, **kwargs):  # noqa: E501
         """Get an attachment entity  # noqa: E501
 
-        Email attachments are essentially files with meta data. Files are byte arrays and the meta data is a content type and a filename. These properties allow email clients to display the filename and icon etc. When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment ID and use it with subsequent email sending. For legacy reasons the ID is returned as the first element in an array. Only a single ID is ever returned. To send the attachments pass a list of attachment IDs with `SendEmailOptions` when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_attachment_with_http_info(attachment_id, async_req=True)
@@ -566,7 +562,7 @@ class AttachmentControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -680,7 +676,7 @@ class AttachmentControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -701,22 +697,22 @@ class AttachmentControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def get_attachments(self, **kwargs):  # noqa: E501
+    def get_attachments1(self, **kwargs):  # noqa: E501
         """Get email attachments  # noqa: E501
 
         Get all attachments in paginated response. Each entity contains meta data for the attachment such as `name` and `content-type`. Use the `attachmentId` and the download endpoints to get the file contents.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_attachments(async_req=True)
+        >>> thread = api.get_attachments1(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
-        :param str file_name_filter: Optional file name and content type search filter
         :param int page: Optional page index event list pagination
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size event list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str file_name_filter: Optional file name and content type search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -729,24 +725,24 @@ class AttachmentControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.get_attachments_with_http_info(**kwargs)  # noqa: E501
+        return self.get_attachments1_with_http_info(**kwargs)  # noqa: E501
 
-    def get_attachments_with_http_info(self, **kwargs):  # noqa: E501
+    def get_attachments1_with_http_info(self, **kwargs):  # noqa: E501
         """Get email attachments  # noqa: E501
 
         Get all attachments in paginated response. Each entity contains meta data for the attachment such as `name` and `content-type`. Use the `attachmentId` and the download endpoints to get the file contents.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_attachments_with_http_info(async_req=True)
+        >>> thread = api.get_attachments1_with_http_info(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param datetime before: Filter by created at before the given timestamp
-        :param str file_name_filter: Optional file name and content type search filter
         :param int page: Optional page index event list pagination
-        :param datetime since: Filter by created at after the given timestamp
         :param int size: Optional page size event list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
+        :param str file_name_filter: Optional file name and content type search filter
+        :param datetime since: Filter by created at after the given timestamp
+        :param datetime before: Filter by created at before the given timestamp
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -764,12 +760,12 @@ class AttachmentControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'before',
-            'file_name_filter',
             'page',
-            'since',
             'size',
-            'sort'
+            'sort',
+            'file_name_filter',
+            'since',
+            'before'
         ]
         all_params.extend(
             [
@@ -784,7 +780,7 @@ class AttachmentControllerApi(object):
             if key not in all_params:
                 raise ApiTypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method get_attachments" % key
+                    " to method get_attachments1" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
@@ -794,18 +790,18 @@ class AttachmentControllerApi(object):
         path_params = {}
 
         query_params = []
-        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
-            query_params.append(('before', local_var_params['before']))  # noqa: E501
-        if 'file_name_filter' in local_var_params and local_var_params['file_name_filter'] is not None:  # noqa: E501
-            query_params.append(('fileNameFilter', local_var_params['file_name_filter']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
-        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
-            query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
+        if 'file_name_filter' in local_var_params and local_var_params['file_name_filter'] is not None:  # noqa: E501
+            query_params.append(('fileNameFilter', local_var_params['file_name_filter']))  # noqa: E501
+        if 'since' in local_var_params and local_var_params['since'] is not None:  # noqa: E501
+            query_params.append(('since', local_var_params['since']))  # noqa: E501
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
 
         header_params = {}
 
@@ -815,7 +811,7 @@ class AttachmentControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -836,17 +832,16 @@ class AttachmentControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def upload_attachment(self, upload_options, **kwargs):  # noqa: E501
+    def upload_attachment(self, upload_attachment_options, **kwargs):  # noqa: E501
         """Upload an attachment for sending using base64 file encoding. Returns an array whose first element is the ID of the uploaded attachment.  # noqa: E501
 
-        Email attachments are essentially files with meta data. Files are byte arrays and the meta data is a content type and a filename. These properties allow email clients to display the filename and icon etc. When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment ID and use it with subsequent email sending. For legacy reasons the ID is returned as the first element in an array. Only a single ID is ever returned. To send the attachments pass a list of attachment IDs with `SendEmailOptions` when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.upload_attachment(upload_options, async_req=True)
+        >>> thread = api.upload_attachment(upload_attachment_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param UploadAttachmentOptions upload_options: uploadOptions (required)
+        :param UploadAttachmentOptions upload_attachment_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -859,19 +854,18 @@ class AttachmentControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.upload_attachment_with_http_info(upload_options, **kwargs)  # noqa: E501
+        return self.upload_attachment_with_http_info(upload_attachment_options, **kwargs)  # noqa: E501
 
-    def upload_attachment_with_http_info(self, upload_options, **kwargs):  # noqa: E501
+    def upload_attachment_with_http_info(self, upload_attachment_options, **kwargs):  # noqa: E501
         """Upload an attachment for sending using base64 file encoding. Returns an array whose first element is the ID of the uploaded attachment.  # noqa: E501
 
-        Email attachments are essentially files with meta data. Files are byte arrays and the meta data is a content type and a filename. These properties allow email clients to display the filename and icon etc. When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment ID and use it with subsequent email sending. For legacy reasons the ID is returned as the first element in an array. Only a single ID is ever returned. To send the attachments pass a list of attachment IDs with `SendEmailOptions` when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.upload_attachment_with_http_info(upload_options, async_req=True)
+        >>> thread = api.upload_attachment_with_http_info(upload_attachment_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param UploadAttachmentOptions upload_options: uploadOptions (required)
+        :param UploadAttachmentOptions upload_attachment_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -889,7 +883,7 @@ class AttachmentControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'upload_options'
+            'upload_attachment_options'
         ]
         all_params.extend(
             [
@@ -908,10 +902,10 @@ class AttachmentControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'upload_options' is set
-        if self.api_client.client_side_validation and ('upload_options' not in local_var_params or  # noqa: E501
-                                                        local_var_params['upload_options'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `upload_options` when calling `upload_attachment`")  # noqa: E501
+        # verify the required parameter 'upload_attachment_options' is set
+        if self.api_client.client_side_validation and ('upload_attachment_options' not in local_var_params or  # noqa: E501
+                                                        local_var_params['upload_attachment_options'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `upload_attachment_options` when calling `upload_attachment`")  # noqa: E501
 
         collection_formats = {}
 
@@ -925,11 +919,11 @@ class AttachmentControllerApi(object):
         local_var_files = {}
 
         body_params = None
-        if 'upload_options' in local_var_params:
-            body_params = local_var_params['upload_options']
+        if 'upload_attachment_options' in local_var_params:
+            body_params = local_var_params['upload_attachment_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
@@ -954,19 +948,18 @@ class AttachmentControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def upload_attachment_bytes(self, **kwargs):  # noqa: E501
+    def upload_attachment_bytes(self, request_body, **kwargs):  # noqa: E501
         """Upload an attachment for sending using file byte stream input octet stream. Returns an array whose first element is the ID of the uploaded attachment.  # noqa: E501
 
-        Email attachments are essentially files with meta data. Files are byte arrays and the meta data is a content type and a filename. These properties allow email clients to display the filename and icon etc. When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment ID and use it with subsequent email sending. For legacy reasons the ID is returned as the first element in an array. Only a single ID is ever returned. To send the attachments pass a list of attachment IDs with `SendEmailOptions` when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.upload_attachment_bytes(async_req=True)
+        >>> thread = api.upload_attachment_bytes(request_body, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param list[str] request_body: (required)
         :param str content_type: Optional contentType for file. For instance `application/pdf`
         :param str filename: Optional filename to save upload with
-        :param str byte_array: Byte array request body
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -979,21 +972,20 @@ class AttachmentControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.upload_attachment_bytes_with_http_info(**kwargs)  # noqa: E501
+        return self.upload_attachment_bytes_with_http_info(request_body, **kwargs)  # noqa: E501
 
-    def upload_attachment_bytes_with_http_info(self, **kwargs):  # noqa: E501
+    def upload_attachment_bytes_with_http_info(self, request_body, **kwargs):  # noqa: E501
         """Upload an attachment for sending using file byte stream input octet stream. Returns an array whose first element is the ID of the uploaded attachment.  # noqa: E501
 
-        Email attachments are essentially files with meta data. Files are byte arrays and the meta data is a content type and a filename. These properties allow email clients to display the filename and icon etc. When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment ID and use it with subsequent email sending. For legacy reasons the ID is returned as the first element in an array. Only a single ID is ever returned. To send the attachments pass a list of attachment IDs with `SendEmailOptions` when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.upload_attachment_bytes_with_http_info(async_req=True)
+        >>> thread = api.upload_attachment_bytes_with_http_info(request_body, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param list[str] request_body: (required)
         :param str content_type: Optional contentType for file. For instance `application/pdf`
         :param str filename: Optional filename to save upload with
-        :param str byte_array: Byte array request body
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1011,9 +1003,9 @@ class AttachmentControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'request_body',
             'content_type',
-            'filename',
-            'byte_array'
+            'filename'
         ]
         all_params.extend(
             [
@@ -1032,6 +1024,10 @@ class AttachmentControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
+        # verify the required parameter 'request_body' is set
+        if self.api_client.client_side_validation and ('request_body' not in local_var_params or  # noqa: E501
+                                                        local_var_params['request_body'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `request_body` when calling `upload_attachment_bytes`")  # noqa: E501
 
         collection_formats = {}
 
@@ -1049,8 +1045,8 @@ class AttachmentControllerApi(object):
         local_var_files = {}
 
         body_params = None
-        if 'byte_array' in local_var_params:
-            body_params = local_var_params['byte_array']
+        if 'request_body' in local_var_params:
+            body_params = local_var_params['request_body']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
             ['application/json'])  # noqa: E501
@@ -1078,20 +1074,19 @@ class AttachmentControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def upload_multipart_form(self, file, **kwargs):  # noqa: E501
+    def upload_multipart_form(self, **kwargs):  # noqa: E501
         """Upload an attachment for sending using a Multipart Form request. Returns an array whose first element is the ID of the uploaded attachment.  # noqa: E501
 
-        Email attachments are essentially files with meta data. Files are byte arrays and the meta data is a content type and a filename. These properties allow email clients to display the filename and icon etc. When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment ID and use it with subsequent email sending. For legacy reasons the ID is returned as the first element in an array. Only a single ID is ever returned. To send the attachments pass a list of attachment IDs with `SendEmailOptions` when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.upload_multipart_form(file, async_req=True)
+        >>> thread = api.upload_multipart_form(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param file file: file (required)
         :param str content_type: Optional content type of attachment
         :param str filename: Optional name of file
         :param str x_filename: Optional content type header of attachment
+        :param InlineObject inline_object:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1104,22 +1099,21 @@ class AttachmentControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.upload_multipart_form_with_http_info(file, **kwargs)  # noqa: E501
+        return self.upload_multipart_form_with_http_info(**kwargs)  # noqa: E501
 
-    def upload_multipart_form_with_http_info(self, file, **kwargs):  # noqa: E501
+    def upload_multipart_form_with_http_info(self, **kwargs):  # noqa: E501
         """Upload an attachment for sending using a Multipart Form request. Returns an array whose first element is the ID of the uploaded attachment.  # noqa: E501
 
-        Email attachments are essentially files with meta data. Files are byte arrays and the meta data is a content type and a filename. These properties allow email clients to display the filename and icon etc. When sending emails with attachments first upload each attachment with an upload endpoint. Record the returned attachment ID and use it with subsequent email sending. For legacy reasons the ID is returned as the first element in an array. Only a single ID is ever returned. To send the attachments pass a list of attachment IDs with `SendEmailOptions` when sending an email. Using the upload endpoints prior to sending mean attachments can easily be reused.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.upload_multipart_form_with_http_info(file, async_req=True)
+        >>> thread = api.upload_multipart_form_with_http_info(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param file file: file (required)
         :param str content_type: Optional content type of attachment
         :param str filename: Optional name of file
         :param str x_filename: Optional content type header of attachment
+        :param InlineObject inline_object:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1137,10 +1131,10 @@ class AttachmentControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'file',
             'content_type',
             'filename',
-            'x_filename'
+            'x_filename',
+            'inline_object'
         ]
         all_params.extend(
             [
@@ -1159,10 +1153,6 @@ class AttachmentControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'file' is set
-        if self.api_client.client_side_validation and ('file' not in local_var_params or  # noqa: E501
-                                                        local_var_params['file'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `file` when calling `upload_multipart_form`")  # noqa: E501
 
         collection_formats = {}
 
@@ -1180,17 +1170,17 @@ class AttachmentControllerApi(object):
 
         form_params = []
         local_var_files = {}
-        if 'file' in local_var_params:
-            local_var_files['file'] = local_var_params['file']  # noqa: E501
 
         body_params = None
+        if 'inline_object' in local_var_params:
+            body_params = local_var_params['inline_object']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
-            ['multipart/form-data'])  # noqa: E501
+            ['application/json'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501

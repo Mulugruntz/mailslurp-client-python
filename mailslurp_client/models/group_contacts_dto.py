@@ -33,50 +33,29 @@ class GroupContactsDto(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'contacts': 'list[ContactDto]',
-        'group': 'GroupDto'
+        'group': 'GroupDto',
+        'contacts': 'list[ContactDto]'
     }
 
     attribute_map = {
-        'contacts': 'contacts',
-        'group': 'group'
+        'group': 'group',
+        'contacts': 'contacts'
     }
 
-    def __init__(self, contacts=None, group=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, group=None, contacts=None, local_vars_configuration=None):  # noqa: E501
         """GroupContactsDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._contacts = None
         self._group = None
+        self._contacts = None
         self.discriminator = None
 
-        self.contacts = contacts
-        self.group = group
-
-    @property
-    def contacts(self):
-        """Gets the contacts of this GroupContactsDto.  # noqa: E501
-
-
-        :return: The contacts of this GroupContactsDto.  # noqa: E501
-        :rtype: list[ContactDto]
-        """
-        return self._contacts
-
-    @contacts.setter
-    def contacts(self, contacts):
-        """Sets the contacts of this GroupContactsDto.
-
-
-        :param contacts: The contacts of this GroupContactsDto.  # noqa: E501
-        :type: list[ContactDto]
-        """
-        if self.local_vars_configuration.client_side_validation and contacts is None:  # noqa: E501
-            raise ValueError("Invalid value for `contacts`, must not be `None`")  # noqa: E501
-
-        self._contacts = contacts
+        if group is not None:
+            self.group = group
+        if contacts is not None:
+            self.contacts = contacts
 
     @property
     def group(self):
@@ -96,10 +75,29 @@ class GroupContactsDto(object):
         :param group: The group of this GroupContactsDto.  # noqa: E501
         :type: GroupDto
         """
-        if self.local_vars_configuration.client_side_validation and group is None:  # noqa: E501
-            raise ValueError("Invalid value for `group`, must not be `None`")  # noqa: E501
 
         self._group = group
+
+    @property
+    def contacts(self):
+        """Gets the contacts of this GroupContactsDto.  # noqa: E501
+
+
+        :return: The contacts of this GroupContactsDto.  # noqa: E501
+        :rtype: list[ContactDto]
+        """
+        return self._contacts
+
+    @contacts.setter
+    def contacts(self, contacts):
+        """Sets the contacts of this GroupContactsDto.
+
+
+        :param contacts: The contacts of this GroupContactsDto.  # noqa: E501
+        :type: list[ContactDto]
+        """
+
+        self._contacts = contacts
 
     def to_dict(self):
         """Returns the model properties as a dict"""

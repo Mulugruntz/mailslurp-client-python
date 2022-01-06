@@ -33,59 +33,122 @@ class CreateContactOptions(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'email_addresses': 'list[str]',
         'first_name': 'str',
-        'group_id': 'str',
+        'last_name': 'str',
+        'company': 'str',
+        'email_addresses': 'list[str]',
+        'tags': 'list[str]',
         'meta_data': 'object',
         'opt_out': 'bool',
-        'tags': 'list[str]',
-        'last_name': 'str',
-        'company': 'str'
+        'group_id': 'str'
     }
 
     attribute_map = {
-        'email_addresses': 'emailAddresses',
         'first_name': 'firstName',
-        'group_id': 'groupId',
+        'last_name': 'lastName',
+        'company': 'company',
+        'email_addresses': 'emailAddresses',
+        'tags': 'tags',
         'meta_data': 'metaData',
         'opt_out': 'optOut',
-        'tags': 'tags',
-        'last_name': 'lastName',
-        'company': 'company'
+        'group_id': 'groupId'
     }
 
-    def __init__(self, email_addresses=None, first_name=None, group_id=None, meta_data=None, opt_out=None, tags=None, last_name=None, company=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, first_name=None, last_name=None, company=None, email_addresses=None, tags=None, meta_data=None, opt_out=None, group_id=None, local_vars_configuration=None):  # noqa: E501
         """CreateContactOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._email_addresses = None
         self._first_name = None
-        self._group_id = None
-        self._meta_data = None
-        self._opt_out = None
-        self._tags = None
         self._last_name = None
         self._company = None
+        self._email_addresses = None
+        self._tags = None
+        self._meta_data = None
+        self._opt_out = None
+        self._group_id = None
         self.discriminator = None
 
-        if email_addresses is not None:
-            self.email_addresses = email_addresses
         if first_name is not None:
             self.first_name = first_name
-        if group_id is not None:
-            self.group_id = group_id
-        if meta_data is not None:
-            self.meta_data = meta_data
-        if opt_out is not None:
-            self.opt_out = opt_out
-        if tags is not None:
-            self.tags = tags
         if last_name is not None:
             self.last_name = last_name
         if company is not None:
             self.company = company
+        if email_addresses is not None:
+            self.email_addresses = email_addresses
+        if tags is not None:
+            self.tags = tags
+        if meta_data is not None:
+            self.meta_data = meta_data
+        if opt_out is not None:
+            self.opt_out = opt_out
+        if group_id is not None:
+            self.group_id = group_id
+
+    @property
+    def first_name(self):
+        """Gets the first_name of this CreateContactOptions.  # noqa: E501
+
+
+        :return: The first_name of this CreateContactOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self._first_name
+
+    @first_name.setter
+    def first_name(self, first_name):
+        """Sets the first_name of this CreateContactOptions.
+
+
+        :param first_name: The first_name of this CreateContactOptions.  # noqa: E501
+        :type: str
+        """
+
+        self._first_name = first_name
+
+    @property
+    def last_name(self):
+        """Gets the last_name of this CreateContactOptions.  # noqa: E501
+
+
+        :return: The last_name of this CreateContactOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self._last_name
+
+    @last_name.setter
+    def last_name(self, last_name):
+        """Sets the last_name of this CreateContactOptions.
+
+
+        :param last_name: The last_name of this CreateContactOptions.  # noqa: E501
+        :type: str
+        """
+
+        self._last_name = last_name
+
+    @property
+    def company(self):
+        """Gets the company of this CreateContactOptions.  # noqa: E501
+
+
+        :return: The company of this CreateContactOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self._company
+
+    @company.setter
+    def company(self, company):
+        """Sets the company of this CreateContactOptions.
+
+
+        :param company: The company of this CreateContactOptions.  # noqa: E501
+        :type: str
+        """
+
+        self._company = company
 
     @property
     def email_addresses(self):
@@ -111,48 +174,27 @@ class CreateContactOptions(object):
         self._email_addresses = email_addresses
 
     @property
-    def first_name(self):
-        """Gets the first_name of this CreateContactOptions.  # noqa: E501
+    def tags(self):
+        """Gets the tags of this CreateContactOptions.  # noqa: E501
 
+        Tags that can be used to search and group contacts  # noqa: E501
 
-        :return: The first_name of this CreateContactOptions.  # noqa: E501
-        :rtype: str
+        :return: The tags of this CreateContactOptions.  # noqa: E501
+        :rtype: list[str]
         """
-        return self._first_name
+        return self._tags
 
-    @first_name.setter
-    def first_name(self, first_name):
-        """Sets the first_name of this CreateContactOptions.
+    @tags.setter
+    def tags(self, tags):
+        """Sets the tags of this CreateContactOptions.
 
+        Tags that can be used to search and group contacts  # noqa: E501
 
-        :param first_name: The first_name of this CreateContactOptions.  # noqa: E501
-        :type: str
-        """
-
-        self._first_name = first_name
-
-    @property
-    def group_id(self):
-        """Gets the group_id of this CreateContactOptions.  # noqa: E501
-
-        Group IDs that contact belongs to  # noqa: E501
-
-        :return: The group_id of this CreateContactOptions.  # noqa: E501
-        :rtype: str
-        """
-        return self._group_id
-
-    @group_id.setter
-    def group_id(self, group_id):
-        """Sets the group_id of this CreateContactOptions.
-
-        Group IDs that contact belongs to  # noqa: E501
-
-        :param group_id: The group_id of this CreateContactOptions.  # noqa: E501
-        :type: str
+        :param tags: The tags of this CreateContactOptions.  # noqa: E501
+        :type: list[str]
         """
 
-        self._group_id = group_id
+        self._tags = tags
 
     @property
     def meta_data(self):
@@ -199,69 +241,27 @@ class CreateContactOptions(object):
         self._opt_out = opt_out
 
     @property
-    def tags(self):
-        """Gets the tags of this CreateContactOptions.  # noqa: E501
+    def group_id(self):
+        """Gets the group_id of this CreateContactOptions.  # noqa: E501
 
-        Tags that can be used to search and group contacts  # noqa: E501
+        Group IDs that contact belongs to  # noqa: E501
 
-        :return: The tags of this CreateContactOptions.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._tags
-
-    @tags.setter
-    def tags(self, tags):
-        """Sets the tags of this CreateContactOptions.
-
-        Tags that can be used to search and group contacts  # noqa: E501
-
-        :param tags: The tags of this CreateContactOptions.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._tags = tags
-
-    @property
-    def last_name(self):
-        """Gets the last_name of this CreateContactOptions.  # noqa: E501
-
-
-        :return: The last_name of this CreateContactOptions.  # noqa: E501
+        :return: The group_id of this CreateContactOptions.  # noqa: E501
         :rtype: str
         """
-        return self._last_name
+        return self._group_id
 
-    @last_name.setter
-    def last_name(self, last_name):
-        """Sets the last_name of this CreateContactOptions.
+    @group_id.setter
+    def group_id(self, group_id):
+        """Sets the group_id of this CreateContactOptions.
 
+        Group IDs that contact belongs to  # noqa: E501
 
-        :param last_name: The last_name of this CreateContactOptions.  # noqa: E501
+        :param group_id: The group_id of this CreateContactOptions.  # noqa: E501
         :type: str
         """
 
-        self._last_name = last_name
-
-    @property
-    def company(self):
-        """Gets the company of this CreateContactOptions.  # noqa: E501
-
-
-        :return: The company of this CreateContactOptions.  # noqa: E501
-        :rtype: str
-        """
-        return self._company
-
-    @company.setter
-    def company(self, company):
-        """Sets the company of this CreateContactOptions.
-
-
-        :param company: The company of this CreateContactOptions.  # noqa: E501
-        :type: str
-        """
-
-        self._company = company
+        self._group_id = group_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

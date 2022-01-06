@@ -36,14 +36,12 @@ class TestWebhookRedriveResult(unittest.TestCase):
         # model = mailslurp_client.models.webhook_redrive_result.WebhookRedriveResult()  # noqa: E501
         if include_optional :
             return WebhookRedriveResult(
-                message = '0', 
+                webhook_result_id = '0', 
                 success = True, 
-                webhook_result_id = '0'
+                message = '0'
             )
         else :
             return WebhookRedriveResult(
-                success = True,
-                webhook_result_id = '0',
         )
 
     def testWebhookRedriveResult(self):

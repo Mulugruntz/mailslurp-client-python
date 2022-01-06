@@ -36,34 +36,30 @@ class TestDomainDto(unittest.TestCase):
         # model = mailslurp_client.models.domain_dto.DomainDto()  # noqa: E501
         if include_optional :
             return DomainDto(
-                catch_all_inbox_id = '0', 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                id = '0', 
+                user_id = '0', 
+                domain = '0', 
+                verification_token = '0', 
                 dkim_tokens = [
                     '0'
                     ], 
-                domain = '0', 
                 domain_name_records = [
                     mailslurp_client.models.domain_name_record.DomainNameRecord(
+                        record_type = 'A', 
                         name = '0', 
                         record_entries = [
                             '0'
                             ], 
-                        record_type = 'A', 
                         ttl = 56, )
                     ], 
-                domain_type = 'HTTP_INBOX', 
-                id = '0', 
-                is_verified = True, 
+                catch_all_inbox_id = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                user_id = '0', 
-                verification_token = '0'
+                domain_type = 'HTTP_INBOX', 
+                verified = True
             )
         else :
             return DomainDto(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                id = '0',
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                user_id = '0',
         )
 
     def testDomainDto(self):

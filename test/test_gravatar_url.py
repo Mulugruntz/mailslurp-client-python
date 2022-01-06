@@ -36,13 +36,11 @@ class TestGravatarUrl(unittest.TestCase):
         # model = mailslurp_client.models.gravatar_url.GravatarUrl()  # noqa: E501
         if include_optional :
             return GravatarUrl(
-                hash = '0', 
-                url = '0'
+                url = '0', 
+                hash = '0'
             )
         else :
             return GravatarUrl(
-                hash = '0',
-                url = '0',
         )
 
     def testGravatarUrl(self):

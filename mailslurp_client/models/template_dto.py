@@ -33,85 +33,44 @@ class TemplateDto(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'content': 'str',
-        'created_at': 'datetime',
         'id': 'str',
         'name': 'str',
-        'variables': 'list[TemplateVariable]'
+        'variables': 'list[TemplateVariable]',
+        'content': 'str',
+        'created_at': 'datetime'
     }
 
     attribute_map = {
-        'content': 'content',
-        'created_at': 'createdAt',
         'id': 'id',
         'name': 'name',
-        'variables': 'variables'
+        'variables': 'variables',
+        'content': 'content',
+        'created_at': 'createdAt'
     }
 
-    def __init__(self, content=None, created_at=None, id=None, name=None, variables=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, name=None, variables=None, content=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """TemplateDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._content = None
-        self._created_at = None
         self._id = None
         self._name = None
         self._variables = None
+        self._content = None
+        self._created_at = None
         self.discriminator = None
 
-        self.content = content
-        self.created_at = created_at
-        self.id = id
-        self.name = name
-        self.variables = variables
-
-    @property
-    def content(self):
-        """Gets the content of this TemplateDto.  # noqa: E501
-
-
-        :return: The content of this TemplateDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._content
-
-    @content.setter
-    def content(self, content):
-        """Sets the content of this TemplateDto.
-
-
-        :param content: The content of this TemplateDto.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and content is None:  # noqa: E501
-            raise ValueError("Invalid value for `content`, must not be `None`")  # noqa: E501
-
-        self._content = content
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this TemplateDto.  # noqa: E501
-
-
-        :return: The created_at of this TemplateDto.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this TemplateDto.
-
-
-        :param created_at: The created_at of this TemplateDto.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
+        if id is not None:
+            self.id = id
+        if name is not None:
+            self.name = name
+        if variables is not None:
+            self.variables = variables
+        if content is not None:
+            self.content = content
+        if created_at is not None:
+            self.created_at = created_at
 
     @property
     def id(self):
@@ -131,8 +90,6 @@ class TemplateDto(object):
         :param id: The id of this TemplateDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
-            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 
@@ -154,8 +111,6 @@ class TemplateDto(object):
         :param name: The name of this TemplateDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and name is None:  # noqa: E501
-            raise ValueError("Invalid value for `name`, must not be `None`")  # noqa: E501
 
         self._name = name
 
@@ -177,10 +132,50 @@ class TemplateDto(object):
         :param variables: The variables of this TemplateDto.  # noqa: E501
         :type: list[TemplateVariable]
         """
-        if self.local_vars_configuration.client_side_validation and variables is None:  # noqa: E501
-            raise ValueError("Invalid value for `variables`, must not be `None`")  # noqa: E501
 
         self._variables = variables
+
+    @property
+    def content(self):
+        """Gets the content of this TemplateDto.  # noqa: E501
+
+
+        :return: The content of this TemplateDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._content
+
+    @content.setter
+    def content(self, content):
+        """Sets the content of this TemplateDto.
+
+
+        :param content: The content of this TemplateDto.  # noqa: E501
+        :type: str
+        """
+
+        self._content = content
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this TemplateDto.  # noqa: E501
+
+
+        :return: The created_at of this TemplateDto.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this TemplateDto.
+
+
+        :param created_at: The created_at of this TemplateDto.  # noqa: E501
+        :type: datetime
+        """
+
+        self._created_at = created_at
 
     def to_dict(self):
         """Returns the model properties as a dict"""

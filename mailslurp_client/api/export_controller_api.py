@@ -36,23 +36,23 @@ class ExportControllerApi(object):
             api_client = ApiClient()
         self.api_client = api_client
 
-    def export_entities(self, api_key, export_type, output_format, **kwargs):  # noqa: E501
+    def export_entities(self, export_type, api_key, output_format, **kwargs):  # noqa: E501
         """Export inboxes link callable via browser  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.export_entities(api_key, export_type, output_format, async_req=True)
+        >>> thread = api.export_entities(export_type, api_key, output_format, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str api_key: apiKey (required)
-        :param str export_type: exportType (required)
-        :param str output_format: outputFormat (required)
-        :param datetime created_earliest_time: createdEarliestTime
-        :param datetime created_oldest_time: createdOldestTime
-        :param bool exclude_previously_exported: excludePreviouslyExported
-        :param str filter: filter
-        :param str list_separator_token: listSeparatorToken
+        :param str export_type: (required)
+        :param str api_key: (required)
+        :param str output_format: (required)
+        :param str filter:
+        :param str list_separator_token:
+        :param bool exclude_previously_exported:
+        :param datetime created_earliest_time:
+        :param datetime created_oldest_time:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -60,30 +60,30 @@ class ExportControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: str
+        :return: list[str]
                  If the method is called asynchronously,
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.export_entities_with_http_info(api_key, export_type, output_format, **kwargs)  # noqa: E501
+        return self.export_entities_with_http_info(export_type, api_key, output_format, **kwargs)  # noqa: E501
 
-    def export_entities_with_http_info(self, api_key, export_type, output_format, **kwargs):  # noqa: E501
+    def export_entities_with_http_info(self, export_type, api_key, output_format, **kwargs):  # noqa: E501
         """Export inboxes link callable via browser  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.export_entities_with_http_info(api_key, export_type, output_format, async_req=True)
+        >>> thread = api.export_entities_with_http_info(export_type, api_key, output_format, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str api_key: apiKey (required)
-        :param str export_type: exportType (required)
-        :param str output_format: outputFormat (required)
-        :param datetime created_earliest_time: createdEarliestTime
-        :param datetime created_oldest_time: createdOldestTime
-        :param bool exclude_previously_exported: excludePreviouslyExported
-        :param str filter: filter
-        :param str list_separator_token: listSeparatorToken
+        :param str export_type: (required)
+        :param str api_key: (required)
+        :param str output_format: (required)
+        :param str filter:
+        :param str list_separator_token:
+        :param bool exclude_previously_exported:
+        :param datetime created_earliest_time:
+        :param datetime created_oldest_time:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -93,7 +93,7 @@ class ExportControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: tuple(str, status_code(int), headers(HTTPHeaderDict))
+        :return: tuple(list[str], status_code(int), headers(HTTPHeaderDict))
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -101,14 +101,14 @@ class ExportControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'api_key',
             'export_type',
+            'api_key',
             'output_format',
-            'created_earliest_time',
-            'created_oldest_time',
-            'exclude_previously_exported',
             'filter',
-            'list_separator_token'
+            'list_separator_token',
+            'exclude_previously_exported',
+            'created_earliest_time',
+            'created_oldest_time'
         ]
         all_params.extend(
             [
@@ -127,14 +127,14 @@ class ExportControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'api_key' is set
-        if self.api_client.client_side_validation and ('api_key' not in local_var_params or  # noqa: E501
-                                                        local_var_params['api_key'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `api_key` when calling `export_entities`")  # noqa: E501
         # verify the required parameter 'export_type' is set
         if self.api_client.client_side_validation and ('export_type' not in local_var_params or  # noqa: E501
                                                         local_var_params['export_type'] is None):  # noqa: E501
             raise ApiValueError("Missing the required parameter `export_type` when calling `export_entities`")  # noqa: E501
+        # verify the required parameter 'api_key' is set
+        if self.api_client.client_side_validation and ('api_key' not in local_var_params or  # noqa: E501
+                                                        local_var_params['api_key'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `api_key` when calling `export_entities`")  # noqa: E501
         # verify the required parameter 'output_format' is set
         if self.api_client.client_side_validation and ('output_format' not in local_var_params or  # noqa: E501
                                                         local_var_params['output_format'] is None):  # noqa: E501
@@ -145,22 +145,22 @@ class ExportControllerApi(object):
         path_params = {}
 
         query_params = []
-        if 'api_key' in local_var_params and local_var_params['api_key'] is not None:  # noqa: E501
-            query_params.append(('apiKey', local_var_params['api_key']))  # noqa: E501
-        if 'created_earliest_time' in local_var_params and local_var_params['created_earliest_time'] is not None:  # noqa: E501
-            query_params.append(('createdEarliestTime', local_var_params['created_earliest_time']))  # noqa: E501
-        if 'created_oldest_time' in local_var_params and local_var_params['created_oldest_time'] is not None:  # noqa: E501
-            query_params.append(('createdOldestTime', local_var_params['created_oldest_time']))  # noqa: E501
-        if 'exclude_previously_exported' in local_var_params and local_var_params['exclude_previously_exported'] is not None:  # noqa: E501
-            query_params.append(('excludePreviouslyExported', local_var_params['exclude_previously_exported']))  # noqa: E501
         if 'export_type' in local_var_params and local_var_params['export_type'] is not None:  # noqa: E501
             query_params.append(('exportType', local_var_params['export_type']))  # noqa: E501
+        if 'api_key' in local_var_params and local_var_params['api_key'] is not None:  # noqa: E501
+            query_params.append(('apiKey', local_var_params['api_key']))  # noqa: E501
+        if 'output_format' in local_var_params and local_var_params['output_format'] is not None:  # noqa: E501
+            query_params.append(('outputFormat', local_var_params['output_format']))  # noqa: E501
         if 'filter' in local_var_params and local_var_params['filter'] is not None:  # noqa: E501
             query_params.append(('filter', local_var_params['filter']))  # noqa: E501
         if 'list_separator_token' in local_var_params and local_var_params['list_separator_token'] is not None:  # noqa: E501
             query_params.append(('listSeparatorToken', local_var_params['list_separator_token']))  # noqa: E501
-        if 'output_format' in local_var_params and local_var_params['output_format'] is not None:  # noqa: E501
-            query_params.append(('outputFormat', local_var_params['output_format']))  # noqa: E501
+        if 'exclude_previously_exported' in local_var_params and local_var_params['exclude_previously_exported'] is not None:  # noqa: E501
+            query_params.append(('excludePreviouslyExported', local_var_params['exclude_previously_exported']))  # noqa: E501
+        if 'created_earliest_time' in local_var_params and local_var_params['created_earliest_time'] is not None:  # noqa: E501
+            query_params.append(('createdEarliestTime', local_var_params['created_earliest_time']))  # noqa: E501
+        if 'created_oldest_time' in local_var_params and local_var_params['created_oldest_time'] is not None:  # noqa: E501
+            query_params.append(('createdOldestTime', local_var_params['created_oldest_time']))  # noqa: E501
 
         header_params = {}
 
@@ -170,7 +170,7 @@ class ExportControllerApi(object):
         body_params = None
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -183,7 +183,7 @@ class ExportControllerApi(object):
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type='str',  # noqa: E501
+            response_type='list[str]',  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get('async_req'),
             _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
@@ -200,9 +200,9 @@ class ExportControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str export_type: exportType (required)
-        :param ExportOptions export_options: exportOptions (required)
-        :param str api_key: apiKey
+        :param str export_type: (required)
+        :param ExportOptions export_options: (required)
+        :param str api_key:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -226,9 +226,9 @@ class ExportControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str export_type: exportType (required)
-        :param ExportOptions export_options: exportOptions (required)
-        :param str api_key: apiKey
+        :param str export_type: (required)
+        :param ExportOptions export_options: (required)
+        :param str api_key:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -281,10 +281,10 @@ class ExportControllerApi(object):
         path_params = {}
 
         query_params = []
-        if 'api_key' in local_var_params and local_var_params['api_key'] is not None:  # noqa: E501
-            query_params.append(('apiKey', local_var_params['api_key']))  # noqa: E501
         if 'export_type' in local_var_params and local_var_params['export_type'] is not None:  # noqa: E501
             query_params.append(('exportType', local_var_params['export_type']))  # noqa: E501
+        if 'api_key' in local_var_params and local_var_params['api_key'] is not None:  # noqa: E501
+            query_params.append(('apiKey', local_var_params['api_key']))  # noqa: E501
 
         header_params = {}
 
@@ -296,7 +296,7 @@ class ExportControllerApi(object):
             body_params = local_var_params['export_options']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
+            ['*/*'])  # noqa: E501
 
         # HTTP header `Content-Type`
         header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501

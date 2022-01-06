@@ -52,8 +52,7 @@ class BulkSendEmailOptions(object):
         self._send_email_options = None
         self.discriminator = None
 
-        if inbox_ids is not None:
-            self.inbox_ids = inbox_ids
+        self.inbox_ids = inbox_ids
         if send_email_options is not None:
             self.send_email_options = send_email_options
 
@@ -77,6 +76,8 @@ class BulkSendEmailOptions(object):
         :param inbox_ids: The inbox_ids of this BulkSendEmailOptions.  # noqa: E501
         :type: list[str]
         """
+        if self.local_vars_configuration.client_side_validation and inbox_ids is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_ids`, must not be `None`")  # noqa: E501
 
         self._inbox_ids = inbox_ids
 

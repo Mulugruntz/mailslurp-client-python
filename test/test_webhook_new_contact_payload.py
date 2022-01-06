@@ -36,36 +36,28 @@ class TestWebhookNewContactPayload(unittest.TestCase):
         # model = mailslurp_client.models.webhook_new_contact_payload.WebhookNewContactPayload()  # noqa: E501
         if include_optional :
             return WebhookNewContactPayload(
-                company = '0', 
+                message_id = '0', 
+                webhook_id = '0', 
+                webhook_name = '0', 
+                event_name = 'EMAIL_RECEIVED', 
                 contact_id = '0', 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                group_id = '0', 
+                first_name = '0', 
+                last_name = '0', 
+                company = '0', 
+                primary_email_address = '0', 
                 email_addresses = [
                     '0'
                     ], 
-                event_name = 'EMAIL_RECEIVED', 
-                first_name = '0', 
-                group_id = '0', 
-                last_name = '0', 
-                message_id = '0', 
-                meta_data = mailslurp_client.models.json_node.JsonNode(), 
-                opt_out = True, 
-                primary_email_address = '0', 
                 tags = [
                     '0'
                     ], 
-                webhook_id = '0', 
-                webhook_name = '0'
+                meta_data = mailslurp_client.models.meta_data.metaData(), 
+                opt_out = True, 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return WebhookNewContactPayload(
-                contact_id = '0',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                email_addresses = [
-                    '0'
-                    ],
-                tags = [
-                    '0'
-                    ],
         )
 
     def testWebhookNewContactPayload(self):

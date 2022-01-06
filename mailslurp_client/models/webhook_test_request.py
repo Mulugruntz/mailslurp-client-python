@@ -33,59 +33,60 @@ class WebhookTestRequest(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'headers': 'dict(str, str)',
+        'url': 'str',
         'method': 'str',
-        'payload': 'str',
-        'url': 'str'
+        'headers': 'dict(str, str)',
+        'payload': 'str'
     }
 
     attribute_map = {
-        'headers': 'headers',
+        'url': 'url',
         'method': 'method',
-        'payload': 'payload',
-        'url': 'url'
+        'headers': 'headers',
+        'payload': 'payload'
     }
 
-    def __init__(self, headers=None, method=None, payload=None, url=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, url=None, method=None, headers=None, payload=None, local_vars_configuration=None):  # noqa: E501
         """WebhookTestRequest - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._headers = None
-        self._method = None
-        self._payload = None
         self._url = None
+        self._method = None
+        self._headers = None
+        self._payload = None
         self.discriminator = None
 
-        self.headers = headers
-        self.method = method
+        if url is not None:
+            self.url = url
+        if method is not None:
+            self.method = method
+        if headers is not None:
+            self.headers = headers
         if payload is not None:
             self.payload = payload
-        self.url = url
 
     @property
-    def headers(self):
-        """Gets the headers of this WebhookTestRequest.  # noqa: E501
+    def url(self):
+        """Gets the url of this WebhookTestRequest.  # noqa: E501
 
 
-        :return: The headers of this WebhookTestRequest.  # noqa: E501
-        :rtype: dict(str, str)
+        :return: The url of this WebhookTestRequest.  # noqa: E501
+        :rtype: str
         """
-        return self._headers
+        return self._url
 
-    @headers.setter
-    def headers(self, headers):
-        """Sets the headers of this WebhookTestRequest.
+    @url.setter
+    def url(self, url):
+        """Sets the url of this WebhookTestRequest.
 
 
-        :param headers: The headers of this WebhookTestRequest.  # noqa: E501
-        :type: dict(str, str)
+        :param url: The url of this WebhookTestRequest.  # noqa: E501
+        :type: str
         """
-        if self.local_vars_configuration.client_side_validation and headers is None:  # noqa: E501
-            raise ValueError("Invalid value for `headers`, must not be `None`")  # noqa: E501
 
-        self._headers = headers
+        self._url = url
 
     @property
     def method(self):
@@ -105,8 +106,6 @@ class WebhookTestRequest(object):
         :param method: The method of this WebhookTestRequest.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and method is None:  # noqa: E501
-            raise ValueError("Invalid value for `method`, must not be `None`")  # noqa: E501
         allowed_values = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "TRACE"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and method not in allowed_values:  # noqa: E501
             raise ValueError(
@@ -115,6 +114,27 @@ class WebhookTestRequest(object):
             )
 
         self._method = method
+
+    @property
+    def headers(self):
+        """Gets the headers of this WebhookTestRequest.  # noqa: E501
+
+
+        :return: The headers of this WebhookTestRequest.  # noqa: E501
+        :rtype: dict(str, str)
+        """
+        return self._headers
+
+    @headers.setter
+    def headers(self, headers):
+        """Sets the headers of this WebhookTestRequest.
+
+
+        :param headers: The headers of this WebhookTestRequest.  # noqa: E501
+        :type: dict(str, str)
+        """
+
+        self._headers = headers
 
     @property
     def payload(self):
@@ -136,29 +156,6 @@ class WebhookTestRequest(object):
         """
 
         self._payload = payload
-
-    @property
-    def url(self):
-        """Gets the url of this WebhookTestRequest.  # noqa: E501
-
-
-        :return: The url of this WebhookTestRequest.  # noqa: E501
-        :rtype: str
-        """
-        return self._url
-
-    @url.setter
-    def url(self, url):
-        """Sets the url of this WebhookTestRequest.
-
-
-        :param url: The url of this WebhookTestRequest.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and url is None:  # noqa: E501
-            raise ValueError("Invalid value for `url`, must not be `None`")  # noqa: E501
-
-        self._url = url
 
     def to_dict(self):
         """Returns the model properties as a dict"""

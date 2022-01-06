@@ -34,46 +34,46 @@ class Pageable(object):
     """
     openapi_types = {
         'offset': 'int',
+        'sort': 'Sort',
         'page_number': 'int',
         'page_size': 'int',
         'paged': 'bool',
-        'sort': 'Sort',
         'unpaged': 'bool'
     }
 
     attribute_map = {
         'offset': 'offset',
+        'sort': 'sort',
         'page_number': 'pageNumber',
         'page_size': 'pageSize',
         'paged': 'paged',
-        'sort': 'sort',
         'unpaged': 'unpaged'
     }
 
-    def __init__(self, offset=None, page_number=None, page_size=None, paged=None, sort=None, unpaged=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, offset=None, sort=None, page_number=None, page_size=None, paged=None, unpaged=None, local_vars_configuration=None):  # noqa: E501
         """Pageable - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._offset = None
+        self._sort = None
         self._page_number = None
         self._page_size = None
         self._paged = None
-        self._sort = None
         self._unpaged = None
         self.discriminator = None
 
         if offset is not None:
             self.offset = offset
+        if sort is not None:
+            self.sort = sort
         if page_number is not None:
             self.page_number = page_number
         if page_size is not None:
             self.page_size = page_size
         if paged is not None:
             self.paged = paged
-        if sort is not None:
-            self.sort = sort
         if unpaged is not None:
             self.unpaged = unpaged
 
@@ -97,6 +97,27 @@ class Pageable(object):
         """
 
         self._offset = offset
+
+    @property
+    def sort(self):
+        """Gets the sort of this Pageable.  # noqa: E501
+
+
+        :return: The sort of this Pageable.  # noqa: E501
+        :rtype: Sort
+        """
+        return self._sort
+
+    @sort.setter
+    def sort(self, sort):
+        """Sets the sort of this Pageable.
+
+
+        :param sort: The sort of this Pageable.  # noqa: E501
+        :type: Sort
+        """
+
+        self._sort = sort
 
     @property
     def page_number(self):
@@ -160,27 +181,6 @@ class Pageable(object):
         """
 
         self._paged = paged
-
-    @property
-    def sort(self):
-        """Gets the sort of this Pageable.  # noqa: E501
-
-
-        :return: The sort of this Pageable.  # noqa: E501
-        :rtype: Sort
-        """
-        return self._sort
-
-    @sort.setter
-    def sort(self, sort):
-        """Sets the sort of this Pageable.
-
-
-        :param sort: The sort of this Pageable.  # noqa: E501
-        :type: Sort
-        """
-
-        self._sort = sort
 
     @property
     def unpaged(self):

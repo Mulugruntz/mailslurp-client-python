@@ -36,14 +36,14 @@ class TestWebhookEmailReadPayload(unittest.TestCase):
         # model = mailslurp_client.models.webhook_email_read_payload.WebhookEmailReadPayload()  # noqa: E501
         if include_optional :
             return WebhookEmailReadPayload(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                email_id = '0', 
-                email_is_read = True, 
-                event_name = 'EMAIL_RECEIVED', 
-                inbox_id = '0', 
                 message_id = '0', 
                 webhook_id = '0', 
-                webhook_name = '0'
+                event_name = 'EMAIL_RECEIVED', 
+                webhook_name = '0', 
+                email_id = '0', 
+                inbox_id = '0', 
+                email_is_read = True, 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return WebhookEmailReadPayload(

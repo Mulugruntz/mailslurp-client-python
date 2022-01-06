@@ -42,6 +42,7 @@ class TestMatchOption(unittest.TestCase):
             )
         else :
             return MatchOption(
+                value = '0',
         )
 
     def testMatchOption(self):

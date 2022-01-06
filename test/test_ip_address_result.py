@@ -41,8 +41,6 @@ class TestIPAddressResult(unittest.TestCase):
             )
         else :
             return IPAddressResult(
-                address = '0',
-                hostname = '0',
         )
 
     def testIPAddressResult(self):

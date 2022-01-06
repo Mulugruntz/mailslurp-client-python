@@ -36,16 +36,13 @@ class TestGroupProjection(unittest.TestCase):
         # model = mailslurp_client.models.group_projection.GroupProjection()  # noqa: E501
         if include_optional :
             return GroupProjection(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                description = '0', 
+                name = '0', 
                 id = '0', 
-                name = '0'
+                description = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return GroupProjection(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                id = '0',
-                name = '0',
         )
 
     def testGroupProjection(self):

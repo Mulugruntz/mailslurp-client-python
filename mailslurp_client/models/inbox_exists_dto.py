@@ -49,7 +49,8 @@ class InboxExistsDto(object):
         self._exists = None
         self.discriminator = None
 
-        self.exists = exists
+        if exists is not None:
+            self.exists = exists
 
     @property
     def exists(self):
@@ -69,8 +70,6 @@ class InboxExistsDto(object):
         :param exists: The exists of this InboxExistsDto.  # noqa: E501
         :type: bool
         """
-        if self.local_vars_configuration.client_side_validation and exists is None:  # noqa: E501
-            raise ValueError("Invalid value for `exists`, must not be `None`")  # noqa: E501
 
         self._exists = exists
 

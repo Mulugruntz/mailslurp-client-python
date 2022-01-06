@@ -73,35 +73,30 @@ class TestWebhookControllerApi(unittest.TestCase):
     def test_get_json_schema_for_webhook_payload(self):
         """Test case for get_json_schema_for_webhook_payload
 
-        Get JSON Schema definition for webhook payload  # noqa: E501
         """
         pass
 
     def test_get_test_webhook_payload(self):
         """Test case for get_test_webhook_payload
 
-        Get test webhook payload example. Response content depends on eventName passed. Uses `EMAIL_RECEIVED` as default.  # noqa: E501
         """
         pass
 
     def test_get_test_webhook_payload_email_opened(self):
         """Test case for get_test_webhook_payload_email_opened
 
-        Get webhook test payload for email opened event  # noqa: E501
         """
         pass
 
     def test_get_test_webhook_payload_email_read(self):
         """Test case for get_test_webhook_payload_email_read
 
-        Get webhook test payload for email opened event  # noqa: E501
         """
         pass
 
     def test_get_test_webhook_payload_for_webhook(self):
         """Test case for get_test_webhook_payload_for_webhook
 
-        Get example payload for webhook  # noqa: E501
         """
         pass
 

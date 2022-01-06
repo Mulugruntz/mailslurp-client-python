@@ -36,16 +36,18 @@ class TestReplyToAliasEmailOptions(unittest.TestCase):
         # model = mailslurp_client.models.reply_to_alias_email_options.ReplyToAliasEmailOptions()  # noqa: E501
         if include_optional :
             return ReplyToAliasEmailOptions(
+                body = '0', 
+                charset = '0', 
                 attachments = [
                     '0'
                     ], 
-                body = '0', 
-                charset = '0', 
-                is_html = True, 
-                send_strategy = 'SINGLE_MESSAGE', 
+                template_variables = {
+                    'key' : None
+                    }, 
                 template = '0', 
-                template_variables = None, 
-                use_inbox_name = True
+                send_strategy = 'SINGLE_MESSAGE', 
+                use_inbox_name = True, 
+                html = True
             )
         else :
             return ReplyToAliasEmailOptions(

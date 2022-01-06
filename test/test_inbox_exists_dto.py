@@ -40,7 +40,6 @@ class TestInboxExistsDto(unittest.TestCase):
             )
         else :
             return InboxExistsDto(
-                exists = True,
         )
 
     def testInboxExistsDto(self):

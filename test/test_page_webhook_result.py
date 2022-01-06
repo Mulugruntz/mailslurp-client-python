@@ -38,45 +38,45 @@ class TestPageWebhookResult(unittest.TestCase):
             return PageWebhookResult(
                 content = [
                     mailslurp_client.models.webhook_result_dto.WebhookResultDto(
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        http_method = 'GET', 
                         id = '0', 
+                        user_id = '0', 
                         inbox_id = '0', 
+                        webhook_id = '0', 
+                        webhook_url = '0', 
                         message_id = '0', 
                         redrive_id = '0', 
-                        response_body_extract = '0', 
+                        http_method = 'GET', 
+                        webhook_event = 'EMAIL_RECEIVED', 
                         response_status = 56, 
                         response_time_millis = 56, 
+                        response_body_extract = '0', 
                         result_type = 'BAD_RESPONSE', 
-                        seen = True, 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        user_id = '0', 
-                        webhook_event = 'EMAIL_RECEIVED', 
-                        webhook_id = '0', 
-                        webhook_url = '0', )
+                        seen = True, )
                     ], 
-                empty = True, 
-                first = True, 
-                last = True, 
-                number = 56, 
-                number_of_elements = 56, 
                 pageable = mailslurp_client.models.pageable.Pageable(
                     offset = 56, 
-                    page_number = 56, 
-                    page_size = 56, 
-                    paged = True, 
                     sort = mailslurp_client.models.sort.Sort(
                         empty = True, 
                         sorted = True, 
                         unsorted = True, ), 
+                    page_number = 56, 
+                    page_size = 56, 
+                    paged = True, 
                     unpaged = True, ), 
+                total_elements = 56, 
+                total_pages = 56, 
+                last = True, 
                 size = 56, 
+                number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
                     sorted = True, 
                     unsorted = True, ), 
-                total_elements = 56, 
-                total_pages = 56
+                number_of_elements = 56, 
+                first = True, 
+                empty = True
             )
         else :
             return PageWebhookResult(

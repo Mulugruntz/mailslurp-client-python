@@ -33,32 +33,55 @@ class Sender(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'raw_value': 'str',
         'email_address': 'str',
-        'name': 'str',
-        'raw_value': 'str'
+        'name': 'str'
     }
 
     attribute_map = {
+        'raw_value': 'rawValue',
         'email_address': 'emailAddress',
-        'name': 'name',
-        'raw_value': 'rawValue'
+        'name': 'name'
     }
 
-    def __init__(self, email_address=None, name=None, raw_value=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, raw_value=None, email_address=None, name=None, local_vars_configuration=None):  # noqa: E501
         """Sender - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._raw_value = None
         self._email_address = None
         self._name = None
-        self._raw_value = None
         self.discriminator = None
 
-        self.email_address = email_address
+        if raw_value is not None:
+            self.raw_value = raw_value
+        if email_address is not None:
+            self.email_address = email_address
         if name is not None:
             self.name = name
-        self.raw_value = raw_value
+
+    @property
+    def raw_value(self):
+        """Gets the raw_value of this Sender.  # noqa: E501
+
+
+        :return: The raw_value of this Sender.  # noqa: E501
+        :rtype: str
+        """
+        return self._raw_value
+
+    @raw_value.setter
+    def raw_value(self, raw_value):
+        """Sets the raw_value of this Sender.
+
+
+        :param raw_value: The raw_value of this Sender.  # noqa: E501
+        :type: str
+        """
+
+        self._raw_value = raw_value
 
     @property
     def email_address(self):
@@ -78,8 +101,6 @@ class Sender(object):
         :param email_address: The email_address of this Sender.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and email_address is None:  # noqa: E501
-            raise ValueError("Invalid value for `email_address`, must not be `None`")  # noqa: E501
 
         self._email_address = email_address
 
@@ -103,29 +124,6 @@ class Sender(object):
         """
 
         self._name = name
-
-    @property
-    def raw_value(self):
-        """Gets the raw_value of this Sender.  # noqa: E501
-
-
-        :return: The raw_value of this Sender.  # noqa: E501
-        :rtype: str
-        """
-        return self._raw_value
-
-    @raw_value.setter
-    def raw_value(self, raw_value):
-        """Sets the raw_value of this Sender.
-
-
-        :param raw_value: The raw_value of this Sender.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and raw_value is None:  # noqa: E501
-            raise ValueError("Invalid value for `raw_value`, must not be `None`")  # noqa: E501
-
-        self._raw_value = raw_value
 
     def to_dict(self):
         """Returns the model properties as a dict"""

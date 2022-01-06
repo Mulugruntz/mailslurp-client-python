@@ -36,14 +36,14 @@ class TestWebhookNewAttachmentPayload(unittest.TestCase):
         # model = mailslurp_client.models.webhook_new_attachment_payload.WebhookNewAttachmentPayload()  # noqa: E501
         if include_optional :
             return WebhookNewAttachmentPayload(
-                attachment_id = '0', 
-                content_length = 56, 
-                content_type = '0', 
-                event_name = 'EMAIL_RECEIVED', 
                 message_id = '0', 
-                name = '0', 
                 webhook_id = '0', 
-                webhook_name = '0'
+                webhook_name = '0', 
+                event_name = 'EMAIL_RECEIVED', 
+                attachment_id = '0', 
+                name = '0', 
+                content_type = '0', 
+                content_length = 56
             )
         else :
             return WebhookNewAttachmentPayload(

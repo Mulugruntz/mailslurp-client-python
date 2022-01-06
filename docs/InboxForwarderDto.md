@@ -3,12 +3,12 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**created_at** | **datetime** |  | 
-**field** | **str** |  | 
-**forward_to_recipients** | **list[str]** |  | 
-**id** | **str** |  | 
-**inbox_id** | **str** |  | 
-**match** | **str** |  | 
+**id** | **str** |  | [optional] 
+**inbox_id** | **str** |  | [optional] 
+**field** | **str** |  | [optional] 
+**match** | **str** |  | [optional] 
+**forward_to_recipients** | **list[str]** |  | [optional] 
+**created_at** | **datetime** |  | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

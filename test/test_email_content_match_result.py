@@ -36,17 +36,13 @@ class TestEmailContentMatchResult(unittest.TestCase):
         # model = mailslurp_client.models.email_content_match_result.EmailContentMatchResult()  # noqa: E501
         if include_optional :
             return EmailContentMatchResult(
+                pattern = '0', 
                 matches = [
                     '0'
-                    ], 
-                pattern = '0'
+                    ]
             )
         else :
             return EmailContentMatchResult(
-                matches = [
-                    '0'
-                    ],
-                pattern = '0',
         )
 
     def testEmailContentMatchResult(self):

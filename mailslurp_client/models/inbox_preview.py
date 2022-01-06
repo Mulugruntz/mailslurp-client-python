@@ -33,156 +33,64 @@ class InboxPreview(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'created_at': 'datetime',
-        'email_address': 'str',
-        'expires_at': 'str',
-        'favourite': 'bool',
         'id': 'str',
-        'inbox_type': 'str',
+        'email_address': 'str',
+        'created_at': 'datetime',
+        'favourite': 'bool',
         'name': 'str',
         'tags': 'list[str]',
-        'team_access': 'bool'
+        'team_access': 'bool',
+        'inbox_type': 'str',
+        'expires_at': 'str'
     }
 
     attribute_map = {
-        'created_at': 'createdAt',
-        'email_address': 'emailAddress',
-        'expires_at': 'expiresAt',
-        'favourite': 'favourite',
         'id': 'id',
-        'inbox_type': 'inboxType',
+        'email_address': 'emailAddress',
+        'created_at': 'createdAt',
+        'favourite': 'favourite',
         'name': 'name',
         'tags': 'tags',
-        'team_access': 'teamAccess'
+        'team_access': 'teamAccess',
+        'inbox_type': 'inboxType',
+        'expires_at': 'expiresAt'
     }
 
-    def __init__(self, created_at=None, email_address=None, expires_at=None, favourite=None, id=None, inbox_type=None, name=None, tags=None, team_access=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, email_address=None, created_at=None, favourite=None, name=None, tags=None, team_access=None, inbox_type=None, expires_at=None, local_vars_configuration=None):  # noqa: E501
         """InboxPreview - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._created_at = None
-        self._email_address = None
-        self._expires_at = None
-        self._favourite = None
         self._id = None
-        self._inbox_type = None
+        self._email_address = None
+        self._created_at = None
+        self._favourite = None
         self._name = None
         self._tags = None
         self._team_access = None
+        self._inbox_type = None
+        self._expires_at = None
         self.discriminator = None
 
-        if created_at is not None:
-            self.created_at = created_at
-        if email_address is not None:
-            self.email_address = email_address
-        if expires_at is not None:
-            self.expires_at = expires_at
-        if favourite is not None:
-            self.favourite = favourite
         if id is not None:
             self.id = id
-        if inbox_type is not None:
-            self.inbox_type = inbox_type
+        if email_address is not None:
+            self.email_address = email_address
+        if created_at is not None:
+            self.created_at = created_at
+        if favourite is not None:
+            self.favourite = favourite
         if name is not None:
             self.name = name
         if tags is not None:
             self.tags = tags
         if team_access is not None:
             self.team_access = team_access
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this InboxPreview.  # noqa: E501
-
-        When the inbox was created. Time stamps are in ISO DateTime Format `yyyy-MM-dd'T'HH:mm:ss.SSSXXX` e.g. `2000-10-31T01:30:00.000-05:00`.  # noqa: E501
-
-        :return: The created_at of this InboxPreview.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this InboxPreview.
-
-        When the inbox was created. Time stamps are in ISO DateTime Format `yyyy-MM-dd'T'HH:mm:ss.SSSXXX` e.g. `2000-10-31T01:30:00.000-05:00`.  # noqa: E501
-
-        :param created_at: The created_at of this InboxPreview.  # noqa: E501
-        :type: datetime
-        """
-
-        self._created_at = created_at
-
-    @property
-    def email_address(self):
-        """Gets the email_address of this InboxPreview.  # noqa: E501
-
-        The inbox's email address. Inbox projections and previews may not include the email address. To view the email address fetch the inbox entity directly. Send an email to this address and the inbox will receive and store it for you. Note the email address in MailSlurp match characters exactly and are case sensitive so `+123` additions are considered different addresses. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
-
-        :return: The email_address of this InboxPreview.  # noqa: E501
-        :rtype: str
-        """
-        return self._email_address
-
-    @email_address.setter
-    def email_address(self, email_address):
-        """Sets the email_address of this InboxPreview.
-
-        The inbox's email address. Inbox projections and previews may not include the email address. To view the email address fetch the inbox entity directly. Send an email to this address and the inbox will receive and store it for you. Note the email address in MailSlurp match characters exactly and are case sensitive so `+123` additions are considered different addresses. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
-
-        :param email_address: The email_address of this InboxPreview.  # noqa: E501
-        :type: str
-        """
-
-        self._email_address = email_address
-
-    @property
-    def expires_at(self):
-        """Gets the expires_at of this InboxPreview.  # noqa: E501
-
-        Inbox expiration time. When, if ever, the inbox should expire and be deleted. If null then this inbox is permanent and the emails in it won't be deleted. This is the default behavior unless expiration date is set. If an expiration date is set and the time is reached MailSlurp will expire the inbox and move it to an expired inbox entity. You can still access the emails belonging to it but it can no longer send or receive email.  # noqa: E501
-
-        :return: The expires_at of this InboxPreview.  # noqa: E501
-        :rtype: str
-        """
-        return self._expires_at
-
-    @expires_at.setter
-    def expires_at(self, expires_at):
-        """Sets the expires_at of this InboxPreview.
-
-        Inbox expiration time. When, if ever, the inbox should expire and be deleted. If null then this inbox is permanent and the emails in it won't be deleted. This is the default behavior unless expiration date is set. If an expiration date is set and the time is reached MailSlurp will expire the inbox and move it to an expired inbox entity. You can still access the emails belonging to it but it can no longer send or receive email.  # noqa: E501
-
-        :param expires_at: The expires_at of this InboxPreview.  # noqa: E501
-        :type: str
-        """
-
-        self._expires_at = expires_at
-
-    @property
-    def favourite(self):
-        """Gets the favourite of this InboxPreview.  # noqa: E501
-
-        Is the inbox a favorite inbox. Make an inbox a favorite is typically done in the dashboard for quick access or filtering  # noqa: E501
-
-        :return: The favourite of this InboxPreview.  # noqa: E501
-        :rtype: bool
-        """
-        return self._favourite
-
-    @favourite.setter
-    def favourite(self, favourite):
-        """Sets the favourite of this InboxPreview.
-
-        Is the inbox a favorite inbox. Make an inbox a favorite is typically done in the dashboard for quick access or filtering  # noqa: E501
-
-        :param favourite: The favourite of this InboxPreview.  # noqa: E501
-        :type: bool
-        """
-
-        self._favourite = favourite
+        if inbox_type is not None:
+            self.inbox_type = inbox_type
+        if expires_at is not None:
+            self.expires_at = expires_at
 
     @property
     def id(self):
@@ -208,33 +116,73 @@ class InboxPreview(object):
         self._id = id
 
     @property
-    def inbox_type(self):
-        """Gets the inbox_type of this InboxPreview.  # noqa: E501
+    def email_address(self):
+        """Gets the email_address of this InboxPreview.  # noqa: E501
 
-        Type of inbox - either HTTP (default) or SMTP. HTTP inboxes are great most cases. SMTP inboxes are receive only (cannot send) and are processed by a custom SMTP mail server and are better for public facing inboxes that receive emails from Gmail and other large providers. If using a custom domain the domain type must match the inbox type. Use an SMTP domain for SMTP inboxes that includes an MX record pointing to `10 mx.mailslurp.com` for inbound messages.  # noqa: E501
+        The inbox's email address. Inbox projections and previews may not include the email address. To view the email address fetch the inbox entity directly. Send an email to this address and the inbox will receive and store it for you. Note the email address in MailSlurp match characters exactly and are case sensitive so `+123` additions are considered different addresses. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
 
-        :return: The inbox_type of this InboxPreview.  # noqa: E501
+        :return: The email_address of this InboxPreview.  # noqa: E501
         :rtype: str
         """
-        return self._inbox_type
+        return self._email_address
 
-    @inbox_type.setter
-    def inbox_type(self, inbox_type):
-        """Sets the inbox_type of this InboxPreview.
+    @email_address.setter
+    def email_address(self, email_address):
+        """Sets the email_address of this InboxPreview.
 
-        Type of inbox - either HTTP (default) or SMTP. HTTP inboxes are great most cases. SMTP inboxes are receive only (cannot send) and are processed by a custom SMTP mail server and are better for public facing inboxes that receive emails from Gmail and other large providers. If using a custom domain the domain type must match the inbox type. Use an SMTP domain for SMTP inboxes that includes an MX record pointing to `10 mx.mailslurp.com` for inbound messages.  # noqa: E501
+        The inbox's email address. Inbox projections and previews may not include the email address. To view the email address fetch the inbox entity directly. Send an email to this address and the inbox will receive and store it for you. Note the email address in MailSlurp match characters exactly and are case sensitive so `+123` additions are considered different addresses. To retrieve the email use the Inbox and Email Controller endpoints with the inbox ID.  # noqa: E501
 
-        :param inbox_type: The inbox_type of this InboxPreview.  # noqa: E501
+        :param email_address: The email_address of this InboxPreview.  # noqa: E501
         :type: str
         """
-        allowed_values = ["HTTP_INBOX", "SMTP_INBOX"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and inbox_type not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `inbox_type` ({0}), must be one of {1}"  # noqa: E501
-                .format(inbox_type, allowed_values)
-            )
 
-        self._inbox_type = inbox_type
+        self._email_address = email_address
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this InboxPreview.  # noqa: E501
+
+        When the inbox was created. Time stamps are in ISO DateTime Format `yyyy-MM-dd'T'HH:mm:ss.SSSXXX` e.g. `2000-10-31T01:30:00.000-05:00`.  # noqa: E501
+
+        :return: The created_at of this InboxPreview.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this InboxPreview.
+
+        When the inbox was created. Time stamps are in ISO DateTime Format `yyyy-MM-dd'T'HH:mm:ss.SSSXXX` e.g. `2000-10-31T01:30:00.000-05:00`.  # noqa: E501
+
+        :param created_at: The created_at of this InboxPreview.  # noqa: E501
+        :type: datetime
+        """
+
+        self._created_at = created_at
+
+    @property
+    def favourite(self):
+        """Gets the favourite of this InboxPreview.  # noqa: E501
+
+        Is the inbox a favorite inbox. Make an inbox a favorite is typically done in the dashboard for quick access or filtering  # noqa: E501
+
+        :return: The favourite of this InboxPreview.  # noqa: E501
+        :rtype: bool
+        """
+        return self._favourite
+
+    @favourite.setter
+    def favourite(self, favourite):
+        """Sets the favourite of this InboxPreview.
+
+        Is the inbox a favorite inbox. Make an inbox a favorite is typically done in the dashboard for quick access or filtering  # noqa: E501
+
+        :param favourite: The favourite of this InboxPreview.  # noqa: E501
+        :type: bool
+        """
+
+        self._favourite = favourite
 
     @property
     def name(self):
@@ -304,6 +252,58 @@ class InboxPreview(object):
         """
 
         self._team_access = team_access
+
+    @property
+    def inbox_type(self):
+        """Gets the inbox_type of this InboxPreview.  # noqa: E501
+
+        Type of inbox. HTTP inboxes are faster and better for most cases. SMTP inboxes are more suited for public facing inbound messages (but cannot send).  # noqa: E501
+
+        :return: The inbox_type of this InboxPreview.  # noqa: E501
+        :rtype: str
+        """
+        return self._inbox_type
+
+    @inbox_type.setter
+    def inbox_type(self, inbox_type):
+        """Sets the inbox_type of this InboxPreview.
+
+        Type of inbox. HTTP inboxes are faster and better for most cases. SMTP inboxes are more suited for public facing inbound messages (but cannot send).  # noqa: E501
+
+        :param inbox_type: The inbox_type of this InboxPreview.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["HTTP_INBOX", "SMTP_INBOX"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and inbox_type not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `inbox_type` ({0}), must be one of {1}"  # noqa: E501
+                .format(inbox_type, allowed_values)
+            )
+
+        self._inbox_type = inbox_type
+
+    @property
+    def expires_at(self):
+        """Gets the expires_at of this InboxPreview.  # noqa: E501
+
+        Inbox expiration time. When, if ever, the inbox should expire and be deleted. If null then this inbox is permanent and the emails in it won't be deleted. This is the default behavior unless expiration date is set. If an expiration date is set and the time is reached MailSlurp will expire the inbox and move it to an expired inbox entity. You can still access the emails belonging to it but it can no longer send or receive email.  # noqa: E501
+
+        :return: The expires_at of this InboxPreview.  # noqa: E501
+        :rtype: str
+        """
+        return self._expires_at
+
+    @expires_at.setter
+    def expires_at(self, expires_at):
+        """Sets the expires_at of this InboxPreview.
+
+        Inbox expiration time. When, if ever, the inbox should expire and be deleted. If null then this inbox is permanent and the emails in it won't be deleted. This is the default behavior unless expiration date is set. If an expiration date is set and the time is reached MailSlurp will expire the inbox and move it to an expired inbox entity. You can still access the emails belonging to it but it can no longer send or receive email.  # noqa: E501
+
+        :param expires_at: The expires_at of this InboxPreview.  # noqa: E501
+        :type: str
+        """
+
+        self._expires_at = expires_at
 
     def to_dict(self):
         """Returns the model properties as a dict"""

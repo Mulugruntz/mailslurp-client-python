@@ -34,73 +34,73 @@ class PageWebhookProjection(object):
     """
     openapi_types = {
         'content': 'list[WebhookProjection]',
-        'empty': 'bool',
-        'first': 'bool',
-        'last': 'bool',
-        'number': 'int',
-        'number_of_elements': 'int',
         'pageable': 'Pageable',
-        'size': 'int',
-        'sort': 'Sort',
         'total_elements': 'int',
-        'total_pages': 'int'
+        'total_pages': 'int',
+        'last': 'bool',
+        'size': 'int',
+        'number': 'int',
+        'sort': 'Sort',
+        'number_of_elements': 'int',
+        'first': 'bool',
+        'empty': 'bool'
     }
 
     attribute_map = {
         'content': 'content',
-        'empty': 'empty',
-        'first': 'first',
-        'last': 'last',
-        'number': 'number',
-        'number_of_elements': 'numberOfElements',
         'pageable': 'pageable',
-        'size': 'size',
-        'sort': 'sort',
         'total_elements': 'totalElements',
-        'total_pages': 'totalPages'
+        'total_pages': 'totalPages',
+        'last': 'last',
+        'size': 'size',
+        'number': 'number',
+        'sort': 'sort',
+        'number_of_elements': 'numberOfElements',
+        'first': 'first',
+        'empty': 'empty'
     }
 
-    def __init__(self, content=None, empty=None, first=None, last=None, number=None, number_of_elements=None, pageable=None, size=None, sort=None, total_elements=None, total_pages=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content=None, pageable=None, total_elements=None, total_pages=None, last=None, size=None, number=None, sort=None, number_of_elements=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
         """PageWebhookProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._content = None
-        self._empty = None
-        self._first = None
-        self._last = None
-        self._number = None
-        self._number_of_elements = None
         self._pageable = None
-        self._size = None
-        self._sort = None
         self._total_elements = None
         self._total_pages = None
+        self._last = None
+        self._size = None
+        self._number = None
+        self._sort = None
+        self._number_of_elements = None
+        self._first = None
+        self._empty = None
         self.discriminator = None
 
         if content is not None:
             self.content = content
-        if empty is not None:
-            self.empty = empty
-        if first is not None:
-            self.first = first
-        if last is not None:
-            self.last = last
-        if number is not None:
-            self.number = number
-        if number_of_elements is not None:
-            self.number_of_elements = number_of_elements
         if pageable is not None:
             self.pageable = pageable
-        if size is not None:
-            self.size = size
-        if sort is not None:
-            self.sort = sort
         if total_elements is not None:
             self.total_elements = total_elements
         if total_pages is not None:
             self.total_pages = total_pages
+        if last is not None:
+            self.last = last
+        if size is not None:
+            self.size = size
+        if number is not None:
+            self.number = number
+        if sort is not None:
+            self.sort = sort
+        if number_of_elements is not None:
+            self.number_of_elements = number_of_elements
+        if first is not None:
+            self.first = first
+        if empty is not None:
+            self.empty = empty
 
     @property
     def content(self):
@@ -124,111 +124,6 @@ class PageWebhookProjection(object):
         self._content = content
 
     @property
-    def empty(self):
-        """Gets the empty of this PageWebhookProjection.  # noqa: E501
-
-
-        :return: The empty of this PageWebhookProjection.  # noqa: E501
-        :rtype: bool
-        """
-        return self._empty
-
-    @empty.setter
-    def empty(self, empty):
-        """Sets the empty of this PageWebhookProjection.
-
-
-        :param empty: The empty of this PageWebhookProjection.  # noqa: E501
-        :type: bool
-        """
-
-        self._empty = empty
-
-    @property
-    def first(self):
-        """Gets the first of this PageWebhookProjection.  # noqa: E501
-
-
-        :return: The first of this PageWebhookProjection.  # noqa: E501
-        :rtype: bool
-        """
-        return self._first
-
-    @first.setter
-    def first(self, first):
-        """Sets the first of this PageWebhookProjection.
-
-
-        :param first: The first of this PageWebhookProjection.  # noqa: E501
-        :type: bool
-        """
-
-        self._first = first
-
-    @property
-    def last(self):
-        """Gets the last of this PageWebhookProjection.  # noqa: E501
-
-
-        :return: The last of this PageWebhookProjection.  # noqa: E501
-        :rtype: bool
-        """
-        return self._last
-
-    @last.setter
-    def last(self, last):
-        """Sets the last of this PageWebhookProjection.
-
-
-        :param last: The last of this PageWebhookProjection.  # noqa: E501
-        :type: bool
-        """
-
-        self._last = last
-
-    @property
-    def number(self):
-        """Gets the number of this PageWebhookProjection.  # noqa: E501
-
-
-        :return: The number of this PageWebhookProjection.  # noqa: E501
-        :rtype: int
-        """
-        return self._number
-
-    @number.setter
-    def number(self, number):
-        """Sets the number of this PageWebhookProjection.
-
-
-        :param number: The number of this PageWebhookProjection.  # noqa: E501
-        :type: int
-        """
-
-        self._number = number
-
-    @property
-    def number_of_elements(self):
-        """Gets the number_of_elements of this PageWebhookProjection.  # noqa: E501
-
-
-        :return: The number_of_elements of this PageWebhookProjection.  # noqa: E501
-        :rtype: int
-        """
-        return self._number_of_elements
-
-    @number_of_elements.setter
-    def number_of_elements(self, number_of_elements):
-        """Sets the number_of_elements of this PageWebhookProjection.
-
-
-        :param number_of_elements: The number_of_elements of this PageWebhookProjection.  # noqa: E501
-        :type: int
-        """
-
-        self._number_of_elements = number_of_elements
-
-    @property
     def pageable(self):
         """Gets the pageable of this PageWebhookProjection.  # noqa: E501
 
@@ -248,48 +143,6 @@ class PageWebhookProjection(object):
         """
 
         self._pageable = pageable
-
-    @property
-    def size(self):
-        """Gets the size of this PageWebhookProjection.  # noqa: E501
-
-
-        :return: The size of this PageWebhookProjection.  # noqa: E501
-        :rtype: int
-        """
-        return self._size
-
-    @size.setter
-    def size(self, size):
-        """Sets the size of this PageWebhookProjection.
-
-
-        :param size: The size of this PageWebhookProjection.  # noqa: E501
-        :type: int
-        """
-
-        self._size = size
-
-    @property
-    def sort(self):
-        """Gets the sort of this PageWebhookProjection.  # noqa: E501
-
-
-        :return: The sort of this PageWebhookProjection.  # noqa: E501
-        :rtype: Sort
-        """
-        return self._sort
-
-    @sort.setter
-    def sort(self, sort):
-        """Sets the sort of this PageWebhookProjection.
-
-
-        :param sort: The sort of this PageWebhookProjection.  # noqa: E501
-        :type: Sort
-        """
-
-        self._sort = sort
 
     @property
     def total_elements(self):
@@ -332,6 +185,153 @@ class PageWebhookProjection(object):
         """
 
         self._total_pages = total_pages
+
+    @property
+    def last(self):
+        """Gets the last of this PageWebhookProjection.  # noqa: E501
+
+
+        :return: The last of this PageWebhookProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._last
+
+    @last.setter
+    def last(self, last):
+        """Sets the last of this PageWebhookProjection.
+
+
+        :param last: The last of this PageWebhookProjection.  # noqa: E501
+        :type: bool
+        """
+
+        self._last = last
+
+    @property
+    def size(self):
+        """Gets the size of this PageWebhookProjection.  # noqa: E501
+
+
+        :return: The size of this PageWebhookProjection.  # noqa: E501
+        :rtype: int
+        """
+        return self._size
+
+    @size.setter
+    def size(self, size):
+        """Sets the size of this PageWebhookProjection.
+
+
+        :param size: The size of this PageWebhookProjection.  # noqa: E501
+        :type: int
+        """
+
+        self._size = size
+
+    @property
+    def number(self):
+        """Gets the number of this PageWebhookProjection.  # noqa: E501
+
+
+        :return: The number of this PageWebhookProjection.  # noqa: E501
+        :rtype: int
+        """
+        return self._number
+
+    @number.setter
+    def number(self, number):
+        """Sets the number of this PageWebhookProjection.
+
+
+        :param number: The number of this PageWebhookProjection.  # noqa: E501
+        :type: int
+        """
+
+        self._number = number
+
+    @property
+    def sort(self):
+        """Gets the sort of this PageWebhookProjection.  # noqa: E501
+
+
+        :return: The sort of this PageWebhookProjection.  # noqa: E501
+        :rtype: Sort
+        """
+        return self._sort
+
+    @sort.setter
+    def sort(self, sort):
+        """Sets the sort of this PageWebhookProjection.
+
+
+        :param sort: The sort of this PageWebhookProjection.  # noqa: E501
+        :type: Sort
+        """
+
+        self._sort = sort
+
+    @property
+    def number_of_elements(self):
+        """Gets the number_of_elements of this PageWebhookProjection.  # noqa: E501
+
+
+        :return: The number_of_elements of this PageWebhookProjection.  # noqa: E501
+        :rtype: int
+        """
+        return self._number_of_elements
+
+    @number_of_elements.setter
+    def number_of_elements(self, number_of_elements):
+        """Sets the number_of_elements of this PageWebhookProjection.
+
+
+        :param number_of_elements: The number_of_elements of this PageWebhookProjection.  # noqa: E501
+        :type: int
+        """
+
+        self._number_of_elements = number_of_elements
+
+    @property
+    def first(self):
+        """Gets the first of this PageWebhookProjection.  # noqa: E501
+
+
+        :return: The first of this PageWebhookProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._first
+
+    @first.setter
+    def first(self, first):
+        """Sets the first of this PageWebhookProjection.
+
+
+        :param first: The first of this PageWebhookProjection.  # noqa: E501
+        :type: bool
+        """
+
+        self._first = first
+
+    @property
+    def empty(self):
+        """Gets the empty of this PageWebhookProjection.  # noqa: E501
+
+
+        :return: The empty of this PageWebhookProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._empty
+
+    @empty.setter
+    def empty(self, empty):
+        """Sets the empty of this PageWebhookProjection.
+
+
+        :param empty: The empty of this PageWebhookProjection.  # noqa: E501
+        :type: bool
+        """
+
+        self._empty = empty
 
     def to_dict(self):
         """Returns the model properties as a dict"""

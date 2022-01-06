@@ -36,14 +36,12 @@ class TestSender(unittest.TestCase):
         # model = mailslurp_client.models.sender.Sender()  # noqa: E501
         if include_optional :
             return Sender(
+                raw_value = '0', 
                 email_address = '0', 
-                name = '0', 
-                raw_value = '0'
+                name = '0'
             )
         else :
             return Sender(
-                email_address = '0',
-                raw_value = '0',
         )
 
     def testSender(self):

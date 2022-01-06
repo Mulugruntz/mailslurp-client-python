@@ -33,127 +33,64 @@ class TrackingPixelProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'created_at': 'datetime',
-        'id': 'str',
-        'inbox_id': 'str',
         'name': 'str',
-        'recipient': 'str',
+        'id': 'str',
+        'user_id': 'str',
+        'inbox_id': 'str',
+        'created_at': 'datetime',
         'seen': 'bool',
+        'recipient': 'str',
         'seen_at': 'datetime',
-        'sent_email_id': 'str',
-        'user_id': 'str'
+        'sent_email_id': 'str'
     }
 
     attribute_map = {
-        'created_at': 'createdAt',
-        'id': 'id',
-        'inbox_id': 'inboxId',
         'name': 'name',
-        'recipient': 'recipient',
+        'id': 'id',
+        'user_id': 'userId',
+        'inbox_id': 'inboxId',
+        'created_at': 'createdAt',
         'seen': 'seen',
+        'recipient': 'recipient',
         'seen_at': 'seenAt',
-        'sent_email_id': 'sentEmailId',
-        'user_id': 'userId'
+        'sent_email_id': 'sentEmailId'
     }
 
-    def __init__(self, created_at=None, id=None, inbox_id=None, name=None, recipient=None, seen=None, seen_at=None, sent_email_id=None, user_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, id=None, user_id=None, inbox_id=None, created_at=None, seen=None, recipient=None, seen_at=None, sent_email_id=None, local_vars_configuration=None):  # noqa: E501
         """TrackingPixelProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._created_at = None
-        self._id = None
-        self._inbox_id = None
         self._name = None
-        self._recipient = None
+        self._id = None
+        self._user_id = None
+        self._inbox_id = None
+        self._created_at = None
         self._seen = None
+        self._recipient = None
         self._seen_at = None
         self._sent_email_id = None
-        self._user_id = None
         self.discriminator = None
 
-        self.created_at = created_at
-        self.id = id
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
         if name is not None:
             self.name = name
+        if id is not None:
+            self.id = id
+        if user_id is not None:
+            self.user_id = user_id
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
+        if created_at is not None:
+            self.created_at = created_at
+        if seen is not None:
+            self.seen = seen
         if recipient is not None:
             self.recipient = recipient
-        self.seen = seen
         if seen_at is not None:
             self.seen_at = seen_at
         if sent_email_id is not None:
             self.sent_email_id = sent_email_id
-        self.user_id = user_id
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this TrackingPixelProjection.  # noqa: E501
-
-
-        :return: The created_at of this TrackingPixelProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this TrackingPixelProjection.
-
-
-        :param created_at: The created_at of this TrackingPixelProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
-
-    @property
-    def id(self):
-        """Gets the id of this TrackingPixelProjection.  # noqa: E501
-
-
-        :return: The id of this TrackingPixelProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        """Sets the id of this TrackingPixelProjection.
-
-
-        :param id: The id of this TrackingPixelProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
-            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
-
-        self._id = id
-
-    @property
-    def inbox_id(self):
-        """Gets the inbox_id of this TrackingPixelProjection.  # noqa: E501
-
-
-        :return: The inbox_id of this TrackingPixelProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._inbox_id
-
-    @inbox_id.setter
-    def inbox_id(self, inbox_id):
-        """Sets the inbox_id of this TrackingPixelProjection.
-
-
-        :param inbox_id: The inbox_id of this TrackingPixelProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._inbox_id = inbox_id
 
     @property
     def name(self):
@@ -177,25 +114,88 @@ class TrackingPixelProjection(object):
         self._name = name
 
     @property
-    def recipient(self):
-        """Gets the recipient of this TrackingPixelProjection.  # noqa: E501
+    def id(self):
+        """Gets the id of this TrackingPixelProjection.  # noqa: E501
 
 
-        :return: The recipient of this TrackingPixelProjection.  # noqa: E501
+        :return: The id of this TrackingPixelProjection.  # noqa: E501
         :rtype: str
         """
-        return self._recipient
+        return self._id
 
-    @recipient.setter
-    def recipient(self, recipient):
-        """Sets the recipient of this TrackingPixelProjection.
+    @id.setter
+    def id(self, id):
+        """Sets the id of this TrackingPixelProjection.
 
 
-        :param recipient: The recipient of this TrackingPixelProjection.  # noqa: E501
+        :param id: The id of this TrackingPixelProjection.  # noqa: E501
         :type: str
         """
 
-        self._recipient = recipient
+        self._id = id
+
+    @property
+    def user_id(self):
+        """Gets the user_id of this TrackingPixelProjection.  # noqa: E501
+
+
+        :return: The user_id of this TrackingPixelProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._user_id
+
+    @user_id.setter
+    def user_id(self, user_id):
+        """Sets the user_id of this TrackingPixelProjection.
+
+
+        :param user_id: The user_id of this TrackingPixelProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._user_id = user_id
+
+    @property
+    def inbox_id(self):
+        """Gets the inbox_id of this TrackingPixelProjection.  # noqa: E501
+
+
+        :return: The inbox_id of this TrackingPixelProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._inbox_id
+
+    @inbox_id.setter
+    def inbox_id(self, inbox_id):
+        """Sets the inbox_id of this TrackingPixelProjection.
+
+
+        :param inbox_id: The inbox_id of this TrackingPixelProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._inbox_id = inbox_id
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this TrackingPixelProjection.  # noqa: E501
+
+
+        :return: The created_at of this TrackingPixelProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this TrackingPixelProjection.
+
+
+        :param created_at: The created_at of this TrackingPixelProjection.  # noqa: E501
+        :type: datetime
+        """
+
+        self._created_at = created_at
 
     @property
     def seen(self):
@@ -215,10 +215,29 @@ class TrackingPixelProjection(object):
         :param seen: The seen of this TrackingPixelProjection.  # noqa: E501
         :type: bool
         """
-        if self.local_vars_configuration.client_side_validation and seen is None:  # noqa: E501
-            raise ValueError("Invalid value for `seen`, must not be `None`")  # noqa: E501
 
         self._seen = seen
+
+    @property
+    def recipient(self):
+        """Gets the recipient of this TrackingPixelProjection.  # noqa: E501
+
+
+        :return: The recipient of this TrackingPixelProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._recipient
+
+    @recipient.setter
+    def recipient(self, recipient):
+        """Sets the recipient of this TrackingPixelProjection.
+
+
+        :param recipient: The recipient of this TrackingPixelProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._recipient = recipient
 
     @property
     def seen_at(self):
@@ -261,29 +280,6 @@ class TrackingPixelProjection(object):
         """
 
         self._sent_email_id = sent_email_id
-
-    @property
-    def user_id(self):
-        """Gets the user_id of this TrackingPixelProjection.  # noqa: E501
-
-
-        :return: The user_id of this TrackingPixelProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._user_id
-
-    @user_id.setter
-    def user_id(self, user_id):
-        """Sets the user_id of this TrackingPixelProjection.
-
-
-        :param user_id: The user_id of this TrackingPixelProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
-
-        self._user_id = user_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

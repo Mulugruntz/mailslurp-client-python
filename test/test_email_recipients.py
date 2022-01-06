@@ -36,23 +36,23 @@ class TestEmailRecipients(unittest.TestCase):
         # model = mailslurp_client.models.email_recipients.EmailRecipients()  # noqa: E501
         if include_optional :
             return EmailRecipients(
-                bcc = [
+                to = [
                     mailslurp_client.models.recipient.Recipient(
+                        raw_value = '0', 
                         email_address = '0', 
-                        name = '0', 
-                        raw_value = '0', )
+                        name = '0', )
                     ], 
                 cc = [
                     mailslurp_client.models.recipient.Recipient(
+                        raw_value = '0', 
                         email_address = '0', 
-                        name = '0', 
-                        raw_value = '0', )
+                        name = '0', )
                     ], 
-                to = [
+                bcc = [
                     mailslurp_client.models.recipient.Recipient(
+                        raw_value = '0', 
                         email_address = '0', 
-                        name = '0', 
-                        raw_value = '0', )
+                        name = '0', )
                     ]
             )
         else :

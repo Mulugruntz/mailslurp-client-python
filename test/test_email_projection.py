@@ -36,36 +36,30 @@ class TestEmailProjection(unittest.TestCase):
         # model = mailslurp_client.models.email_projection.EmailProjection()  # noqa: E501
         if include_optional :
             return EmailProjection(
+                id = '0', 
+                _from = '0', 
+                team_access = True, 
+                read = True, 
+                body_md5_hash = '0', 
+                body_excerpt = '0', 
+                subject = '0', 
+                inbox_id = '0', 
+                to = [
+                    '0'
+                    ], 
                 attachments = [
                     '0'
                     ], 
                 bcc = [
                     '0'
                     ], 
-                body_excerpt = '0', 
-                body_md5_hash = '0', 
                 cc = [
                     '0'
                     ], 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                _from = '0', 
-                id = '0', 
-                inbox_id = '0', 
-                read = True, 
-                subject = '0', 
-                team_access = True, 
-                to = [
-                    '0'
-                    ]
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return EmailProjection(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                id = '0',
-                inbox_id = '0',
-                to = [
-                    '0'
-                    ],
         )
 
     def testEmailProjection(self):

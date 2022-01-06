@@ -36,12 +36,12 @@ class TestCreateWebhookOptions(unittest.TestCase):
         # model = mailslurp_client.models.create_webhook_options.CreateWebhookOptions()  # noqa: E501
         if include_optional :
             return CreateWebhookOptions(
+                url = '0', 
                 basic_auth = mailslurp_client.models.basic_auth_options.BasicAuthOptions(
                     username = '0', 
                     password = '0', ), 
-                event_name = 'EMAIL_RECEIVED', 
                 name = '0', 
-                url = '0'
+                event_name = 'EMAIL_RECEIVED'
             )
         else :
             return CreateWebhookOptions(

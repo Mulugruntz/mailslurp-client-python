@@ -33,50 +33,29 @@ class WebhookTestResponse(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'message': 'str',
-        'status_code': 'int'
+        'status_code': 'int',
+        'message': 'str'
     }
 
     attribute_map = {
-        'message': 'message',
-        'status_code': 'statusCode'
+        'status_code': 'statusCode',
+        'message': 'message'
     }
 
-    def __init__(self, message=None, status_code=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, status_code=None, message=None, local_vars_configuration=None):  # noqa: E501
         """WebhookTestResponse - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._message = None
         self._status_code = None
+        self._message = None
         self.discriminator = None
 
-        if message is not None:
-            self.message = message
         if status_code is not None:
             self.status_code = status_code
-
-    @property
-    def message(self):
-        """Gets the message of this WebhookTestResponse.  # noqa: E501
-
-
-        :return: The message of this WebhookTestResponse.  # noqa: E501
-        :rtype: str
-        """
-        return self._message
-
-    @message.setter
-    def message(self, message):
-        """Sets the message of this WebhookTestResponse.
-
-
-        :param message: The message of this WebhookTestResponse.  # noqa: E501
-        :type: str
-        """
-
-        self._message = message
+        if message is not None:
+            self.message = message
 
     @property
     def status_code(self):
@@ -98,6 +77,27 @@ class WebhookTestResponse(object):
         """
 
         self._status_code = status_code
+
+    @property
+    def message(self):
+        """Gets the message of this WebhookTestResponse.  # noqa: E501
+
+
+        :return: The message of this WebhookTestResponse.  # noqa: E501
+        :rtype: str
+        """
+        return self._message
+
+    @message.setter
+    def message(self, message):
+        """Sets the message of this WebhookTestResponse.
+
+
+        :param message: The message of this WebhookTestResponse.  # noqa: E501
+        :type: str
+        """
+
+        self._message = message
 
     def to_dict(self):
         """Returns the model properties as a dict"""

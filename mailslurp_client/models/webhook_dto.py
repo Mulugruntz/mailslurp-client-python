@@ -33,146 +33,74 @@ class WebhookDto(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'basic_auth': 'bool',
-        'created_at': 'datetime',
-        'event_name': 'str',
         'id': 'str',
-        'inbox_id': 'str',
-        'method': 'str',
+        'user_id': 'str',
+        'basic_auth': 'bool',
         'name': 'str',
-        'payload_json_schema': 'str',
-        'updated_at': 'datetime',
+        'inbox_id': 'str',
         'url': 'str',
-        'user_id': 'str'
+        'method': 'str',
+        'payload_json_schema': 'str',
+        'created_at': 'datetime',
+        'updated_at': 'datetime',
+        'event_name': 'str'
     }
 
     attribute_map = {
-        'basic_auth': 'basicAuth',
-        'created_at': 'createdAt',
-        'event_name': 'eventName',
         'id': 'id',
-        'inbox_id': 'inboxId',
-        'method': 'method',
+        'user_id': 'userId',
+        'basic_auth': 'basicAuth',
         'name': 'name',
-        'payload_json_schema': 'payloadJsonSchema',
-        'updated_at': 'updatedAt',
+        'inbox_id': 'inboxId',
         'url': 'url',
-        'user_id': 'userId'
+        'method': 'method',
+        'payload_json_schema': 'payloadJsonSchema',
+        'created_at': 'createdAt',
+        'updated_at': 'updatedAt',
+        'event_name': 'eventName'
     }
 
-    def __init__(self, basic_auth=None, created_at=None, event_name=None, id=None, inbox_id=None, method=None, name=None, payload_json_schema=None, updated_at=None, url=None, user_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, basic_auth=None, name=None, inbox_id=None, url=None, method=None, payload_json_schema=None, created_at=None, updated_at=None, event_name=None, local_vars_configuration=None):  # noqa: E501
         """WebhookDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._basic_auth = None
-        self._created_at = None
-        self._event_name = None
         self._id = None
-        self._inbox_id = None
-        self._method = None
-        self._name = None
-        self._payload_json_schema = None
-        self._updated_at = None
-        self._url = None
         self._user_id = None
+        self._basic_auth = None
+        self._name = None
+        self._inbox_id = None
+        self._url = None
+        self._method = None
+        self._payload_json_schema = None
+        self._created_at = None
+        self._updated_at = None
+        self._event_name = None
         self.discriminator = None
 
-        if basic_auth is not None:
-            self.basic_auth = basic_auth
-        if created_at is not None:
-            self.created_at = created_at
-        if event_name is not None:
-            self.event_name = event_name
         if id is not None:
             self.id = id
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
-        if method is not None:
-            self.method = method
-        if name is not None:
-            self.name = name
-        if payload_json_schema is not None:
-            self.payload_json_schema = payload_json_schema
-        self.updated_at = updated_at
-        if url is not None:
-            self.url = url
         if user_id is not None:
             self.user_id = user_id
-
-    @property
-    def basic_auth(self):
-        """Gets the basic_auth of this WebhookDto.  # noqa: E501
-
-        Does webhook expect basic authentication? If true it means you created this webhook with a username and password. MailSlurp will use these in the URL to authenticate itself.  # noqa: E501
-
-        :return: The basic_auth of this WebhookDto.  # noqa: E501
-        :rtype: bool
-        """
-        return self._basic_auth
-
-    @basic_auth.setter
-    def basic_auth(self, basic_auth):
-        """Sets the basic_auth of this WebhookDto.
-
-        Does webhook expect basic authentication? If true it means you created this webhook with a username and password. MailSlurp will use these in the URL to authenticate itself.  # noqa: E501
-
-        :param basic_auth: The basic_auth of this WebhookDto.  # noqa: E501
-        :type: bool
-        """
-
-        self._basic_auth = basic_auth
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this WebhookDto.  # noqa: E501
-
-        When the webhook was created  # noqa: E501
-
-        :return: The created_at of this WebhookDto.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this WebhookDto.
-
-        When the webhook was created  # noqa: E501
-
-        :param created_at: The created_at of this WebhookDto.  # noqa: E501
-        :type: datetime
-        """
-
-        self._created_at = created_at
-
-    @property
-    def event_name(self):
-        """Gets the event_name of this WebhookDto.  # noqa: E501
-
-
-        :return: The event_name of this WebhookDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._event_name
-
-    @event_name.setter
-    def event_name(self, event_name):
-        """Sets the event_name of this WebhookDto.
-
-
-        :param event_name: The event_name of this WebhookDto.  # noqa: E501
-        :type: str
-        """
-        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `event_name` ({0}), must be one of {1}"  # noqa: E501
-                .format(event_name, allowed_values)
-            )
-
-        self._event_name = event_name
+        if basic_auth is not None:
+            self.basic_auth = basic_auth
+        if name is not None:
+            self.name = name
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
+        if url is not None:
+            self.url = url
+        if method is not None:
+            self.method = method
+        if payload_json_schema is not None:
+            self.payload_json_schema = payload_json_schema
+        if created_at is not None:
+            self.created_at = created_at
+        if updated_at is not None:
+            self.updated_at = updated_at
+        if event_name is not None:
+            self.event_name = event_name
 
     @property
     def id(self):
@@ -198,6 +126,75 @@ class WebhookDto(object):
         self._id = id
 
     @property
+    def user_id(self):
+        """Gets the user_id of this WebhookDto.  # noqa: E501
+
+        User ID of the Webhook  # noqa: E501
+
+        :return: The user_id of this WebhookDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._user_id
+
+    @user_id.setter
+    def user_id(self, user_id):
+        """Sets the user_id of this WebhookDto.
+
+        User ID of the Webhook  # noqa: E501
+
+        :param user_id: The user_id of this WebhookDto.  # noqa: E501
+        :type: str
+        """
+
+        self._user_id = user_id
+
+    @property
+    def basic_auth(self):
+        """Gets the basic_auth of this WebhookDto.  # noqa: E501
+
+        Does webhook expect basic authentication? If true it means you created this webhook with a username and password. MailSlurp will use these in the URL to authenticate itself.  # noqa: E501
+
+        :return: The basic_auth of this WebhookDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._basic_auth
+
+    @basic_auth.setter
+    def basic_auth(self, basic_auth):
+        """Sets the basic_auth of this WebhookDto.
+
+        Does webhook expect basic authentication? If true it means you created this webhook with a username and password. MailSlurp will use these in the URL to authenticate itself.  # noqa: E501
+
+        :param basic_auth: The basic_auth of this WebhookDto.  # noqa: E501
+        :type: bool
+        """
+
+        self._basic_auth = basic_auth
+
+    @property
+    def name(self):
+        """Gets the name of this WebhookDto.  # noqa: E501
+
+        Name of the webhook  # noqa: E501
+
+        :return: The name of this WebhookDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._name
+
+    @name.setter
+    def name(self, name):
+        """Sets the name of this WebhookDto.
+
+        Name of the webhook  # noqa: E501
+
+        :param name: The name of this WebhookDto.  # noqa: E501
+        :type: str
+        """
+
+        self._name = name
+
+    @property
     def inbox_id(self):
         """Gets the inbox_id of this WebhookDto.  # noqa: E501
 
@@ -219,6 +216,29 @@ class WebhookDto(object):
         """
 
         self._inbox_id = inbox_id
+
+    @property
+    def url(self):
+        """Gets the url of this WebhookDto.  # noqa: E501
+
+        URL of your server that the webhook will be sent to. The schema of the JSON that is sent is described by the payloadJsonSchema.  # noqa: E501
+
+        :return: The url of this WebhookDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._url
+
+    @url.setter
+    def url(self, url):
+        """Sets the url of this WebhookDto.
+
+        URL of your server that the webhook will be sent to. The schema of the JSON that is sent is described by the payloadJsonSchema.  # noqa: E501
+
+        :param url: The url of this WebhookDto.  # noqa: E501
+        :type: str
+        """
+
+        self._url = url
 
     @property
     def method(self):
@@ -250,29 +270,6 @@ class WebhookDto(object):
         self._method = method
 
     @property
-    def name(self):
-        """Gets the name of this WebhookDto.  # noqa: E501
-
-        Name of the webhook  # noqa: E501
-
-        :return: The name of this WebhookDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._name
-
-    @name.setter
-    def name(self, name):
-        """Sets the name of this WebhookDto.
-
-        Name of the webhook  # noqa: E501
-
-        :param name: The name of this WebhookDto.  # noqa: E501
-        :type: str
-        """
-
-        self._name = name
-
-    @property
     def payload_json_schema(self):
         """Gets the payload_json_schema of this WebhookDto.  # noqa: E501
 
@@ -296,6 +293,29 @@ class WebhookDto(object):
         self._payload_json_schema = payload_json_schema
 
     @property
+    def created_at(self):
+        """Gets the created_at of this WebhookDto.  # noqa: E501
+
+        When the webhook was created  # noqa: E501
+
+        :return: The created_at of this WebhookDto.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this WebhookDto.
+
+        When the webhook was created  # noqa: E501
+
+        :param created_at: The created_at of this WebhookDto.  # noqa: E501
+        :type: datetime
+        """
+
+        self._created_at = created_at
+
+    @property
     def updated_at(self):
         """Gets the updated_at of this WebhookDto.  # noqa: E501
 
@@ -313,56 +333,35 @@ class WebhookDto(object):
         :param updated_at: The updated_at of this WebhookDto.  # noqa: E501
         :type: datetime
         """
-        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
 
         self._updated_at = updated_at
 
     @property
-    def url(self):
-        """Gets the url of this WebhookDto.  # noqa: E501
+    def event_name(self):
+        """Gets the event_name of this WebhookDto.  # noqa: E501
 
-        URL of your server that the webhook will be sent to. The schema of the JSON that is sent is described by the payloadJsonSchema.  # noqa: E501
 
-        :return: The url of this WebhookDto.  # noqa: E501
+        :return: The event_name of this WebhookDto.  # noqa: E501
         :rtype: str
         """
-        return self._url
+        return self._event_name
 
-    @url.setter
-    def url(self, url):
-        """Sets the url of this WebhookDto.
+    @event_name.setter
+    def event_name(self, event_name):
+        """Sets the event_name of this WebhookDto.
 
-        URL of your server that the webhook will be sent to. The schema of the JSON that is sent is described by the payloadJsonSchema.  # noqa: E501
 
-        :param url: The url of this WebhookDto.  # noqa: E501
+        :param event_name: The event_name of this WebhookDto.  # noqa: E501
         :type: str
         """
+        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `event_name` ({0}), must be one of {1}"  # noqa: E501
+                .format(event_name, allowed_values)
+            )
 
-        self._url = url
-
-    @property
-    def user_id(self):
-        """Gets the user_id of this WebhookDto.  # noqa: E501
-
-        User ID of the Webhook  # noqa: E501
-
-        :return: The user_id of this WebhookDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._user_id
-
-    @user_id.setter
-    def user_id(self, user_id):
-        """Sets the user_id of this WebhookDto.
-
-        User ID of the Webhook  # noqa: E501
-
-        :param user_id: The user_id of this WebhookDto.  # noqa: E501
-        :type: str
-        """
-
-        self._user_id = user_id
+        self._event_name = event_name
 
     def to_dict(self):
         """Returns the model properties as a dict"""
