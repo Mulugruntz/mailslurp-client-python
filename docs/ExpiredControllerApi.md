@@ -161,7 +161,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_expired_inbox_record**
-> ExpiredInboxDto get_expired_inbox_record(id_of_the_expired_inbox_record_you_want_to_retrieve__this_is_different_from_the_id_of_the_inbox_you_are_interested_in__see_other_methods_for_getting_expired_inbox_record_for_an_inbox_inbox_id)
+> ExpiredInboxDto get_expired_inbox_record(expired_id)
 
 Get an expired inbox record
 
@@ -201,11 +201,11 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.ExpiredControllerApi(api_client)
-    id_of_the_expired_inbox_record_you_want_to_retrieve__this_is_different_from_the_id_of_the_inbox_you_are_interested_in__see_other_methods_for_getting_expired_inbox_record_for_an_inbox_inbox_id = 'id_of_the_expired_inbox_record_you_want_to_retrieve__this_is_different_from_the_id_of_the_inbox_you_are_interested_in__see_other_methods_for_getting_expired_inbox_record_for_an_inbox_inbox_id_example' # str | 
+    expired_id = 'expired_id_example' # str | ID of the ExpiredInboxRecord you want to retrieve. This is different from the ID of the inbox you are interested in. See other methods for getting ExpiredInboxRecord for an inbox inboxId
 
     try:
         # Get an expired inbox record
-        api_response = api_instance.get_expired_inbox_record(id_of_the_expired_inbox_record_you_want_to_retrieve__this_is_different_from_the_id_of_the_inbox_you_are_interested_in__see_other_methods_for_getting_expired_inbox_record_for_an_inbox_inbox_id)
+        api_response = api_instance.get_expired_inbox_record(expired_id)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling ExpiredControllerApi->get_expired_inbox_record: %s\n" % e)
@@ -215,7 +215,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id_of_the_expired_inbox_record_you_want_to_retrieve__this_is_different_from_the_id_of_the_inbox_you_are_interested_in__see_other_methods_for_getting_expired_inbox_record_for_an_inbox_inbox_id** | [**str**]()|  | 
+ **expired_id** | [**str**]()| ID of the ExpiredInboxRecord you want to retrieve. This is different from the ID of the inbox you are interested in. See other methods for getting ExpiredInboxRecord for an inbox inboxId | 
 
 ### Return type
 

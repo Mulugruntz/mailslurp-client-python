@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **id** | **str** |  | 
 **url** | **str** |  | 
 **inbox_id** | **str** |  | 
-**event_name** | **str** |  | [optional] 
 **created_at** | **datetime** |  | 
+**event_name** | **str** |  | [optional] 
 **updated_at** | **datetime** |  | 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
