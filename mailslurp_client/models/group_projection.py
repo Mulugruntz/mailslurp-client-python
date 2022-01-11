@@ -36,18 +36,18 @@ class GroupProjection(object):
     openapi_types = {
         'name': 'str',
         'id': 'str',
-        'created_at': 'datetime',
-        'description': 'str'
+        'description': 'str',
+        'created_at': 'datetime'
     }
 
     attribute_map = {
         'name': 'name',
         'id': 'id',
-        'created_at': 'createdAt',
-        'description': 'description'
+        'description': 'description',
+        'created_at': 'createdAt'
     }
 
-    def __init__(self, name=None, id=None, created_at=None, description=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, id=None, description=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """GroupProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -55,15 +55,15 @@ class GroupProjection(object):
 
         self._name = None
         self._id = None
-        self._created_at = None
         self._description = None
+        self._created_at = None
         self.discriminator = None
 
         self.name = name
         self.id = id
-        self.created_at = created_at
         if description is not None:
             self.description = description
+        self.created_at = created_at
 
     @property
     def name(self):
@@ -112,6 +112,27 @@ class GroupProjection(object):
         self._id = id
 
     @property
+    def description(self):
+        """Gets the description of this GroupProjection.  # noqa: E501
+
+
+        :return: The description of this GroupProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._description
+
+    @description.setter
+    def description(self, description):
+        """Sets the description of this GroupProjection.
+
+
+        :param description: The description of this GroupProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._description = description
+
+    @property
     def created_at(self):
         """Gets the created_at of this GroupProjection.  # noqa: E501
 
@@ -133,27 +154,6 @@ class GroupProjection(object):
             raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
-
-    @property
-    def description(self):
-        """Gets the description of this GroupProjection.  # noqa: E501
-
-
-        :return: The description of this GroupProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._description
-
-    @description.setter
-    def description(self, description):
-        """Sets the description of this GroupProjection.
-
-
-        :param description: The description of this GroupProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._description = description
 
     def to_dict(self):
         """Returns the model properties as a dict"""

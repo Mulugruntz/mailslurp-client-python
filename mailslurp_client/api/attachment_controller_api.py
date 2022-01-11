@@ -698,13 +698,13 @@ class AttachmentControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def get_attachments1(self, **kwargs):  # noqa: E501
+    def get_attachments(self, **kwargs):  # noqa: E501
         """Get email attachments  # noqa: E501
 
         Get all attachments in paginated response. Each entity contains meta data for the attachment such as `name` and `content-type`. Use the `attachmentId` and the download endpoints to get the file contents.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_attachments1(async_req=True)
+        >>> thread = api.get_attachments(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
@@ -726,15 +726,15 @@ class AttachmentControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.get_attachments1_with_http_info(**kwargs)  # noqa: E501
+        return self.get_attachments_with_http_info(**kwargs)  # noqa: E501
 
-    def get_attachments1_with_http_info(self, **kwargs):  # noqa: E501
+    def get_attachments_with_http_info(self, **kwargs):  # noqa: E501
         """Get email attachments  # noqa: E501
 
         Get all attachments in paginated response. Each entity contains meta data for the attachment such as `name` and `content-type`. Use the `attachmentId` and the download endpoints to get the file contents.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.get_attachments1_with_http_info(async_req=True)
+        >>> thread = api.get_attachments_with_http_info(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
@@ -781,7 +781,7 @@ class AttachmentControllerApi(object):
             if key not in all_params:
                 raise ApiTypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method get_attachments1" % key
+                    " to method get_attachments" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']

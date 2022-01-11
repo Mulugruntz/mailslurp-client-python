@@ -4,8 +4,8 @@ All URIs are relative to *https://api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**create_new_email_address**](CommonActionsControllerApi#create_new_email_address) | **POST** /createInbox | Create new random inbox
-[**create_new_email_address1**](CommonActionsControllerApi#create_new_email_address1) | **POST** /newEmailAddress | Create new random inbox
+[**create_new_email_address**](CommonActionsControllerApi#create_new_email_address) | **POST** /newEmailAddress | Create new random inbox
+[**create_random_inbox**](CommonActionsControllerApi#create_random_inbox) | **POST** /createInbox | Create new random inbox
 [**delete_email_address**](CommonActionsControllerApi#delete_email_address) | **DELETE** /deleteEmailAddress | Delete inbox email address by inbox id
 [**empty_inbox**](CommonActionsControllerApi#empty_inbox) | **DELETE** /emptyInbox | Delete all emails in an inbox
 [**send_email_simple**](CommonActionsControllerApi#send_email_simple) | **POST** /sendEmail | Send an email
@@ -106,8 +106,8 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
-# **create_new_email_address1**
-> InboxDto create_new_email_address1(allow_team_access=allow_team_access, use_domain_pool=use_domain_pool, expires_at=expires_at, expires_in=expires_in, email_address=email_address, inbox_type=inbox_type, description=description, name=name, tags=tags, favourite=favourite)
+# **create_random_inbox**
+> InboxDto create_random_inbox(allow_team_access=allow_team_access, use_domain_pool=use_domain_pool, expires_at=expires_at, expires_in=expires_in, email_address=email_address, inbox_type=inbox_type, description=description, name=name, tags=tags, favourite=favourite)
 
 Create new random inbox
 
@@ -160,10 +160,10 @@ favourite = True # bool |  (optional)
 
     try:
         # Create new random inbox
-        api_response = api_instance.create_new_email_address1(allow_team_access=allow_team_access, use_domain_pool=use_domain_pool, expires_at=expires_at, expires_in=expires_in, email_address=email_address, inbox_type=inbox_type, description=description, name=name, tags=tags, favourite=favourite)
+        api_response = api_instance.create_random_inbox(allow_team_access=allow_team_access, use_domain_pool=use_domain_pool, expires_at=expires_at, expires_in=expires_in, email_address=email_address, inbox_type=inbox_type, description=description, name=name, tags=tags, favourite=favourite)
         pprint(api_response)
     except ApiException as e:
-        print("Exception when calling CommonActionsControllerApi->create_new_email_address1: %s\n" % e)
+        print("Exception when calling CommonActionsControllerApi->create_random_inbox: %s\n" % e)
 ```
 
 ### Parameters

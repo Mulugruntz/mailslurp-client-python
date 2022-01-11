@@ -38,7 +38,6 @@ class TestContactProjection(unittest.TestCase):
         if include_optional :
             return ContactProjection(
                 id = '0', 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 group_id = '0', 
                 first_name = '0', 
                 last_name = '0', 
@@ -46,7 +45,8 @@ class TestContactProjection(unittest.TestCase):
                 email_addresses = [
                     '0'
                     ], 
-                opt_out = True
+                opt_out = True, 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return ContactProjection(

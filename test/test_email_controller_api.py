@@ -85,17 +85,17 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
-    def test_get_attachments(self):
-        """Test case for get_attachments
-
-        Get all email attachment metadata. Metadata includes name and size of attachments.  # noqa: E501
-        """
-        pass
-
     def test_get_email(self):
         """Test case for get_email
 
         Get email content including headers and body. Expects email to exist by ID. For emails that may not have arrived yet use the WaitForController.  # noqa: E501
+        """
+        pass
+
+    def test_get_email_attachments(self):
+        """Test case for get_email_attachments
+
+        Get all email attachment metadata. Metadata includes name and size of attachments.  # noqa: E501
         """
         pass
 

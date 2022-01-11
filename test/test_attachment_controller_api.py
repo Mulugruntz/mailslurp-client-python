@@ -71,8 +71,8 @@ class TestAttachmentControllerApi(unittest.TestCase):
         """
         pass
 
-    def test_get_attachments1(self):
-        """Test case for get_attachments1
+    def test_get_attachments(self):
+        """Test case for get_attachments
 
         Get email attachments  # noqa: E501
         """

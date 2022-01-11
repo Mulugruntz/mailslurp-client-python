@@ -41,8 +41,8 @@ class TestPageGroupProjection(unittest.TestCase):
                     mailslurp_client.models.group_projection.GroupProjection(
                         name = '0', 
                         id = '0', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        description = '0', )
+                        description = '0', 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
                     offset = 56, 

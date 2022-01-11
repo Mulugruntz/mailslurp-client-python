@@ -178,7 +178,7 @@ class CommonActionsControllerApi(object):
         auth_settings = ['API_KEY']  # noqa: E501
 
         return self.api_client.call_api(
-            '/createInbox', 'POST',
+            '/newEmailAddress', 'POST',
             path_params,
             query_params,
             header_params,
@@ -193,13 +193,13 @@ class CommonActionsControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def create_new_email_address1(self, **kwargs):  # noqa: E501
+    def create_random_inbox(self, **kwargs):  # noqa: E501
         """Create new random inbox  # noqa: E501
 
         Returns an Inbox with an `id` and an `emailAddress`  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_new_email_address1(async_req=True)
+        >>> thread = api.create_random_inbox(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
@@ -225,15 +225,15 @@ class CommonActionsControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.create_new_email_address1_with_http_info(**kwargs)  # noqa: E501
+        return self.create_random_inbox_with_http_info(**kwargs)  # noqa: E501
 
-    def create_new_email_address1_with_http_info(self, **kwargs):  # noqa: E501
+    def create_random_inbox_with_http_info(self, **kwargs):  # noqa: E501
         """Create new random inbox  # noqa: E501
 
         Returns an Inbox with an `id` and an `emailAddress`  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_new_email_address1_with_http_info(async_req=True)
+        >>> thread = api.create_random_inbox_with_http_info(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
@@ -288,7 +288,7 @@ class CommonActionsControllerApi(object):
             if key not in all_params:
                 raise ApiTypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method create_new_email_address1" % key
+                    " to method create_random_inbox" % key
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
@@ -334,7 +334,7 @@ class CommonActionsControllerApi(object):
         auth_settings = ['API_KEY']  # noqa: E501
 
         return self.api_client.call_api(
-            '/newEmailAddress', 'POST',
+            '/createInbox', 'POST',
             path_params,
             query_params,
             header_params,

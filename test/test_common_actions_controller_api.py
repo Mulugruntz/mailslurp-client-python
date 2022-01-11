@@ -36,8 +36,8 @@ class TestCommonActionsControllerApi(unittest.TestCase):
         """
         pass
 
-    def test_create_new_email_address1(self):
-        """Test case for create_new_email_address1
+    def test_create_random_inbox(self):
+        """Test case for create_random_inbox
 
         Create new random inbox  # noqa: E501
         """

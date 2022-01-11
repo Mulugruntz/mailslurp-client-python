@@ -10,7 +10,7 @@ Method | HTTP request | Description
 [**download_attachment_as_bytes**](AttachmentControllerApi#download_attachment_as_bytes) | **GET** /attachments/{attachmentId}/bytes | Download attachments. Get email attachment bytes. If you have trouble with byte responses try the &#x60;downloadAttachmentBase64&#x60; response endpoints.
 [**get_attachment**](AttachmentControllerApi#get_attachment) | **GET** /attachments/{attachmentId} | Get an attachment entity
 [**get_attachment_info**](AttachmentControllerApi#get_attachment_info) | **GET** /attachments/{attachmentId}/metadata | Get email attachment metadata information
-[**get_attachments1**](AttachmentControllerApi#get_attachments1) | **GET** /attachments | Get email attachments
+[**get_attachments**](AttachmentControllerApi#get_attachments) | **GET** /attachments | Get email attachments
 [**upload_attachment**](AttachmentControllerApi#upload_attachment) | **POST** /attachments | Upload an attachment for sending using base64 file encoding. Returns an array whose first element is the ID of the uploaded attachment.
 [**upload_attachment_bytes**](AttachmentControllerApi#upload_attachment_bytes) | **POST** /attachments/bytes | Upload an attachment for sending using file byte stream input octet stream. Returns an array whose first element is the ID of the uploaded attachment.
 [**upload_multipart_form**](AttachmentControllerApi#upload_multipart_form) | **POST** /attachments/multipart | Upload an attachment for sending using a Multipart Form request. Returns an array whose first element is the ID of the uploaded attachment.
@@ -466,8 +466,8 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
-# **get_attachments1**
-> PageAttachmentEntity get_attachments1(page=page, size=size, sort=sort, file_name_filter=file_name_filter, since=since, before=before)
+# **get_attachments**
+> PageAttachmentEntity get_attachments(page=page, size=size, sort=sort, file_name_filter=file_name_filter, since=since, before=before)
 
 Get email attachments
 
@@ -516,10 +516,10 @@ before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before th
 
     try:
         # Get email attachments
-        api_response = api_instance.get_attachments1(page=page, size=size, sort=sort, file_name_filter=file_name_filter, since=since, before=before)
+        api_response = api_instance.get_attachments(page=page, size=size, sort=sort, file_name_filter=file_name_filter, since=since, before=before)
         pprint(api_response)
     except ApiException as e:
-        print("Exception when calling AttachmentControllerApi->get_attachments1: %s\n" % e)
+        print("Exception when calling AttachmentControllerApi->get_attachments: %s\n" % e)
 ```
 
 ### Parameters

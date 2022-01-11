@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** |  | [optional] 
 **id** | **str** |  | 
-**created_at** | **datetime** |  | 
 **subject** | **str** |  | [optional] 
-**user_id** | **str** |  | 
 **inbox_id** | **str** |  | 
+**user_id** | **str** |  | 
 **to** | **list[str]** |  | 
 **bcc** | **list[str]** |  | [optional] 
 **cc** | **list[str]** |  | [optional] 
+**created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 
 **alias_id** | **str** |  | 
 
