@@ -36,13 +36,13 @@ class EmailProjection(object):
     openapi_types = {
         'id': 'str',
         '_from': 'str',
+        'created_at': 'datetime',
         'subject': 'str',
         'inbox_id': 'str',
         'to': 'list[str]',
         'attachments': 'list[str]',
         'bcc': 'list[str]',
         'cc': 'list[str]',
-        'created_at': 'datetime',
         'team_access': 'bool',
         'read': 'bool',
         'body_md5_hash': 'str',
@@ -52,20 +52,20 @@ class EmailProjection(object):
     attribute_map = {
         'id': 'id',
         '_from': 'from',
+        'created_at': 'createdAt',
         'subject': 'subject',
         'inbox_id': 'inboxId',
         'to': 'to',
         'attachments': 'attachments',
         'bcc': 'bcc',
         'cc': 'cc',
-        'created_at': 'createdAt',
         'team_access': 'teamAccess',
         'read': 'read',
         'body_md5_hash': 'bodyMD5Hash',
         'body_excerpt': 'bodyExcerpt'
     }
 
-    def __init__(self, id=None, _from=None, subject=None, inbox_id=None, to=None, attachments=None, bcc=None, cc=None, created_at=None, team_access=None, read=None, body_md5_hash=None, body_excerpt=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, _from=None, created_at=None, subject=None, inbox_id=None, to=None, attachments=None, bcc=None, cc=None, team_access=None, read=None, body_md5_hash=None, body_excerpt=None, local_vars_configuration=None):  # noqa: E501
         """EmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -73,13 +73,13 @@ class EmailProjection(object):
 
         self._id = None
         self.__from = None
+        self._created_at = None
         self._subject = None
         self._inbox_id = None
         self._to = None
         self._attachments = None
         self._bcc = None
         self._cc = None
-        self._created_at = None
         self._team_access = None
         self._read = None
         self._body_md5_hash = None
@@ -89,6 +89,7 @@ class EmailProjection(object):
         self.id = id
         if _from is not None:
             self._from = _from
+        self.created_at = created_at
         if subject is not None:
             self.subject = subject
         self.inbox_id = inbox_id
@@ -99,7 +100,6 @@ class EmailProjection(object):
             self.bcc = bcc
         if cc is not None:
             self.cc = cc
-        self.created_at = created_at
         if team_access is not None:
             self.team_access = team_access
         if read is not None:
@@ -152,6 +152,29 @@ class EmailProjection(object):
         """
 
         self.__from = _from
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this EmailProjection.  # noqa: E501
+
+
+        :return: The created_at of this EmailProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this EmailProjection.
+
+
+        :param created_at: The created_at of this EmailProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def subject(self):
@@ -282,29 +305,6 @@ class EmailProjection(object):
         """
 
         self._cc = cc
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this EmailProjection.  # noqa: E501
-
-
-        :return: The created_at of this EmailProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this EmailProjection.
-
-
-        :param created_at: The created_at of this EmailProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
 
     @property
     def team_access(self):

@@ -36,20 +36,20 @@ class MissedEmailProjection(object):
     openapi_types = {
         'id': 'str',
         '_from': 'str',
-        'user_id': 'str',
+        'created_at': 'datetime',
         'subject': 'str',
-        'created_at': 'datetime'
+        'user_id': 'str'
     }
 
     attribute_map = {
         'id': 'id',
         '_from': 'from',
-        'user_id': 'userId',
+        'created_at': 'createdAt',
         'subject': 'subject',
-        'created_at': 'createdAt'
+        'user_id': 'userId'
     }
 
-    def __init__(self, id=None, _from=None, user_id=None, subject=None, created_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, _from=None, created_at=None, subject=None, user_id=None, local_vars_configuration=None):  # noqa: E501
         """MissedEmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -57,19 +57,19 @@ class MissedEmailProjection(object):
 
         self._id = None
         self.__from = None
-        self._user_id = None
-        self._subject = None
         self._created_at = None
+        self._subject = None
+        self._user_id = None
         self.discriminator = None
 
         self.id = id
         if _from is not None:
             self._from = _from
-        if user_id is not None:
-            self.user_id = user_id
+        self.created_at = created_at
         if subject is not None:
             self.subject = subject
-        self.created_at = created_at
+        if user_id is not None:
+            self.user_id = user_id
 
     @property
     def id(self):
@@ -116,25 +116,27 @@ class MissedEmailProjection(object):
         self.__from = _from
 
     @property
-    def user_id(self):
-        """Gets the user_id of this MissedEmailProjection.  # noqa: E501
+    def created_at(self):
+        """Gets the created_at of this MissedEmailProjection.  # noqa: E501
 
 
-        :return: The user_id of this MissedEmailProjection.  # noqa: E501
-        :rtype: str
+        :return: The created_at of this MissedEmailProjection.  # noqa: E501
+        :rtype: datetime
         """
-        return self._user_id
+        return self._created_at
 
-    @user_id.setter
-    def user_id(self, user_id):
-        """Sets the user_id of this MissedEmailProjection.
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this MissedEmailProjection.
 
 
-        :param user_id: The user_id of this MissedEmailProjection.  # noqa: E501
-        :type: str
+        :param created_at: The created_at of this MissedEmailProjection.  # noqa: E501
+        :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
-        self._user_id = user_id
+        self._created_at = created_at
 
     @property
     def subject(self):
@@ -158,27 +160,25 @@ class MissedEmailProjection(object):
         self._subject = subject
 
     @property
-    def created_at(self):
-        """Gets the created_at of this MissedEmailProjection.  # noqa: E501
+    def user_id(self):
+        """Gets the user_id of this MissedEmailProjection.  # noqa: E501
 
 
-        :return: The created_at of this MissedEmailProjection.  # noqa: E501
-        :rtype: datetime
+        :return: The user_id of this MissedEmailProjection.  # noqa: E501
+        :rtype: str
         """
-        return self._created_at
+        return self._user_id
 
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this MissedEmailProjection.
+    @user_id.setter
+    def user_id(self, user_id):
+        """Sets the user_id of this MissedEmailProjection.
 
 
-        :param created_at: The created_at of this MissedEmailProjection.  # noqa: E501
-        :type: datetime
+        :param user_id: The user_id of this MissedEmailProjection.  # noqa: E501
+        :type: str
         """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
-        self._created_at = created_at
+        self._user_id = user_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

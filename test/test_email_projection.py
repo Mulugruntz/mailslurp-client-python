@@ -39,6 +39,7 @@ class TestEmailProjection(unittest.TestCase):
             return EmailProjection(
                 id = '0', 
                 _from = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 subject = '0', 
                 inbox_id = '0', 
                 to = [
@@ -53,7 +54,6 @@ class TestEmailProjection(unittest.TestCase):
                 cc = [
                     '0'
                     ], 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 team_access = True, 
                 read = True, 
                 body_md5_hash = '0', 
@@ -62,11 +62,11 @@ class TestEmailProjection(unittest.TestCase):
         else :
             return EmailProjection(
                 id = '0',
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 inbox_id = '0',
                 to = [
                     '0'
                     ],
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 
     def testEmailProjection(self):

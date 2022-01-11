@@ -39,11 +39,11 @@ class TestUnknownMissedEmailProjection(unittest.TestCase):
             return UnknownMissedEmailProjection(
                 id = '0', 
                 _from = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 subject = '0', 
                 to = [
                     '0'
-                    ], 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                    ]
             )
         else :
             return UnknownMissedEmailProjection(
