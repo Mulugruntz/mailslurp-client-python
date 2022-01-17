@@ -10,9 +10,9 @@ Name | Type | Description | Notes
 **user_id** | **str** |  | 
 **inbox_id** | **str** |  | 
 **to** | **list[str]** |  | 
+**created_at** | **datetime** |  | 
 **bcc** | **list[str]** |  | [optional] 
 **cc** | **list[str]** |  | [optional] 
-**created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 
 **alias_id** | **str** |  | 
 

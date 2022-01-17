@@ -38,13 +38,17 @@ class TestInboxIdsResult(unittest.TestCase):
         if include_optional :
             return InboxIdsResult(
                 inbox_ids = [
-                    '0'
+                    mailslurp_client.models.inbox_id_item.InboxIdItem(
+                        id = '0', 
+                        email_address = '0', )
                     ]
             )
         else :
             return InboxIdsResult(
                 inbox_ids = [
-                    '0'
+                    mailslurp_client.models.inbox_id_item.InboxIdItem(
+                        id = '0', 
+                        email_address = '0', )
                     ],
         )
 

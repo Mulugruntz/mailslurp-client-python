@@ -34,7 +34,7 @@ class InboxIdsResult(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'inbox_ids': 'list[str]'
+        'inbox_ids': 'list[InboxIdItem]'
     }
 
     attribute_map = {
@@ -58,7 +58,7 @@ class InboxIdsResult(object):
 
 
         :return: The inbox_ids of this InboxIdsResult.  # noqa: E501
-        :rtype: list[str]
+        :rtype: list[InboxIdItem]
         """
         return self._inbox_ids
 
@@ -68,7 +68,7 @@ class InboxIdsResult(object):
 
 
         :param inbox_ids: The inbox_ids of this InboxIdsResult.  # noqa: E501
-        :type: list[str]
+        :type: list[InboxIdItem]
         """
         if self.local_vars_configuration.client_side_validation and inbox_ids is None:  # noqa: E501
             raise ValueError("Invalid value for `inbox_ids`, must not be `None`")  # noqa: E501
