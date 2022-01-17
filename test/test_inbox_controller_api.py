@@ -127,6 +127,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_inbox_ids(self):
+        """Test case for get_inbox_ids
+
+        Get all inbox IDs  # noqa: E501
+        """
+        pass
+
     def test_get_inbox_sent_emails(self):
         """Test case for get_inbox_sent_emails
 

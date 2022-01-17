@@ -38,8 +38,8 @@ class TestSort(unittest.TestCase):
         if include_optional :
             return Sort(
                 empty = True, 
-                sorted = True, 
-                unsorted = True
+                unsorted = True, 
+                sorted = True
             )
         else :
             return Sort(
