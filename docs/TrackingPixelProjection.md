@@ -5,8 +5,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** |  | [optional] 
 **id** | **str** |  | 
-**user_id** | **str** |  | 
 **inbox_id** | **str** |  | [optional] 
+**user_id** | **str** |  | 
 **created_at** | **datetime** |  | 
 **seen** | **bool** |  | 
 **recipient** | **str** |  | [optional] 

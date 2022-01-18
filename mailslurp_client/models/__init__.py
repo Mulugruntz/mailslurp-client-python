@@ -73,6 +73,7 @@ from mailslurp_client.models.group_dto import GroupDto
 from mailslurp_client.models.group_projection import GroupProjection
 from mailslurp_client.models.html_validation_result import HTMLValidationResult
 from mailslurp_client.models.ip_address_result import IPAddressResult
+from mailslurp_client.models.inbox_by_email_address_result import InboxByEmailAddressResult
 from mailslurp_client.models.inbox_dto import InboxDto
 from mailslurp_client.models.inbox_exists_dto import InboxExistsDto
 from mailslurp_client.models.inbox_forwarder_dto import InboxForwarderDto

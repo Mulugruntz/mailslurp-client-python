@@ -37,14 +37,14 @@ class PageWebhookResult(object):
         'content': 'list[WebhookResultDto]',
         'pageable': 'PageableObject',
         'total': 'int',
-        'last': 'bool',
         'total_elements': 'int',
         'total_pages': 'int',
+        'last': 'bool',
         'size': 'int',
         'number': 'int',
         'sort': 'Sort',
-        'first': 'bool',
         'number_of_elements': 'int',
+        'first': 'bool',
         'empty': 'bool'
     }
 
@@ -52,18 +52,18 @@ class PageWebhookResult(object):
         'content': 'content',
         'pageable': 'pageable',
         'total': 'total',
-        'last': 'last',
         'total_elements': 'totalElements',
         'total_pages': 'totalPages',
+        'last': 'last',
         'size': 'size',
         'number': 'number',
         'sort': 'sort',
-        'first': 'first',
         'number_of_elements': 'numberOfElements',
+        'first': 'first',
         'empty': 'empty'
     }
 
-    def __init__(self, content=None, pageable=None, total=None, last=None, total_elements=None, total_pages=None, size=None, number=None, sort=None, first=None, number_of_elements=None, empty=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content=None, pageable=None, total=None, total_elements=None, total_pages=None, last=None, size=None, number=None, sort=None, number_of_elements=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
         """PageWebhookResult - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -72,14 +72,14 @@ class PageWebhookResult(object):
         self._content = None
         self._pageable = None
         self._total = None
-        self._last = None
         self._total_elements = None
         self._total_pages = None
+        self._last = None
         self._size = None
         self._number = None
         self._sort = None
-        self._first = None
         self._number_of_elements = None
+        self._first = None
         self._empty = None
         self.discriminator = None
 
@@ -89,22 +89,22 @@ class PageWebhookResult(object):
             self.pageable = pageable
         if total is not None:
             self.total = total
-        if last is not None:
-            self.last = last
         if total_elements is not None:
             self.total_elements = total_elements
         if total_pages is not None:
             self.total_pages = total_pages
+        if last is not None:
+            self.last = last
         if size is not None:
             self.size = size
         if number is not None:
             self.number = number
         if sort is not None:
             self.sort = sort
-        if first is not None:
-            self.first = first
         if number_of_elements is not None:
             self.number_of_elements = number_of_elements
+        if first is not None:
+            self.first = first
         if empty is not None:
             self.empty = empty
 
@@ -172,27 +172,6 @@ class PageWebhookResult(object):
         self._total = total
 
     @property
-    def last(self):
-        """Gets the last of this PageWebhookResult.  # noqa: E501
-
-
-        :return: The last of this PageWebhookResult.  # noqa: E501
-        :rtype: bool
-        """
-        return self._last
-
-    @last.setter
-    def last(self, last):
-        """Sets the last of this PageWebhookResult.
-
-
-        :param last: The last of this PageWebhookResult.  # noqa: E501
-        :type: bool
-        """
-
-        self._last = last
-
-    @property
     def total_elements(self):
         """Gets the total_elements of this PageWebhookResult.  # noqa: E501
 
@@ -233,6 +212,27 @@ class PageWebhookResult(object):
         """
 
         self._total_pages = total_pages
+
+    @property
+    def last(self):
+        """Gets the last of this PageWebhookResult.  # noqa: E501
+
+
+        :return: The last of this PageWebhookResult.  # noqa: E501
+        :rtype: bool
+        """
+        return self._last
+
+    @last.setter
+    def last(self, last):
+        """Sets the last of this PageWebhookResult.
+
+
+        :param last: The last of this PageWebhookResult.  # noqa: E501
+        :type: bool
+        """
+
+        self._last = last
 
     @property
     def size(self):
@@ -298,27 +298,6 @@ class PageWebhookResult(object):
         self._sort = sort
 
     @property
-    def first(self):
-        """Gets the first of this PageWebhookResult.  # noqa: E501
-
-
-        :return: The first of this PageWebhookResult.  # noqa: E501
-        :rtype: bool
-        """
-        return self._first
-
-    @first.setter
-    def first(self, first):
-        """Sets the first of this PageWebhookResult.
-
-
-        :param first: The first of this PageWebhookResult.  # noqa: E501
-        :type: bool
-        """
-
-        self._first = first
-
-    @property
     def number_of_elements(self):
         """Gets the number_of_elements of this PageWebhookResult.  # noqa: E501
 
@@ -338,6 +317,27 @@ class PageWebhookResult(object):
         """
 
         self._number_of_elements = number_of_elements
+
+    @property
+    def first(self):
+        """Gets the first of this PageWebhookResult.  # noqa: E501
+
+
+        :return: The first of this PageWebhookResult.  # noqa: E501
+        :rtype: bool
+        """
+        return self._first
+
+    @first.setter
+    def first(self, first):
+        """Sets the first of this PageWebhookResult.
+
+
+        :param first: The first of this PageWebhookResult.  # noqa: E501
+        :type: bool
+        """
+
+        self._first = first
 
     @property
     def empty(self):

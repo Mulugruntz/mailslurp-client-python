@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | 
 **_from** | **str** |  | [optional] 
-**subject** | **str** |  | [optional] 
 **inbox_id** | **str** |  | 
+**subject** | **str** |  | [optional] 
 **to** | **list[str]** |  | 
 **attachments** | **list[str]** |  | [optional] 
-**created_at** | **datetime** |  | 
 **bcc** | **list[str]** |  | [optional] 
 **cc** | **list[str]** |  | [optional] 
+**created_at** | **datetime** |  | 
 **team_access** | **bool** |  | [optional] 
 **read** | **bool** |  | [optional] 
 **body_md5_hash** | **str** |  | [optional] 
