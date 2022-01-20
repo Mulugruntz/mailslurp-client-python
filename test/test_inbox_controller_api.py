@@ -99,6 +99,12 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_imap_smtp_access(self):
+        """Test case for get_imap_smtp_access
+
+        """
+        pass
+
     def test_get_inbox(self):
         """Test case for get_inbox
 
