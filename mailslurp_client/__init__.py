@@ -15,7 +15,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "15.4.1"
+__version__ = "15.4.2"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -156,6 +156,7 @@ from mailslurp_client.models.recipient import Recipient
 from mailslurp_client.models.reply_to_alias_email_options import ReplyToAliasEmailOptions
 from mailslurp_client.models.reply_to_email_options import ReplyToEmailOptions
 from mailslurp_client.models.send_email_options import SendEmailOptions
+from mailslurp_client.models.send_smtp_envelope_options import SendSMTPEnvelopeOptions
 from mailslurp_client.models.sender import Sender
 from mailslurp_client.models.sent_email_dto import SentEmailDto
 from mailslurp_client.models.sent_email_projection import SentEmailProjection

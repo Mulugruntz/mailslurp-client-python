@@ -203,6 +203,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_send_smtp_envelope(self):
+        """Test case for send_smtp_envelope
+
+        Send email using an SMTP mail envelope and message body and return sent confirmation  # noqa: E501
+        """
+        pass
+
     def test_send_test_email(self):
         """Test case for send_test_email
 
