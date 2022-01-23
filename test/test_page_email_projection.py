@@ -43,10 +43,10 @@ class TestPageEmailProjection(unittest.TestCase):
                         from = '0', 
                         subject = '0', 
                         inbox_id = '0', 
-                        attachments = [
+                        to = [
                             '0'
                             ], 
-                        to = [
+                        attachments = [
                             '0'
                             ], 
                         bcc = [
@@ -72,17 +72,17 @@ class TestPageEmailProjection(unittest.TestCase):
                     paged = True, 
                     unpaged = True, ), 
                 total = 56, 
+                last = True, 
                 total_elements = 56, 
                 total_pages = 56, 
-                last = True, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
                     sorted = True, 
                     unsorted = True, ), 
-                number_of_elements = 56, 
                 first = True, 
+                number_of_elements = 56, 
                 empty = True
             )
         else :

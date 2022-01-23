@@ -42,10 +42,10 @@ class TestSentEmailProjection(unittest.TestCase):
                 user_id = '0', 
                 subject = '0', 
                 inbox_id = '0', 
-                attachments = [
+                to = [
                     '0'
                     ], 
-                to = [
+                attachments = [
                     '0'
                     ], 
                 bcc = [
@@ -62,10 +62,10 @@ class TestSentEmailProjection(unittest.TestCase):
                 id = '0',
                 user_id = '0',
                 inbox_id = '0',
-                attachments = [
+                to = [
                     '0'
                     ],
-                to = [
+                attachments = [
                     '0'
                     ],
                 bcc = [

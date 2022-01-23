@@ -29,6 +29,13 @@ class TestEmailControllerApi(unittest.TestCase):
     def tearDown(self):
         pass
 
+    def test_apply_imap_flag_operation(self):
+        """Test case for apply_imap_flag_operation
+
+        Set IMAP flags associated with a message. Only supports '\\Seen' flag.  # noqa: E501
+        """
+        pass
+
     def test_delete_all_emails(self):
         """Test case for delete_all_emails
 

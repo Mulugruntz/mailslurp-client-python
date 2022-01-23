@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **_from** | **str** |  | [optional] 
 **subject** | **str** |  | [optional] 
 **inbox_id** | **str** |  | 
-**attachments** | **list[str]** |  | [optional] 
 **to** | **list[str]** |  | 
+**attachments** | **list[str]** |  | [optional] 
 **bcc** | **list[str]** |  | [optional] 
 **cc** | **list[str]** |  | [optional] 
 **created_at** | **datetime** |  | 
