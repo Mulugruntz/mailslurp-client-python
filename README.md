@@ -9,6 +9,8 @@ MailSlurp is an email API service that lets you create real email addresses in c
 - [Method Documentation](https://www.mailslurp.com/docs/python/docs/)
 - [PyPI Package](https://pypi.org/project/mailslurp-client/)
 - [Github Source](https://github.com/mailslurp/mailslurp-client-python)
+- [Send email using SMTP in Python](https://www.mailslurp.com/smtp/python-send-email-smtp/)
+- [SMTP access details](https://www.mailslurp.com/guides/smtp-imap/)
 
 ## Get started
 
@@ -102,6 +104,49 @@ def send_email_example():
         send_email_options.body = "Your message"
         send_email_options.is_html = True
         api_instance.send_email(inbox.id, send_email_options=send_email_options)
+```
+
+### Send email using SMTP
+To use SMTP clients first create an SMTP type inbox and use the inbox controller `get_imap_smtp_access` method to obtain the username, password, port and host.
+
+```python
+import os
+import mailslurp_client
+from smtplib import SMTP
+from mailslurp_client import CreateInboxDto
+
+api_key = os.environ.get('API_KEY')
+assert api_key is not None
+
+# create a mailslurp configuration
+configuration = mailslurp_client.Configuration()
+configuration.api_key['x-api-key'] = api_key
+
+
+class Test_MailSlurp_SDK:
+    # Can send email with SMTP
+    def test_can_send_with_smtp(self):
+        with mailslurp_client.ApiClient(configuration) as api_client:
+            # create an SMTP inbox
+            inbox_controller = mailslurp_client.InboxControllerApi(api_client)
+            inbox1 = inbox_controller.create_inbox_with_options(CreateInboxDto(inbox_type="SMTP_INBOX"))
+            inbox2 = inbox_controller.create_inbox()
+            assert "@mailslurp.mx" in inbox1.email_address
+
+            # get smtp imap access
+            smtp_access = inbox_controller.get_imap_smtp_access(inbox_id=inbox1.id)
+            msg = "Subject: Test subject\r\n\r\nThis is the body"
+
+            # configure smtp client using access details
+            with SMTP(host=smtp_access.smtp_server_host, port=smtp_access.smtp_server_port) as smtp:
+                smtp.login(user=smtp_access.smtp_username, password=smtp_access.smtp_password)
+                smtp.sendmail(from_addr=inbox1.email_address, to_addrs=[inbox2.email_address], msg=msg)
+                smtp.quit()
+
+            # test that email is sent
+            wait_for_controller = mailslurp_client.WaitForControllerApi(api_client)
+            email = wait_for_controller.wait_for_latest_email(inbox_id=inbox2.id)
+            assert "Test subject" in email.subject
 ```
 
 ### Use attachments

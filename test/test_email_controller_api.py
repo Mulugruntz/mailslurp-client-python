@@ -141,6 +141,13 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_email_preview_ur_ls(self):
+        """Test case for get_email_preview_ur_ls
+
+        Get email URLs for viewing in browser or downloading  # noqa: E501
+        """
+        pass
+
     def test_get_email_text_lines(self):
         """Test case for get_email_text_lines
 
@@ -168,8 +175,8 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
-    def test_get_latest_email_in_inbox(self):
-        """Test case for get_latest_email_in_inbox
+    def test_get_latest_email_in_inbox1(self):
+        """Test case for get_latest_email_in_inbox1
 
         Get latest email in an inbox. Use `WaitForController` to get emails that may not have arrived yet.  # noqa: E501
         """

@@ -41,15 +41,15 @@ class TestAttachmentProjection(unittest.TestCase):
                 content_length = 56, 
                 content_type = 'image/png', 
                 user_id = '0', 
-                attachment_id = '0', 
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                attachment_id = '0', 
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return AttachmentProjection(
                 user_id = '0',
-                attachment_id = '0',
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                attachment_id = '0',
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 

@@ -168,6 +168,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_latest_email_in_inbox(self):
+        """Test case for get_latest_email_in_inbox
+
+        Get latest email in an inbox. Use `WaitForController` to get emails that may not have arrived yet.  # noqa: E501
+        """
+        pass
+
     def test_get_organization_inboxes(self):
         """Test case for get_organization_inboxes
 

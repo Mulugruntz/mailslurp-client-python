@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** |  | [optional] 
 **id** | **str** |  | 
+**event_name** | **str** |  | [optional] 
 **url** | **str** |  | 
 **inbox_id** | **str** |  | 
-**event_name** | **str** |  | [optional] 
 **created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 
 

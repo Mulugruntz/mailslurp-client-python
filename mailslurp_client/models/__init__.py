@@ -56,6 +56,7 @@ from mailslurp_client.models.email_analysis import EmailAnalysis
 from mailslurp_client.models.email_content_match_result import EmailContentMatchResult
 from mailslurp_client.models.email_links_result import EmailLinksResult
 from mailslurp_client.models.email_preview import EmailPreview
+from mailslurp_client.models.email_preview_urls import EmailPreviewUrls
 from mailslurp_client.models.email_projection import EmailProjection
 from mailslurp_client.models.email_recipients import EmailRecipients
 from mailslurp_client.models.email_text_lines_result import EmailTextLinesResult

@@ -49,6 +49,20 @@ class TestSentEmailsControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_raw_sent_email_contents(self):
+        """Test case for get_raw_sent_email_contents
+
+        Get raw sent email string. Returns unparsed raw SMTP message with headers and body.  # noqa: E501
+        """
+        pass
+
+    def test_get_raw_sent_email_json(self):
+        """Test case for get_raw_sent_email_json
+
+        Get raw sent email in JSON. Unparsed SMTP message in JSON wrapper format.  # noqa: E501
+        """
+        pass
+
     def test_get_sent_email(self):
         """Test case for get_sent_email
 
@@ -60,6 +74,13 @@ class TestSentEmailsControllerApi(unittest.TestCase):
         """Test case for get_sent_email_html_content
 
         Get sent email HTML content  # noqa: E501
+        """
+        pass
+
+    def test_get_sent_email_preview_ur_ls(self):
+        """Test case for get_sent_email_preview_ur_ls
+
+        Get sent email URL for viewing in browser or downloading  # noqa: E501
         """
         pass
 
