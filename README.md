@@ -6,7 +6,7 @@ MailSlurp is an email API service that lets you create real email addresses in c
 
 ## Quick links
 
-- [Method Documentation](https://www.mailslurp.com/docs/python/docs/)
+- [Method Documentation](https://docs.mailslurp.com/python/docs/)
 - [PyPI Package](https://pypi.org/project/mailslurp-client/)
 - [Github Source](https://github.com/mailslurp/mailslurp-client-python)
 - [Send email using SMTP in Python](https://www.mailslurp.com/smtp/python-send-email-smtp/)
@@ -18,7 +18,7 @@ This section describes how to get up and running with the Python client.
 
 See the [examples page](https://www.mailslurp.com/examples/) for more examples and use with common frameworks such as Django, Flask and Pytest.
 
-See the method documentation for a [list of all functions](https://www.mailslurp.com/docs/ruby/docs/)
+See the method documentation for a [list of all functions](https://docs.mailslurp.com/ruby/docs/)
 
 ### Create API Key
 
@@ -253,4 +253,4 @@ def test_validate_email(self):
 
 ## SDK Documentation
 
-See the [guides page](https://www.mailslurp.com/guides/) or [the examples](https://www.github.com/mailslurp/examples) or the [Method Documentation](https://www.mailslurp.com/docs/ruby/docs/) for full usage.
+See the [guides page](https://www.mailslurp.com/guides/) or [the examples](https://www.github.com/mailslurp/examples) or the [Method Documentation](https://docs.mailslurp.com/ruby/docs/) for full usage.

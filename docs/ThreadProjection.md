@@ -9,10 +9,10 @@ Name | Type | Description | Notes
 **subject** | **str** |  | [optional] 
 **user_id** | **str** |  | 
 **inbox_id** | **str** |  | 
-**created_at** | **datetime** |  | 
 **to** | **list[str]** |  | 
 **bcc** | **list[str]** |  | [optional] 
 **cc** | **list[str]** |  | [optional] 
+**created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 
 **alias_id** | **str** |  | 
 

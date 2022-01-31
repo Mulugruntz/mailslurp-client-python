@@ -1035,12 +1035,12 @@ class AttachmentControllerApi(object):
         path_params = {}
 
         query_params = []
-        if 'content_type' in local_var_params and local_var_params['content_type'] is not None:  # noqa: E501
-            query_params.append(('contentType', local_var_params['content_type']))  # noqa: E501
         if 'filename' in local_var_params and local_var_params['filename'] is not None:  # noqa: E501
             query_params.append(('filename', local_var_params['filename']))  # noqa: E501
 
         header_params = {}
+        if 'content_type' in local_var_params:
+            header_params['contentType'] = local_var_params['content_type']  # noqa: E501
 
         form_params = []
         local_var_files = {}

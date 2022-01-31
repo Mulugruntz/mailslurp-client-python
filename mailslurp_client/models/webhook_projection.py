@@ -36,9 +36,9 @@ class WebhookProjection(object):
     openapi_types = {
         'name': 'str',
         'id': 'str',
-        'event_name': 'str',
         'url': 'str',
         'inbox_id': 'str',
+        'event_name': 'str',
         'created_at': 'datetime',
         'updated_at': 'datetime'
     }
@@ -46,14 +46,14 @@ class WebhookProjection(object):
     attribute_map = {
         'name': 'name',
         'id': 'id',
-        'event_name': 'eventName',
         'url': 'url',
         'inbox_id': 'inboxId',
+        'event_name': 'eventName',
         'created_at': 'createdAt',
         'updated_at': 'updatedAt'
     }
 
-    def __init__(self, name=None, id=None, event_name=None, url=None, inbox_id=None, created_at=None, updated_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, id=None, url=None, inbox_id=None, event_name=None, created_at=None, updated_at=None, local_vars_configuration=None):  # noqa: E501
         """WebhookProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -61,9 +61,9 @@ class WebhookProjection(object):
 
         self._name = None
         self._id = None
-        self._event_name = None
         self._url = None
         self._inbox_id = None
+        self._event_name = None
         self._created_at = None
         self._updated_at = None
         self.discriminator = None
@@ -71,10 +71,10 @@ class WebhookProjection(object):
         if name is not None:
             self.name = name
         self.id = id
-        if event_name is not None:
-            self.event_name = event_name
         self.url = url
         self.inbox_id = inbox_id
+        if event_name is not None:
+            self.event_name = event_name
         self.created_at = created_at
         self.updated_at = updated_at
 
@@ -123,33 +123,6 @@ class WebhookProjection(object):
         self._id = id
 
     @property
-    def event_name(self):
-        """Gets the event_name of this WebhookProjection.  # noqa: E501
-
-
-        :return: The event_name of this WebhookProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._event_name
-
-    @event_name.setter
-    def event_name(self, event_name):
-        """Sets the event_name of this WebhookProjection.
-
-
-        :param event_name: The event_name of this WebhookProjection.  # noqa: E501
-        :type: str
-        """
-        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `event_name` ({0}), must be one of {1}"  # noqa: E501
-                .format(event_name, allowed_values)
-            )
-
-        self._event_name = event_name
-
-    @property
     def url(self):
         """Gets the url of this WebhookProjection.  # noqa: E501
 
@@ -194,6 +167,33 @@ class WebhookProjection(object):
             raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
+
+    @property
+    def event_name(self):
+        """Gets the event_name of this WebhookProjection.  # noqa: E501
+
+
+        :return: The event_name of this WebhookProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._event_name
+
+    @event_name.setter
+    def event_name(self, event_name):
+        """Sets the event_name of this WebhookProjection.
+
+
+        :param event_name: The event_name of this WebhookProjection.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `event_name` ({0}), must be one of {1}"  # noqa: E501
+                .format(event_name, allowed_values)
+            )
+
+        self._event_name = event_name
 
     @property
     def created_at(self):
