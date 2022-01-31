@@ -36,24 +36,24 @@ class AttachmentProjection(object):
     openapi_types = {
         'name': 'str',
         'content_length': 'int',
-        'content_type': 'str',
-        'attachment_id': 'str',
         'user_id': 'str',
+        'attachment_id': 'str',
         'created_at': 'datetime',
-        'updated_at': 'datetime'
+        'updated_at': 'datetime',
+        'content_type': 'str'
     }
 
     attribute_map = {
         'name': 'name',
         'content_length': 'contentLength',
-        'content_type': 'contentType',
-        'attachment_id': 'attachmentId',
         'user_id': 'userId',
+        'attachment_id': 'attachmentId',
         'created_at': 'createdAt',
-        'updated_at': 'updatedAt'
+        'updated_at': 'updatedAt',
+        'content_type': 'contentType'
     }
 
-    def __init__(self, name=None, content_length=None, content_type=None, attachment_id=None, user_id=None, created_at=None, updated_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, content_length=None, user_id=None, attachment_id=None, created_at=None, updated_at=None, content_type=None, local_vars_configuration=None):  # noqa: E501
         """AttachmentProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -61,23 +61,23 @@ class AttachmentProjection(object):
 
         self._name = None
         self._content_length = None
-        self._content_type = None
-        self._attachment_id = None
         self._user_id = None
+        self._attachment_id = None
         self._created_at = None
         self._updated_at = None
+        self._content_type = None
         self.discriminator = None
 
         if name is not None:
             self.name = name
         if content_length is not None:
             self.content_length = content_length
-        if content_type is not None:
-            self.content_type = content_type
-        self.attachment_id = attachment_id
         self.user_id = user_id
+        self.attachment_id = attachment_id
         self.created_at = created_at
         self.updated_at = updated_at
+        if content_type is not None:
+            self.content_type = content_type
 
     @property
     def name(self):
@@ -124,27 +124,27 @@ class AttachmentProjection(object):
         self._content_length = content_length
 
     @property
-    def content_type(self):
-        """Gets the content_type of this AttachmentProjection.  # noqa: E501
+    def user_id(self):
+        """Gets the user_id of this AttachmentProjection.  # noqa: E501
 
-        Content type of attachment.  # noqa: E501
 
-        :return: The content_type of this AttachmentProjection.  # noqa: E501
+        :return: The user_id of this AttachmentProjection.  # noqa: E501
         :rtype: str
         """
-        return self._content_type
+        return self._user_id
 
-    @content_type.setter
-    def content_type(self, content_type):
-        """Sets the content_type of this AttachmentProjection.
+    @user_id.setter
+    def user_id(self, user_id):
+        """Sets the user_id of this AttachmentProjection.
 
-        Content type of attachment.  # noqa: E501
 
-        :param content_type: The content_type of this AttachmentProjection.  # noqa: E501
+        :param user_id: The user_id of this AttachmentProjection.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
-        self._content_type = content_type
+        self._user_id = user_id
 
     @property
     def attachment_id(self):
@@ -170,29 +170,6 @@ class AttachmentProjection(object):
             raise ValueError("Invalid value for `attachment_id`, must not be `None`")  # noqa: E501
 
         self._attachment_id = attachment_id
-
-    @property
-    def user_id(self):
-        """Gets the user_id of this AttachmentProjection.  # noqa: E501
-
-
-        :return: The user_id of this AttachmentProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._user_id
-
-    @user_id.setter
-    def user_id(self, user_id):
-        """Sets the user_id of this AttachmentProjection.
-
-
-        :param user_id: The user_id of this AttachmentProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
-
-        self._user_id = user_id
 
     @property
     def created_at(self):
@@ -239,6 +216,29 @@ class AttachmentProjection(object):
             raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
 
         self._updated_at = updated_at
+
+    @property
+    def content_type(self):
+        """Gets the content_type of this AttachmentProjection.  # noqa: E501
+
+        Content type of attachment.  # noqa: E501
+
+        :return: The content_type of this AttachmentProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._content_type
+
+    @content_type.setter
+    def content_type(self, content_type):
+        """Sets the content_type of this AttachmentProjection.
+
+        Content type of attachment.  # noqa: E501
+
+        :param content_type: The content_type of this AttachmentProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._content_type = content_type
 
     def to_dict(self):
         """Returns the model properties as a dict"""
