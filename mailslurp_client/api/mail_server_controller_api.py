@@ -382,7 +382,7 @@ class MailServerControllerApi(object):
             collection_formats=collection_formats)
 
     def verify_email_address(self, verify_email_address_options, **kwargs):  # noqa: E501
-        """Verify the existence of an email address at a given mail server.  # noqa: E501
+        """Deprecated. Use the EmailVerificationController methods for more accurate and reliable functionality. Verify the existence of an email address at a given mail server.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -406,7 +406,7 @@ class MailServerControllerApi(object):
         return self.verify_email_address_with_http_info(verify_email_address_options, **kwargs)  # noqa: E501
 
     def verify_email_address_with_http_info(self, verify_email_address_options, **kwargs):  # noqa: E501
-        """Verify the existence of an email address at a given mail server.  # noqa: E501
+        """Deprecated. Use the EmailVerificationController methods for more accurate and reliable functionality. Verify the existence of an email address at a given mail server.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True

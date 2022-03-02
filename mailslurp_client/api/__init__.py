@@ -11,6 +11,7 @@ from mailslurp_client.api.common_actions_controller_api import CommonActionsCont
 from mailslurp_client.api.contact_controller_api import ContactControllerApi
 from mailslurp_client.api.domain_controller_api import DomainControllerApi
 from mailslurp_client.api.email_controller_api import EmailControllerApi
+from mailslurp_client.api.email_verification_controller_api import EmailVerificationControllerApi
 from mailslurp_client.api.expired_controller_api import ExpiredControllerApi
 from mailslurp_client.api.export_controller_api import ExportControllerApi
 from mailslurp_client.api.form_controller_api import FormControllerApi
@@ -25,3 +26,4 @@ from mailslurp_client.api.template_controller_api import TemplateControllerApi
 from mailslurp_client.api.tracking_controller_api import TrackingControllerApi
 from mailslurp_client.api.wait_for_controller_api import WaitForControllerApi
 from mailslurp_client.api.webhook_controller_api import WebhookControllerApi
+from mailslurp_client.api.api_internal_controller_api import ApiInternalControllerApi

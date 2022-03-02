@@ -7,7 +7,7 @@ Method | HTTP request | Description
 [**describe_mail_server_domain**](MailServerControllerApi#describe_mail_server_domain) | **POST** /mail-server/describe/domain | Get DNS Mail Server records for a domain
 [**get_dns_lookup**](MailServerControllerApi#get_dns_lookup) | **POST** /mail-server/describe/dns-lookup | Lookup DNS records for a domain
 [**get_ip_address**](MailServerControllerApi#get_ip_address) | **POST** /mail-server/describe/ip-address | Get IP address for a domain
-[**verify_email_address**](MailServerControllerApi#verify_email_address) | **POST** /mail-server/verify/email-address | Verify the existence of an email address at a given mail server.
+[**verify_email_address**](MailServerControllerApi#verify_email_address) | **POST** /mail-server/verify/email-address | Deprecated. Use the EmailVerificationController methods for more accurate and reliable functionality. Verify the existence of an email address at a given mail server.
 
 
 # **describe_mail_server_domain**
@@ -238,7 +238,7 @@ Name | Type | Description  | Notes
 # **verify_email_address**
 > EmailVerificationResult verify_email_address(verify_email_address_options)
 
-Verify the existence of an email address at a given mail server.
+Deprecated. Use the EmailVerificationController methods for more accurate and reliable functionality. Verify the existence of an email address at a given mail server.
 
 ### Example
 
@@ -277,7 +277,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     verify_email_address_options = mailslurp_client.VerifyEmailAddressOptions() # VerifyEmailAddressOptions | 
 
     try:
-        # Verify the existence of an email address at a given mail server.
+        # Deprecated. Use the EmailVerificationController methods for more accurate and reliable functionality. Verify the existence of an email address at a given mail server.
         api_response = api_instance.verify_email_address(verify_email_address_options)
         pprint(api_response)
     except ApiException as e:

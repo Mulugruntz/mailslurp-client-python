@@ -62,7 +62,8 @@ class TestSentEmailDto(unittest.TestCase):
                 sent_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 pixel_ids = [
                     '0'
-                    ]
+                    ], 
+                message_id = '0'
             )
         else :
             return SentEmailDto(

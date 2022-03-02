@@ -64,7 +64,8 @@ class BounceRecipient(object):
 
         if id is not None:
             self.id = id
-        self.user_id = user_id
+        if user_id is not None:
+            self.user_id = user_id
         self.recipient = recipient
         self.created_at = created_at
         self.updated_at = updated_at
@@ -108,8 +109,6 @@ class BounceRecipient(object):
         :param user_id: The user_id of this BounceRecipient.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
 

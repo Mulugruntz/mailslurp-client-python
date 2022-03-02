@@ -51,7 +51,9 @@ class SendEmailOptions(object):
         'template': 'str',
         'send_strategy': 'str',
         'use_inbox_name': 'bool',
-        'add_tracking_pixel': 'bool'
+        'add_tracking_pixel': 'bool',
+        'filter_bounced_recipients': 'bool',
+        'validate_email_addresses': 'str'
     }
 
     attribute_map = {
@@ -72,10 +74,12 @@ class SendEmailOptions(object):
         'template': 'template',
         'send_strategy': 'sendStrategy',
         'use_inbox_name': 'useInboxName',
-        'add_tracking_pixel': 'addTrackingPixel'
+        'add_tracking_pixel': 'addTrackingPixel',
+        'filter_bounced_recipients': 'filterBouncedRecipients',
+        'validate_email_addresses': 'validateEmailAddresses'
     }
 
-    def __init__(self, to_contacts=None, to_group=None, to=None, _from=None, cc=None, bcc=None, subject=None, reply_to=None, body=None, html=None, is_html=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, add_tracking_pixel=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, to_contacts=None, to_group=None, to=None, _from=None, cc=None, bcc=None, subject=None, reply_to=None, body=None, html=None, is_html=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, add_tracking_pixel=None, filter_bounced_recipients=None, validate_email_addresses=None, local_vars_configuration=None):  # noqa: E501
         """SendEmailOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -99,6 +103,8 @@ class SendEmailOptions(object):
         self._send_strategy = None
         self._use_inbox_name = None
         self._add_tracking_pixel = None
+        self._filter_bounced_recipients = None
+        self._validate_email_addresses = None
         self.discriminator = None
 
         if to_contacts is not None:
@@ -137,6 +143,10 @@ class SendEmailOptions(object):
             self.use_inbox_name = use_inbox_name
         if add_tracking_pixel is not None:
             self.add_tracking_pixel = add_tracking_pixel
+        if filter_bounced_recipients is not None:
+            self.filter_bounced_recipients = filter_bounced_recipients
+        if validate_email_addresses is not None:
+            self.validate_email_addresses = validate_email_addresses
 
     @property
     def to_contacts(self):
@@ -557,6 +567,58 @@ class SendEmailOptions(object):
         """
 
         self._add_tracking_pixel = add_tracking_pixel
+
+    @property
+    def filter_bounced_recipients(self):
+        """Gets the filter_bounced_recipients of this SendEmailOptions.  # noqa: E501
+
+        Filter recipients to remove any bounced recipients from to, bcc, and cc before sending  # noqa: E501
+
+        :return: The filter_bounced_recipients of this SendEmailOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._filter_bounced_recipients
+
+    @filter_bounced_recipients.setter
+    def filter_bounced_recipients(self, filter_bounced_recipients):
+        """Sets the filter_bounced_recipients of this SendEmailOptions.
+
+        Filter recipients to remove any bounced recipients from to, bcc, and cc before sending  # noqa: E501
+
+        :param filter_bounced_recipients: The filter_bounced_recipients of this SendEmailOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._filter_bounced_recipients = filter_bounced_recipients
+
+    @property
+    def validate_email_addresses(self):
+        """Gets the validate_email_addresses of this SendEmailOptions.  # noqa: E501
+
+        Validate recipient email addresses before sending  # noqa: E501
+
+        :return: The validate_email_addresses of this SendEmailOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self._validate_email_addresses
+
+    @validate_email_addresses.setter
+    def validate_email_addresses(self, validate_email_addresses):
+        """Sets the validate_email_addresses of this SendEmailOptions.
+
+        Validate recipient email addresses before sending  # noqa: E501
+
+        :param validate_email_addresses: The validate_email_addresses of this SendEmailOptions.  # noqa: E501
+        :type: str
+        """
+        allowed_values = ["VALIDATE_FILTER_REMOVE_INVALID", "VALIDATE_ERROR_IF_INVALID", "NO_VALIDATION"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and validate_email_addresses not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `validate_email_addresses` ({0}), must be one of {1}"  # noqa: E501
+                .format(validate_email_addresses, allowed_values)
+            )
+
+        self._validate_email_addresses = validate_email_addresses
 
     def to_dict(self):
         """Returns the model properties as a dict"""

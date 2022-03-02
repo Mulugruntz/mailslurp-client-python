@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **user_id** | **str** |  | 
 **subject** | **str** |  | [optional] 
 **inbox_id** | **str** |  | 
-**to** | **list[str]** |  | 
 **attachments** | **list[str]** |  | 
+**to** | **list[str]** |  | 
 **bcc** | **list[str]** |  | 
 **cc** | **list[str]** |  | 
 **created_at** | **datetime** |  | 

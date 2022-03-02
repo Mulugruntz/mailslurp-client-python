@@ -44,7 +44,6 @@ class TestBouncedRecipientDto(unittest.TestCase):
             )
         else :
             return BouncedRecipientDto(
-                user_id = '0',
                 recipient = '0',
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )

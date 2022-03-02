@@ -29,6 +29,13 @@ class TestBounceControllerApi(unittest.TestCase):
     def tearDown(self):
         pass
 
+    def test_filter_bounced_recipient(self):
+        """Test case for filter_bounced_recipient
+
+        Filter a list of email recipients and remove those who have bounced  # noqa: E501
+        """
+        pass
+
     def test_get_bounced_email(self):
         """Test case for get_bounced_email
 

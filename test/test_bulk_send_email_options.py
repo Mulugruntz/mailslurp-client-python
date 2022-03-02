@@ -70,7 +70,9 @@ class TestBulkSendEmailOptions(unittest.TestCase):
                     template = '0', 
                     send_strategy = 'SINGLE_MESSAGE', 
                     use_inbox_name = True, 
-                    add_tracking_pixel = True, )
+                    add_tracking_pixel = True, 
+                    filter_bounced_recipients = True, 
+                    validate_email_addresses = 'VALIDATE_FILTER_REMOVE_INVALID', )
             )
         else :
             return BulkSendEmailOptions(
@@ -107,7 +109,9 @@ class TestBulkSendEmailOptions(unittest.TestCase):
                     template = '0', 
                     send_strategy = 'SINGLE_MESSAGE', 
                     use_inbox_name = True, 
-                    add_tracking_pixel = True, ),
+                    add_tracking_pixel = True, 
+                    filter_bounced_recipients = True, 
+                    validate_email_addresses = 'VALIDATE_FILTER_REMOVE_INVALID', ),
         )
 
     def testBulkSendEmailOptions(self):

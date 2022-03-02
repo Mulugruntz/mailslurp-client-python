@@ -53,7 +53,7 @@ class TestMailServerControllerApi(unittest.TestCase):
     def test_verify_email_address(self):
         """Test case for verify_email_address
 
-        Verify the existence of an email address at a given mail server.  # noqa: E501
+        Deprecated. Use the EmailVerificationController methods for more accurate and reliable functionality. Verify the existence of an email address at a given mail server.  # noqa: E501
         """
         pass
 

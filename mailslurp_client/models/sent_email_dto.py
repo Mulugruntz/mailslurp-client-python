@@ -49,7 +49,8 @@ class SentEmailDto(object):
         'charset': 'str',
         'is_html': 'bool',
         'sent_at': 'datetime',
-        'pixel_ids': 'list[str]'
+        'pixel_ids': 'list[str]',
+        'message_id': 'str'
     }
 
     attribute_map = {
@@ -68,10 +69,11 @@ class SentEmailDto(object):
         'charset': 'charset',
         'is_html': 'isHTML',
         'sent_at': 'sentAt',
-        'pixel_ids': 'pixelIds'
+        'pixel_ids': 'pixelIds',
+        'message_id': 'messageId'
     }
 
-    def __init__(self, id=None, user_id=None, inbox_id=None, to=None, _from=None, reply_to=None, cc=None, bcc=None, attachments=None, subject=None, body_md5_hash=None, body=None, charset=None, is_html=None, sent_at=None, pixel_ids=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, inbox_id=None, to=None, _from=None, reply_to=None, cc=None, bcc=None, attachments=None, subject=None, body_md5_hash=None, body=None, charset=None, is_html=None, sent_at=None, pixel_ids=None, message_id=None, local_vars_configuration=None):  # noqa: E501
         """SentEmailDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -93,6 +95,7 @@ class SentEmailDto(object):
         self._is_html = None
         self._sent_at = None
         self._pixel_ids = None
+        self._message_id = None
         self.discriminator = None
 
         self.id = id
@@ -123,6 +126,8 @@ class SentEmailDto(object):
         self.sent_at = sent_at
         if pixel_ids is not None:
             self.pixel_ids = pixel_ids
+        if message_id is not None:
+            self.message_id = message_id
 
     @property
     def id(self):
@@ -479,6 +484,27 @@ class SentEmailDto(object):
         """
 
         self._pixel_ids = pixel_ids
+
+    @property
+    def message_id(self):
+        """Gets the message_id of this SentEmailDto.  # noqa: E501
+
+
+        :return: The message_id of this SentEmailDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._message_id
+
+    @message_id.setter
+    def message_id(self, message_id):
+        """Sets the message_id of this SentEmailDto.
+
+
+        :param message_id: The message_id of this SentEmailDto.  # noqa: E501
+        :type: str
+        """
+
+        self._message_id = message_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

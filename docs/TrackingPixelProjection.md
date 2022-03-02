@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **user_id** | **str** |  | 
 **inbox_id** | **str** |  | [optional] 
 **created_at** | **datetime** |  | 
-**seen** | **bool** |  | 
 **recipient** | **str** |  | [optional] 
+**seen** | **bool** |  | 
 **seen_at** | **datetime** |  | [optional] 
 **sent_email_id** | **str** |  | [optional] 
 

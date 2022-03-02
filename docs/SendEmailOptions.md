@@ -22,6 +22,8 @@ Name | Type | Description | Notes
 **send_strategy** | **str** | How an email should be sent based on its recipients | [optional] 
 **use_inbox_name** | **bool** | Use name of inbox as sender email address name. Will construct RFC 5322 email address with &#x60;Inbox name &lt;inbox@address.com&gt;&#x60; if the inbox has a name. | [optional] 
 **add_tracking_pixel** | **bool** | Add tracking pixel to email | [optional] 
+**filter_bounced_recipients** | **bool** | Filter recipients to remove any bounced recipients from to, bcc, and cc before sending | [optional] 
+**validate_email_addresses** | **str** | Validate recipient email addresses before sending | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

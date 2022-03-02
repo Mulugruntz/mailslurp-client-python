@@ -15,7 +15,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "15.5.6"
+__version__ = "15.6.0"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -26,6 +26,7 @@ from mailslurp_client.api.common_actions_controller_api import CommonActionsCont
 from mailslurp_client.api.contact_controller_api import ContactControllerApi
 from mailslurp_client.api.domain_controller_api import DomainControllerApi
 from mailslurp_client.api.email_controller_api import EmailControllerApi
+from mailslurp_client.api.email_verification_controller_api import EmailVerificationControllerApi
 from mailslurp_client.api.expired_controller_api import ExpiredControllerApi
 from mailslurp_client.api.export_controller_api import ExportControllerApi
 from mailslurp_client.api.form_controller_api import FormControllerApi
@@ -40,6 +41,7 @@ from mailslurp_client.api.template_controller_api import TemplateControllerApi
 from mailslurp_client.api.tracking_controller_api import TrackingControllerApi
 from mailslurp_client.api.wait_for_controller_api import WaitForControllerApi
 from mailslurp_client.api.webhook_controller_api import WebhookControllerApi
+from mailslurp_client.api.api_internal_controller_api import ApiInternalControllerApi
 
 # import ApiClient
 from mailslurp_client.api_client import ApiClient
@@ -95,14 +97,18 @@ from mailslurp_client.models.email_preview_urls import EmailPreviewUrls
 from mailslurp_client.models.email_projection import EmailProjection
 from mailslurp_client.models.email_recipients import EmailRecipients
 from mailslurp_client.models.email_text_lines_result import EmailTextLinesResult
+from mailslurp_client.models.email_validation_request import EmailValidationRequest
 from mailslurp_client.models.email_verification_result import EmailVerificationResult
 from mailslurp_client.models.expiration_defaults import ExpirationDefaults
 from mailslurp_client.models.expired_inbox_dto import ExpiredInboxDto
 from mailslurp_client.models.expired_inbox_record_projection import ExpiredInboxRecordProjection
 from mailslurp_client.models.export_link import ExportLink
 from mailslurp_client.models.export_options import ExportOptions
+from mailslurp_client.models.filter_bounced_recipients_options import FilterBouncedRecipientsOptions
+from mailslurp_client.models.filter_bounced_recipients_result import FilterBouncedRecipientsResult
 from mailslurp_client.models.flush_expired_inboxes_result import FlushExpiredInboxesResult
 from mailslurp_client.models.forward_email_options import ForwardEmailOptions
+from mailslurp_client.models.get_or_create_saml_user_options import GetOrCreateSamlUserOptions
 from mailslurp_client.models.gravatar_url import GravatarUrl
 from mailslurp_client.models.group_contacts_dto import GroupContactsDto
 from mailslurp_client.models.group_dto import GroupDto
@@ -138,6 +144,7 @@ from mailslurp_client.models.page_bounced_recipients import PageBouncedRecipient
 from mailslurp_client.models.page_contact_projection import PageContactProjection
 from mailslurp_client.models.page_email_preview import PageEmailPreview
 from mailslurp_client.models.page_email_projection import PageEmailProjection
+from mailslurp_client.models.page_email_validation_request import PageEmailValidationRequest
 from mailslurp_client.models.page_expired_inbox_record_projection import PageExpiredInboxRecordProjection
 from mailslurp_client.models.page_group_projection import PageGroupProjection
 from mailslurp_client.models.page_inbox_forwarder_dto import PageInboxForwarderDto
@@ -181,6 +188,9 @@ from mailslurp_client.models.update_domain_options import UpdateDomainOptions
 from mailslurp_client.models.update_group_contacts import UpdateGroupContacts
 from mailslurp_client.models.update_inbox_options import UpdateInboxOptions
 from mailslurp_client.models.upload_attachment_options import UploadAttachmentOptions
+from mailslurp_client.models.user_dto import UserDto
+from mailslurp_client.models.validate_email_address_list_options import ValidateEmailAddressListOptions
+from mailslurp_client.models.validate_email_address_list_result import ValidateEmailAddressListResult
 from mailslurp_client.models.validation_dto import ValidationDto
 from mailslurp_client.models.validation_message import ValidationMessage
 from mailslurp_client.models.verify_email_address_options import VerifyEmailAddressOptions
