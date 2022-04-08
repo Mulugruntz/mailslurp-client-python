@@ -57,7 +57,6 @@ class TestWebhookResultDto(unittest.TestCase):
         else :
             return WebhookResultDto(
                 user_id = '0',
-                inbox_id = '0',
                 webhook_id = '0',
                 webhook_url = '0',
                 message_id = '0',

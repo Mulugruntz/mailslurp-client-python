@@ -72,7 +72,8 @@ class WebhookProjection(object):
             self.name = name
         self.id = id
         self.url = url
-        self.inbox_id = inbox_id
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
         if event_name is not None:
             self.event_name = event_name
         self.created_at = created_at
@@ -163,8 +164,6 @@ class WebhookProjection(object):
         :param inbox_id: The inbox_id of this WebhookProjection.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -186,7 +185,7 @@ class WebhookProjection(object):
         :param event_name: The event_name of this WebhookProjection.  # noqa: E501
         :type: str
         """
-        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ"]  # noqa: E501
+        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ", "BOUNCE", "BOUNCE_RECIPIENT"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `event_name` ({0}), must be one of {1}"  # noqa: E501

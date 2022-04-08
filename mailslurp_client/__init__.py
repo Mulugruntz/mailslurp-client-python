@@ -15,7 +15,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "15.7.8"
+__version__ = "15.7.10"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -195,6 +195,8 @@ from mailslurp_client.models.validation_dto import ValidationDto
 from mailslurp_client.models.validation_message import ValidationMessage
 from mailslurp_client.models.verify_email_address_options import VerifyEmailAddressOptions
 from mailslurp_client.models.wait_for_conditions import WaitForConditions
+from mailslurp_client.models.webhook_bounce_payload import WebhookBouncePayload
+from mailslurp_client.models.webhook_bounce_recipient_payload import WebhookBounceRecipientPayload
 from mailslurp_client.models.webhook_dto import WebhookDto
 from mailslurp_client.models.webhook_email_opened_payload import WebhookEmailOpenedPayload
 from mailslurp_client.models.webhook_email_read_payload import WebhookEmailReadPayload

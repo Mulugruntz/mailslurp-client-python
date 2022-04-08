@@ -57,6 +57,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_delete_all_inbox_emails(self):
+        """Test case for delete_all_inbox_emails
+
+        Delete all emails in a given inboxes.  # noqa: E501
+        """
+        pass
+
     def test_delete_all_inboxes(self):
         """Test case for delete_all_inboxes
 

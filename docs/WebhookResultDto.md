@@ -5,7 +5,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | [optional] 
 **user_id** | **str** |  | 
-**inbox_id** | **str** |  | 
+**inbox_id** | **str** |  | [optional] 
 **webhook_id** | **str** |  | 
 **webhook_url** | **str** |  | 
 **message_id** | **str** |  | 

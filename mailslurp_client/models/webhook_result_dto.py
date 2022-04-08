@@ -98,7 +98,8 @@ class WebhookResultDto(object):
         if id is not None:
             self.id = id
         self.user_id = user_id
-        self.inbox_id = inbox_id
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
         self.webhook_id = webhook_id
         self.webhook_url = webhook_url
         self.message_id = message_id
@@ -180,8 +181,6 @@ class WebhookResultDto(object):
         :param inbox_id: The inbox_id of this WebhookResultDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -324,7 +323,7 @@ class WebhookResultDto(object):
         """
         if self.local_vars_configuration.client_side_validation and webhook_event is None:  # noqa: E501
             raise ValueError("Invalid value for `webhook_event`, must not be `None`")  # noqa: E501
-        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ"]  # noqa: E501
+        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ", "BOUNCE", "BOUNCE_RECIPIENT"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and webhook_event not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `webhook_event` ({0}), must be one of {1}"  # noqa: E501
