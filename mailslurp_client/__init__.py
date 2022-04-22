@@ -5,7 +5,7 @@
 """
     MailSlurp API
 
-    MailSlurp is an API for sending and receiving emails from dynamically allocated email addresses. It's designed for developers and QA teams to test applications, process inbound emails, send templated notifications, attachments, and more.  ## Resources  - [Homepage](https://www.mailslurp.com) - Get an [API KEY](https://app.mailslurp.com/sign-up/) - Generated [SDK Clients](https://www.mailslurp.com/docs/) - [Examples](https://github.com/mailslurp/examples) repository  # noqa: E501
+    MailSlurp is an API for sending and receiving emails from dynamically allocated email addresses. It's designed for developers and QA teams to test applications, process inbound emails, send templated notifications, attachments, and more.  ## Resources  - [Homepage](https://www.mailslurp.com) - Get an [API KEY](https://app.mailslurp.com/sign-up/) - Generated [SDK Clients](https://docs.mailslurp.com/) - [Examples](https://github.com/mailslurp/examples) repository  # noqa: E501
 
     The version of the OpenAPI document: 6.5.2
     Contact: contact@mailslurp.dev
@@ -15,7 +15,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "15.7.12"
+__version__ = "15.7.13"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -41,7 +41,6 @@ from mailslurp_client.api.template_controller_api import TemplateControllerApi
 from mailslurp_client.api.tracking_controller_api import TrackingControllerApi
 from mailslurp_client.api.wait_for_controller_api import WaitForControllerApi
 from mailslurp_client.api.webhook_controller_api import WebhookControllerApi
-from mailslurp_client.api.api_internal_controller_api import ApiInternalControllerApi
 
 # import ApiClient
 from mailslurp_client.api_client import ApiClient
@@ -108,7 +107,6 @@ from mailslurp_client.models.filter_bounced_recipients_options import FilterBoun
 from mailslurp_client.models.filter_bounced_recipients_result import FilterBouncedRecipientsResult
 from mailslurp_client.models.flush_expired_inboxes_result import FlushExpiredInboxesResult
 from mailslurp_client.models.forward_email_options import ForwardEmailOptions
-from mailslurp_client.models.get_or_create_saml_user_options import GetOrCreateSamlUserOptions
 from mailslurp_client.models.gravatar_url import GravatarUrl
 from mailslurp_client.models.group_contacts_dto import GroupContactsDto
 from mailslurp_client.models.group_dto import GroupDto
@@ -188,7 +186,6 @@ from mailslurp_client.models.update_domain_options import UpdateDomainOptions
 from mailslurp_client.models.update_group_contacts import UpdateGroupContacts
 from mailslurp_client.models.update_inbox_options import UpdateInboxOptions
 from mailslurp_client.models.upload_attachment_options import UploadAttachmentOptions
-from mailslurp_client.models.user_dto import UserDto
 from mailslurp_client.models.validate_email_address_list_options import ValidateEmailAddressListOptions
 from mailslurp_client.models.validate_email_address_list_result import ValidateEmailAddressListResult
 from mailslurp_client.models.validation_dto import ValidationDto

@@ -3,7 +3,7 @@
 """
     MailSlurp API
 
-    MailSlurp is an API for sending and receiving emails from dynamically allocated email addresses. It's designed for developers and QA teams to test applications, process inbound emails, send templated notifications, attachments, and more.  ## Resources  - [Homepage](https://www.mailslurp.com) - Get an [API KEY](https://app.mailslurp.com/sign-up/) - Generated [SDK Clients](https://www.mailslurp.com/docs/) - [Examples](https://github.com/mailslurp/examples) repository  # noqa: E501
+    MailSlurp is an API for sending and receiving emails from dynamically allocated email addresses. It's designed for developers and QA teams to test applications, process inbound emails, send templated notifications, attachments, and more.  ## Resources  - [Homepage](https://www.mailslurp.com) - Get an [API KEY](https://app.mailslurp.com/sign-up/) - Generated [SDK Clients](https://docs.mailslurp.com/) - [Examples](https://github.com/mailslurp/examples) repository  # noqa: E501
 
     The version of the OpenAPI document: 6.5.2
     Contact: contact@mailslurp.dev
@@ -37,8 +37,8 @@ class ThreadProjection(object):
         'name': 'str',
         'id': 'str',
         'subject': 'str',
-        'inbox_id': 'str',
         'user_id': 'str',
+        'inbox_id': 'str',
         'to': 'list[str]',
         'bcc': 'list[str]',
         'cc': 'list[str]',
@@ -51,8 +51,8 @@ class ThreadProjection(object):
         'name': 'name',
         'id': 'id',
         'subject': 'subject',
-        'inbox_id': 'inboxId',
         'user_id': 'userId',
+        'inbox_id': 'inboxId',
         'to': 'to',
         'bcc': 'bcc',
         'cc': 'cc',
@@ -61,7 +61,7 @@ class ThreadProjection(object):
         'alias_id': 'aliasId'
     }
 
-    def __init__(self, name=None, id=None, subject=None, inbox_id=None, user_id=None, to=None, bcc=None, cc=None, created_at=None, updated_at=None, alias_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, id=None, subject=None, user_id=None, inbox_id=None, to=None, bcc=None, cc=None, created_at=None, updated_at=None, alias_id=None, local_vars_configuration=None):  # noqa: E501
         """ThreadProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -70,8 +70,8 @@ class ThreadProjection(object):
         self._name = None
         self._id = None
         self._subject = None
-        self._inbox_id = None
         self._user_id = None
+        self._inbox_id = None
         self._to = None
         self._bcc = None
         self._cc = None
@@ -85,8 +85,8 @@ class ThreadProjection(object):
         self.id = id
         if subject is not None:
             self.subject = subject
-        self.inbox_id = inbox_id
         self.user_id = user_id
+        self.inbox_id = inbox_id
         self.to = to
         if bcc is not None:
             self.bcc = bcc
@@ -162,29 +162,6 @@ class ThreadProjection(object):
         self._subject = subject
 
     @property
-    def inbox_id(self):
-        """Gets the inbox_id of this ThreadProjection.  # noqa: E501
-
-
-        :return: The inbox_id of this ThreadProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._inbox_id
-
-    @inbox_id.setter
-    def inbox_id(self, inbox_id):
-        """Sets the inbox_id of this ThreadProjection.
-
-
-        :param inbox_id: The inbox_id of this ThreadProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
-
-        self._inbox_id = inbox_id
-
-    @property
     def user_id(self):
         """Gets the user_id of this ThreadProjection.  # noqa: E501
 
@@ -206,6 +183,29 @@ class ThreadProjection(object):
             raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
+
+    @property
+    def inbox_id(self):
+        """Gets the inbox_id of this ThreadProjection.  # noqa: E501
+
+
+        :return: The inbox_id of this ThreadProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._inbox_id
+
+    @inbox_id.setter
+    def inbox_id(self, inbox_id):
+        """Sets the inbox_id of this ThreadProjection.
+
+
+        :param inbox_id: The inbox_id of this ThreadProjection.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
+
+        self._inbox_id = inbox_id
 
     @property
     def to(self):

@@ -7,16 +7,16 @@ Name | Type | Description | Notes
 **id** | **str** |  | 
 **_from** | **str** |  | [optional] 
 **subject** | **str** |  | [optional] 
-**inbox_id** | **str** |  | 
 **attachments** | **list[str]** |  | [optional] 
+**inbox_id** | **str** |  | 
 **to** | **list[str]** |  | 
 **bcc** | **list[str]** |  | [optional] 
 **cc** | **list[str]** |  | [optional] 
 **created_at** | **datetime** |  | 
-**team_access** | **bool** |  | [optional] 
 **read** | **bool** |  | [optional] 
 **body_md5_hash** | **str** |  | [optional] 
 **body_excerpt** | **str** |  | [optional] 
+**team_access** | **bool** |  | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

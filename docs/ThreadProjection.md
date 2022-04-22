@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **name** | **str** |  | [optional] 
 **id** | **str** |  | 
 **subject** | **str** |  | [optional] 
-**inbox_id** | **str** |  | 
 **user_id** | **str** |  | 
+**inbox_id** | **str** |  | 
 **to** | **list[str]** |  | 
 **bcc** | **list[str]** |  | [optional] 
 **cc** | **list[str]** |  | [optional] 

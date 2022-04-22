@@ -3,7 +3,7 @@
 """
     MailSlurp API
 
-    MailSlurp is an API for sending and receiving emails from dynamically allocated email addresses. It's designed for developers and QA teams to test applications, process inbound emails, send templated notifications, attachments, and more.  ## Resources  - [Homepage](https://www.mailslurp.com) - Get an [API KEY](https://app.mailslurp.com/sign-up/) - Generated [SDK Clients](https://www.mailslurp.com/docs/) - [Examples](https://github.com/mailslurp/examples) repository  # noqa: E501
+    MailSlurp is an API for sending and receiving emails from dynamically allocated email addresses. It's designed for developers and QA teams to test applications, process inbound emails, send templated notifications, attachments, and more.  ## Resources  - [Homepage](https://www.mailslurp.com) - Get an [API KEY](https://app.mailslurp.com/sign-up/) - Generated [SDK Clients](https://docs.mailslurp.com/) - [Examples](https://github.com/mailslurp/examples) repository  # noqa: E501
 
     The version of the OpenAPI document: 6.5.2
     Contact: contact@mailslurp.dev
@@ -37,35 +37,35 @@ class EmailProjection(object):
         'id': 'str',
         '_from': 'str',
         'subject': 'str',
-        'inbox_id': 'str',
         'attachments': 'list[str]',
+        'inbox_id': 'str',
         'to': 'list[str]',
         'bcc': 'list[str]',
         'cc': 'list[str]',
         'created_at': 'datetime',
-        'team_access': 'bool',
         'read': 'bool',
         'body_md5_hash': 'str',
-        'body_excerpt': 'str'
+        'body_excerpt': 'str',
+        'team_access': 'bool'
     }
 
     attribute_map = {
         'id': 'id',
         '_from': 'from',
         'subject': 'subject',
-        'inbox_id': 'inboxId',
         'attachments': 'attachments',
+        'inbox_id': 'inboxId',
         'to': 'to',
         'bcc': 'bcc',
         'cc': 'cc',
         'created_at': 'createdAt',
-        'team_access': 'teamAccess',
         'read': 'read',
         'body_md5_hash': 'bodyMD5Hash',
-        'body_excerpt': 'bodyExcerpt'
+        'body_excerpt': 'bodyExcerpt',
+        'team_access': 'teamAccess'
     }
 
-    def __init__(self, id=None, _from=None, subject=None, inbox_id=None, attachments=None, to=None, bcc=None, cc=None, created_at=None, team_access=None, read=None, body_md5_hash=None, body_excerpt=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, _from=None, subject=None, attachments=None, inbox_id=None, to=None, bcc=None, cc=None, created_at=None, read=None, body_md5_hash=None, body_excerpt=None, team_access=None, local_vars_configuration=None):  # noqa: E501
         """EmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -74,16 +74,16 @@ class EmailProjection(object):
         self._id = None
         self.__from = None
         self._subject = None
-        self._inbox_id = None
         self._attachments = None
+        self._inbox_id = None
         self._to = None
         self._bcc = None
         self._cc = None
         self._created_at = None
-        self._team_access = None
         self._read = None
         self._body_md5_hash = None
         self._body_excerpt = None
+        self._team_access = None
         self.discriminator = None
 
         self.id = id
@@ -91,23 +91,23 @@ class EmailProjection(object):
             self._from = _from
         if subject is not None:
             self.subject = subject
-        self.inbox_id = inbox_id
         if attachments is not None:
             self.attachments = attachments
+        self.inbox_id = inbox_id
         self.to = to
         if bcc is not None:
             self.bcc = bcc
         if cc is not None:
             self.cc = cc
         self.created_at = created_at
-        if team_access is not None:
-            self.team_access = team_access
         if read is not None:
             self.read = read
         if body_md5_hash is not None:
             self.body_md5_hash = body_md5_hash
         if body_excerpt is not None:
             self.body_excerpt = body_excerpt
+        if team_access is not None:
+            self.team_access = team_access
 
     @property
     def id(self):
@@ -175,6 +175,27 @@ class EmailProjection(object):
         self._subject = subject
 
     @property
+    def attachments(self):
+        """Gets the attachments of this EmailProjection.  # noqa: E501
+
+
+        :return: The attachments of this EmailProjection.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._attachments
+
+    @attachments.setter
+    def attachments(self, attachments):
+        """Sets the attachments of this EmailProjection.
+
+
+        :param attachments: The attachments of this EmailProjection.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._attachments = attachments
+
+    @property
     def inbox_id(self):
         """Gets the inbox_id of this EmailProjection.  # noqa: E501
 
@@ -196,27 +217,6 @@ class EmailProjection(object):
             raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
-
-    @property
-    def attachments(self):
-        """Gets the attachments of this EmailProjection.  # noqa: E501
-
-
-        :return: The attachments of this EmailProjection.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._attachments
-
-    @attachments.setter
-    def attachments(self, attachments):
-        """Sets the attachments of this EmailProjection.
-
-
-        :param attachments: The attachments of this EmailProjection.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._attachments = attachments
 
     @property
     def to(self):
@@ -307,27 +307,6 @@ class EmailProjection(object):
         self._created_at = created_at
 
     @property
-    def team_access(self):
-        """Gets the team_access of this EmailProjection.  # noqa: E501
-
-
-        :return: The team_access of this EmailProjection.  # noqa: E501
-        :rtype: bool
-        """
-        return self._team_access
-
-    @team_access.setter
-    def team_access(self, team_access):
-        """Sets the team_access of this EmailProjection.
-
-
-        :param team_access: The team_access of this EmailProjection.  # noqa: E501
-        :type: bool
-        """
-
-        self._team_access = team_access
-
-    @property
     def read(self):
         """Gets the read of this EmailProjection.  # noqa: E501
 
@@ -389,6 +368,27 @@ class EmailProjection(object):
         """
 
         self._body_excerpt = body_excerpt
+
+    @property
+    def team_access(self):
+        """Gets the team_access of this EmailProjection.  # noqa: E501
+
+
+        :return: The team_access of this EmailProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._team_access
+
+    @team_access.setter
+    def team_access(self, team_access):
+        """Sets the team_access of this EmailProjection.
+
+
+        :param team_access: The team_access of this EmailProjection.  # noqa: E501
+        :type: bool
+        """
+
+        self._team_access = team_access
 
     def to_dict(self):
         """Returns the model properties as a dict"""
