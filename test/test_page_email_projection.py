@@ -42,10 +42,10 @@ class TestPageEmailProjection(unittest.TestCase):
                         id = '0', 
                         from = '0', 
                         subject = '0', 
+                        inbox_id = '0', 
                         attachments = [
                             '0'
                             ], 
-                        inbox_id = '0', 
                         to = [
                             '0'
                             ], 
@@ -56,10 +56,10 @@ class TestPageEmailProjection(unittest.TestCase):
                             '0'
                             ], 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        team_access = True, 
                         read = True, 
                         body_md5_hash = '0', 
-                        body_excerpt = '0', 
-                        team_access = True, )
+                        body_excerpt = '0', )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
                     offset = 56, 
@@ -72,17 +72,17 @@ class TestPageEmailProjection(unittest.TestCase):
                     paged = True, 
                     unpaged = True, ), 
                 total = 56, 
-                last = True, 
                 total_elements = 56, 
                 total_pages = 56, 
+                last = True, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
                     sorted = True, 
                     unsorted = True, ), 
-                first = True, 
                 number_of_elements = 56, 
+                first = True, 
                 empty = True
             )
         else :

@@ -9,9 +9,9 @@ Name | Type | Description | Notes
 **user_id** | **str** |  | 
 **email_address** | **str** |  | 
 **inbox_id** | **str** |  | 
+**updated_at** | **datetime** |  | 
 **created_at** | **datetime** |  | 
 **use_threads** | **bool** |  | [optional] 
-**updated_at** | **datetime** |  | 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

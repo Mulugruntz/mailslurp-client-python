@@ -38,8 +38,8 @@ class SentEmailProjection(object):
         '_from': 'str',
         'user_id': 'str',
         'subject': 'str',
-        'attachments': 'list[str]',
         'inbox_id': 'str',
+        'attachments': 'list[str]',
         'to': 'list[str]',
         'bcc': 'list[str]',
         'cc': 'list[str]',
@@ -52,8 +52,8 @@ class SentEmailProjection(object):
         '_from': 'from',
         'user_id': 'userId',
         'subject': 'subject',
-        'attachments': 'attachments',
         'inbox_id': 'inboxId',
+        'attachments': 'attachments',
         'to': 'to',
         'bcc': 'bcc',
         'cc': 'cc',
@@ -61,7 +61,7 @@ class SentEmailProjection(object):
         'body_md5_hash': 'bodyMD5Hash'
     }
 
-    def __init__(self, id=None, _from=None, user_id=None, subject=None, attachments=None, inbox_id=None, to=None, bcc=None, cc=None, created_at=None, body_md5_hash=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, _from=None, user_id=None, subject=None, inbox_id=None, attachments=None, to=None, bcc=None, cc=None, created_at=None, body_md5_hash=None, local_vars_configuration=None):  # noqa: E501
         """SentEmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -71,8 +71,8 @@ class SentEmailProjection(object):
         self.__from = None
         self._user_id = None
         self._subject = None
-        self._attachments = None
         self._inbox_id = None
+        self._attachments = None
         self._to = None
         self._bcc = None
         self._cc = None
@@ -86,8 +86,8 @@ class SentEmailProjection(object):
         self.user_id = user_id
         if subject is not None:
             self.subject = subject
-        self.attachments = attachments
         self.inbox_id = inbox_id
+        self.attachments = attachments
         self.to = to
         self.bcc = bcc
         self.cc = cc
@@ -184,29 +184,6 @@ class SentEmailProjection(object):
         self._subject = subject
 
     @property
-    def attachments(self):
-        """Gets the attachments of this SentEmailProjection.  # noqa: E501
-
-
-        :return: The attachments of this SentEmailProjection.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._attachments
-
-    @attachments.setter
-    def attachments(self, attachments):
-        """Sets the attachments of this SentEmailProjection.
-
-
-        :param attachments: The attachments of this SentEmailProjection.  # noqa: E501
-        :type: list[str]
-        """
-        if self.local_vars_configuration.client_side_validation and attachments is None:  # noqa: E501
-            raise ValueError("Invalid value for `attachments`, must not be `None`")  # noqa: E501
-
-        self._attachments = attachments
-
-    @property
     def inbox_id(self):
         """Gets the inbox_id of this SentEmailProjection.  # noqa: E501
 
@@ -228,6 +205,29 @@ class SentEmailProjection(object):
             raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
+
+    @property
+    def attachments(self):
+        """Gets the attachments of this SentEmailProjection.  # noqa: E501
+
+
+        :return: The attachments of this SentEmailProjection.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._attachments
+
+    @attachments.setter
+    def attachments(self, attachments):
+        """Sets the attachments of this SentEmailProjection.
+
+
+        :param attachments: The attachments of this SentEmailProjection.  # noqa: E501
+        :type: list[str]
+        """
+        if self.local_vars_configuration.client_side_validation and attachments is None:  # noqa: E501
+            raise ValueError("Invalid value for `attachments`, must not be `None`")  # noqa: E501
+
+        self._attachments = attachments
 
     @property
     def to(self):
