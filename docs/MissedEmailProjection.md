@@ -1,5 +1,6 @@
 # MissedEmailProjection
 
+Missed email data
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

@@ -1,5 +1,6 @@
 # BounceProjection
 
+Bounced email event
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

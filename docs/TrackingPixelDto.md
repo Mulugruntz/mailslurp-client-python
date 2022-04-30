@@ -1,5 +1,6 @@
 # TrackingPixelDto
 
+Tracking pixel
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

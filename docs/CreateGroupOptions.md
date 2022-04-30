@@ -1,5 +1,6 @@
 # CreateGroupOptions
 
+Create contact group options
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

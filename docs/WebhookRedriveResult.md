@@ -1,5 +1,6 @@
 # WebhookRedriveResult
 
+Result of retrying webhook
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

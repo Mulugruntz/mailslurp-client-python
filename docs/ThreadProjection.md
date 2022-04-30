@@ -10,10 +10,10 @@ Name | Type | Description | Notes
 **user_id** | **str** |  | 
 **inbox_id** | **str** |  | 
 **to** | **list[str]** |  | 
-**updated_at** | **datetime** |  | 
 **bcc** | **list[str]** |  | [optional] 
 **cc** | **list[str]** |  | [optional] 
 **created_at** | **datetime** |  | 
+**updated_at** | **datetime** |  | 
 **alias_id** | **str** |  | 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)

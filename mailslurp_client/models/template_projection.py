@@ -36,20 +36,20 @@ class TemplateProjection(object):
     openapi_types = {
         'name': 'str',
         'id': 'str',
-        'updated_at': 'datetime',
         'created_at': 'datetime',
-        'variables': 'list[str]'
+        'variables': 'list[str]',
+        'updated_at': 'datetime'
     }
 
     attribute_map = {
         'name': 'name',
         'id': 'id',
-        'updated_at': 'updatedAt',
         'created_at': 'createdAt',
-        'variables': 'variables'
+        'variables': 'variables',
+        'updated_at': 'updatedAt'
     }
 
-    def __init__(self, name=None, id=None, updated_at=None, created_at=None, variables=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, id=None, created_at=None, variables=None, updated_at=None, local_vars_configuration=None):  # noqa: E501
         """TemplateProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -57,16 +57,16 @@ class TemplateProjection(object):
 
         self._name = None
         self._id = None
-        self._updated_at = None
         self._created_at = None
         self._variables = None
+        self._updated_at = None
         self.discriminator = None
 
         self.name = name
         self.id = id
-        self.updated_at = updated_at
         self.created_at = created_at
         self.variables = variables
+        self.updated_at = updated_at
 
     @property
     def name(self):
@@ -115,29 +115,6 @@ class TemplateProjection(object):
         self._id = id
 
     @property
-    def updated_at(self):
-        """Gets the updated_at of this TemplateProjection.  # noqa: E501
-
-
-        :return: The updated_at of this TemplateProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._updated_at
-
-    @updated_at.setter
-    def updated_at(self, updated_at):
-        """Sets the updated_at of this TemplateProjection.
-
-
-        :param updated_at: The updated_at of this TemplateProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
-
-        self._updated_at = updated_at
-
-    @property
     def created_at(self):
         """Gets the created_at of this TemplateProjection.  # noqa: E501
 
@@ -182,6 +159,29 @@ class TemplateProjection(object):
             raise ValueError("Invalid value for `variables`, must not be `None`")  # noqa: E501
 
         self._variables = variables
+
+    @property
+    def updated_at(self):
+        """Gets the updated_at of this TemplateProjection.  # noqa: E501
+
+
+        :return: The updated_at of this TemplateProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._updated_at
+
+    @updated_at.setter
+    def updated_at(self, updated_at):
+        """Sets the updated_at of this TemplateProjection.
+
+
+        :param updated_at: The updated_at of this TemplateProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
+
+        self._updated_at = updated_at
 
     def to_dict(self):
         """Returns the model properties as a dict"""

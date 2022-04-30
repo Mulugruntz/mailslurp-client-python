@@ -1,5 +1,6 @@
 # CreateTemplateOptions
 
+Options for creating email templates
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

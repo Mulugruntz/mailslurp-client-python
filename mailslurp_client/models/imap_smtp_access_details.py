@@ -84,6 +84,7 @@ class ImapSmtpAccessDetails(object):
     def smtp_server_host(self):
         """Gets the smtp_server_host of this ImapSmtpAccessDetails.  # noqa: E501
 
+        SMTP server host domain  # noqa: E501
 
         :return: The smtp_server_host of this ImapSmtpAccessDetails.  # noqa: E501
         :rtype: str
@@ -94,6 +95,7 @@ class ImapSmtpAccessDetails(object):
     def smtp_server_host(self, smtp_server_host):
         """Sets the smtp_server_host of this ImapSmtpAccessDetails.
 
+        SMTP server host domain  # noqa: E501
 
         :param smtp_server_host: The smtp_server_host of this ImapSmtpAccessDetails.  # noqa: E501
         :type: str
@@ -107,6 +109,7 @@ class ImapSmtpAccessDetails(object):
     def smtp_server_port(self):
         """Gets the smtp_server_port of this ImapSmtpAccessDetails.  # noqa: E501
 
+        SMTP server host port  # noqa: E501
 
         :return: The smtp_server_port of this ImapSmtpAccessDetails.  # noqa: E501
         :rtype: int
@@ -117,6 +120,7 @@ class ImapSmtpAccessDetails(object):
     def smtp_server_port(self, smtp_server_port):
         """Sets the smtp_server_port of this ImapSmtpAccessDetails.
 
+        SMTP server host port  # noqa: E501
 
         :param smtp_server_port: The smtp_server_port of this ImapSmtpAccessDetails.  # noqa: E501
         :type: int
@@ -130,6 +134,7 @@ class ImapSmtpAccessDetails(object):
     def smtp_username(self):
         """Gets the smtp_username of this ImapSmtpAccessDetails.  # noqa: E501
 
+        SMTP username for login  # noqa: E501
 
         :return: The smtp_username of this ImapSmtpAccessDetails.  # noqa: E501
         :rtype: str
@@ -140,6 +145,7 @@ class ImapSmtpAccessDetails(object):
     def smtp_username(self, smtp_username):
         """Sets the smtp_username of this ImapSmtpAccessDetails.
 
+        SMTP username for login  # noqa: E501
 
         :param smtp_username: The smtp_username of this ImapSmtpAccessDetails.  # noqa: E501
         :type: str
@@ -153,6 +159,7 @@ class ImapSmtpAccessDetails(object):
     def smtp_password(self):
         """Gets the smtp_password of this ImapSmtpAccessDetails.  # noqa: E501
 
+        SMTP  for login  # noqa: E501
 
         :return: The smtp_password of this ImapSmtpAccessDetails.  # noqa: E501
         :rtype: str
@@ -163,6 +170,7 @@ class ImapSmtpAccessDetails(object):
     def smtp_password(self, smtp_password):
         """Sets the smtp_password of this ImapSmtpAccessDetails.
 
+        SMTP  for login  # noqa: E501
 
         :param smtp_password: The smtp_password of this ImapSmtpAccessDetails.  # noqa: E501
         :type: str
@@ -176,6 +184,7 @@ class ImapSmtpAccessDetails(object):
     def imap_server_host(self):
         """Gets the imap_server_host of this ImapSmtpAccessDetails.  # noqa: E501
 
+        IMAP server host domain  # noqa: E501
 
         :return: The imap_server_host of this ImapSmtpAccessDetails.  # noqa: E501
         :rtype: str
@@ -186,6 +195,7 @@ class ImapSmtpAccessDetails(object):
     def imap_server_host(self, imap_server_host):
         """Sets the imap_server_host of this ImapSmtpAccessDetails.
 
+        IMAP server host domain  # noqa: E501
 
         :param imap_server_host: The imap_server_host of this ImapSmtpAccessDetails.  # noqa: E501
         :type: str
@@ -199,6 +209,7 @@ class ImapSmtpAccessDetails(object):
     def imap_server_port(self):
         """Gets the imap_server_port of this ImapSmtpAccessDetails.  # noqa: E501
 
+        IMAP server host port  # noqa: E501
 
         :return: The imap_server_port of this ImapSmtpAccessDetails.  # noqa: E501
         :rtype: int
@@ -209,6 +220,7 @@ class ImapSmtpAccessDetails(object):
     def imap_server_port(self, imap_server_port):
         """Sets the imap_server_port of this ImapSmtpAccessDetails.
 
+        IMAP server host port  # noqa: E501
 
         :param imap_server_port: The imap_server_port of this ImapSmtpAccessDetails.  # noqa: E501
         :type: int
@@ -222,6 +234,7 @@ class ImapSmtpAccessDetails(object):
     def imap_username(self):
         """Gets the imap_username of this ImapSmtpAccessDetails.  # noqa: E501
 
+        IMAP username for login  # noqa: E501
 
         :return: The imap_username of this ImapSmtpAccessDetails.  # noqa: E501
         :rtype: str
@@ -232,6 +245,7 @@ class ImapSmtpAccessDetails(object):
     def imap_username(self, imap_username):
         """Sets the imap_username of this ImapSmtpAccessDetails.
 
+        IMAP username for login  # noqa: E501
 
         :param imap_username: The imap_username of this ImapSmtpAccessDetails.  # noqa: E501
         :type: str
@@ -245,6 +259,7 @@ class ImapSmtpAccessDetails(object):
     def imap_password(self):
         """Gets the imap_password of this ImapSmtpAccessDetails.  # noqa: E501
 
+        IMAP password for login  # noqa: E501
 
         :return: The imap_password of this ImapSmtpAccessDetails.  # noqa: E501
         :rtype: str
@@ -255,6 +270,7 @@ class ImapSmtpAccessDetails(object):
     def imap_password(self, imap_password):
         """Sets the imap_password of this ImapSmtpAccessDetails.
 
+        IMAP password for login  # noqa: E501
 
         :param imap_password: The imap_password of this ImapSmtpAccessDetails.  # noqa: E501
         :type: str

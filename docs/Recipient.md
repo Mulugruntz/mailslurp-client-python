@@ -1,5 +1,6 @@
 # Recipient
 
+Email recipient
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

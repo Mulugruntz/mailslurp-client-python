@@ -1,5 +1,6 @@
 # TemplateVariable
 
+Variable for use with email template
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

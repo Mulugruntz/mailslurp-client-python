@@ -1,5 +1,6 @@
 # InboxForwarderDto
 
+Inbox forwarder
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

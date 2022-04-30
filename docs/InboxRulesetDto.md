@@ -1,5 +1,6 @@
 # InboxRulesetDto
 
+Rules for inbox
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

@@ -1,5 +1,6 @@
 # TrackingPixelProjection
 
+Tracking pixel data
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
@@ -7,9 +8,9 @@ Name | Type | Description | Notes
 **id** | **str** |  | 
 **user_id** | **str** |  | 
 **inbox_id** | **str** |  | [optional] 
-**seen** | **bool** |  | 
 **created_at** | **datetime** |  | 
 **recipient** | **str** |  | [optional] 
+**seen** | **bool** |  | 
 **seen_at** | **datetime** |  | [optional] 
 **sent_email_id** | **str** |  | [optional] 
 

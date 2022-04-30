@@ -1,5 +1,6 @@
 # OrganizationInboxProjection
 
+Organization team inbox
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

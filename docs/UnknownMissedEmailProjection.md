@@ -1,5 +1,6 @@
 # UnknownMissedEmailProjection
 
+Unknown missed email projection
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

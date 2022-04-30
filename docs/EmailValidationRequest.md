@@ -1,5 +1,6 @@
 # EmailValidationRequest
 
+Email validation request
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

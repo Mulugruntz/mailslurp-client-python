@@ -1,5 +1,6 @@
 # FlushExpiredInboxesResult
 
+Result from calling expire on any inboxes that have applicable expiration dates given current time.
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

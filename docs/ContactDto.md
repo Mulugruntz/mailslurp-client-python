@@ -1,5 +1,6 @@
 # ContactDto
 
+Contact object. For saving a user in contact book.
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

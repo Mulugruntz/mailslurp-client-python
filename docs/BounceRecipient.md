@@ -1,5 +1,6 @@
 # BounceRecipient
 
+Bounced email recipient address
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

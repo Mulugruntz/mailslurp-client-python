@@ -1,5 +1,6 @@
 # GroupContactsDto
 
+Describes contacts attached to a contact group
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

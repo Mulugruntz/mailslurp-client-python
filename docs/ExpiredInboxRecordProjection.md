@@ -1,5 +1,6 @@
 # ExpiredInboxRecordProjection
 
+Record of inbox expiration
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

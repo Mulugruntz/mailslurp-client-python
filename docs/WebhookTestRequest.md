@@ -1,5 +1,6 @@
 # WebhookTestRequest
 
+Result of webhook test request
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

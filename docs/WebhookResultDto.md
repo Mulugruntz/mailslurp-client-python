@@ -1,5 +1,6 @@
 # WebhookResultDto
 
+Result of a webhook notification
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

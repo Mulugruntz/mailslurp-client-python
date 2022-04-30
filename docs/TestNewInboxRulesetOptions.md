@@ -1,5 +1,6 @@
 # TestNewInboxRulesetOptions
 
+Test inbox ruleset options
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

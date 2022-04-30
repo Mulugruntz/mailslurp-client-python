@@ -1,5 +1,6 @@
 # ImapFlagOperationOptions
 
+IMAP operation flags
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

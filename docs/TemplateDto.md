@@ -1,5 +1,6 @@
 # TemplateDto
 
+Email template
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

@@ -1,5 +1,6 @@
 # InboxPreview
 
+Inbox data
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

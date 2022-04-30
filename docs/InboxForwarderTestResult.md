@@ -1,5 +1,6 @@
 # InboxForwarderTestResult
 
+Results of inbox forwarder test
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

@@ -1,5 +1,6 @@
 # CreateContactOptions
 
+Options for creating an email contact in address book
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

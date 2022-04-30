@@ -1,5 +1,6 @@
 # SimpleSendEmailOptions
 
+Simplified send email options
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

@@ -1,5 +1,6 @@
 # InboxRulesetTestResult
 
+Result of test of inbox ruleset
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
