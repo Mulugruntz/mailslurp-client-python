@@ -50,7 +50,9 @@ class SentEmailDto(object):
         'is_html': 'bool',
         'sent_at': 'datetime',
         'pixel_ids': 'list[str]',
-        'message_id': 'str'
+        'message_id': 'str',
+        'virtual_send': 'bool',
+        'html': 'bool'
     }
 
     attribute_map = {
@@ -70,10 +72,12 @@ class SentEmailDto(object):
         'is_html': 'isHTML',
         'sent_at': 'sentAt',
         'pixel_ids': 'pixelIds',
-        'message_id': 'messageId'
+        'message_id': 'messageId',
+        'virtual_send': 'virtualSend',
+        'html': 'html'
     }
 
-    def __init__(self, id=None, user_id=None, inbox_id=None, to=None, _from=None, reply_to=None, cc=None, bcc=None, attachments=None, subject=None, body_md5_hash=None, body=None, charset=None, is_html=None, sent_at=None, pixel_ids=None, message_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, inbox_id=None, to=None, _from=None, reply_to=None, cc=None, bcc=None, attachments=None, subject=None, body_md5_hash=None, body=None, charset=None, is_html=None, sent_at=None, pixel_ids=None, message_id=None, virtual_send=None, html=None, local_vars_configuration=None):  # noqa: E501
         """SentEmailDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -96,6 +100,8 @@ class SentEmailDto(object):
         self._sent_at = None
         self._pixel_ids = None
         self._message_id = None
+        self._virtual_send = None
+        self._html = None
         self.discriminator = None
 
         self.id = id
@@ -128,6 +134,10 @@ class SentEmailDto(object):
             self.pixel_ids = pixel_ids
         if message_id is not None:
             self.message_id = message_id
+        if virtual_send is not None:
+            self.virtual_send = virtual_send
+        if html is not None:
+            self.html = html
 
     @property
     def id(self):
@@ -505,6 +515,48 @@ class SentEmailDto(object):
         """
 
         self._message_id = message_id
+
+    @property
+    def virtual_send(self):
+        """Gets the virtual_send of this SentEmailDto.  # noqa: E501
+
+
+        :return: The virtual_send of this SentEmailDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._virtual_send
+
+    @virtual_send.setter
+    def virtual_send(self, virtual_send):
+        """Sets the virtual_send of this SentEmailDto.
+
+
+        :param virtual_send: The virtual_send of this SentEmailDto.  # noqa: E501
+        :type: bool
+        """
+
+        self._virtual_send = virtual_send
+
+    @property
+    def html(self):
+        """Gets the html of this SentEmailDto.  # noqa: E501
+
+
+        :return: The html of this SentEmailDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._html
+
+    @html.setter
+    def html(self, html):
+        """Sets the html of this SentEmailDto.
+
+
+        :param html: The html of this SentEmailDto.  # noqa: E501
+        :type: bool
+        """
+
+        self._html = html
 
     def to_dict(self):
         """Returns the model properties as a dict"""

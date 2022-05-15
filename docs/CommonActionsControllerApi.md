@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 
 # **create_new_email_address**
-> InboxDto create_new_email_address(allow_team_access=allow_team_access, use_domain_pool=use_domain_pool, expires_at=expires_at, expires_in=expires_in, email_address=email_address, inbox_type=inbox_type, description=description, name=name, tags=tags, favourite=favourite)
+> InboxDto create_new_email_address(allow_team_access=allow_team_access, use_domain_pool=use_domain_pool, expires_at=expires_at, expires_in=expires_in, email_address=email_address, inbox_type=inbox_type, description=description, name=name, tags=tags, favourite=favourite, virtual_inbox=virtual_inbox)
 
 Create new random inbox
 
@@ -62,10 +62,11 @@ description = 'description_example' # str |  (optional)
 name = 'name_example' # str |  (optional)
 tags = ['tags_example'] # list[str] |  (optional)
 favourite = True # bool |  (optional)
+virtual_inbox = True # bool |  (optional)
 
     try:
         # Create new random inbox
-        api_response = api_instance.create_new_email_address(allow_team_access=allow_team_access, use_domain_pool=use_domain_pool, expires_at=expires_at, expires_in=expires_in, email_address=email_address, inbox_type=inbox_type, description=description, name=name, tags=tags, favourite=favourite)
+        api_response = api_instance.create_new_email_address(allow_team_access=allow_team_access, use_domain_pool=use_domain_pool, expires_at=expires_at, expires_in=expires_in, email_address=email_address, inbox_type=inbox_type, description=description, name=name, tags=tags, favourite=favourite, virtual_inbox=virtual_inbox)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling CommonActionsControllerApi->create_new_email_address: %s\n" % e)
@@ -85,6 +86,7 @@ Name | Type | Description  | Notes
  **name** | **str**|  | [optional] 
  **tags** | [**list[str]**](str)|  | [optional] 
  **favourite** | **bool**|  | [optional] 
+ **virtual_inbox** | **bool**|  | [optional] 
 
 ### Return type
 
@@ -107,7 +109,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **create_random_inbox**
-> InboxDto create_random_inbox(allow_team_access=allow_team_access, use_domain_pool=use_domain_pool, expires_at=expires_at, expires_in=expires_in, email_address=email_address, inbox_type=inbox_type, description=description, name=name, tags=tags, favourite=favourite)
+> InboxDto create_random_inbox(allow_team_access=allow_team_access, use_domain_pool=use_domain_pool, expires_at=expires_at, expires_in=expires_in, email_address=email_address, inbox_type=inbox_type, description=description, name=name, tags=tags, favourite=favourite, virtual_inbox=virtual_inbox)
 
 Create new random inbox
 
@@ -157,10 +159,11 @@ description = 'description_example' # str |  (optional)
 name = 'name_example' # str |  (optional)
 tags = ['tags_example'] # list[str] |  (optional)
 favourite = True # bool |  (optional)
+virtual_inbox = True # bool |  (optional)
 
     try:
         # Create new random inbox
-        api_response = api_instance.create_random_inbox(allow_team_access=allow_team_access, use_domain_pool=use_domain_pool, expires_at=expires_at, expires_in=expires_in, email_address=email_address, inbox_type=inbox_type, description=description, name=name, tags=tags, favourite=favourite)
+        api_response = api_instance.create_random_inbox(allow_team_access=allow_team_access, use_domain_pool=use_domain_pool, expires_at=expires_at, expires_in=expires_in, email_address=email_address, inbox_type=inbox_type, description=description, name=name, tags=tags, favourite=favourite, virtual_inbox=virtual_inbox)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling CommonActionsControllerApi->create_random_inbox: %s\n" % e)
@@ -180,6 +183,7 @@ Name | Type | Description  | Notes
  **name** | **str**|  | [optional] 
  **tags** | [**list[str]**](str)|  | [optional] 
  **favourite** | **bool**|  | [optional] 
+ **virtual_inbox** | **bool**|  | [optional] 
 
 ### Return type
 

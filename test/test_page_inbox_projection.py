@@ -49,6 +49,7 @@ class TestPageInboxProjection(unittest.TestCase):
                             ], 
                         team_access = True, 
                         inbox_type = 'HTTP_INBOX', 
+                        virtual_inbox = True, 
                         expires_at = '0', )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(

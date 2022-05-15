@@ -56,7 +56,8 @@ class Email(object):
         'created_at': 'datetime',
         'updated_at': 'datetime',
         'read': 'bool',
-        'team_access': 'bool'
+        'team_access': 'bool',
+        'html': 'bool'
     }
 
     attribute_map = {
@@ -82,10 +83,11 @@ class Email(object):
         'created_at': 'createdAt',
         'updated_at': 'updatedAt',
         'read': 'read',
-        'team_access': 'teamAccess'
+        'team_access': 'teamAccess',
+        'html': 'html'
     }
 
-    def __init__(self, id=None, user_id=None, inbox_id=None, to=None, _from=None, sender=None, recipients=None, reply_to=None, cc=None, bcc=None, headers=None, attachments=None, subject=None, body=None, body_excerpt=None, body_md5_hash=None, is_html=None, charset=None, analysis=None, created_at=None, updated_at=None, read=None, team_access=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, inbox_id=None, to=None, _from=None, sender=None, recipients=None, reply_to=None, cc=None, bcc=None, headers=None, attachments=None, subject=None, body=None, body_excerpt=None, body_md5_hash=None, is_html=None, charset=None, analysis=None, created_at=None, updated_at=None, read=None, team_access=None, html=None, local_vars_configuration=None):  # noqa: E501
         """Email - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -114,6 +116,7 @@ class Email(object):
         self._updated_at = None
         self._read = None
         self._team_access = None
+        self._html = None
         self.discriminator = None
 
         self.id = id
@@ -154,6 +157,8 @@ class Email(object):
         self.updated_at = updated_at
         self.read = read
         self.team_access = team_access
+        if html is not None:
+            self.html = html
 
     @property
     def id(self):
@@ -693,6 +698,27 @@ class Email(object):
             raise ValueError("Invalid value for `team_access`, must not be `None`")  # noqa: E501
 
         self._team_access = team_access
+
+    @property
+    def html(self):
+        """Gets the html of this Email.  # noqa: E501
+
+
+        :return: The html of this Email.  # noqa: E501
+        :rtype: bool
+        """
+        return self._html
+
+    @html.setter
+    def html(self, html):
+        """Sets the html of this Email.
+
+
+        :param html: The html of this Email.  # noqa: E501
+        :type: bool
+        """
+
+        self._html = html
 
     def to_dict(self):
         """Returns the model properties as a dict"""

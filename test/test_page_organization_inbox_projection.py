@@ -49,7 +49,8 @@ class TestPageOrganizationInboxProjection(unittest.TestCase):
                             ], 
                         team_access = True, 
                         inbox_type = 'HTTP_INBOX', 
-                        read_only = True, )
+                        read_only = True, 
+                        virtual_inbox = True, )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
                     offset = 56, 

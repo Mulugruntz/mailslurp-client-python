@@ -37,12 +37,12 @@ class ThreadProjection(object):
         'name': 'str',
         'id': 'str',
         'subject': 'str',
+        'created_at': 'datetime',
         'user_id': 'str',
         'inbox_id': 'str',
         'to': 'list[str]',
         'bcc': 'list[str]',
         'cc': 'list[str]',
-        'created_at': 'datetime',
         'updated_at': 'datetime',
         'alias_id': 'str'
     }
@@ -51,17 +51,17 @@ class ThreadProjection(object):
         'name': 'name',
         'id': 'id',
         'subject': 'subject',
+        'created_at': 'createdAt',
         'user_id': 'userId',
         'inbox_id': 'inboxId',
         'to': 'to',
         'bcc': 'bcc',
         'cc': 'cc',
-        'created_at': 'createdAt',
         'updated_at': 'updatedAt',
         'alias_id': 'aliasId'
     }
 
-    def __init__(self, name=None, id=None, subject=None, user_id=None, inbox_id=None, to=None, bcc=None, cc=None, created_at=None, updated_at=None, alias_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, id=None, subject=None, created_at=None, user_id=None, inbox_id=None, to=None, bcc=None, cc=None, updated_at=None, alias_id=None, local_vars_configuration=None):  # noqa: E501
         """ThreadProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -70,12 +70,12 @@ class ThreadProjection(object):
         self._name = None
         self._id = None
         self._subject = None
+        self._created_at = None
         self._user_id = None
         self._inbox_id = None
         self._to = None
         self._bcc = None
         self._cc = None
-        self._created_at = None
         self._updated_at = None
         self._alias_id = None
         self.discriminator = None
@@ -85,6 +85,7 @@ class ThreadProjection(object):
         self.id = id
         if subject is not None:
             self.subject = subject
+        self.created_at = created_at
         self.user_id = user_id
         self.inbox_id = inbox_id
         self.to = to
@@ -92,7 +93,6 @@ class ThreadProjection(object):
             self.bcc = bcc
         if cc is not None:
             self.cc = cc
-        self.created_at = created_at
         self.updated_at = updated_at
         self.alias_id = alias_id
 
@@ -160,6 +160,29 @@ class ThreadProjection(object):
         """
 
         self._subject = subject
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this ThreadProjection.  # noqa: E501
+
+
+        :return: The created_at of this ThreadProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this ThreadProjection.
+
+
+        :param created_at: The created_at of this ThreadProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def user_id(self):
@@ -271,29 +294,6 @@ class ThreadProjection(object):
         """
 
         self._cc = cc
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this ThreadProjection.  # noqa: E501
-
-
-        :return: The created_at of this ThreadProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this ThreadProjection.
-
-
-        :param created_at: The created_at of this ThreadProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
 
     @property
     def updated_at(self):

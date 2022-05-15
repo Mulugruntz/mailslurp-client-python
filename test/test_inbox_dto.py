@@ -49,7 +49,8 @@ class TestInboxDto(unittest.TestCase):
                     '0'
                     ], 
                 inbox_type = 'HTTP_INBOX', 
-                read_only = True
+                read_only = True, 
+                virtual_inbox = True
             )
         else :
             return InboxDto(
@@ -58,6 +59,7 @@ class TestInboxDto(unittest.TestCase):
                 email_address = '0',
                 favourite = True,
                 read_only = True,
+                virtual_inbox = True,
         )
 
     def testInboxDto(self):

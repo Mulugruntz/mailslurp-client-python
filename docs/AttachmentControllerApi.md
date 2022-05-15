@@ -629,7 +629,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **upload_attachment_bytes**
-> list[str] upload_attachment_bytes(request_body, content_type=content_type, filename=filename)
+> list[str] upload_attachment_bytes(inline_object1, content_type=content_type, filename=filename)
 
 Upload an attachment for sending using file byte stream input octet stream. Returns an array whose first element is the ID of the uploaded attachment.
 
@@ -667,13 +667,13 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.AttachmentControllerApi(api_client)
-    request_body = ['request_body_example'] # list[str] | 
+    inline_object1 = mailslurp_client.InlineObject1() # InlineObject1 | 
 content_type = 'content_type_example' # str | Optional contentType for file. For instance `application/pdf` (optional)
 filename = 'filename_example' # str | Optional filename to save upload with (optional)
 
     try:
         # Upload an attachment for sending using file byte stream input octet stream. Returns an array whose first element is the ID of the uploaded attachment.
-        api_response = api_instance.upload_attachment_bytes(request_body, content_type=content_type, filename=filename)
+        api_response = api_instance.upload_attachment_bytes(inline_object1, content_type=content_type, filename=filename)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling AttachmentControllerApi->upload_attachment_bytes: %s\n" % e)
@@ -683,7 +683,7 @@ filename = 'filename_example' # str | Optional filename to save upload with (opt
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **request_body** | [**list[str]**](str)|  | 
+ **inline_object1** | [**InlineObject1**](InlineObject1)|  | 
  **content_type** | **str**| Optional contentType for file. For instance &#x60;application/pdf&#x60; | [optional] 
  **filename** | **str**| Optional filename to save upload with | [optional] 
 

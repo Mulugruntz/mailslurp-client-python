@@ -15,7 +15,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "15.7.15"
+__version__ = "15.7.16"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -128,6 +128,7 @@ from mailslurp_client.models.inbox_ruleset_dto import InboxRulesetDto
 from mailslurp_client.models.inbox_ruleset_test_options import InboxRulesetTestOptions
 from mailslurp_client.models.inbox_ruleset_test_result import InboxRulesetTestResult
 from mailslurp_client.models.inline_object import InlineObject
+from mailslurp_client.models.inline_object1 import InlineObject1
 from mailslurp_client.models.json_schema_dto import JSONSchemaDto
 from mailslurp_client.models.match_option import MatchOption
 from mailslurp_client.models.match_options import MatchOptions

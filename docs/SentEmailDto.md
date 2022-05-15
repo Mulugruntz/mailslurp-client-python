@@ -21,6 +21,8 @@ Name | Type | Description | Notes
 **sent_at** | **datetime** |  | 
 **pixel_ids** | **list[str]** |  | [optional] 
 **message_id** | **str** |  | [optional] 
+**virtual_send** | **bool** |  | [optional] 
+**html** | **bool** |  | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

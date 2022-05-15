@@ -48,7 +48,8 @@ class TestCreateInboxDto(unittest.TestCase):
                 favourite = True, 
                 expires_in = 56, 
                 allow_team_access = True, 
-                inbox_type = 'HTTP_INBOX'
+                inbox_type = 'HTTP_INBOX', 
+                virtual_inbox = True
             )
         else :
             return CreateInboxDto(

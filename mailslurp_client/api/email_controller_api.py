@@ -3393,6 +3393,7 @@ class EmailControllerApi(object):
         :param str inbox_id: ID of the inbox you want to send the email from (required)
         :param SendEmailOptions send_email_options: (required)
         :param bool use_domain_pool: Use domain pool. Optionally create inbox to send from using the mailslurp domain pool.
+        :param bool virtual_send: Optionally create inbox to send from that is a virtual inbox and won't send to external addresses
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -3420,6 +3421,7 @@ class EmailControllerApi(object):
         :param str inbox_id: ID of the inbox you want to send the email from (required)
         :param SendEmailOptions send_email_options: (required)
         :param bool use_domain_pool: Use domain pool. Optionally create inbox to send from using the mailslurp domain pool.
+        :param bool virtual_send: Optionally create inbox to send from that is a virtual inbox and won't send to external addresses
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -3439,7 +3441,8 @@ class EmailControllerApi(object):
         all_params = [
             'inbox_id',
             'send_email_options',
-            'use_domain_pool'
+            'use_domain_pool',
+            'virtual_send'
         ]
         all_params.extend(
             [
@@ -3476,6 +3479,8 @@ class EmailControllerApi(object):
         query_params = []
         if 'use_domain_pool' in local_var_params and local_var_params['use_domain_pool'] is not None:  # noqa: E501
             query_params.append(('useDomainPool', local_var_params['use_domain_pool']))  # noqa: E501
+        if 'virtual_send' in local_var_params and local_var_params['virtual_send'] is not None:  # noqa: E501
+            query_params.append(('virtualSend', local_var_params['virtual_send']))  # noqa: E501
 
         header_params = {}
 

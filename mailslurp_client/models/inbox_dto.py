@@ -44,7 +44,8 @@ class InboxDto(object):
         'favourite': 'bool',
         'tags': 'list[str]',
         'inbox_type': 'str',
-        'read_only': 'bool'
+        'read_only': 'bool',
+        'virtual_inbox': 'bool'
     }
 
     attribute_map = {
@@ -58,10 +59,11 @@ class InboxDto(object):
         'favourite': 'favourite',
         'tags': 'tags',
         'inbox_type': 'inboxType',
-        'read_only': 'readOnly'
+        'read_only': 'readOnly',
+        'virtual_inbox': 'virtualInbox'
     }
 
-    def __init__(self, id=None, user_id=None, created_at=None, name=None, description=None, email_address=None, expires_at=None, favourite=None, tags=None, inbox_type=None, read_only=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, created_at=None, name=None, description=None, email_address=None, expires_at=None, favourite=None, tags=None, inbox_type=None, read_only=None, virtual_inbox=None, local_vars_configuration=None):  # noqa: E501
         """InboxDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -78,6 +80,7 @@ class InboxDto(object):
         self._tags = None
         self._inbox_type = None
         self._read_only = None
+        self._virtual_inbox = None
         self.discriminator = None
 
         self.id = id
@@ -97,6 +100,7 @@ class InboxDto(object):
         if inbox_type is not None:
             self.inbox_type = inbox_type
         self.read_only = read_only
+        self.virtual_inbox = virtual_inbox
 
     @property
     def id(self):
@@ -366,6 +370,31 @@ class InboxDto(object):
             raise ValueError("Invalid value for `read_only`, must not be `None`")  # noqa: E501
 
         self._read_only = read_only
+
+    @property
+    def virtual_inbox(self):
+        """Gets the virtual_inbox of this InboxDto.  # noqa: E501
+
+        Virtual inbox can receive email but will not send emails to real recipients. Will save sent email record but never send an actual email. Perfect for testing mail server actions.  # noqa: E501
+
+        :return: The virtual_inbox of this InboxDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._virtual_inbox
+
+    @virtual_inbox.setter
+    def virtual_inbox(self, virtual_inbox):
+        """Sets the virtual_inbox of this InboxDto.
+
+        Virtual inbox can receive email but will not send emails to real recipients. Will save sent email record but never send an actual email. Perfect for testing mail server actions.  # noqa: E501
+
+        :param virtual_inbox: The virtual_inbox of this InboxDto.  # noqa: E501
+        :type: bool
+        """
+        if self.local_vars_configuration.client_side_validation and virtual_inbox is None:  # noqa: E501
+            raise ValueError("Invalid value for `virtual_inbox`, must not be `None`")  # noqa: E501
+
+        self._virtual_inbox = virtual_inbox
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -42,6 +42,7 @@ class InboxPreview(object):
         'tags': 'list[str]',
         'team_access': 'bool',
         'inbox_type': 'str',
+        'virtual_inbox': 'bool',
         'expires_at': 'str'
     }
 
@@ -54,10 +55,11 @@ class InboxPreview(object):
         'tags': 'tags',
         'team_access': 'teamAccess',
         'inbox_type': 'inboxType',
+        'virtual_inbox': 'virtualInbox',
         'expires_at': 'expiresAt'
     }
 
-    def __init__(self, id=None, email_address=None, created_at=None, favourite=None, name=None, tags=None, team_access=None, inbox_type=None, expires_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, email_address=None, created_at=None, favourite=None, name=None, tags=None, team_access=None, inbox_type=None, virtual_inbox=None, expires_at=None, local_vars_configuration=None):  # noqa: E501
         """InboxPreview - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -71,6 +73,7 @@ class InboxPreview(object):
         self._tags = None
         self._team_access = None
         self._inbox_type = None
+        self._virtual_inbox = None
         self._expires_at = None
         self.discriminator = None
 
@@ -86,6 +89,8 @@ class InboxPreview(object):
         self.team_access = team_access
         if inbox_type is not None:
             self.inbox_type = inbox_type
+        if virtual_inbox is not None:
+            self.virtual_inbox = virtual_inbox
         if expires_at is not None:
             self.expires_at = expires_at
 
@@ -286,6 +291,29 @@ class InboxPreview(object):
             )
 
         self._inbox_type = inbox_type
+
+    @property
+    def virtual_inbox(self):
+        """Gets the virtual_inbox of this InboxPreview.  # noqa: E501
+
+        Virtual inbox can receive email but will not send emails to real recipients. Will save sent email record but never send an actual email. Perfect for testing mail server actions.  # noqa: E501
+
+        :return: The virtual_inbox of this InboxPreview.  # noqa: E501
+        :rtype: bool
+        """
+        return self._virtual_inbox
+
+    @virtual_inbox.setter
+    def virtual_inbox(self, virtual_inbox):
+        """Sets the virtual_inbox of this InboxPreview.
+
+        Virtual inbox can receive email but will not send emails to real recipients. Will save sent email record but never send an actual email. Perfect for testing mail server actions.  # noqa: E501
+
+        :param virtual_inbox: The virtual_inbox of this InboxPreview.  # noqa: E501
+        :type: bool
+        """
+
+        self._virtual_inbox = virtual_inbox
 
     @property
     def expires_at(self):

@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** |  | [optional] 
 **id** | **str** |  | 
+**created_at** | **datetime** |  | 
 **user_id** | **str** |  | 
 **inbox_id** | **str** |  | [optional] 
-**created_at** | **datetime** |  | 
 **recipient** | **str** |  | [optional] 
 **seen** | **bool** |  | 
 **seen_at** | **datetime** |  | [optional] 

@@ -42,7 +42,8 @@ class OrganizationInboxProjection(object):
         'tags': 'list[str]',
         'team_access': 'bool',
         'inbox_type': 'str',
-        'read_only': 'bool'
+        'read_only': 'bool',
+        'virtual_inbox': 'bool'
     }
 
     attribute_map = {
@@ -54,10 +55,11 @@ class OrganizationInboxProjection(object):
         'tags': 'tags',
         'team_access': 'teamAccess',
         'inbox_type': 'inboxType',
-        'read_only': 'readOnly'
+        'read_only': 'readOnly',
+        'virtual_inbox': 'virtualInbox'
     }
 
-    def __init__(self, id=None, created_at=None, name=None, email_address=None, favourite=None, tags=None, team_access=None, inbox_type=None, read_only=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, created_at=None, name=None, email_address=None, favourite=None, tags=None, team_access=None, inbox_type=None, read_only=None, virtual_inbox=None, local_vars_configuration=None):  # noqa: E501
         """OrganizationInboxProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -72,6 +74,7 @@ class OrganizationInboxProjection(object):
         self._team_access = None
         self._inbox_type = None
         self._read_only = None
+        self._virtual_inbox = None
         self.discriminator = None
 
         self.id = id
@@ -87,6 +90,8 @@ class OrganizationInboxProjection(object):
         if inbox_type is not None:
             self.inbox_type = inbox_type
         self.read_only = read_only
+        if virtual_inbox is not None:
+            self.virtual_inbox = virtual_inbox
 
     @property
     def id(self):
@@ -310,6 +315,29 @@ class OrganizationInboxProjection(object):
             raise ValueError("Invalid value for `read_only`, must not be `None`")  # noqa: E501
 
         self._read_only = read_only
+
+    @property
+    def virtual_inbox(self):
+        """Gets the virtual_inbox of this OrganizationInboxProjection.  # noqa: E501
+
+        Virtual inbox can receive email but will not send emails to real recipients. Will save sent email record but never send an actual email. Perfect for testing mail server actions.  # noqa: E501
+
+        :return: The virtual_inbox of this OrganizationInboxProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._virtual_inbox
+
+    @virtual_inbox.setter
+    def virtual_inbox(self, virtual_inbox):
+        """Sets the virtual_inbox of this OrganizationInboxProjection.
+
+        Virtual inbox can receive email but will not send emails to real recipients. Will save sent email record but never send an actual email. Perfect for testing mail server actions.  # noqa: E501
+
+        :param virtual_inbox: The virtual_inbox of this OrganizationInboxProjection.  # noqa: E501
+        :type: bool
+        """
+
+        self._virtual_inbox = virtual_inbox
 
     def to_dict(self):
         """Returns the model properties as a dict"""

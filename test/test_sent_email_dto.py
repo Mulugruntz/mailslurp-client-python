@@ -63,7 +63,9 @@ class TestSentEmailDto(unittest.TestCase):
                 pixel_ids = [
                     '0'
                     ], 
-                message_id = '0'
+                message_id = '0', 
+                virtual_send = True, 
+                html = True
             )
         else :
             return SentEmailDto(

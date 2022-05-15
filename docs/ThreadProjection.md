@@ -7,12 +7,12 @@ Name | Type | Description | Notes
 **name** | **str** |  | [optional] 
 **id** | **str** |  | 
 **subject** | **str** |  | [optional] 
+**created_at** | **datetime** |  | 
 **user_id** | **str** |  | 
 **inbox_id** | **str** |  | 
 **to** | **list[str]** |  | 
 **bcc** | **list[str]** |  | [optional] 
 **cc** | **list[str]** |  | [optional] 
-**created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 
 **alias_id** | **str** |  | 
 

@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **template** | **str** | Template ID to use instead of body. Will use template variable map to fill defined variable slots. | [optional] 
 **send_strategy** | **str** | How an email should be sent based on its recipients | [optional] 
 **use_inbox_name** | **bool** | Optionally use inbox name as display name for sender email address | [optional] 
+**html** | **bool** |  | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

@@ -1,5 +1,6 @@
 # GroupDto
 
+Contact group data
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

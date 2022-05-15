@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **updated_at** | **datetime** | When was the email last updated | 
 **read** | **bool** | Read flag. Has the email ever been viewed in the dashboard or fetched via the API with a hydrated body? If so the email is marked as read. Paginated results do not affect read status. Read status is different to email opened event as it depends on your own account accessing the email. Email opened is determined by tracking pixels sent to other uses if enable during sending. You can listened for both email read and email opened events using webhooks. | 
 **team_access** | **bool** | Can the email be accessed by organization team members | 
+**html** | **bool** |  | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

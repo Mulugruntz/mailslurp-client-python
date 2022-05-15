@@ -48,7 +48,8 @@ class TestReplyToAliasEmailOptions(unittest.TestCase):
                     }, 
                 template = '0', 
                 send_strategy = 'SINGLE_MESSAGE', 
-                use_inbox_name = True
+                use_inbox_name = True, 
+                html = True
             )
         else :
             return ReplyToAliasEmailOptions(

@@ -43,7 +43,8 @@ class CreateInboxDto(object):
         'favourite': 'bool',
         'expires_in': 'int',
         'allow_team_access': 'bool',
-        'inbox_type': 'str'
+        'inbox_type': 'str',
+        'virtual_inbox': 'bool'
     }
 
     attribute_map = {
@@ -56,10 +57,11 @@ class CreateInboxDto(object):
         'favourite': 'favourite',
         'expires_in': 'expiresIn',
         'allow_team_access': 'allowTeamAccess',
-        'inbox_type': 'inboxType'
+        'inbox_type': 'inboxType',
+        'virtual_inbox': 'virtualInbox'
     }
 
-    def __init__(self, email_address=None, name=None, description=None, use_domain_pool=None, tags=None, expires_at=None, favourite=None, expires_in=None, allow_team_access=None, inbox_type=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, email_address=None, name=None, description=None, use_domain_pool=None, tags=None, expires_at=None, favourite=None, expires_in=None, allow_team_access=None, inbox_type=None, virtual_inbox=None, local_vars_configuration=None):  # noqa: E501
         """CreateInboxDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -75,6 +77,7 @@ class CreateInboxDto(object):
         self._expires_in = None
         self._allow_team_access = None
         self._inbox_type = None
+        self._virtual_inbox = None
         self.discriminator = None
 
         if email_address is not None:
@@ -97,6 +100,8 @@ class CreateInboxDto(object):
             self.allow_team_access = allow_team_access
         if inbox_type is not None:
             self.inbox_type = inbox_type
+        if virtual_inbox is not None:
+            self.virtual_inbox = virtual_inbox
 
     @property
     def email_address(self):
@@ -333,6 +338,29 @@ class CreateInboxDto(object):
             )
 
         self._inbox_type = inbox_type
+
+    @property
+    def virtual_inbox(self):
+        """Gets the virtual_inbox of this CreateInboxDto.  # noqa: E501
+
+        Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.  # noqa: E501
+
+        :return: The virtual_inbox of this CreateInboxDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._virtual_inbox
+
+    @virtual_inbox.setter
+    def virtual_inbox(self, virtual_inbox):
+        """Sets the virtual_inbox of this CreateInboxDto.
+
+        Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.  # noqa: E501
+
+        :param virtual_inbox: The virtual_inbox of this CreateInboxDto.  # noqa: E501
+        :type: bool
+        """
+
+        self._virtual_inbox = virtual_inbox
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -57,6 +57,7 @@ class InboxControllerApi(object):
         :param int expires_in: Number of milliseconds that inbox should exist for
         :param bool allow_team_access: DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.
         :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.
+        :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -91,6 +92,7 @@ class InboxControllerApi(object):
         :param int expires_in: Number of milliseconds that inbox should exist for
         :param bool allow_team_access: DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.
         :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.
+        :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -117,7 +119,8 @@ class InboxControllerApi(object):
             'expires_at',
             'expires_in',
             'allow_team_access',
-            'inbox_type'
+            'inbox_type',
+            'virtual_inbox'
         ]
         all_params.extend(
             [
@@ -163,6 +166,8 @@ class InboxControllerApi(object):
             query_params.append(('allowTeamAccess', local_var_params['allow_team_access']))  # noqa: E501
         if 'inbox_type' in local_var_params and local_var_params['inbox_type'] is not None:  # noqa: E501
             query_params.append(('inboxType', local_var_params['inbox_type']))  # noqa: E501
+        if 'virtual_inbox' in local_var_params and local_var_params['virtual_inbox'] is not None:  # noqa: E501
+            query_params.append(('virtualInbox', local_var_params['virtual_inbox']))  # noqa: E501
 
         header_params = {}
 

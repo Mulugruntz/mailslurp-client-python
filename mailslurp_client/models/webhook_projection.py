@@ -37,9 +37,9 @@ class WebhookProjection(object):
         'name': 'str',
         'id': 'str',
         'url': 'str',
+        'created_at': 'datetime',
         'inbox_id': 'str',
         'event_name': 'str',
-        'created_at': 'datetime',
         'updated_at': 'datetime'
     }
 
@@ -47,13 +47,13 @@ class WebhookProjection(object):
         'name': 'name',
         'id': 'id',
         'url': 'url',
+        'created_at': 'createdAt',
         'inbox_id': 'inboxId',
         'event_name': 'eventName',
-        'created_at': 'createdAt',
         'updated_at': 'updatedAt'
     }
 
-    def __init__(self, name=None, id=None, url=None, inbox_id=None, event_name=None, created_at=None, updated_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, id=None, url=None, created_at=None, inbox_id=None, event_name=None, updated_at=None, local_vars_configuration=None):  # noqa: E501
         """WebhookProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -62,9 +62,9 @@ class WebhookProjection(object):
         self._name = None
         self._id = None
         self._url = None
+        self._created_at = None
         self._inbox_id = None
         self._event_name = None
-        self._created_at = None
         self._updated_at = None
         self.discriminator = None
 
@@ -72,11 +72,11 @@ class WebhookProjection(object):
             self.name = name
         self.id = id
         self.url = url
+        self.created_at = created_at
         if inbox_id is not None:
             self.inbox_id = inbox_id
         if event_name is not None:
             self.event_name = event_name
-        self.created_at = created_at
         self.updated_at = updated_at
 
     @property
@@ -147,6 +147,29 @@ class WebhookProjection(object):
         self._url = url
 
     @property
+    def created_at(self):
+        """Gets the created_at of this WebhookProjection.  # noqa: E501
+
+
+        :return: The created_at of this WebhookProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this WebhookProjection.
+
+
+        :param created_at: The created_at of this WebhookProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
+
+    @property
     def inbox_id(self):
         """Gets the inbox_id of this WebhookProjection.  # noqa: E501
 
@@ -193,29 +216,6 @@ class WebhookProjection(object):
             )
 
         self._event_name = event_name
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this WebhookProjection.  # noqa: E501
-
-
-        :return: The created_at of this WebhookProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this WebhookProjection.
-
-
-        :param created_at: The created_at of this WebhookProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
 
     @property
     def updated_at(self):

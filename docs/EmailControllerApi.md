@@ -2234,7 +2234,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **send_email_source_optional**
-> send_email_source_optional(inbox_id, send_email_options, use_domain_pool=use_domain_pool)
+> send_email_source_optional(inbox_id, send_email_options, use_domain_pool=use_domain_pool, virtual_send=virtual_send)
 
 Send email
 
@@ -2277,10 +2277,11 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     inbox_id = 'inbox_id_example' # str | ID of the inbox you want to send the email from
 send_email_options = mailslurp_client.SendEmailOptions() # SendEmailOptions | 
 use_domain_pool = True # bool | Use domain pool. Optionally create inbox to send from using the mailslurp domain pool. (optional)
+virtual_send = True # bool | Optionally create inbox to send from that is a virtual inbox and won't send to external addresses (optional)
 
     try:
         # Send email
-        api_instance.send_email_source_optional(inbox_id, send_email_options, use_domain_pool=use_domain_pool)
+        api_instance.send_email_source_optional(inbox_id, send_email_options, use_domain_pool=use_domain_pool, virtual_send=virtual_send)
     except ApiException as e:
         print("Exception when calling EmailControllerApi->send_email_source_optional: %s\n" % e)
 ```
@@ -2292,6 +2293,7 @@ Name | Type | Description  | Notes
  **inbox_id** | [**str**]()| ID of the inbox you want to send the email from | 
  **send_email_options** | [**SendEmailOptions**](SendEmailOptions)|  | 
  **use_domain_pool** | **bool**| Use domain pool. Optionally create inbox to send from using the mailslurp domain pool. | [optional] 
+ **virtual_send** | **bool**| Optionally create inbox to send from that is a virtual inbox and won&#39;t send to external addresses | [optional] 
 
 ### Return type
 
