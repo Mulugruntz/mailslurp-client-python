@@ -60,6 +60,7 @@ class CreateTemplateOptions(object):
     def name(self):
         """Gets the name of this CreateTemplateOptions.  # noqa: E501
 
+        Name of template  # noqa: E501
 
         :return: The name of this CreateTemplateOptions.  # noqa: E501
         :rtype: str
@@ -70,6 +71,7 @@ class CreateTemplateOptions(object):
     def name(self, name):
         """Sets the name of this CreateTemplateOptions.
 
+        Name of template  # noqa: E501
 
         :param name: The name of this CreateTemplateOptions.  # noqa: E501
         :type: str
@@ -83,6 +85,7 @@ class CreateTemplateOptions(object):
     def content(self):
         """Gets the content of this CreateTemplateOptions.  # noqa: E501
 
+        Template content. Can include moustache style variables such as {{var_name}}  # noqa: E501
 
         :return: The content of this CreateTemplateOptions.  # noqa: E501
         :rtype: str
@@ -93,6 +96,7 @@ class CreateTemplateOptions(object):
     def content(self, content):
         """Sets the content of this CreateTemplateOptions.
 
+        Template content. Can include moustache style variables such as {{var_name}}  # noqa: E501
 
         :param content: The content of this CreateTemplateOptions.  # noqa: E501
         :type: str

@@ -37,19 +37,19 @@ class MissedEmailProjection(object):
         'id': 'str',
         '_from': 'str',
         'subject': 'str',
-        'created_at': 'datetime',
-        'user_id': 'str'
+        'user_id': 'str',
+        'created_at': 'datetime'
     }
 
     attribute_map = {
         'id': 'id',
         '_from': 'from',
         'subject': 'subject',
-        'created_at': 'createdAt',
-        'user_id': 'userId'
+        'user_id': 'userId',
+        'created_at': 'createdAt'
     }
 
-    def __init__(self, id=None, _from=None, subject=None, created_at=None, user_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, _from=None, subject=None, user_id=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """MissedEmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -58,8 +58,8 @@ class MissedEmailProjection(object):
         self._id = None
         self.__from = None
         self._subject = None
-        self._created_at = None
         self._user_id = None
+        self._created_at = None
         self.discriminator = None
 
         self.id = id
@@ -67,9 +67,9 @@ class MissedEmailProjection(object):
             self._from = _from
         if subject is not None:
             self.subject = subject
-        self.created_at = created_at
         if user_id is not None:
             self.user_id = user_id
+        self.created_at = created_at
 
     @property
     def id(self):
@@ -137,6 +137,27 @@ class MissedEmailProjection(object):
         self._subject = subject
 
     @property
+    def user_id(self):
+        """Gets the user_id of this MissedEmailProjection.  # noqa: E501
+
+
+        :return: The user_id of this MissedEmailProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._user_id
+
+    @user_id.setter
+    def user_id(self, user_id):
+        """Sets the user_id of this MissedEmailProjection.
+
+
+        :param user_id: The user_id of this MissedEmailProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._user_id = user_id
+
+    @property
     def created_at(self):
         """Gets the created_at of this MissedEmailProjection.  # noqa: E501
 
@@ -158,27 +179,6 @@ class MissedEmailProjection(object):
             raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
-
-    @property
-    def user_id(self):
-        """Gets the user_id of this MissedEmailProjection.  # noqa: E501
-
-
-        :return: The user_id of this MissedEmailProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._user_id
-
-    @user_id.setter
-    def user_id(self, user_id):
-        """Sets the user_id of this MissedEmailProjection.
-
-
-        :param user_id: The user_id of this MissedEmailProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._user_id = user_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

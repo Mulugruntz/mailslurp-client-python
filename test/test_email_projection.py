@@ -40,7 +40,6 @@ class TestEmailProjection(unittest.TestCase):
                 id = '0', 
                 _from = '0', 
                 subject = '0', 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 inbox_id = '0', 
                 attachments = [
                     '0'
@@ -48,25 +47,26 @@ class TestEmailProjection(unittest.TestCase):
                 to = [
                     '0'
                     ], 
+                team_access = True, 
+                read = True, 
+                body_md5_hash = '0', 
+                body_excerpt = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 bcc = [
                     '0'
                     ], 
                 cc = [
                     '0'
-                    ], 
-                team_access = True, 
-                read = True, 
-                body_md5_hash = '0', 
-                body_excerpt = '0'
+                    ]
             )
         else :
             return EmailProjection(
                 id = '0',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 inbox_id = '0',
                 to = [
                     '0'
                     ],
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 
     def testEmailProjection(self):

@@ -5,17 +5,19 @@ All URIs are relative to *https://api.mailslurp.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create_template**](TemplateControllerApi#create_template) | **POST** /templates | Create a Template
-[**delete_template**](TemplateControllerApi#delete_template) | **DELETE** /templates/{templateId} | Delete Template
-[**get_all_templates**](TemplateControllerApi#get_all_templates) | **GET** /templates/paginated | Get all Templates in paginated format
-[**get_template**](TemplateControllerApi#get_template) | **GET** /templates/{templateId} | Get Template
-[**get_templates**](TemplateControllerApi#get_templates) | **GET** /templates | Get all Templates
-[**update_template**](TemplateControllerApi#update_template) | **PUT** /templates/{templateId} | Update a Template
+[**delete_template**](TemplateControllerApi#delete_template) | **DELETE** /templates/{templateId} | Delete email template
+[**get_all_templates**](TemplateControllerApi#get_all_templates) | **GET** /templates/paginated | List templates
+[**get_template**](TemplateControllerApi#get_template) | **GET** /templates/{templateId} | Get template
+[**get_templates**](TemplateControllerApi#get_templates) | **GET** /templates | List templates
+[**update_template**](TemplateControllerApi#update_template) | **PUT** /templates/{templateId} | Update template
 
 
 # **create_template**
 > TemplateDto create_template(create_template_options)
 
 Create a Template
+
+Create an email template with variables for use with templated transactional emails.
 
 ### Example
 
@@ -90,7 +92,9 @@ Name | Type | Description  | Notes
 # **delete_template**
 > delete_template(template_id)
 
-Delete Template
+Delete email template
+
+Delete template
 
 ### Example
 
@@ -126,10 +130,10 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.TemplateControllerApi(api_client)
-    template_id = 'template_id_example' # str | 
+    template_id = 'template_id_example' # str | Template ID
 
     try:
-        # Delete Template
+        # Delete email template
         api_instance.delete_template(template_id)
     except ApiException as e:
         print("Exception when calling TemplateControllerApi->delete_template: %s\n" % e)
@@ -139,7 +143,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **template_id** | [**str**]()|  | 
+ **template_id** | [**str**]()| Template ID | 
 
 ### Return type
 
@@ -164,7 +168,9 @@ void (empty response body)
 # **get_all_templates**
 > PageTemplateProjection get_all_templates(page=page, size=size, sort=sort, since=since, before=before)
 
-Get all Templates in paginated format
+List templates
+
+Get all templates in paginated format
 
 ### Example
 
@@ -207,7 +213,7 @@ since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the 
 before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
 
     try:
-        # Get all Templates in paginated format
+        # List templates
         api_response = api_instance.get_all_templates(page=page, size=size, sort=sort, since=since, before=before)
         pprint(api_response)
     except ApiException as e:
@@ -247,7 +253,9 @@ Name | Type | Description  | Notes
 # **get_template**
 > TemplateDto get_template(template_id)
 
-Get Template
+Get template
+
+Get email template
 
 ### Example
 
@@ -283,10 +291,10 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.TemplateControllerApi(api_client)
-    template_id = 'template_id_example' # str | 
+    template_id = 'template_id_example' # str | Template ID
 
     try:
-        # Get Template
+        # Get template
         api_response = api_instance.get_template(template_id)
         pprint(api_response)
     except ApiException as e:
@@ -297,7 +305,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **template_id** | [**str**]()|  | 
+ **template_id** | [**str**]()| Template ID | 
 
 ### Return type
 
@@ -322,7 +330,9 @@ Name | Type | Description  | Notes
 # **get_templates**
 > list[TemplateProjection] get_templates()
 
-Get all Templates
+List templates
+
+Get all templates
 
 ### Example
 
@@ -360,7 +370,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     api_instance = mailslurp_client.TemplateControllerApi(api_client)
     
     try:
-        # Get all Templates
+        # List templates
         api_response = api_instance.get_templates()
         pprint(api_response)
     except ApiException as e:
@@ -393,7 +403,9 @@ This endpoint does not need any parameter.
 # **update_template**
 > TemplateDto update_template(template_id, create_template_options)
 
-Update a Template
+Update template
+
+Update email template
 
 ### Example
 
@@ -429,11 +441,11 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.TemplateControllerApi(api_client)
-    template_id = 'template_id_example' # str | 
+    template_id = 'template_id_example' # str | Template ID
 create_template_options = mailslurp_client.CreateTemplateOptions() # CreateTemplateOptions | 
 
     try:
-        # Update a Template
+        # Update template
         api_response = api_instance.update_template(template_id, create_template_options)
         pprint(api_response)
     except ApiException as e:
@@ -444,7 +456,7 @@ create_template_options = mailslurp_client.CreateTemplateOptions() # CreateTempl
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **template_id** | [**str**]()|  | 
+ **template_id** | [**str**]()| Template ID | 
  **create_template_options** | [**CreateTemplateOptions**](CreateTemplateOptions)|  | 
 
 ### Return type

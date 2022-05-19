@@ -3620,7 +3620,7 @@ class InboxControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: (required)
+        :param str inbox_id: ID of inbox to set favourite state (required)
         :param SetInboxFavouritedOptions set_inbox_favourited_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -3646,7 +3646,7 @@ class InboxControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: (required)
+        :param str inbox_id: ID of inbox to set favourite state (required)
         :param SetInboxFavouritedOptions set_inbox_favourited_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers

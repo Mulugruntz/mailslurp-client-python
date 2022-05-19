@@ -36,26 +36,26 @@ class AliasProjection(object):
     openapi_types = {
         'name': 'str',
         'id': 'str',
-        'created_at': 'datetime',
+        'inbox_id': 'str',
         'user_id': 'str',
         'email_address': 'str',
-        'inbox_id': 'str',
-        'use_threads': 'bool',
-        'updated_at': 'datetime'
+        'updated_at': 'datetime',
+        'created_at': 'datetime',
+        'use_threads': 'bool'
     }
 
     attribute_map = {
         'name': 'name',
         'id': 'id',
-        'created_at': 'createdAt',
+        'inbox_id': 'inboxId',
         'user_id': 'userId',
         'email_address': 'emailAddress',
-        'inbox_id': 'inboxId',
-        'use_threads': 'useThreads',
-        'updated_at': 'updatedAt'
+        'updated_at': 'updatedAt',
+        'created_at': 'createdAt',
+        'use_threads': 'useThreads'
     }
 
-    def __init__(self, name=None, id=None, created_at=None, user_id=None, email_address=None, inbox_id=None, use_threads=None, updated_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, id=None, inbox_id=None, user_id=None, email_address=None, updated_at=None, created_at=None, use_threads=None, local_vars_configuration=None):  # noqa: E501
         """AliasProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -63,24 +63,24 @@ class AliasProjection(object):
 
         self._name = None
         self._id = None
-        self._created_at = None
+        self._inbox_id = None
         self._user_id = None
         self._email_address = None
-        self._inbox_id = None
-        self._use_threads = None
         self._updated_at = None
+        self._created_at = None
+        self._use_threads = None
         self.discriminator = None
 
         if name is not None:
             self.name = name
         self.id = id
-        self.created_at = created_at
+        self.inbox_id = inbox_id
         self.user_id = user_id
         self.email_address = email_address
-        self.inbox_id = inbox_id
+        self.updated_at = updated_at
+        self.created_at = created_at
         if use_threads is not None:
             self.use_threads = use_threads
-        self.updated_at = updated_at
 
     @property
     def name(self):
@@ -127,27 +127,27 @@ class AliasProjection(object):
         self._id = id
 
     @property
-    def created_at(self):
-        """Gets the created_at of this AliasProjection.  # noqa: E501
+    def inbox_id(self):
+        """Gets the inbox_id of this AliasProjection.  # noqa: E501
 
 
-        :return: The created_at of this AliasProjection.  # noqa: E501
-        :rtype: datetime
+        :return: The inbox_id of this AliasProjection.  # noqa: E501
+        :rtype: str
         """
-        return self._created_at
+        return self._inbox_id
 
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this AliasProjection.
+    @inbox_id.setter
+    def inbox_id(self, inbox_id):
+        """Sets the inbox_id of this AliasProjection.
 
 
-        :param created_at: The created_at of this AliasProjection.  # noqa: E501
-        :type: datetime
+        :param inbox_id: The inbox_id of this AliasProjection.  # noqa: E501
+        :type: str
         """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
-        self._created_at = created_at
+        self._inbox_id = inbox_id
 
     @property
     def user_id(self):
@@ -196,50 +196,6 @@ class AliasProjection(object):
         self._email_address = email_address
 
     @property
-    def inbox_id(self):
-        """Gets the inbox_id of this AliasProjection.  # noqa: E501
-
-
-        :return: The inbox_id of this AliasProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._inbox_id
-
-    @inbox_id.setter
-    def inbox_id(self, inbox_id):
-        """Sets the inbox_id of this AliasProjection.
-
-
-        :param inbox_id: The inbox_id of this AliasProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
-
-        self._inbox_id = inbox_id
-
-    @property
-    def use_threads(self):
-        """Gets the use_threads of this AliasProjection.  # noqa: E501
-
-
-        :return: The use_threads of this AliasProjection.  # noqa: E501
-        :rtype: bool
-        """
-        return self._use_threads
-
-    @use_threads.setter
-    def use_threads(self, use_threads):
-        """Sets the use_threads of this AliasProjection.
-
-
-        :param use_threads: The use_threads of this AliasProjection.  # noqa: E501
-        :type: bool
-        """
-
-        self._use_threads = use_threads
-
-    @property
     def updated_at(self):
         """Gets the updated_at of this AliasProjection.  # noqa: E501
 
@@ -261,6 +217,50 @@ class AliasProjection(object):
             raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
 
         self._updated_at = updated_at
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this AliasProjection.  # noqa: E501
+
+
+        :return: The created_at of this AliasProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this AliasProjection.
+
+
+        :param created_at: The created_at of this AliasProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
+
+    @property
+    def use_threads(self):
+        """Gets the use_threads of this AliasProjection.  # noqa: E501
+
+
+        :return: The use_threads of this AliasProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._use_threads
+
+    @use_threads.setter
+    def use_threads(self, use_threads):
+        """Sets the use_threads of this AliasProjection.
+
+
+        :param use_threads: The use_threads of this AliasProjection.  # noqa: E501
+        :type: bool
+        """
+
+        self._use_threads = use_threads
 
     def to_dict(self):
         """Returns the model properties as a dict"""

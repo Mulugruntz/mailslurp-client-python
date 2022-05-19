@@ -203,6 +203,13 @@ class TestWebhookControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_verify_webhook_signature(self):
+        """Test case for verify_webhook_signature
+
+        Verify a webhook payload signature  # noqa: E501
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

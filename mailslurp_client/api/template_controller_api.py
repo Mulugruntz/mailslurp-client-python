@@ -40,6 +40,7 @@ class TemplateControllerApi(object):
     def create_template(self, create_template_options, **kwargs):  # noqa: E501
         """Create a Template  # noqa: E501
 
+        Create an email template with variables for use with templated transactional emails.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.create_template(create_template_options, async_req=True)
@@ -64,6 +65,7 @@ class TemplateControllerApi(object):
     def create_template_with_http_info(self, create_template_options, **kwargs):  # noqa: E501
         """Create a Template  # noqa: E501
 
+        Create an email template with variables for use with templated transactional emails.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.create_template_with_http_info(create_template_options, async_req=True)
@@ -154,15 +156,16 @@ class TemplateControllerApi(object):
             collection_formats=collection_formats)
 
     def delete_template(self, template_id, **kwargs):  # noqa: E501
-        """Delete Template  # noqa: E501
+        """Delete email template  # noqa: E501
 
+        Delete template  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.delete_template(template_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str template_id: (required)
+        :param str template_id: Template ID (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -178,15 +181,16 @@ class TemplateControllerApi(object):
         return self.delete_template_with_http_info(template_id, **kwargs)  # noqa: E501
 
     def delete_template_with_http_info(self, template_id, **kwargs):  # noqa: E501
-        """Delete Template  # noqa: E501
+        """Delete email template  # noqa: E501
 
+        Delete template  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.delete_template_with_http_info(template_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str template_id: (required)
+        :param str template_id: Template ID (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -262,8 +266,9 @@ class TemplateControllerApi(object):
             collection_formats=collection_formats)
 
     def get_all_templates(self, **kwargs):  # noqa: E501
-        """Get all Templates in paginated format  # noqa: E501
+        """List templates  # noqa: E501
 
+        Get all templates in paginated format  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_all_templates(async_req=True)
@@ -290,8 +295,9 @@ class TemplateControllerApi(object):
         return self.get_all_templates_with_http_info(**kwargs)  # noqa: E501
 
     def get_all_templates_with_http_info(self, **kwargs):  # noqa: E501
-        """Get all Templates in paginated format  # noqa: E501
+        """List templates  # noqa: E501
 
+        Get all templates in paginated format  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_all_templates_with_http_info(async_req=True)
@@ -390,15 +396,16 @@ class TemplateControllerApi(object):
             collection_formats=collection_formats)
 
     def get_template(self, template_id, **kwargs):  # noqa: E501
-        """Get Template  # noqa: E501
+        """Get template  # noqa: E501
 
+        Get email template  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_template(template_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str template_id: (required)
+        :param str template_id: Template ID (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -414,15 +421,16 @@ class TemplateControllerApi(object):
         return self.get_template_with_http_info(template_id, **kwargs)  # noqa: E501
 
     def get_template_with_http_info(self, template_id, **kwargs):  # noqa: E501
-        """Get Template  # noqa: E501
+        """Get template  # noqa: E501
 
+        Get email template  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_template_with_http_info(template_id, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str template_id: (required)
+        :param str template_id: Template ID (required)
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -502,8 +510,9 @@ class TemplateControllerApi(object):
             collection_formats=collection_formats)
 
     def get_templates(self, **kwargs):  # noqa: E501
-        """Get all Templates  # noqa: E501
+        """List templates  # noqa: E501
 
+        Get all templates  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_templates(async_req=True)
@@ -525,8 +534,9 @@ class TemplateControllerApi(object):
         return self.get_templates_with_http_info(**kwargs)  # noqa: E501
 
     def get_templates_with_http_info(self, **kwargs):  # noqa: E501
-        """Get all Templates  # noqa: E501
+        """List templates  # noqa: E501
 
+        Get all templates  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_templates_with_http_info(async_req=True)
@@ -605,15 +615,16 @@ class TemplateControllerApi(object):
             collection_formats=collection_formats)
 
     def update_template(self, template_id, create_template_options, **kwargs):  # noqa: E501
-        """Update a Template  # noqa: E501
+        """Update template  # noqa: E501
 
+        Update email template  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.update_template(template_id, create_template_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str template_id: (required)
+        :param str template_id: Template ID (required)
         :param CreateTemplateOptions create_template_options: (required)
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -630,15 +641,16 @@ class TemplateControllerApi(object):
         return self.update_template_with_http_info(template_id, create_template_options, **kwargs)  # noqa: E501
 
     def update_template_with_http_info(self, template_id, create_template_options, **kwargs):  # noqa: E501
-        """Update a Template  # noqa: E501
+        """Update template  # noqa: E501
 
+        Update email template  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.update_template_with_http_info(template_id, create_template_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str template_id: (required)
+        :param str template_id: Template ID (required)
         :param CreateTemplateOptions create_template_options: (required)
         :param _return_http_data_only: response data without head status code
                                        and headers

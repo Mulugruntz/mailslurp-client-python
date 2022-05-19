@@ -2405,7 +2405,7 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
-    inbox_id = 'inbox_id_example' # str | 
+    inbox_id = 'inbox_id_example' # str | ID of inbox to set favourite state
 set_inbox_favourited_options = mailslurp_client.SetInboxFavouritedOptions() # SetInboxFavouritedOptions | 
 
     try:
@@ -2420,7 +2420,7 @@ set_inbox_favourited_options = mailslurp_client.SetInboxFavouritedOptions() # Se
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inbox_id** | [**str**]()|  | 
+ **inbox_id** | [**str**]()| ID of inbox to set favourite state | 
  **set_inbox_favourited_options** | [**SetInboxFavouritedOptions**](SetInboxFavouritedOptions)|  | 
 
 ### Return type

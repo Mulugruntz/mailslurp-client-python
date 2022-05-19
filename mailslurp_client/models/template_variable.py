@@ -60,6 +60,7 @@ class TemplateVariable(object):
     def name(self):
         """Gets the name of this TemplateVariable.  # noqa: E501
 
+        Name of variable. This can be used in a template as {{name}}  # noqa: E501
 
         :return: The name of this TemplateVariable.  # noqa: E501
         :rtype: str
@@ -70,6 +71,7 @@ class TemplateVariable(object):
     def name(self, name):
         """Sets the name of this TemplateVariable.
 
+        Name of variable. This can be used in a template as {{name}}  # noqa: E501
 
         :param name: The name of this TemplateVariable.  # noqa: E501
         :type: str
@@ -83,6 +85,7 @@ class TemplateVariable(object):
     def variable_type(self):
         """Gets the variable_type of this TemplateVariable.  # noqa: E501
 
+        The type of variable  # noqa: E501
 
         :return: The variable_type of this TemplateVariable.  # noqa: E501
         :rtype: str
@@ -93,6 +96,7 @@ class TemplateVariable(object):
     def variable_type(self, variable_type):
         """Sets the variable_type of this TemplateVariable.
 
+        The type of variable  # noqa: E501
 
         :param variable_type: The variable_type of this TemplateVariable.  # noqa: E501
         :type: str

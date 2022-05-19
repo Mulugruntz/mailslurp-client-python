@@ -60,6 +60,7 @@ class FlushExpiredInboxesResult(object):
     def inbox_ids(self):
         """Gets the inbox_ids of this FlushExpiredInboxesResult.  # noqa: E501
 
+        Inbox IDs affected by expiration  # noqa: E501
 
         :return: The inbox_ids of this FlushExpiredInboxesResult.  # noqa: E501
         :rtype: list[str]
@@ -70,6 +71,7 @@ class FlushExpiredInboxesResult(object):
     def inbox_ids(self, inbox_ids):
         """Sets the inbox_ids of this FlushExpiredInboxesResult.
 
+        Inbox IDs affected by expiration  # noqa: E501
 
         :param inbox_ids: The inbox_ids of this FlushExpiredInboxesResult.  # noqa: E501
         :type: list[str]
@@ -83,6 +85,7 @@ class FlushExpiredInboxesResult(object):
     def expire_before(self):
         """Gets the expire_before of this FlushExpiredInboxesResult.  # noqa: E501
 
+        DateTime to filter inboxes so that those expiring before this time are expired  # noqa: E501
 
         :return: The expire_before of this FlushExpiredInboxesResult.  # noqa: E501
         :rtype: datetime
@@ -93,6 +96,7 @@ class FlushExpiredInboxesResult(object):
     def expire_before(self, expire_before):
         """Sets the expire_before of this FlushExpiredInboxesResult.
 
+        DateTime to filter inboxes so that those expiring before this time are expired  # noqa: E501
 
         :param expire_before: The expire_before of this FlushExpiredInboxesResult.  # noqa: E501
         :type: datetime

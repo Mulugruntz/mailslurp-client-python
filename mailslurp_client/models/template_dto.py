@@ -72,6 +72,7 @@ class TemplateDto(object):
     def id(self):
         """Gets the id of this TemplateDto.  # noqa: E501
 
+        ID of template  # noqa: E501
 
         :return: The id of this TemplateDto.  # noqa: E501
         :rtype: str
@@ -82,6 +83,7 @@ class TemplateDto(object):
     def id(self, id):
         """Sets the id of this TemplateDto.
 
+        ID of template  # noqa: E501
 
         :param id: The id of this TemplateDto.  # noqa: E501
         :type: str
@@ -95,6 +97,7 @@ class TemplateDto(object):
     def name(self):
         """Gets the name of this TemplateDto.  # noqa: E501
 
+        Template name  # noqa: E501
 
         :return: The name of this TemplateDto.  # noqa: E501
         :rtype: str
@@ -105,6 +108,7 @@ class TemplateDto(object):
     def name(self, name):
         """Sets the name of this TemplateDto.
 
+        Template name  # noqa: E501
 
         :param name: The name of this TemplateDto.  # noqa: E501
         :type: str
@@ -118,6 +122,7 @@ class TemplateDto(object):
     def variables(self):
         """Gets the variables of this TemplateDto.  # noqa: E501
 
+        Variables available in template that can be replaced with values  # noqa: E501
 
         :return: The variables of this TemplateDto.  # noqa: E501
         :rtype: list[TemplateVariable]
@@ -128,6 +133,7 @@ class TemplateDto(object):
     def variables(self, variables):
         """Sets the variables of this TemplateDto.
 
+        Variables available in template that can be replaced with values  # noqa: E501
 
         :param variables: The variables of this TemplateDto.  # noqa: E501
         :type: list[TemplateVariable]
@@ -141,6 +147,7 @@ class TemplateDto(object):
     def content(self):
         """Gets the content of this TemplateDto.  # noqa: E501
 
+        Content of the template  # noqa: E501
 
         :return: The content of this TemplateDto.  # noqa: E501
         :rtype: str
@@ -151,6 +158,7 @@ class TemplateDto(object):
     def content(self, content):
         """Sets the content of this TemplateDto.
 
+        Content of the template  # noqa: E501
 
         :param content: The content of this TemplateDto.  # noqa: E501
         :type: str
@@ -164,6 +172,7 @@ class TemplateDto(object):
     def created_at(self):
         """Gets the created_at of this TemplateDto.  # noqa: E501
 
+        Created at time  # noqa: E501
 
         :return: The created_at of this TemplateDto.  # noqa: E501
         :rtype: datetime
@@ -174,6 +183,7 @@ class TemplateDto(object):
     def created_at(self, created_at):
         """Sets the created_at of this TemplateDto.
 
+        Created at time  # noqa: E501
 
         :param created_at: The created_at of this TemplateDto.  # noqa: E501
         :type: datetime

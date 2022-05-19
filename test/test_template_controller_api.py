@@ -39,35 +39,35 @@ class TestTemplateControllerApi(unittest.TestCase):
     def test_delete_template(self):
         """Test case for delete_template
 
-        Delete Template  # noqa: E501
+        Delete email template  # noqa: E501
         """
         pass
 
     def test_get_all_templates(self):
         """Test case for get_all_templates
 
-        Get all Templates in paginated format  # noqa: E501
+        List templates  # noqa: E501
         """
         pass
 
     def test_get_template(self):
         """Test case for get_template
 
-        Get Template  # noqa: E501
+        Get template  # noqa: E501
         """
         pass
 
     def test_get_templates(self):
         """Test case for get_templates
 
-        Get all Templates  # noqa: E501
+        List templates  # noqa: E501
         """
         pass
 
     def test_update_template(self):
         """Test case for update_template
 
-        Update a Template  # noqa: E501
+        Update template  # noqa: E501
         """
         pass
 
