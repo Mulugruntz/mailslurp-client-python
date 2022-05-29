@@ -40,8 +40,8 @@ class TestPageExpiredInboxRecordProjection(unittest.TestCase):
                 content = [
                     mailslurp_client.models.expired_inbox_record_projection.ExpiredInboxRecordProjection(
                         id = '0', 
-                        user_id = '0', 
                         email_address = '0', 
+                        user_id = '0', 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(

@@ -41,14 +41,14 @@ class TestPageContactProjection(unittest.TestCase):
                     mailslurp_client.models.contact_projection.ContactProjection(
                         id = '0', 
                         group_id = '0', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         first_name = '0', 
                         last_name = '0', 
                         company = '0', 
                         email_addresses = [
                             '0'
                             ], 
-                        opt_out = True, )
+                        opt_out = True, 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
                     offset = 56, 

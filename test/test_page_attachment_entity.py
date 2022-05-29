@@ -43,8 +43,8 @@ class TestPageAttachmentEntity(unittest.TestCase):
                         content_length = 56, 
                         user_id = '0', 
                         attachment_id = '0', 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         content_type = 'image/png', )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(

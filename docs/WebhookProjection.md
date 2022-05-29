@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **url** | **str** |  | 
 **inbox_id** | **str** |  | [optional] 
 **event_name** | **str** |  | [optional] 
-**updated_at** | **datetime** |  | 
 **created_at** | **datetime** |  | 
+**updated_at** | **datetime** |  | 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

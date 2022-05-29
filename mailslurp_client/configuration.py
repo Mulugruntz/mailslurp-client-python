@@ -75,7 +75,7 @@ conf = mailslurp_client.Configuration(
 
     _default = None
 
-    def __init__(self, host="https://api.mailslurp.com",
+    def __init__(self, host="https://python.api.mailslurp.com",
                  api_key=None, api_key_prefix=None,
                  username=None, password=None,
                  discard_unknown_keys=False,
@@ -353,7 +353,7 @@ conf = mailslurp_client.Configuration(
                "OS: {env}\n"\
                "Python Version: {pyversion}\n"\
                "Version of the API: 6.5.2\n"\
-               "SDK Package Version: 15.8.0".\
+               "SDK Package Version: 15.8.1".\
                format(env=sys.platform, pyversion=sys.version)
 
     def get_host_settings(self):
@@ -363,7 +363,7 @@ conf = mailslurp_client.Configuration(
         """
         return [
             {
-                'url': "https://api.mailslurp.com",
+                'url': "https://python.api.mailslurp.com",
                 'description': "MailSlurp API Server",
             }
         ]

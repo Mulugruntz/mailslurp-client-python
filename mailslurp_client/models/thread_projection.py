@@ -40,10 +40,10 @@ class ThreadProjection(object):
         'inbox_id': 'str',
         'user_id': 'str',
         'to': 'list[str]',
-        'updated_at': 'datetime',
-        'created_at': 'datetime',
         'bcc': 'list[str]',
         'cc': 'list[str]',
+        'created_at': 'datetime',
+        'updated_at': 'datetime',
         'alias_id': 'str'
     }
 
@@ -54,14 +54,14 @@ class ThreadProjection(object):
         'inbox_id': 'inboxId',
         'user_id': 'userId',
         'to': 'to',
-        'updated_at': 'updatedAt',
-        'created_at': 'createdAt',
         'bcc': 'bcc',
         'cc': 'cc',
+        'created_at': 'createdAt',
+        'updated_at': 'updatedAt',
         'alias_id': 'aliasId'
     }
 
-    def __init__(self, name=None, id=None, subject=None, inbox_id=None, user_id=None, to=None, updated_at=None, created_at=None, bcc=None, cc=None, alias_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, id=None, subject=None, inbox_id=None, user_id=None, to=None, bcc=None, cc=None, created_at=None, updated_at=None, alias_id=None, local_vars_configuration=None):  # noqa: E501
         """ThreadProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -73,10 +73,10 @@ class ThreadProjection(object):
         self._inbox_id = None
         self._user_id = None
         self._to = None
-        self._updated_at = None
-        self._created_at = None
         self._bcc = None
         self._cc = None
+        self._created_at = None
+        self._updated_at = None
         self._alias_id = None
         self.discriminator = None
 
@@ -88,12 +88,12 @@ class ThreadProjection(object):
         self.inbox_id = inbox_id
         self.user_id = user_id
         self.to = to
-        self.updated_at = updated_at
-        self.created_at = created_at
         if bcc is not None:
             self.bcc = bcc
         if cc is not None:
             self.cc = cc
+        self.created_at = created_at
+        self.updated_at = updated_at
         self.alias_id = alias_id
 
     @property
@@ -243,56 +243,6 @@ class ThreadProjection(object):
         self._to = to
 
     @property
-    def updated_at(self):
-        """Gets the updated_at of this ThreadProjection.  # noqa: E501
-
-        Updated at DateTime  # noqa: E501
-
-        :return: The updated_at of this ThreadProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._updated_at
-
-    @updated_at.setter
-    def updated_at(self, updated_at):
-        """Sets the updated_at of this ThreadProjection.
-
-        Updated at DateTime  # noqa: E501
-
-        :param updated_at: The updated_at of this ThreadProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
-
-        self._updated_at = updated_at
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this ThreadProjection.  # noqa: E501
-
-        Created at DateTime  # noqa: E501
-
-        :return: The created_at of this ThreadProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this ThreadProjection.
-
-        Created at DateTime  # noqa: E501
-
-        :param created_at: The created_at of this ThreadProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
-
-    @property
     def bcc(self):
         """Gets the bcc of this ThreadProjection.  # noqa: E501
 
@@ -337,6 +287,56 @@ class ThreadProjection(object):
         """
 
         self._cc = cc
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this ThreadProjection.  # noqa: E501
+
+        Created at DateTime  # noqa: E501
+
+        :return: The created_at of this ThreadProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this ThreadProjection.
+
+        Created at DateTime  # noqa: E501
+
+        :param created_at: The created_at of this ThreadProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
+
+    @property
+    def updated_at(self):
+        """Gets the updated_at of this ThreadProjection.  # noqa: E501
+
+        Updated at DateTime  # noqa: E501
+
+        :return: The updated_at of this ThreadProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._updated_at
+
+    @updated_at.setter
+    def updated_at(self, updated_at):
+        """Sets the updated_at of this ThreadProjection.
+
+        Updated at DateTime  # noqa: E501
+
+        :param updated_at: The updated_at of this ThreadProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
+
+        self._updated_at = updated_at
 
     @property
     def alias_id(self):

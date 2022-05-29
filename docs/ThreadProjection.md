@@ -10,10 +10,10 @@ Name | Type | Description | Notes
 **inbox_id** | **str** | Inbox ID | 
 **user_id** | **str** | User ID | 
 **to** | **list[str]** | To recipients | 
-**updated_at** | **datetime** | Updated at DateTime | 
-**created_at** | **datetime** | Created at DateTime | 
 **bcc** | **list[str]** | BCC recipients | [optional] 
 **cc** | **list[str]** | CC recipients | [optional] 
+**created_at** | **datetime** | Created at DateTime | 
+**updated_at** | **datetime** | Updated at DateTime | 
 **alias_id** | **str** | Alias ID | 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
