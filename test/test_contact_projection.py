@@ -51,6 +51,7 @@ class TestContactProjection(unittest.TestCase):
         else :
             return ContactProjection(
                 id = '0',
+                opt_out = True,
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 

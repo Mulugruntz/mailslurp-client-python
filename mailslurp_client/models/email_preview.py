@@ -85,8 +85,7 @@ class EmailPreview(object):
         if cc is not None:
             self.cc = cc
         self.created_at = created_at
-        if read is not None:
-            self.read = read
+        self.read = read
         if attachments is not None:
             self.attachments = attachments
 
@@ -277,6 +276,8 @@ class EmailPreview(object):
         :param read: The read of this EmailPreview.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and read is None:  # noqa: E501
+            raise ValueError("Invalid value for `read`, must not be `None`")  # noqa: E501
 
         self._read = read
 

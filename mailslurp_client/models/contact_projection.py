@@ -82,8 +82,7 @@ class ContactProjection(object):
             self.company = company
         if email_addresses is not None:
             self.email_addresses = email_addresses
-        if opt_out is not None:
-            self.opt_out = opt_out
+        self.opt_out = opt_out
         self.created_at = created_at
 
     @property
@@ -232,6 +231,8 @@ class ContactProjection(object):
         :param opt_out: The opt_out of this ContactProjection.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and opt_out is None:  # noqa: E501
+            raise ValueError("Invalid value for `opt_out`, must not be `None`")  # noqa: E501
 
         self._opt_out = opt_out
 

@@ -112,8 +112,7 @@ class WebhookNewContactPayload(object):
         self.tags = tags
         if meta_data is not None:
             self.meta_data = meta_data
-        if opt_out is not None:
-            self.opt_out = opt_out
+        self.opt_out = opt_out
         self.created_at = created_at
 
     @property
@@ -433,6 +432,8 @@ class WebhookNewContactPayload(object):
         :param opt_out: The opt_out of this WebhookNewContactPayload.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and opt_out is None:  # noqa: E501
+            raise ValueError("Invalid value for `opt_out`, must not be `None`")  # noqa: E501
 
         self._opt_out = opt_out
 

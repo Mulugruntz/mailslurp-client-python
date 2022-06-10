@@ -217,6 +217,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_send_email_with_queue(self):
+        """Test case for send_email_with_queue
+
+        Send email with queue  # noqa: E501
+        """
+        pass
+
     def test_send_smtp_envelope(self):
         """Test case for send_smtp_envelope
 

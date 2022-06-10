@@ -31,6 +31,7 @@ Method | HTTP request | Description
 [**list_inbox_tracking_pixels**](InboxControllerApi#list_inbox_tracking_pixels) | **GET** /inboxes/{inboxId}/tracking-pixels | List inbox tracking pixels
 [**send_email**](InboxControllerApi#send_email) | **POST** /inboxes/{inboxId} | Send Email
 [**send_email_and_confirm**](InboxControllerApi#send_email_and_confirm) | **POST** /inboxes/{inboxId}/confirm | Send email and return sent confirmation
+[**send_email_with_queue**](InboxControllerApi#send_email_with_queue) | **POST** /inboxes/{inboxId}/with-queue | Send email with queue
 [**send_smtp_envelope**](InboxControllerApi#send_smtp_envelope) | **POST** /inboxes/{inboxId}/smtp-envelope | Send email using an SMTP mail envelope and message body and return sent confirmation
 [**send_test_email**](InboxControllerApi#send_test_email) | **POST** /inboxes/{inboxId}/send-test-email | Send a test email to inbox
 [**set_inbox_favourited**](InboxControllerApi#set_inbox_favourited) | **PUT** /inboxes/{inboxId}/favourite | Set inbox favourited state
@@ -2201,6 +2202,86 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: application/json
  - **Accept**: */*
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Created |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
+# **send_email_with_queue**
+> send_email_with_queue(inbox_id, validate_before_enqueue, send_email_options)
+
+Send email with queue
+
+Send an email using a queue. Will place the email onto a queue that will then be processed and sent. Use this queue method to enable any failed email sending to be recovered. This will prevent lost emails when sending if your account encounters a block or payment issue.
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://python.api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.InboxControllerApi(api_client)
+    inbox_id = 'inbox_id_example' # str | ID of the inbox you want to send the email from
+validate_before_enqueue = True # bool | Validate before adding to queue
+send_email_options = mailslurp_client.SendEmailOptions() # SendEmailOptions | 
+
+    try:
+        # Send email with queue
+        api_instance.send_email_with_queue(inbox_id, validate_before_enqueue, send_email_options)
+    except ApiException as e:
+        print("Exception when calling InboxControllerApi->send_email_with_queue: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inbox_id** | [**str**]()| ID of the inbox you want to send the email from | 
+ **validate_before_enqueue** | **bool**| Validate before adding to queue | 
+ **send_email_options** | [**SendEmailOptions**](SendEmailOptions)|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
 
 ### HTTP response details
 | Status code | Description | Response headers |

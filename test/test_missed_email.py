@@ -43,6 +43,10 @@ class TestMissedEmail(unittest.TestCase):
                 body_excerpt = '0', 
                 attachment_count = 56, 
                 _from = '0', 
+                raw_url = '0', 
+                raw_key = '0', 
+                raw_bucket = '0', 
+                can_restore = True, 
                 to = [
                     '0'
                     ], 

@@ -57,6 +57,7 @@ class TestOrganizationInboxProjection(unittest.TestCase):
                 favourite = True,
                 team_access = True,
                 read_only = True,
+                virtual_inbox = True,
         )
 
     def testOrganizationInboxProjection(self):

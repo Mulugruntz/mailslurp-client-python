@@ -90,8 +90,7 @@ class OrganizationInboxProjection(object):
         if inbox_type is not None:
             self.inbox_type = inbox_type
         self.read_only = read_only
-        if virtual_inbox is not None:
-            self.virtual_inbox = virtual_inbox
+        self.virtual_inbox = virtual_inbox
 
     @property
     def id(self):
@@ -336,6 +335,8 @@ class OrganizationInboxProjection(object):
         :param virtual_inbox: The virtual_inbox of this OrganizationInboxProjection.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and virtual_inbox is None:  # noqa: E501
+            raise ValueError("Invalid value for `virtual_inbox`, must not be `None`")  # noqa: E501
 
         self._virtual_inbox = virtual_inbox
 

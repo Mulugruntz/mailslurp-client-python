@@ -116,8 +116,7 @@ class WebhookResultDto(object):
             self.result_type = result_type
         self.created_at = created_at
         self.updated_at = updated_at
-        if seen is not None:
-            self.seen = seen
+        self.seen = seen
 
     @property
     def id(self):
@@ -488,6 +487,8 @@ class WebhookResultDto(object):
         :param seen: The seen of this WebhookResultDto.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and seen is None:  # noqa: E501
+            raise ValueError("Invalid value for `seen`, must not be `None`")  # noqa: E501
 
         self._seen = seen
 

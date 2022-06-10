@@ -36,6 +36,7 @@ class AttachmentEntity(object):
     openapi_types = {
         'id': 'str',
         'attachment_id': 'str',
+        'bucket': 'str',
         'user_id': 'str',
         'content_type': 'str',
         'content_length': 'int',
@@ -47,6 +48,7 @@ class AttachmentEntity(object):
     attribute_map = {
         'id': 'id',
         'attachment_id': 'attachmentId',
+        'bucket': 'bucket',
         'user_id': 'userId',
         'content_type': 'contentType',
         'content_length': 'contentLength',
@@ -55,7 +57,7 @@ class AttachmentEntity(object):
         'updated_at': 'updatedAt'
     }
 
-    def __init__(self, id=None, attachment_id=None, user_id=None, content_type=None, content_length=None, name=None, created_at=None, updated_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, attachment_id=None, bucket=None, user_id=None, content_type=None, content_length=None, name=None, created_at=None, updated_at=None, local_vars_configuration=None):  # noqa: E501
         """AttachmentEntity - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -63,6 +65,7 @@ class AttachmentEntity(object):
 
         self._id = None
         self._attachment_id = None
+        self._bucket = None
         self._user_id = None
         self._content_type = None
         self._content_length = None
@@ -74,6 +77,8 @@ class AttachmentEntity(object):
         if id is not None:
             self.id = id
         self.attachment_id = attachment_id
+        if bucket is not None:
+            self.bucket = bucket
         self.user_id = user_id
         if content_type is not None:
             self.content_type = content_type
@@ -127,6 +132,27 @@ class AttachmentEntity(object):
             raise ValueError("Invalid value for `attachment_id`, must not be `None`")  # noqa: E501
 
         self._attachment_id = attachment_id
+
+    @property
+    def bucket(self):
+        """Gets the bucket of this AttachmentEntity.  # noqa: E501
+
+
+        :return: The bucket of this AttachmentEntity.  # noqa: E501
+        :rtype: str
+        """
+        return self._bucket
+
+    @bucket.setter
+    def bucket(self, bucket):
+        """Sets the bucket of this AttachmentEntity.
+
+
+        :param bucket: The bucket of this AttachmentEntity.  # noqa: E501
+        :type: str
+        """
+
+        self._bucket = bucket
 
     @property
     def user_id(self):

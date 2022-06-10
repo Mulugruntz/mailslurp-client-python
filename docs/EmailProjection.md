@@ -13,8 +13,8 @@ Name | Type | Description | Notes
 **bcc** | **list[str]** |  | [optional] 
 **cc** | **list[str]** |  | [optional] 
 **created_at** | **datetime** |  | 
-**team_access** | **bool** |  | [optional] 
-**read** | **bool** |  | [optional] 
+**team_access** | **bool** |  | 
+**read** | **bool** |  | 
 **body_md5_hash** | **str** |  | [optional] 
 **body_excerpt** | **str** |  | [optional] 
 

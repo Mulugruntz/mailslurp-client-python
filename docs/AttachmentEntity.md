@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | [optional] 
 **attachment_id** | **str** |  | 
+**bucket** | **str** |  | [optional] 
 **user_id** | **str** |  | 
 **content_type** | **str** |  | [optional] 
 **content_length** | **int** |  | [optional] 

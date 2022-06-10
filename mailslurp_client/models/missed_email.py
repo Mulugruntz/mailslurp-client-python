@@ -40,6 +40,10 @@ class MissedEmail(object):
         'body_excerpt': 'str',
         'attachment_count': 'int',
         '_from': 'str',
+        'raw_url': 'str',
+        'raw_key': 'str',
+        'raw_bucket': 'str',
+        'can_restore': 'bool',
         'to': 'list[str]',
         'cc': 'list[str]',
         'bcc': 'list[str]',
@@ -55,6 +59,10 @@ class MissedEmail(object):
         'body_excerpt': 'bodyExcerpt',
         'attachment_count': 'attachmentCount',
         '_from': 'from',
+        'raw_url': 'rawUrl',
+        'raw_key': 'rawKey',
+        'raw_bucket': 'rawBucket',
+        'can_restore': 'canRestore',
         'to': 'to',
         'cc': 'cc',
         'bcc': 'bcc',
@@ -63,7 +71,7 @@ class MissedEmail(object):
         'updated_at': 'updatedAt'
     }
 
-    def __init__(self, id=None, user_id=None, subject=None, body_excerpt=None, attachment_count=None, _from=None, to=None, cc=None, bcc=None, inbox_ids=None, created_at=None, updated_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, subject=None, body_excerpt=None, attachment_count=None, _from=None, raw_url=None, raw_key=None, raw_bucket=None, can_restore=None, to=None, cc=None, bcc=None, inbox_ids=None, created_at=None, updated_at=None, local_vars_configuration=None):  # noqa: E501
         """MissedEmail - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -75,6 +83,10 @@ class MissedEmail(object):
         self._body_excerpt = None
         self._attachment_count = None
         self.__from = None
+        self._raw_url = None
+        self._raw_key = None
+        self._raw_bucket = None
+        self._can_restore = None
         self._to = None
         self._cc = None
         self._bcc = None
@@ -94,6 +106,14 @@ class MissedEmail(object):
         self.attachment_count = attachment_count
         if _from is not None:
             self._from = _from
+        if raw_url is not None:
+            self.raw_url = raw_url
+        if raw_key is not None:
+            self.raw_key = raw_key
+        if raw_bucket is not None:
+            self.raw_bucket = raw_bucket
+        if can_restore is not None:
+            self.can_restore = can_restore
         self.to = to
         self.cc = cc
         self.bcc = bcc
@@ -228,6 +248,90 @@ class MissedEmail(object):
         """
 
         self.__from = _from
+
+    @property
+    def raw_url(self):
+        """Gets the raw_url of this MissedEmail.  # noqa: E501
+
+
+        :return: The raw_url of this MissedEmail.  # noqa: E501
+        :rtype: str
+        """
+        return self._raw_url
+
+    @raw_url.setter
+    def raw_url(self, raw_url):
+        """Sets the raw_url of this MissedEmail.
+
+
+        :param raw_url: The raw_url of this MissedEmail.  # noqa: E501
+        :type: str
+        """
+
+        self._raw_url = raw_url
+
+    @property
+    def raw_key(self):
+        """Gets the raw_key of this MissedEmail.  # noqa: E501
+
+
+        :return: The raw_key of this MissedEmail.  # noqa: E501
+        :rtype: str
+        """
+        return self._raw_key
+
+    @raw_key.setter
+    def raw_key(self, raw_key):
+        """Sets the raw_key of this MissedEmail.
+
+
+        :param raw_key: The raw_key of this MissedEmail.  # noqa: E501
+        :type: str
+        """
+
+        self._raw_key = raw_key
+
+    @property
+    def raw_bucket(self):
+        """Gets the raw_bucket of this MissedEmail.  # noqa: E501
+
+
+        :return: The raw_bucket of this MissedEmail.  # noqa: E501
+        :rtype: str
+        """
+        return self._raw_bucket
+
+    @raw_bucket.setter
+    def raw_bucket(self, raw_bucket):
+        """Sets the raw_bucket of this MissedEmail.
+
+
+        :param raw_bucket: The raw_bucket of this MissedEmail.  # noqa: E501
+        :type: str
+        """
+
+        self._raw_bucket = raw_bucket
+
+    @property
+    def can_restore(self):
+        """Gets the can_restore of this MissedEmail.  # noqa: E501
+
+
+        :return: The can_restore of this MissedEmail.  # noqa: E501
+        :rtype: bool
+        """
+        return self._can_restore
+
+    @can_restore.setter
+    def can_restore(self, can_restore):
+        """Sets the can_restore of this MissedEmail.
+
+
+        :param can_restore: The can_restore of this MissedEmail.  # noqa: E501
+        :type: bool
+        """
+
+        self._can_restore = can_restore
 
     @property
     def to(self):

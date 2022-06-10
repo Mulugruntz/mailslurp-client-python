@@ -39,6 +39,7 @@ class TestAttachmentEntity(unittest.TestCase):
             return AttachmentEntity(
                 id = '0', 
                 attachment_id = '0', 
+                bucket = '0', 
                 user_id = '0', 
                 content_type = '0', 
                 content_length = 56, 

@@ -100,10 +100,8 @@ class EmailProjection(object):
         if cc is not None:
             self.cc = cc
         self.created_at = created_at
-        if team_access is not None:
-            self.team_access = team_access
-        if read is not None:
-            self.read = read
+        self.team_access = team_access
+        self.read = read
         if body_md5_hash is not None:
             self.body_md5_hash = body_md5_hash
         if body_excerpt is not None:
@@ -324,6 +322,8 @@ class EmailProjection(object):
         :param team_access: The team_access of this EmailProjection.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and team_access is None:  # noqa: E501
+            raise ValueError("Invalid value for `team_access`, must not be `None`")  # noqa: E501
 
         self._team_access = team_access
 
@@ -345,6 +345,8 @@ class EmailProjection(object):
         :param read: The read of this EmailProjection.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and read is None:  # noqa: E501
+            raise ValueError("Invalid value for `read`, must not be `None`")  # noqa: E501
 
         self._read = read
 

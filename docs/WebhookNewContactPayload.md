@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **email_addresses** | **list[str]** |  | 
 **tags** | **list[str]** |  | 
 **meta_data** | [**object**]() |  | [optional] 
-**opt_out** | **bool** |  | [optional] 
+**opt_out** | **bool** |  | 
 **created_at** | **datetime** |  | 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)

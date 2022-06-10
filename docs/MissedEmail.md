@@ -10,6 +10,10 @@ Name | Type | Description | Notes
 **body_excerpt** | **str** |  | [optional] 
 **attachment_count** | **int** |  | 
 **_from** | **str** |  | [optional] 
+**raw_url** | **str** |  | [optional] 
+**raw_key** | **str** |  | [optional] 
+**raw_bucket** | **str** |  | [optional] 
+**can_restore** | **bool** |  | [optional] 
 **to** | **list[str]** |  | 
 **cc** | **list[str]** |  | 
 **bcc** | **list[str]** |  | 
