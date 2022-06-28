@@ -97,6 +97,13 @@ class TestSentEmailsControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_sent_emails_with_queue_results(self):
+        """Test case for get_sent_emails_with_queue_results
+
+        Get results of email sent with queues in paginated form  # noqa: E501
+        """
+        pass
+
     def test_get_sent_organization_emails(self):
         """Test case for get_sent_organization_emails
 

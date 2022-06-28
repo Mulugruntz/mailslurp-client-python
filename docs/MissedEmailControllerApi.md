@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**get_all_missed_emails**](MissedEmailControllerApi#get_all_missed_emails) | **GET** /missed-emails | Get all MissedEmails in paginated format
 [**get_all_unknown_missed_emails**](MissedEmailControllerApi#get_all_unknown_missed_emails) | **GET** /missed-emails/unknown | Get all unknown missed emails in paginated format
 [**get_missed_email**](MissedEmailControllerApi#get_missed_email) | **GET** /missed-emails/{missedEmailId} | Get MissedEmail
+[**restore_missed_emails**](MissedEmailControllerApi#restore_missed_emails) | **POST** /missed-emails/restore | Restore missed emails
 [**wait_for_nth_missed_email**](MissedEmailControllerApi#wait_for_nth_missed_email) | **GET** /missed-emails/waitForNthMissedEmail | Wait for Nth missed email
 
 
@@ -191,6 +192,8 @@ Name | Type | Description  | Notes
 
 Get MissedEmail
 
+List emails that were missed due to plan limits.
+
 ### Example
 
 * Api Key Authentication (API_KEY):
@@ -253,6 +256,78 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: Not defined
  - **Accept**: */*
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
+# **restore_missed_emails**
+> restore_missed_emails()
+
+Restore missed emails
+
+If emails were missed due to a plan limit they are saved as missed emails. If support team enables the canRestore flag these emails can be reload into your account using this method.
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://python.api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.MissedEmailControllerApi(api_client)
+    
+    try:
+        # Restore missed emails
+        api_instance.restore_missed_emails()
+    except ApiException as e:
+        print("Exception when calling MissedEmailControllerApi->restore_missed_emails: %s\n" % e)
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
 
 ### HTTP response details
 | Status code | Description | Response headers |

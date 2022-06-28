@@ -71,6 +71,13 @@ class TestWaitForControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_wait_for_sms(self):
+        """Test case for wait_for_sms
+
+        Wait for an SMS message to match the provided filter conditions such as body contains keyword.  # noqa: E501
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -127,6 +127,13 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_email_html_json(self):
+        """Test case for get_email_html_json
+
+        Get email content as HTML in JSON wrapper. For fetching entity decoded HTML content  # noqa: E501
+        """
+        pass
+
     def test_get_email_html_query(self):
         """Test case for get_email_html_query
 

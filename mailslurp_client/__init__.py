@@ -15,7 +15,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "15.11.0"
+__version__ = "15.11.1"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -36,7 +36,9 @@ from mailslurp_client.api.inbox_forwarder_controller_api import InboxForwarderCo
 from mailslurp_client.api.inbox_ruleset_controller_api import InboxRulesetControllerApi
 from mailslurp_client.api.mail_server_controller_api import MailServerControllerApi
 from mailslurp_client.api.missed_email_controller_api import MissedEmailControllerApi
+from mailslurp_client.api.phone_controller_api import PhoneControllerApi
 from mailslurp_client.api.sent_emails_controller_api import SentEmailsControllerApi
+from mailslurp_client.api.sms_controller_api import SmsControllerApi
 from mailslurp_client.api.template_controller_api import TemplateControllerApi
 from mailslurp_client.api.tracking_controller_api import TrackingControllerApi
 from mailslurp_client.api.wait_for_controller_api import WaitForControllerApi
@@ -71,6 +73,7 @@ from mailslurp_client.models.count_dto import CountDto
 from mailslurp_client.models.create_alias_options import CreateAliasOptions
 from mailslurp_client.models.create_contact_options import CreateContactOptions
 from mailslurp_client.models.create_domain_options import CreateDomainOptions
+from mailslurp_client.models.create_emergency_address_options import CreateEmergencyAddressOptions
 from mailslurp_client.models.create_group_options import CreateGroupOptions
 from mailslurp_client.models.create_inbox_dto import CreateInboxDto
 from mailslurp_client.models.create_inbox_forwarder_options import CreateInboxForwarderOptions
@@ -90,6 +93,7 @@ from mailslurp_client.models.download_attachment_dto import DownloadAttachmentDt
 from mailslurp_client.models.email import Email
 from mailslurp_client.models.email_analysis import EmailAnalysis
 from mailslurp_client.models.email_content_match_result import EmailContentMatchResult
+from mailslurp_client.models.email_html_dto import EmailHtmlDto
 from mailslurp_client.models.email_links_result import EmailLinksResult
 from mailslurp_client.models.email_preview import EmailPreview
 from mailslurp_client.models.email_preview_urls import EmailPreviewUrls
@@ -98,6 +102,9 @@ from mailslurp_client.models.email_recipients import EmailRecipients
 from mailslurp_client.models.email_text_lines_result import EmailTextLinesResult
 from mailslurp_client.models.email_validation_request import EmailValidationRequest
 from mailslurp_client.models.email_verification_result import EmailVerificationResult
+from mailslurp_client.models.emergency_address import EmergencyAddress
+from mailslurp_client.models.emergency_address_dto import EmergencyAddressDto
+from mailslurp_client.models.empty_response_dto import EmptyResponseDto
 from mailslurp_client.models.expiration_defaults import ExpirationDefaults
 from mailslurp_client.models.expired_inbox_dto import ExpiredInboxDto
 from mailslurp_client.models.expired_inbox_record_projection import ExpiredInboxRecordProjection
@@ -151,7 +158,10 @@ from mailslurp_client.models.page_inbox_projection import PageInboxProjection
 from mailslurp_client.models.page_inbox_ruleset_dto import PageInboxRulesetDto
 from mailslurp_client.models.page_missed_email_projection import PageMissedEmailProjection
 from mailslurp_client.models.page_organization_inbox_projection import PageOrganizationInboxProjection
+from mailslurp_client.models.page_phone_number_projection import PagePhoneNumberProjection
 from mailslurp_client.models.page_sent_email_projection import PageSentEmailProjection
+from mailslurp_client.models.page_sent_email_with_queue_projection import PageSentEmailWithQueueProjection
+from mailslurp_client.models.page_sms_projection import PageSmsProjection
 from mailslurp_client.models.page_template_projection import PageTemplateProjection
 from mailslurp_client.models.page_thread_projection import PageThreadProjection
 from mailslurp_client.models.page_tracking_pixel_projection import PageTrackingPixelProjection
@@ -159,17 +169,25 @@ from mailslurp_client.models.page_unknown_missed_email_projection import PageUnk
 from mailslurp_client.models.page_webhook_projection import PageWebhookProjection
 from mailslurp_client.models.page_webhook_result import PageWebhookResult
 from mailslurp_client.models.pageable_object import PageableObject
+from mailslurp_client.models.phone_number_dto import PhoneNumberDto
+from mailslurp_client.models.phone_number_projection import PhoneNumberProjection
+from mailslurp_client.models.phone_plan_dto import PhonePlanDto
 from mailslurp_client.models.raw_email_json import RawEmailJson
 from mailslurp_client.models.recipient import Recipient
 from mailslurp_client.models.reply_to_alias_email_options import ReplyToAliasEmailOptions
 from mailslurp_client.models.reply_to_email_options import ReplyToEmailOptions
 from mailslurp_client.models.send_email_options import SendEmailOptions
 from mailslurp_client.models.send_smtp_envelope_options import SendSMTPEnvelopeOptions
+from mailslurp_client.models.send_with_queue_result import SendWithQueueResult
 from mailslurp_client.models.sender import Sender
 from mailslurp_client.models.sent_email_dto import SentEmailDto
 from mailslurp_client.models.sent_email_projection import SentEmailProjection
 from mailslurp_client.models.set_inbox_favourited_options import SetInboxFavouritedOptions
 from mailslurp_client.models.simple_send_email_options import SimpleSendEmailOptions
+from mailslurp_client.models.sms_match_option import SmsMatchOption
+from mailslurp_client.models.sms_message import SmsMessage
+from mailslurp_client.models.sms_preview import SmsPreview
+from mailslurp_client.models.sms_projection import SmsProjection
 from mailslurp_client.models.sort import Sort
 from mailslurp_client.models.template_dto import TemplateDto
 from mailslurp_client.models.template_projection import TemplateProjection
@@ -195,6 +213,7 @@ from mailslurp_client.models.verify_email_address_options import VerifyEmailAddr
 from mailslurp_client.models.verify_webhook_signature_options import VerifyWebhookSignatureOptions
 from mailslurp_client.models.verify_webhook_signature_results import VerifyWebhookSignatureResults
 from mailslurp_client.models.wait_for_conditions import WaitForConditions
+from mailslurp_client.models.wait_for_sms_conditions import WaitForSmsConditions
 from mailslurp_client.models.webhook_bounce_payload import WebhookBouncePayload
 from mailslurp_client.models.webhook_bounce_recipient_payload import WebhookBounceRecipientPayload
 from mailslurp_client.models.webhook_dto import WebhookDto

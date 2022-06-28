@@ -50,6 +50,13 @@ class TestMissedEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_restore_missed_emails(self):
+        """Test case for restore_missed_emails
+
+        Restore missed emails  # noqa: E501
+        """
+        pass
+
     def test_wait_for_nth_missed_email(self):
         """Test case for wait_for_nth_missed_email
 

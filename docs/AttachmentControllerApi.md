@@ -507,8 +507,8 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.AttachmentControllerApi(api_client)
-    page = 0 # int | Optional page index event list pagination (optional) (default to 0)
-size = 20 # int | Optional page size event list pagination (optional) (default to 20)
+    page = 0 # int | Optional page index for list pagination (optional) (default to 0)
+size = 20 # int | Optional page size for list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 file_name_filter = 'file_name_filter_example' # str | Optional file name and content type search filter (optional)
 since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
@@ -526,8 +526,8 @@ before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before th
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int**| Optional page index event list pagination | [optional] [default to 0]
- **size** | **int**| Optional page size event list pagination | [optional] [default to 20]
+ **page** | **int**| Optional page index for list pagination | [optional] [default to 0]
+ **size** | **int**| Optional page size for list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
  **file_name_filter** | **str**| Optional file name and content type search filter | [optional] 
  **since** | **datetime**| Filter by created at after the given timestamp | [optional] 

@@ -36,26 +36,26 @@ class ContactProjection(object):
     openapi_types = {
         'id': 'str',
         'group_id': 'str',
+        'created_at': 'datetime',
         'first_name': 'str',
         'last_name': 'str',
         'company': 'str',
         'email_addresses': 'list[str]',
-        'opt_out': 'bool',
-        'created_at': 'datetime'
+        'opt_out': 'bool'
     }
 
     attribute_map = {
         'id': 'id',
         'group_id': 'groupId',
+        'created_at': 'createdAt',
         'first_name': 'firstName',
         'last_name': 'lastName',
         'company': 'company',
         'email_addresses': 'emailAddresses',
-        'opt_out': 'optOut',
-        'created_at': 'createdAt'
+        'opt_out': 'optOut'
     }
 
-    def __init__(self, id=None, group_id=None, first_name=None, last_name=None, company=None, email_addresses=None, opt_out=None, created_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, group_id=None, created_at=None, first_name=None, last_name=None, company=None, email_addresses=None, opt_out=None, local_vars_configuration=None):  # noqa: E501
         """ContactProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -63,17 +63,18 @@ class ContactProjection(object):
 
         self._id = None
         self._group_id = None
+        self._created_at = None
         self._first_name = None
         self._last_name = None
         self._company = None
         self._email_addresses = None
         self._opt_out = None
-        self._created_at = None
         self.discriminator = None
 
         self.id = id
         if group_id is not None:
             self.group_id = group_id
+        self.created_at = created_at
         if first_name is not None:
             self.first_name = first_name
         if last_name is not None:
@@ -83,7 +84,6 @@ class ContactProjection(object):
         if email_addresses is not None:
             self.email_addresses = email_addresses
         self.opt_out = opt_out
-        self.created_at = created_at
 
     @property
     def id(self):
@@ -128,6 +128,29 @@ class ContactProjection(object):
         """
 
         self._group_id = group_id
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this ContactProjection.  # noqa: E501
+
+
+        :return: The created_at of this ContactProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this ContactProjection.
+
+
+        :param created_at: The created_at of this ContactProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def first_name(self):
@@ -235,29 +258,6 @@ class ContactProjection(object):
             raise ValueError("Invalid value for `opt_out`, must not be `None`")  # noqa: E501
 
         self._opt_out = opt_out
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this ContactProjection.  # noqa: E501
-
-
-        :return: The created_at of this ContactProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this ContactProjection.
-
-
-        :param created_at: The created_at of this ContactProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
 
     def to_dict(self):
         """Returns the model properties as a dict"""

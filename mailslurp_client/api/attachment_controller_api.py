@@ -708,8 +708,8 @@ class AttachmentControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param int page: Optional page index event list pagination
-        :param int size: Optional page size event list pagination
+        :param int page: Optional page index for list pagination
+        :param int size: Optional page size for list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param str file_name_filter: Optional file name and content type search filter
         :param datetime since: Filter by created at after the given timestamp
@@ -738,8 +738,8 @@ class AttachmentControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param int page: Optional page index event list pagination
-        :param int size: Optional page size event list pagination
+        :param int page: Optional page index for list pagination
+        :param int size: Optional page size for list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param str file_name_filter: Optional file name and content type search filter
         :param datetime since: Filter by created at after the given timestamp
