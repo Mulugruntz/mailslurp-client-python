@@ -1,14 +1,11 @@
-# BounceRecipient
+# InboxByNameResult
 
-Bounced email recipient address
+Result of search for inbox by name
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | 
-**user_id** | **str** |  | [optional] 
-**recipient** | **str** |  | 
-**created_at** | **datetime** |  | 
-**updated_at** | **datetime** |  | 
+**inbox_id** | **str** |  | [optional] 
+**exists** | **bool** |  | 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

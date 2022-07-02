@@ -38,12 +38,13 @@ class TestPageBouncedRecipients(unittest.TestCase):
         if include_optional :
             return PageBouncedRecipients(
                 content = [
-                    mailslurp_client.models.bounce_recipient.BounceRecipient(
+                    mailslurp_client.models.bounce_recipient_projection.BounceRecipientProjection(
                         id = '0', 
-                        user_id = '0', 
-                        recipient = '0', 
+                        action = '0', 
+                        status = '0', 
+                        sent_email_id = '0', 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        recipient = '0', )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
                     offset = 56, 
@@ -57,8 +58,8 @@ class TestPageBouncedRecipients(unittest.TestCase):
                     unpaged = True, ), 
                 total = 56, 
                 last = True, 
-                total_elements = 56, 
                 total_pages = 56, 
+                total_elements = 56, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort.Sort(

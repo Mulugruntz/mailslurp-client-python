@@ -39,7 +39,10 @@ class TestBounceProjection(unittest.TestCase):
             return BounceProjection(
                 id = '0', 
                 sender = '0', 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                subject = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                bounce_type = '0', 
+                bounce_mta = '0'
             )
         else :
             return BounceProjection(

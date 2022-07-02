@@ -4,12 +4,12 @@ Paginated bounced recipients. Page index starts at zero. Projection results may 
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**content** | [**list[BounceRecipient]**](BounceRecipient) |  | [optional] 
+**content** | [**list[BounceRecipientProjection]**](BounceRecipientProjection) |  | [optional] 
 **pageable** | [**PageableObject**](PageableObject) |  | [optional] 
 **total** | **int** |  | [optional] 
 **last** | **bool** |  | [optional] 
-**total_elements** | **int** |  | [optional] 
 **total_pages** | **int** |  | [optional] 
+**total_elements** | **int** |  | [optional] 
 **size** | **int** |  | [optional] 
 **number** | **int** |  | [optional] 
 **sort** | [**Sort**](Sort) |  | [optional] 

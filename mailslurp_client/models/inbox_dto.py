@@ -38,6 +38,7 @@ class InboxDto(object):
         'user_id': 'str',
         'created_at': 'datetime',
         'name': 'str',
+        'domain_id': 'str',
         'description': 'str',
         'email_address': 'str',
         'expires_at': 'str',
@@ -53,6 +54,7 @@ class InboxDto(object):
         'user_id': 'userId',
         'created_at': 'createdAt',
         'name': 'name',
+        'domain_id': 'domainId',
         'description': 'description',
         'email_address': 'emailAddress',
         'expires_at': 'expiresAt',
@@ -63,7 +65,7 @@ class InboxDto(object):
         'virtual_inbox': 'virtualInbox'
     }
 
-    def __init__(self, id=None, user_id=None, created_at=None, name=None, description=None, email_address=None, expires_at=None, favourite=None, tags=None, inbox_type=None, read_only=None, virtual_inbox=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, created_at=None, name=None, domain_id=None, description=None, email_address=None, expires_at=None, favourite=None, tags=None, inbox_type=None, read_only=None, virtual_inbox=None, local_vars_configuration=None):  # noqa: E501
         """InboxDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -73,6 +75,7 @@ class InboxDto(object):
         self._user_id = None
         self._created_at = None
         self._name = None
+        self._domain_id = None
         self._description = None
         self._email_address = None
         self._expires_at = None
@@ -89,6 +92,8 @@ class InboxDto(object):
         self.created_at = created_at
         if name is not None:
             self.name = name
+        if domain_id is not None:
+            self.domain_id = domain_id
         if description is not None:
             self.description = description
         self.email_address = email_address
@@ -197,6 +202,29 @@ class InboxDto(object):
         """
 
         self._name = name
+
+    @property
+    def domain_id(self):
+        """Gets the domain_id of this InboxDto.  # noqa: E501
+
+        ID of custom domain used by the inbox if any  # noqa: E501
+
+        :return: The domain_id of this InboxDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._domain_id
+
+    @domain_id.setter
+    def domain_id(self, domain_id):
+        """Sets the domain_id of this InboxDto.
+
+        ID of custom domain used by the inbox if any  # noqa: E501
+
+        :param domain_id: The domain_id of this InboxDto.  # noqa: E501
+        :type: str
+        """
+
+        self._domain_id = domain_id
 
     @property
     def description(self):

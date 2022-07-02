@@ -50,6 +50,8 @@ class TestBouncedEmailDto(unittest.TestCase):
                     '0'
                     ], 
                 bounce_sub_type = '0', 
+                sent_email_id = '0', 
+                subject = '0', 
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :

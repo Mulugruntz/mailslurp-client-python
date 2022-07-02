@@ -8,6 +8,8 @@ Method | HTTP request | Description
 [**delete_template**](TemplateControllerApi#delete_template) | **DELETE** /templates/{templateId} | Delete email template
 [**get_all_templates**](TemplateControllerApi#get_all_templates) | **GET** /templates/paginated | List templates
 [**get_template**](TemplateControllerApi#get_template) | **GET** /templates/{templateId} | Get template
+[**get_template_preview_html**](TemplateControllerApi#get_template_preview_html) | **GET** /templates/{templateId}/preview/html | Get template preview HTML
+[**get_template_preview_json**](TemplateControllerApi#get_template_preview_json) | **GET** /templates/{templateId}/preview/json | Get template preview Json
 [**get_templates**](TemplateControllerApi#get_templates) | **GET** /templates | List templates
 [**update_template**](TemplateControllerApi#update_template) | **PUT** /templates/{templateId} | Update template
 
@@ -310,6 +312,160 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**TemplateDto**](TemplateDto)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
+# **get_template_preview_html**
+> str get_template_preview_html(template_id)
+
+Get template preview HTML
+
+Get email template preview with passed template variables in HTML format for browsers. Pass template variables as query params.
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://python.api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.TemplateControllerApi(api_client)
+    template_id = 'template_id_example' # str | Template ID
+
+    try:
+        # Get template preview HTML
+        api_response = api_instance.get_template_preview_html(template_id)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling TemplateControllerApi->get_template_preview_html: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **template_id** | [**str**]()| Template ID | 
+
+### Return type
+
+**str**
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/html;charset=utf-8, text/html
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
+# **get_template_preview_json**
+> TemplatePreview get_template_preview_json(template_id)
+
+Get template preview Json
+
+Get email template preview with passed template variables in JSON format. Pass template variables as query params.
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://python.api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.TemplateControllerApi(api_client)
+    template_id = 'template_id_example' # str | Template ID
+
+    try:
+        # Get template preview Json
+        api_response = api_instance.get_template_preview_json(template_id)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling TemplateControllerApi->get_template_preview_json: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **template_id** | [**str**]()| Template ID | 
+
+### Return type
+
+[**TemplatePreview**](TemplatePreview)
 
 ### Authorization
 

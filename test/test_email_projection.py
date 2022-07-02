@@ -40,10 +40,10 @@ class TestEmailProjection(unittest.TestCase):
                 id = '0', 
                 _from = '0', 
                 subject = '0', 
-                inbox_id = '0', 
                 attachments = [
                     '0'
                     ], 
+                inbox_id = '0', 
                 to = [
                     '0'
                     ], 

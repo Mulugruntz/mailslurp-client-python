@@ -23,7 +23,7 @@ from mailslurp_client.models.attachment_meta_data import AttachmentMetaData
 from mailslurp_client.models.attachment_projection import AttachmentProjection
 from mailslurp_client.models.basic_auth_options import BasicAuthOptions
 from mailslurp_client.models.bounce_projection import BounceProjection
-from mailslurp_client.models.bounce_recipient import BounceRecipient
+from mailslurp_client.models.bounce_recipient_projection import BounceRecipientProjection
 from mailslurp_client.models.bounced_email_dto import BouncedEmailDto
 from mailslurp_client.models.bounced_recipient_dto import BouncedRecipientDto
 from mailslurp_client.models.bulk_send_email_options import BulkSendEmailOptions
@@ -85,6 +85,7 @@ from mailslurp_client.models.ip_address_result import IPAddressResult
 from mailslurp_client.models.imap_flag_operation_options import ImapFlagOperationOptions
 from mailslurp_client.models.imap_smtp_access_details import ImapSmtpAccessDetails
 from mailslurp_client.models.inbox_by_email_address_result import InboxByEmailAddressResult
+from mailslurp_client.models.inbox_by_name_result import InboxByNameResult
 from mailslurp_client.models.inbox_dto import InboxDto
 from mailslurp_client.models.inbox_exists_dto import InboxExistsDto
 from mailslurp_client.models.inbox_forwarder_dto import InboxForwarderDto
@@ -152,6 +153,7 @@ from mailslurp_client.models.sms_preview import SmsPreview
 from mailslurp_client.models.sms_projection import SmsProjection
 from mailslurp_client.models.sort import Sort
 from mailslurp_client.models.template_dto import TemplateDto
+from mailslurp_client.models.template_preview import TemplatePreview
 from mailslurp_client.models.template_projection import TemplateProjection
 from mailslurp_client.models.template_variable import TemplateVariable
 from mailslurp_client.models.test_new_inbox_forwarder_options import TestNewInboxForwarderOptions
@@ -167,6 +169,7 @@ from mailslurp_client.models.update_domain_options import UpdateDomainOptions
 from mailslurp_client.models.update_group_contacts import UpdateGroupContacts
 from mailslurp_client.models.update_inbox_options import UpdateInboxOptions
 from mailslurp_client.models.upload_attachment_options import UploadAttachmentOptions
+from mailslurp_client.models.user_info_dto import UserInfoDto
 from mailslurp_client.models.validate_email_address_list_options import ValidateEmailAddressListOptions
 from mailslurp_client.models.validate_email_address_list_result import ValidateEmailAddressListResult
 from mailslurp_client.models.validation_dto import ValidationDto

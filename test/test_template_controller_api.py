@@ -57,6 +57,20 @@ class TestTemplateControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_template_preview_html(self):
+        """Test case for get_template_preview_html
+
+        Get template preview HTML  # noqa: E501
+        """
+        pass
+
+    def test_get_template_preview_json(self):
+        """Test case for get_template_preview_json
+
+        Get template preview Json  # noqa: E501
+        """
+        pass
+
     def test_get_templates(self):
         """Test case for get_templates
 

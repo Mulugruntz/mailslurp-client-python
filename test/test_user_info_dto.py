@@ -17,11 +17,11 @@ import unittest
 import datetime
 
 import mailslurp_client
-from mailslurp_client.models.bounce_recipient import BounceRecipient  # noqa: E501
+from mailslurp_client.models.user_info_dto import UserInfoDto  # noqa: E501
 from mailslurp_client.rest import ApiException
 
-class TestBounceRecipient(unittest.TestCase):
-    """BounceRecipient unit test stubs"""
+class TestUserInfoDto(unittest.TestCase):
+    """UserInfoDto unit test stubs"""
 
     def setUp(self):
         pass
@@ -30,29 +30,31 @@ class TestBounceRecipient(unittest.TestCase):
         pass
 
     def make_instance(self, include_optional):
-        """Test BounceRecipient
+        """Test UserInfoDto
             include_option is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # model = mailslurp_client.models.bounce_recipient.BounceRecipient()  # noqa: E501
+        # model = mailslurp_client.models.user_info_dto.UserInfoDto()  # noqa: E501
         if include_optional :
-            return BounceRecipient(
+            return UserInfoDto(
                 id = '0', 
-                user_id = '0', 
-                recipient = '0', 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                email_address = '0', 
+                account_state = 'FROZEN', 
+                subscription_type = 'PRO_MONTHLY', 
+                account_type = 'SOLO', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
-            return BounceRecipient(
+            return UserInfoDto(
                 id = '0',
-                recipient = '0',
+                email_address = '0',
+                account_state = 'FROZEN',
+                account_type = 'SOLO',
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 
-    def testBounceRecipient(self):
-        """Test BounceRecipient"""
+    def testUserInfoDto(self):
+        """Test UserInfoDto"""
         inst_req_only = self.make_instance(include_optional=False)
         inst_req_and_optional = self.make_instance(include_optional=True)
 

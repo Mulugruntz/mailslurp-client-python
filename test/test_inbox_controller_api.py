@@ -126,6 +126,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_inbox_by_name(self):
+        """Test case for get_inbox_by_name
+
+        Search for an inbox with the given name  # noqa: E501
+        """
+        pass
+
     def test_get_inbox_count(self):
         """Test case for get_inbox_count
 

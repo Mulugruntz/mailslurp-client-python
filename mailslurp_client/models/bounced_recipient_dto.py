@@ -36,18 +36,26 @@ class BouncedRecipientDto(object):
     openapi_types = {
         'id': 'str',
         'user_id': 'str',
+        'sent_email_id': 'str',
         'recipient': 'str',
+        'diagnostic_code': 'str',
+        'action': 'str',
+        'status': 'str',
         'created_at': 'datetime'
     }
 
     attribute_map = {
         'id': 'id',
         'user_id': 'userId',
+        'sent_email_id': 'sentEmailId',
         'recipient': 'recipient',
+        'diagnostic_code': 'diagnosticCode',
+        'action': 'action',
+        'status': 'status',
         'created_at': 'createdAt'
     }
 
-    def __init__(self, id=None, user_id=None, recipient=None, created_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, sent_email_id=None, recipient=None, diagnostic_code=None, action=None, status=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """BouncedRecipientDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -55,7 +63,11 @@ class BouncedRecipientDto(object):
 
         self._id = None
         self._user_id = None
+        self._sent_email_id = None
         self._recipient = None
+        self._diagnostic_code = None
+        self._action = None
+        self._status = None
         self._created_at = None
         self.discriminator = None
 
@@ -63,7 +75,15 @@ class BouncedRecipientDto(object):
             self.id = id
         if user_id is not None:
             self.user_id = user_id
+        if sent_email_id is not None:
+            self.sent_email_id = sent_email_id
         self.recipient = recipient
+        if diagnostic_code is not None:
+            self.diagnostic_code = diagnostic_code
+        if action is not None:
+            self.action = action
+        if status is not None:
+            self.status = status
         self.created_at = created_at
 
     @property
@@ -109,6 +129,27 @@ class BouncedRecipientDto(object):
         self._user_id = user_id
 
     @property
+    def sent_email_id(self):
+        """Gets the sent_email_id of this BouncedRecipientDto.  # noqa: E501
+
+
+        :return: The sent_email_id of this BouncedRecipientDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._sent_email_id
+
+    @sent_email_id.setter
+    def sent_email_id(self, sent_email_id):
+        """Sets the sent_email_id of this BouncedRecipientDto.
+
+
+        :param sent_email_id: The sent_email_id of this BouncedRecipientDto.  # noqa: E501
+        :type: str
+        """
+
+        self._sent_email_id = sent_email_id
+
+    @property
     def recipient(self):
         """Gets the recipient of this BouncedRecipientDto.  # noqa: E501
 
@@ -130,6 +171,69 @@ class BouncedRecipientDto(object):
             raise ValueError("Invalid value for `recipient`, must not be `None`")  # noqa: E501
 
         self._recipient = recipient
+
+    @property
+    def diagnostic_code(self):
+        """Gets the diagnostic_code of this BouncedRecipientDto.  # noqa: E501
+
+
+        :return: The diagnostic_code of this BouncedRecipientDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._diagnostic_code
+
+    @diagnostic_code.setter
+    def diagnostic_code(self, diagnostic_code):
+        """Sets the diagnostic_code of this BouncedRecipientDto.
+
+
+        :param diagnostic_code: The diagnostic_code of this BouncedRecipientDto.  # noqa: E501
+        :type: str
+        """
+
+        self._diagnostic_code = diagnostic_code
+
+    @property
+    def action(self):
+        """Gets the action of this BouncedRecipientDto.  # noqa: E501
+
+
+        :return: The action of this BouncedRecipientDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._action
+
+    @action.setter
+    def action(self, action):
+        """Sets the action of this BouncedRecipientDto.
+
+
+        :param action: The action of this BouncedRecipientDto.  # noqa: E501
+        :type: str
+        """
+
+        self._action = action
+
+    @property
+    def status(self):
+        """Gets the status of this BouncedRecipientDto.  # noqa: E501
+
+
+        :return: The status of this BouncedRecipientDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._status
+
+    @status.setter
+    def status(self, status):
+        """Sets the status of this BouncedRecipientDto.
+
+
+        :param status: The status of this BouncedRecipientDto.  # noqa: E501
+        :type: str
+        """
+
+        self._status = status
 
     @property
     def created_at(self):

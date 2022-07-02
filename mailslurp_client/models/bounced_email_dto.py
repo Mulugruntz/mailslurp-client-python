@@ -43,6 +43,8 @@ class BouncedEmailDto(object):
         'bounce_type': 'str',
         'bounce_recipients': 'list[str]',
         'bounce_sub_type': 'str',
+        'sent_email_id': 'str',
+        'subject': 'str',
         'created_at': 'datetime'
     }
 
@@ -56,10 +58,12 @@ class BouncedEmailDto(object):
         'bounce_type': 'bounceType',
         'bounce_recipients': 'bounceRecipients',
         'bounce_sub_type': 'bounceSubType',
+        'sent_email_id': 'sentEmailId',
+        'subject': 'subject',
         'created_at': 'createdAt'
     }
 
-    def __init__(self, id=None, user_id=None, notification_type=None, sent_to_recipients=None, sender=None, bounce_mta=None, bounce_type=None, bounce_recipients=None, bounce_sub_type=None, created_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, notification_type=None, sent_to_recipients=None, sender=None, bounce_mta=None, bounce_type=None, bounce_recipients=None, bounce_sub_type=None, sent_email_id=None, subject=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """BouncedEmailDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -74,6 +78,8 @@ class BouncedEmailDto(object):
         self._bounce_type = None
         self._bounce_recipients = None
         self._bounce_sub_type = None
+        self._sent_email_id = None
+        self._subject = None
         self._created_at = None
         self.discriminator = None
 
@@ -92,6 +98,10 @@ class BouncedEmailDto(object):
             self.bounce_recipients = bounce_recipients
         if bounce_sub_type is not None:
             self.bounce_sub_type = bounce_sub_type
+        if sent_email_id is not None:
+            self.sent_email_id = sent_email_id
+        if subject is not None:
+            self.subject = subject
         self.created_at = created_at
 
     @property
@@ -288,6 +298,48 @@ class BouncedEmailDto(object):
         """
 
         self._bounce_sub_type = bounce_sub_type
+
+    @property
+    def sent_email_id(self):
+        """Gets the sent_email_id of this BouncedEmailDto.  # noqa: E501
+
+
+        :return: The sent_email_id of this BouncedEmailDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._sent_email_id
+
+    @sent_email_id.setter
+    def sent_email_id(self, sent_email_id):
+        """Sets the sent_email_id of this BouncedEmailDto.
+
+
+        :param sent_email_id: The sent_email_id of this BouncedEmailDto.  # noqa: E501
+        :type: str
+        """
+
+        self._sent_email_id = sent_email_id
+
+    @property
+    def subject(self):
+        """Gets the subject of this BouncedEmailDto.  # noqa: E501
+
+
+        :return: The subject of this BouncedEmailDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._subject
+
+    @subject.setter
+    def subject(self, subject):
+        """Sets the subject of this BouncedEmailDto.
+
+
+        :param subject: The subject of this BouncedEmailDto.  # noqa: E501
+        :type: str
+        """
+
+        self._subject = subject
 
     @property
     def created_at(self):
