@@ -38,8 +38,8 @@ class PageContactProjection(object):
         'pageable': 'PageableObject',
         'total': 'int',
         'last': 'bool',
-        'total_pages': 'int',
         'total_elements': 'int',
+        'total_pages': 'int',
         'size': 'int',
         'number': 'int',
         'sort': 'Sort',
@@ -53,8 +53,8 @@ class PageContactProjection(object):
         'pageable': 'pageable',
         'total': 'total',
         'last': 'last',
-        'total_pages': 'totalPages',
         'total_elements': 'totalElements',
+        'total_pages': 'totalPages',
         'size': 'size',
         'number': 'number',
         'sort': 'sort',
@@ -63,7 +63,7 @@ class PageContactProjection(object):
         'empty': 'empty'
     }
 
-    def __init__(self, content=None, pageable=None, total=None, last=None, total_pages=None, total_elements=None, size=None, number=None, sort=None, first=None, number_of_elements=None, empty=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content=None, pageable=None, total=None, last=None, total_elements=None, total_pages=None, size=None, number=None, sort=None, first=None, number_of_elements=None, empty=None, local_vars_configuration=None):  # noqa: E501
         """PageContactProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -73,8 +73,8 @@ class PageContactProjection(object):
         self._pageable = None
         self._total = None
         self._last = None
-        self._total_pages = None
         self._total_elements = None
+        self._total_pages = None
         self._size = None
         self._number = None
         self._sort = None
@@ -91,10 +91,10 @@ class PageContactProjection(object):
             self.total = total
         if last is not None:
             self.last = last
-        if total_pages is not None:
-            self.total_pages = total_pages
         if total_elements is not None:
             self.total_elements = total_elements
+        if total_pages is not None:
+            self.total_pages = total_pages
         if size is not None:
             self.size = size
         if number is not None:
@@ -193,27 +193,6 @@ class PageContactProjection(object):
         self._last = last
 
     @property
-    def total_pages(self):
-        """Gets the total_pages of this PageContactProjection.  # noqa: E501
-
-
-        :return: The total_pages of this PageContactProjection.  # noqa: E501
-        :rtype: int
-        """
-        return self._total_pages
-
-    @total_pages.setter
-    def total_pages(self, total_pages):
-        """Sets the total_pages of this PageContactProjection.
-
-
-        :param total_pages: The total_pages of this PageContactProjection.  # noqa: E501
-        :type: int
-        """
-
-        self._total_pages = total_pages
-
-    @property
     def total_elements(self):
         """Gets the total_elements of this PageContactProjection.  # noqa: E501
 
@@ -233,6 +212,27 @@ class PageContactProjection(object):
         """
 
         self._total_elements = total_elements
+
+    @property
+    def total_pages(self):
+        """Gets the total_pages of this PageContactProjection.  # noqa: E501
+
+
+        :return: The total_pages of this PageContactProjection.  # noqa: E501
+        :rtype: int
+        """
+        return self._total_pages
+
+    @total_pages.setter
+    def total_pages(self, total_pages):
+        """Sets the total_pages of this PageContactProjection.
+
+
+        :param total_pages: The total_pages of this PageContactProjection.  # noqa: E501
+        :type: int
+        """
+
+        self._total_pages = total_pages
 
     @property
     def size(self):

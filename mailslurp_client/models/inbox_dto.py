@@ -87,23 +87,18 @@ class InboxDto(object):
         self.discriminator = None
 
         self.id = id
-        if user_id is not None:
-            self.user_id = user_id
+        self.user_id = user_id
         self.created_at = created_at
-        if name is not None:
-            self.name = name
-        if domain_id is not None:
-            self.domain_id = domain_id
-        if description is not None:
-            self.description = description
+        self.name = name
+        self.domain_id = domain_id
+        self.description = description
         self.email_address = email_address
         if expires_at is not None:
             self.expires_at = expires_at
         self.favourite = favourite
         if tags is not None:
             self.tags = tags
-        if inbox_type is not None:
-            self.inbox_type = inbox_type
+        self.inbox_type = inbox_type
         self.read_only = read_only
         self.virtual_inbox = virtual_inbox
 
@@ -365,7 +360,7 @@ class InboxDto(object):
         :param inbox_type: The inbox_type of this InboxDto.  # noqa: E501
         :type: str
         """
-        allowed_values = ["HTTP_INBOX", "SMTP_INBOX"]  # noqa: E501
+        allowed_values = [None,"HTTP_INBOX", "SMTP_INBOX"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and inbox_type not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `inbox_type` ({0}), must be one of {1}"  # noqa: E501

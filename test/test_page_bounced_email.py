@@ -43,8 +43,8 @@ class TestPageBouncedEmail(unittest.TestCase):
                         sender = '0', 
                         subject = '0', 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        bounce_type = '0', 
-                        bounce_mta = '0', )
+                        bounce_mta = '0', 
+                        bounce_type = '0', )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
                     offset = 56, 
@@ -58,8 +58,8 @@ class TestPageBouncedEmail(unittest.TestCase):
                     unpaged = True, ), 
                 total = 56, 
                 last = True, 
-                total_pages = 56, 
                 total_elements = 56, 
+                total_pages = 56, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
