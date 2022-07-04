@@ -93,11 +93,9 @@ class InboxDto(object):
         self.domain_id = domain_id
         self.description = description
         self.email_address = email_address
-        if expires_at is not None:
-            self.expires_at = expires_at
+        self.expires_at = expires_at
         self.favourite = favourite
-        if tags is not None:
-            self.tags = tags
+        self.tags = tags
         self.inbox_type = inbox_type
         self.read_only = read_only
         self.virtual_inbox = virtual_inbox

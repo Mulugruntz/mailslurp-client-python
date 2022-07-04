@@ -47,7 +47,13 @@ class TestWebhookDto(unittest.TestCase):
                 payload_json_schema = '0', 
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                event_name = 'EMAIL_RECEIVED'
+                event_name = 'EMAIL_RECEIVED', 
+                request_headers = mailslurp_client.models.webhook_headers.WebhookHeaders(
+                    headers = [
+                        mailslurp_client.models.webhook_header_name_value.WebhookHeaderNameValue(
+                            name = '0', 
+                            value = '0', )
+                        ], )
             )
         else :
             return WebhookDto(

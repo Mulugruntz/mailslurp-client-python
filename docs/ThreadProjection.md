@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **name** | **str** | Name of thread | [optional] 
 **id** | **str** | ID of email thread | 
 **subject** | **str** | Thread subject | [optional] 
-**inbox_id** | **str** | Inbox ID | 
 **user_id** | **str** | User ID | 
+**inbox_id** | **str** | Inbox ID | 
 **to** | **list[str]** | To recipients | 
 **created_at** | **datetime** | Created at DateTime | 
 **updated_at** | **datetime** | Updated at DateTime | 

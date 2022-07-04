@@ -14,7 +14,8 @@ Name | Type | Description | Notes
 **payload_json_schema** | **str** | Deprecated. Fetch JSON Schema for webhook using the getJsonSchemaForWebhookPayload method | 
 **created_at** | **datetime** | When the webhook was created | 
 **updated_at** | **datetime** |  | 
-**event_name** | **str** |  | [optional] 
+**event_name** | **str** | Webhook trigger event name | [optional] 
+**request_headers** | [**WebhookHeaders**](WebhookHeaders) |  | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

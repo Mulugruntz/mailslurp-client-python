@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** |  | [optional] 
 **id** | **str** |  | 
-**inbox_id** | **str** |  | 
 **user_id** | **str** |  | 
 **email_address** | **str** |  | 
+**inbox_id** | **str** |  | 
 **created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 
 **use_threads** | **bool** |  | [optional] 

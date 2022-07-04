@@ -60,12 +60,9 @@ class CreateDomainOptions(object):
         self.discriminator = None
 
         self.domain = domain
-        if description is not None:
-            self.description = description
-        if created_catch_all_inbox is not None:
-            self.created_catch_all_inbox = created_catch_all_inbox
-        if domain_type is not None:
-            self.domain_type = domain_type
+        self.description = description
+        self.created_catch_all_inbox = created_catch_all_inbox
+        self.domain_type = domain_type
 
     @property
     def domain(self):
@@ -158,7 +155,7 @@ class CreateDomainOptions(object):
         :param domain_type: The domain_type of this CreateDomainOptions.  # noqa: E501
         :type: str
         """
-        allowed_values = ["HTTP_INBOX", "SMTP_DOMAIN"]  # noqa: E501
+        allowed_values = [None,"HTTP_INBOX", "SMTP_DOMAIN"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and domain_type not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `domain_type` ({0}), must be one of {1}"  # noqa: E501

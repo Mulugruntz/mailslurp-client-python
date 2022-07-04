@@ -37,17 +37,19 @@ class CreateWebhookOptions(object):
         'url': 'str',
         'basic_auth': 'BasicAuthOptions',
         'name': 'str',
-        'event_name': 'str'
+        'event_name': 'str',
+        'include_headers': 'WebhookHeaders'
     }
 
     attribute_map = {
         'url': 'url',
         'basic_auth': 'basicAuth',
         'name': 'name',
-        'event_name': 'eventName'
+        'event_name': 'eventName',
+        'include_headers': 'includeHeaders'
     }
 
-    def __init__(self, url=None, basic_auth=None, name=None, event_name=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, url=None, basic_auth=None, name=None, event_name=None, include_headers=None, local_vars_configuration=None):  # noqa: E501
         """CreateWebhookOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -57,15 +59,16 @@ class CreateWebhookOptions(object):
         self._basic_auth = None
         self._name = None
         self._event_name = None
+        self._include_headers = None
         self.discriminator = None
 
         self.url = url
-        if basic_auth is not None:
-            self.basic_auth = basic_auth
+        self.basic_auth = basic_auth
         if name is not None:
             self.name = name
-        if event_name is not None:
-            self.event_name = event_name
+        self.event_name = event_name
+        if include_headers is not None:
+            self.include_headers = include_headers
 
     @property
     def url(self):
@@ -156,7 +159,7 @@ class CreateWebhookOptions(object):
         :param event_name: The event_name of this CreateWebhookOptions.  # noqa: E501
         :type: str
         """
-        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ", "BOUNCE", "BOUNCE_RECIPIENT", "NEW_SMS"]  # noqa: E501
+        allowed_values = [None,"EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ", "BOUNCE", "BOUNCE_RECIPIENT", "NEW_SMS"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `event_name` ({0}), must be one of {1}"  # noqa: E501
@@ -164,6 +167,27 @@ class CreateWebhookOptions(object):
             )
 
         self._event_name = event_name
+
+    @property
+    def include_headers(self):
+        """Gets the include_headers of this CreateWebhookOptions.  # noqa: E501
+
+
+        :return: The include_headers of this CreateWebhookOptions.  # noqa: E501
+        :rtype: WebhookHeaders
+        """
+        return self._include_headers
+
+    @include_headers.setter
+    def include_headers(self, include_headers):
+        """Sets the include_headers of this CreateWebhookOptions.
+
+
+        :param include_headers: The include_headers of this CreateWebhookOptions.  # noqa: E501
+        :type: WebhookHeaders
+        """
+
+        self._include_headers = include_headers
 
     def to_dict(self):
         """Returns the model properties as a dict"""

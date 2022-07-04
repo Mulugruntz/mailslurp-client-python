@@ -79,16 +79,12 @@ class OrganizationInboxProjection(object):
 
         self.id = id
         self.created_at = created_at
-        if name is not None:
-            self.name = name
-        if email_address is not None:
-            self.email_address = email_address
+        self.name = name
+        self.email_address = email_address
         self.favourite = favourite
-        if tags is not None:
-            self.tags = tags
+        self.tags = tags
         self.team_access = team_access
-        if inbox_type is not None:
-            self.inbox_type = inbox_type
+        self.inbox_type = inbox_type
         self.read_only = read_only
         self.virtual_inbox = virtual_inbox
 
@@ -281,7 +277,7 @@ class OrganizationInboxProjection(object):
         :param inbox_type: The inbox_type of this OrganizationInboxProjection.  # noqa: E501
         :type: str
         """
-        allowed_values = ["HTTP_INBOX", "SMTP_INBOX"]  # noqa: E501
+        allowed_values = [None,"HTTP_INBOX", "SMTP_INBOX"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and inbox_type not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `inbox_type` ({0}), must be one of {1}"  # noqa: E501

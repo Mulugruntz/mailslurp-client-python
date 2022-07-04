@@ -71,22 +71,15 @@ class CreateContactOptions(object):
         self._group_id = None
         self.discriminator = None
 
-        if first_name is not None:
-            self.first_name = first_name
-        if last_name is not None:
-            self.last_name = last_name
-        if company is not None:
-            self.company = company
-        if email_addresses is not None:
-            self.email_addresses = email_addresses
-        if tags is not None:
-            self.tags = tags
+        self.first_name = first_name
+        self.last_name = last_name
+        self.company = company
+        self.email_addresses = email_addresses
+        self.tags = tags
         if meta_data is not None:
             self.meta_data = meta_data
-        if opt_out is not None:
-            self.opt_out = opt_out
-        if group_id is not None:
-            self.group_id = group_id
+        self.opt_out = opt_out
+        self.group_id = group_id
 
     @property
     def first_name(self):

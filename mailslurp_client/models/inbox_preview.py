@@ -78,20 +78,15 @@ class InboxPreview(object):
         self.discriminator = None
 
         self.id = id
-        if email_address is not None:
-            self.email_address = email_address
+        self.email_address = email_address
         self.created_at = created_at
         self.favourite = favourite
-        if name is not None:
-            self.name = name
-        if tags is not None:
-            self.tags = tags
+        self.name = name
+        self.tags = tags
         self.team_access = team_access
-        if inbox_type is not None:
-            self.inbox_type = inbox_type
+        self.inbox_type = inbox_type
         self.virtual_inbox = virtual_inbox
-        if expires_at is not None:
-            self.expires_at = expires_at
+        self.expires_at = expires_at
 
     @property
     def id(self):
@@ -282,7 +277,7 @@ class InboxPreview(object):
         :param inbox_type: The inbox_type of this InboxPreview.  # noqa: E501
         :type: str
         """
-        allowed_values = ["HTTP_INBOX", "SMTP_INBOX"]  # noqa: E501
+        allowed_values = [None,"HTTP_INBOX", "SMTP_INBOX"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and inbox_type not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `inbox_type` ({0}), must be one of {1}"  # noqa: E501

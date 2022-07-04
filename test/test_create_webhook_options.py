@@ -42,7 +42,13 @@ class TestCreateWebhookOptions(unittest.TestCase):
                     username = '0', 
                     password = '0', ), 
                 name = '0', 
-                event_name = 'EMAIL_RECEIVED'
+                event_name = 'EMAIL_RECEIVED', 
+                include_headers = mailslurp_client.models.webhook_headers.WebhookHeaders(
+                    headers = [
+                        mailslurp_client.models.webhook_header_name_value.WebhookHeaderNameValue(
+                            name = '0', 
+                            value = '0', )
+                        ], )
             )
         else :
             return CreateWebhookOptions(

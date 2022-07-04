@@ -42,8 +42,8 @@ class TestPageThreadProjection(unittest.TestCase):
                         name = '0', 
                         id = '0', 
                         subject = '0', 
-                        inbox_id = '0', 
                         user_id = '0', 
+                        inbox_id = '0', 
                         to = [
                             '0'
                             ], 

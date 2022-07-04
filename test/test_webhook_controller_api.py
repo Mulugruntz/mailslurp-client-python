@@ -203,6 +203,13 @@ class TestWebhookControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_update_webhook_headers(self):
+        """Test case for update_webhook_headers
+
+        Update a webhook request headers  # noqa: E501
+        """
+        pass
+
     def test_verify_webhook_signature(self):
         """Test case for verify_webhook_signature
 

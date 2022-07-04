@@ -82,26 +82,16 @@ class CreateInboxDto(object):
 
         if email_address is not None:
             self.email_address = email_address
-        if name is not None:
-            self.name = name
-        if description is not None:
-            self.description = description
-        if use_domain_pool is not None:
-            self.use_domain_pool = use_domain_pool
-        if tags is not None:
-            self.tags = tags
-        if expires_at is not None:
-            self.expires_at = expires_at
-        if favourite is not None:
-            self.favourite = favourite
-        if expires_in is not None:
-            self.expires_in = expires_in
-        if allow_team_access is not None:
-            self.allow_team_access = allow_team_access
-        if inbox_type is not None:
-            self.inbox_type = inbox_type
-        if virtual_inbox is not None:
-            self.virtual_inbox = virtual_inbox
+        self.name = name
+        self.description = description
+        self.use_domain_pool = use_domain_pool
+        self.tags = tags
+        self.expires_at = expires_at
+        self.favourite = favourite
+        self.expires_in = expires_in
+        self.allow_team_access = allow_team_access
+        self.inbox_type = inbox_type
+        self.virtual_inbox = virtual_inbox
 
     @property
     def email_address(self):
@@ -330,7 +320,7 @@ class CreateInboxDto(object):
         :param inbox_type: The inbox_type of this CreateInboxDto.  # noqa: E501
         :type: str
         """
-        allowed_values = ["HTTP_INBOX", "SMTP_INBOX"]  # noqa: E501
+        allowed_values = [None,"HTTP_INBOX", "SMTP_INBOX"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and inbox_type not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `inbox_type` ({0}), must be one of {1}"  # noqa: E501

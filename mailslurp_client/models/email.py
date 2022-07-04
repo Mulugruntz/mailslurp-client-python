@@ -123,36 +123,21 @@ class Email(object):
         self.user_id = user_id
         self.inbox_id = inbox_id
         self.to = to
-        if _from is not None:
-            self._from = _from
-        if sender is not None:
-            self.sender = sender
-        if recipients is not None:
-            self.recipients = recipients
-        if reply_to is not None:
-            self.reply_to = reply_to
-        if cc is not None:
-            self.cc = cc
-        if bcc is not None:
-            self.bcc = bcc
-        if headers is not None:
-            self.headers = headers
-        if attachments is not None:
-            self.attachments = attachments
-        if subject is not None:
-            self.subject = subject
-        if body is not None:
-            self.body = body
-        if body_excerpt is not None:
-            self.body_excerpt = body_excerpt
-        if body_md5_hash is not None:
-            self.body_md5_hash = body_md5_hash
-        if is_html is not None:
-            self.is_html = is_html
-        if charset is not None:
-            self.charset = charset
-        if analysis is not None:
-            self.analysis = analysis
+        self._from = _from
+        self.sender = sender
+        self.recipients = recipients
+        self.reply_to = reply_to
+        self.cc = cc
+        self.bcc = bcc
+        self.headers = headers
+        self.attachments = attachments
+        self.subject = subject
+        self.body = body
+        self.body_excerpt = body_excerpt
+        self.body_md5_hash = body_md5_hash
+        self.is_html = is_html
+        self.charset = charset
+        self.analysis = analysis
         self.created_at = created_at
         self.updated_at = updated_at
         self.read = read

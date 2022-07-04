@@ -62,16 +62,11 @@ class UpdateInboxOptions(object):
         self._favourite = None
         self.discriminator = None
 
-        if name is not None:
-            self.name = name
-        if description is not None:
-            self.description = description
-        if tags is not None:
-            self.tags = tags
-        if expires_at is not None:
-            self.expires_at = expires_at
-        if favourite is not None:
-            self.favourite = favourite
+        self.name = name
+        self.description = description
+        self.tags = tags
+        self.expires_at = expires_at
+        self.favourite = favourite
 
     @property
     def name(self):

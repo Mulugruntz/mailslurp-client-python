@@ -44,7 +44,8 @@ class WebhookDto(object):
         'payload_json_schema': 'str',
         'created_at': 'datetime',
         'updated_at': 'datetime',
-        'event_name': 'str'
+        'event_name': 'str',
+        'request_headers': 'WebhookHeaders'
     }
 
     attribute_map = {
@@ -58,10 +59,11 @@ class WebhookDto(object):
         'payload_json_schema': 'payloadJsonSchema',
         'created_at': 'createdAt',
         'updated_at': 'updatedAt',
-        'event_name': 'eventName'
+        'event_name': 'eventName',
+        'request_headers': 'requestHeaders'
     }
 
-    def __init__(self, id=None, user_id=None, basic_auth=None, name=None, inbox_id=None, url=None, method=None, payload_json_schema=None, created_at=None, updated_at=None, event_name=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, basic_auth=None, name=None, inbox_id=None, url=None, method=None, payload_json_schema=None, created_at=None, updated_at=None, event_name=None, request_headers=None, local_vars_configuration=None):  # noqa: E501
         """WebhookDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -78,22 +80,22 @@ class WebhookDto(object):
         self._created_at = None
         self._updated_at = None
         self._event_name = None
+        self._request_headers = None
         self.discriminator = None
 
         self.id = id
         self.user_id = user_id
         self.basic_auth = basic_auth
-        if name is not None:
-            self.name = name
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
+        self.name = name
+        self.inbox_id = inbox_id
         self.url = url
         self.method = method
         self.payload_json_schema = payload_json_schema
         self.created_at = created_at
         self.updated_at = updated_at
-        if event_name is not None:
-            self.event_name = event_name
+        self.event_name = event_name
+        if request_headers is not None:
+            self.request_headers = request_headers
 
     @property
     def id(self):
@@ -317,8 +319,6 @@ class WebhookDto(object):
         :param created_at: The created_at of this WebhookDto.  # noqa: E501
         :type: datetime
         """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
 
@@ -349,6 +349,7 @@ class WebhookDto(object):
     def event_name(self):
         """Gets the event_name of this WebhookDto.  # noqa: E501
 
+        Webhook trigger event name  # noqa: E501
 
         :return: The event_name of this WebhookDto.  # noqa: E501
         :rtype: str
@@ -359,11 +360,12 @@ class WebhookDto(object):
     def event_name(self, event_name):
         """Sets the event_name of this WebhookDto.
 
+        Webhook trigger event name  # noqa: E501
 
         :param event_name: The event_name of this WebhookDto.  # noqa: E501
         :type: str
         """
-        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ", "BOUNCE", "BOUNCE_RECIPIENT", "NEW_SMS"]  # noqa: E501
+        allowed_values = [None,"EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ", "BOUNCE", "BOUNCE_RECIPIENT", "NEW_SMS"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `event_name` ({0}), must be one of {1}"  # noqa: E501
@@ -371,6 +373,27 @@ class WebhookDto(object):
             )
 
         self._event_name = event_name
+
+    @property
+    def request_headers(self):
+        """Gets the request_headers of this WebhookDto.  # noqa: E501
+
+
+        :return: The request_headers of this WebhookDto.  # noqa: E501
+        :rtype: WebhookHeaders
+        """
+        return self._request_headers
+
+    @request_headers.setter
+    def request_headers(self, request_headers):
+        """Sets the request_headers of this WebhookDto.
+
+
+        :param request_headers: The request_headers of this WebhookDto.  # noqa: E501
+        :type: WebhookHeaders
+        """
+
+        self._request_headers = request_headers
 
     def to_dict(self):
         """Returns the model properties as a dict"""

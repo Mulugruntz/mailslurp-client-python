@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **basic_auth** | [**BasicAuthOptions**](BasicAuthOptions) |  | [optional] 
 **name** | **str** | Optional name for the webhook | [optional] 
 **event_name** | **str** | Optional webhook event name. Default is &#x60;EMAIL_RECEIVED&#x60; and is triggered when an email is received by the inbox associated with the webhook. Payload differ according to the webhook event name. The other events are &#x60;NEW_EMAIL&#x60;, &#x60;NEW_CONTACT&#x60;, and &#x60;NEW_ATTACHMENT&#x60; and &#x60;EMAIL_OPENED&#x60;. &#x60;EMAIL_OPENED&#x60; requires the use of tracking pixels when sending. See the email tracking guide for more information. | [optional] 
+**include_headers** | [**WebhookHeaders**](WebhookHeaders) |  | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

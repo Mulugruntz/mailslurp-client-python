@@ -75,19 +75,14 @@ class EmailPreview(object):
         self.discriminator = None
 
         self.id = id
-        if subject is not None:
-            self.subject = subject
+        self.subject = subject
         self.to = to
-        if _from is not None:
-            self._from = _from
-        if bcc is not None:
-            self.bcc = bcc
-        if cc is not None:
-            self.cc = cc
+        self._from = _from
+        self.bcc = bcc
+        self.cc = cc
         self.created_at = created_at
         self.read = read
-        if attachments is not None:
-            self.attachments = attachments
+        self.attachments = attachments
 
     @property
     def id(self):
@@ -157,8 +152,6 @@ class EmailPreview(object):
         :param to: The to of this EmailPreview.  # noqa: E501
         :type: list[str]
         """
-        if self.local_vars_configuration.client_side_validation and to is None:  # noqa: E501
-            raise ValueError("Invalid value for `to`, must not be `None`")  # noqa: E501
 
         self._to = to
 

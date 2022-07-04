@@ -62,16 +62,11 @@ class EmailAnalysis(object):
         self._dmarc_verdict = None
         self.discriminator = None
 
-        if spam_verdict is not None:
-            self.spam_verdict = spam_verdict
-        if virus_verdict is not None:
-            self.virus_verdict = virus_verdict
-        if spf_verdict is not None:
-            self.spf_verdict = spf_verdict
-        if dkim_verdict is not None:
-            self.dkim_verdict = dkim_verdict
-        if dmarc_verdict is not None:
-            self.dmarc_verdict = dmarc_verdict
+        self.spam_verdict = spam_verdict
+        self.virus_verdict = virus_verdict
+        self.spf_verdict = spf_verdict
+        self.dkim_verdict = dkim_verdict
+        self.dmarc_verdict = dmarc_verdict
 
     @property
     def spam_verdict(self):

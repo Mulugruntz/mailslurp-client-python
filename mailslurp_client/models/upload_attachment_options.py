@@ -56,10 +56,8 @@ class UploadAttachmentOptions(object):
         self._base64_contents = None
         self.discriminator = None
 
-        if content_type is not None:
-            self.content_type = content_type
-        if filename is not None:
-            self.filename = filename
+        self.content_type = content_type
+        self.filename = filename
         self.base64_contents = base64_contents
 
     @property
