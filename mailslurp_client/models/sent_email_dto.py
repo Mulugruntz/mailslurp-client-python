@@ -46,12 +46,17 @@ class SentEmailDto(object):
         'subject': 'str',
         'body_md5_hash': 'str',
         'body': 'str',
+        'to_contacts': 'list[str]',
+        'to_group': 'str',
         'charset': 'str',
         'is_html': 'bool',
         'sent_at': 'datetime',
         'pixel_ids': 'list[str]',
         'message_id': 'str',
+        'message_ids': 'list[str]',
         'virtual_send': 'bool',
+        'template_id': 'str',
+        'template_variables': 'dict(str, object)',
         'html': 'bool'
     }
 
@@ -68,16 +73,21 @@ class SentEmailDto(object):
         'subject': 'subject',
         'body_md5_hash': 'bodyMD5Hash',
         'body': 'body',
+        'to_contacts': 'toContacts',
+        'to_group': 'toGroup',
         'charset': 'charset',
         'is_html': 'isHTML',
         'sent_at': 'sentAt',
         'pixel_ids': 'pixelIds',
         'message_id': 'messageId',
+        'message_ids': 'messageIds',
         'virtual_send': 'virtualSend',
+        'template_id': 'templateId',
+        'template_variables': 'templateVariables',
         'html': 'html'
     }
 
-    def __init__(self, id=None, user_id=None, inbox_id=None, to=None, _from=None, reply_to=None, cc=None, bcc=None, attachments=None, subject=None, body_md5_hash=None, body=None, charset=None, is_html=None, sent_at=None, pixel_ids=None, message_id=None, virtual_send=None, html=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, inbox_id=None, to=None, _from=None, reply_to=None, cc=None, bcc=None, attachments=None, subject=None, body_md5_hash=None, body=None, to_contacts=None, to_group=None, charset=None, is_html=None, sent_at=None, pixel_ids=None, message_id=None, message_ids=None, virtual_send=None, template_id=None, template_variables=None, html=None, local_vars_configuration=None):  # noqa: E501
         """SentEmailDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -95,12 +105,17 @@ class SentEmailDto(object):
         self._subject = None
         self._body_md5_hash = None
         self._body = None
+        self._to_contacts = None
+        self._to_group = None
         self._charset = None
         self._is_html = None
         self._sent_at = None
         self._pixel_ids = None
         self._message_id = None
+        self._message_ids = None
         self._virtual_send = None
+        self._template_id = None
+        self._template_variables = None
         self._html = None
         self.discriminator = None
 
@@ -125,6 +140,10 @@ class SentEmailDto(object):
             self.body_md5_hash = body_md5_hash
         if body is not None:
             self.body = body
+        if to_contacts is not None:
+            self.to_contacts = to_contacts
+        if to_group is not None:
+            self.to_group = to_group
         if charset is not None:
             self.charset = charset
         if is_html is not None:
@@ -134,8 +153,14 @@ class SentEmailDto(object):
             self.pixel_ids = pixel_ids
         if message_id is not None:
             self.message_id = message_id
+        if message_ids is not None:
+            self.message_ids = message_ids
         if virtual_send is not None:
             self.virtual_send = virtual_send
+        if template_id is not None:
+            self.template_id = template_id
+        if template_variables is not None:
+            self.template_variables = template_variables
         if html is not None:
             self.html = html
 
@@ -410,6 +435,48 @@ class SentEmailDto(object):
         self._body = body
 
     @property
+    def to_contacts(self):
+        """Gets the to_contacts of this SentEmailDto.  # noqa: E501
+
+
+        :return: The to_contacts of this SentEmailDto.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._to_contacts
+
+    @to_contacts.setter
+    def to_contacts(self, to_contacts):
+        """Sets the to_contacts of this SentEmailDto.
+
+
+        :param to_contacts: The to_contacts of this SentEmailDto.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._to_contacts = to_contacts
+
+    @property
+    def to_group(self):
+        """Gets the to_group of this SentEmailDto.  # noqa: E501
+
+
+        :return: The to_group of this SentEmailDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._to_group
+
+    @to_group.setter
+    def to_group(self, to_group):
+        """Sets the to_group of this SentEmailDto.
+
+
+        :param to_group: The to_group of this SentEmailDto.  # noqa: E501
+        :type: str
+        """
+
+        self._to_group = to_group
+
+    @property
     def charset(self):
         """Gets the charset of this SentEmailDto.  # noqa: E501
 
@@ -517,6 +584,27 @@ class SentEmailDto(object):
         self._message_id = message_id
 
     @property
+    def message_ids(self):
+        """Gets the message_ids of this SentEmailDto.  # noqa: E501
+
+
+        :return: The message_ids of this SentEmailDto.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._message_ids
+
+    @message_ids.setter
+    def message_ids(self, message_ids):
+        """Sets the message_ids of this SentEmailDto.
+
+
+        :param message_ids: The message_ids of this SentEmailDto.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._message_ids = message_ids
+
+    @property
     def virtual_send(self):
         """Gets the virtual_send of this SentEmailDto.  # noqa: E501
 
@@ -536,6 +624,48 @@ class SentEmailDto(object):
         """
 
         self._virtual_send = virtual_send
+
+    @property
+    def template_id(self):
+        """Gets the template_id of this SentEmailDto.  # noqa: E501
+
+
+        :return: The template_id of this SentEmailDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._template_id
+
+    @template_id.setter
+    def template_id(self, template_id):
+        """Sets the template_id of this SentEmailDto.
+
+
+        :param template_id: The template_id of this SentEmailDto.  # noqa: E501
+        :type: str
+        """
+
+        self._template_id = template_id
+
+    @property
+    def template_variables(self):
+        """Gets the template_variables of this SentEmailDto.  # noqa: E501
+
+
+        :return: The template_variables of this SentEmailDto.  # noqa: E501
+        :rtype: dict(str, object)
+        """
+        return self._template_variables
+
+    @template_variables.setter
+    def template_variables(self, template_variables):
+        """Sets the template_variables of this SentEmailDto.
+
+
+        :param template_variables: The template_variables of this SentEmailDto.  # noqa: E501
+        :type: dict(str, object)
+        """
+
+        self._template_variables = template_variables
 
     @property
     def html(self):

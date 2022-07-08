@@ -74,7 +74,7 @@ class CreateWebhookOptions(object):
     def url(self):
         """Gets the url of this CreateWebhookOptions.  # noqa: E501
 
-        Public URL on your server that MailSlurp can post WebhookNotification payload to when an email is received or an event is trigger. The payload of the submitted JSON is dependent on the webhook event type. The default `EMAIL_RECEIVED` payload is described by `https://python.api.mailslurp.com/schemas/webhook-payload`. The other events, `NEW_EMAIL`, `NEW_CONTACT`, and `NEW_ATTACHMENT` are described by `https://python.api.mailslurp.com/schemas/webhook-new-email-payload`, `https://python.api.mailslurp.com/schemas/webhook-new-contact-payload`,`https://python.api.mailslurp.com/schemas/webhook-new-attachment-payload` respectively.  # noqa: E501
+        Public URL on your server that MailSlurp can post WebhookNotification payload to when an email is received or an event is trigger. The payload of the submitted JSON is dependent on the webhook event type. See docs.mailslurp.com/webhooks for event payload documentation.  # noqa: E501
 
         :return: The url of this CreateWebhookOptions.  # noqa: E501
         :rtype: str
@@ -85,7 +85,7 @@ class CreateWebhookOptions(object):
     def url(self, url):
         """Sets the url of this CreateWebhookOptions.
 
-        Public URL on your server that MailSlurp can post WebhookNotification payload to when an email is received or an event is trigger. The payload of the submitted JSON is dependent on the webhook event type. The default `EMAIL_RECEIVED` payload is described by `https://python.api.mailslurp.com/schemas/webhook-payload`. The other events, `NEW_EMAIL`, `NEW_CONTACT`, and `NEW_ATTACHMENT` are described by `https://python.api.mailslurp.com/schemas/webhook-new-email-payload`, `https://python.api.mailslurp.com/schemas/webhook-new-contact-payload`,`https://python.api.mailslurp.com/schemas/webhook-new-attachment-payload` respectively.  # noqa: E501
+        Public URL on your server that MailSlurp can post WebhookNotification payload to when an email is received or an event is trigger. The payload of the submitted JSON is dependent on the webhook event type. See docs.mailslurp.com/webhooks for event payload documentation.  # noqa: E501
 
         :param url: The url of this CreateWebhookOptions.  # noqa: E501
         :type: str
@@ -143,7 +143,7 @@ class CreateWebhookOptions(object):
     def event_name(self):
         """Gets the event_name of this CreateWebhookOptions.  # noqa: E501
 
-        Optional webhook event name. Default is `EMAIL_RECEIVED` and is triggered when an email is received by the inbox associated with the webhook. Payload differ according to the webhook event name. The other events are `NEW_EMAIL`, `NEW_CONTACT`, and `NEW_ATTACHMENT` and `EMAIL_OPENED`. `EMAIL_OPENED` requires the use of tracking pixels when sending. See the email tracking guide for more information.  # noqa: E501
+        Optional webhook event name. Default is `EMAIL_RECEIVED` and is triggered when an email is received by the inbox associated with the webhook. Payload differ according to the webhook event name.  # noqa: E501
 
         :return: The event_name of this CreateWebhookOptions.  # noqa: E501
         :rtype: str
@@ -154,12 +154,14 @@ class CreateWebhookOptions(object):
     def event_name(self, event_name):
         """Sets the event_name of this CreateWebhookOptions.
 
-        Optional webhook event name. Default is `EMAIL_RECEIVED` and is triggered when an email is received by the inbox associated with the webhook. Payload differ according to the webhook event name. The other events are `NEW_EMAIL`, `NEW_CONTACT`, and `NEW_ATTACHMENT` and `EMAIL_OPENED`. `EMAIL_OPENED` requires the use of tracking pixels when sending. See the email tracking guide for more information.  # noqa: E501
+        Optional webhook event name. Default is `EMAIL_RECEIVED` and is triggered when an email is received by the inbox associated with the webhook. Payload differ according to the webhook event name.  # noqa: E501
 
         :param event_name: The event_name of this CreateWebhookOptions.  # noqa: E501
         :type: str
         """
-        allowed_values = [None,"EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ", "BOUNCE", "BOUNCE_RECIPIENT", "NEW_SMS"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and event_name is None:  # noqa: E501
+            raise ValueError("Invalid value for `event_name`, must not be `None`")  # noqa: E501
+        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ", "BOUNCE", "BOUNCE_RECIPIENT", "NEW_SMS"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `event_name` ({0}), must be one of {1}"  # noqa: E501

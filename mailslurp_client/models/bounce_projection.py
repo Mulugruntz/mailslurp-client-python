@@ -35,46 +35,46 @@ class BounceProjection(object):
     """
     openapi_types = {
         'id': 'str',
-        'subject': 'str',
         'sender': 'str',
+        'subject': 'str',
         'created_at': 'datetime',
-        'bounce_mta': 'str',
-        'bounce_type': 'str'
+        'bounce_type': 'str',
+        'bounce_mta': 'str'
     }
 
     attribute_map = {
         'id': 'id',
-        'subject': 'subject',
         'sender': 'sender',
+        'subject': 'subject',
         'created_at': 'createdAt',
-        'bounce_mta': 'bounceMta',
-        'bounce_type': 'bounceType'
+        'bounce_type': 'bounceType',
+        'bounce_mta': 'bounceMta'
     }
 
-    def __init__(self, id=None, subject=None, sender=None, created_at=None, bounce_mta=None, bounce_type=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, sender=None, subject=None, created_at=None, bounce_type=None, bounce_mta=None, local_vars_configuration=None):  # noqa: E501
         """BounceProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._id = None
-        self._subject = None
         self._sender = None
+        self._subject = None
         self._created_at = None
-        self._bounce_mta = None
         self._bounce_type = None
+        self._bounce_mta = None
         self.discriminator = None
 
         if id is not None:
             self.id = id
+        self.sender = sender
         if subject is not None:
             self.subject = subject
-        self.sender = sender
         self.created_at = created_at
-        if bounce_mta is not None:
-            self.bounce_mta = bounce_mta
         if bounce_type is not None:
             self.bounce_type = bounce_type
+        if bounce_mta is not None:
+            self.bounce_mta = bounce_mta
 
     @property
     def id(self):
@@ -96,27 +96,6 @@ class BounceProjection(object):
         """
 
         self._id = id
-
-    @property
-    def subject(self):
-        """Gets the subject of this BounceProjection.  # noqa: E501
-
-
-        :return: The subject of this BounceProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._subject
-
-    @subject.setter
-    def subject(self, subject):
-        """Sets the subject of this BounceProjection.
-
-
-        :param subject: The subject of this BounceProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._subject = subject
 
     @property
     def sender(self):
@@ -142,6 +121,27 @@ class BounceProjection(object):
         self._sender = sender
 
     @property
+    def subject(self):
+        """Gets the subject of this BounceProjection.  # noqa: E501
+
+
+        :return: The subject of this BounceProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._subject
+
+    @subject.setter
+    def subject(self, subject):
+        """Sets the subject of this BounceProjection.
+
+
+        :param subject: The subject of this BounceProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._subject = subject
+
+    @property
     def created_at(self):
         """Gets the created_at of this BounceProjection.  # noqa: E501
 
@@ -165,27 +165,6 @@ class BounceProjection(object):
         self._created_at = created_at
 
     @property
-    def bounce_mta(self):
-        """Gets the bounce_mta of this BounceProjection.  # noqa: E501
-
-
-        :return: The bounce_mta of this BounceProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._bounce_mta
-
-    @bounce_mta.setter
-    def bounce_mta(self, bounce_mta):
-        """Sets the bounce_mta of this BounceProjection.
-
-
-        :param bounce_mta: The bounce_mta of this BounceProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._bounce_mta = bounce_mta
-
-    @property
     def bounce_type(self):
         """Gets the bounce_type of this BounceProjection.  # noqa: E501
 
@@ -205,6 +184,27 @@ class BounceProjection(object):
         """
 
         self._bounce_type = bounce_type
+
+    @property
+    def bounce_mta(self):
+        """Gets the bounce_mta of this BounceProjection.  # noqa: E501
+
+
+        :return: The bounce_mta of this BounceProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._bounce_mta
+
+    @bounce_mta.setter
+    def bounce_mta(self, bounce_mta):
+        """Sets the bounce_mta of this BounceProjection.
+
+
+        :param bounce_mta: The bounce_mta of this BounceProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._bounce_mta = bounce_mta
 
     def to_dict(self):
         """Returns the model properties as a dict"""

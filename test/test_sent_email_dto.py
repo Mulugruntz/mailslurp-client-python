@@ -57,6 +57,10 @@ class TestSentEmailDto(unittest.TestCase):
                 subject = '0', 
                 body_md5_hash = '0', 
                 body = '0', 
+                to_contacts = [
+                    '0'
+                    ], 
+                to_group = '0', 
                 charset = '0', 
                 is_html = True, 
                 sent_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
@@ -64,7 +68,14 @@ class TestSentEmailDto(unittest.TestCase):
                     '0'
                     ], 
                 message_id = '0', 
+                message_ids = [
+                    '0'
+                    ], 
                 virtual_send = True, 
+                template_id = '0', 
+                template_variables = {
+                    'key' : None
+                    }, 
                 html = True
             )
         else :
