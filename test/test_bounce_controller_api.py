@@ -64,6 +64,13 @@ class TestBounceControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_complaints(self):
+        """Test case for get_complaints
+
+        Get paginated list of complaints.  # noqa: E501
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

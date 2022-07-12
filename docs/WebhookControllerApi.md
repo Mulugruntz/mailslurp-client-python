@@ -191,7 +191,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **delete_all_webhooks**
-> delete_all_webhooks()
+> delete_all_webhooks(before=before)
 
 Delete all webhooks
 
@@ -229,16 +229,20 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.WebhookControllerApi(api_client)
-    
+    before = '2013-10-20T19:20:30+01:00' # datetime | before (optional)
+
     try:
         # Delete all webhooks
-        api_instance.delete_all_webhooks()
+        api_instance.delete_all_webhooks(before=before)
     except ApiException as e:
         print("Exception when calling WebhookControllerApi->delete_all_webhooks: %s\n" % e)
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **before** | **datetime**| before | [optional] 
 
 ### Return type
 

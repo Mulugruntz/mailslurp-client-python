@@ -15,7 +15,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "15.12.15"
+__version__ = "15.12.16"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -66,6 +66,7 @@ from mailslurp_client.models.bounce_recipient_projection import BounceRecipientP
 from mailslurp_client.models.bounced_email_dto import BouncedEmailDto
 from mailslurp_client.models.bounced_recipient_dto import BouncedRecipientDto
 from mailslurp_client.models.bulk_send_email_options import BulkSendEmailOptions
+from mailslurp_client.models.complaint import Complaint
 from mailslurp_client.models.condition_option import ConditionOption
 from mailslurp_client.models.contact_dto import ContactDto
 from mailslurp_client.models.contact_projection import ContactProjection
@@ -85,6 +86,7 @@ from mailslurp_client.models.create_webhook_options import CreateWebhookOptions
 from mailslurp_client.models.dns_lookup_options import DNSLookupOptions
 from mailslurp_client.models.dns_lookup_result import DNSLookupResult
 from mailslurp_client.models.dns_lookup_results import DNSLookupResults
+from mailslurp_client.models.delivery_status import DeliveryStatus
 from mailslurp_client.models.describe_domain_options import DescribeDomainOptions
 from mailslurp_client.models.describe_mail_server_domain_result import DescribeMailServerDomainResult
 from mailslurp_client.models.domain_dto import DomainDto
@@ -149,7 +151,9 @@ from mailslurp_client.models.page_alias import PageAlias
 from mailslurp_client.models.page_attachment_entity import PageAttachmentEntity
 from mailslurp_client.models.page_bounced_email import PageBouncedEmail
 from mailslurp_client.models.page_bounced_recipients import PageBouncedRecipients
+from mailslurp_client.models.page_complaint import PageComplaint
 from mailslurp_client.models.page_contact_projection import PageContactProjection
+from mailslurp_client.models.page_delivery_status import PageDeliveryStatus
 from mailslurp_client.models.page_email_preview import PageEmailPreview
 from mailslurp_client.models.page_email_projection import PageEmailProjection
 from mailslurp_client.models.page_email_validation_request import PageEmailValidationRequest

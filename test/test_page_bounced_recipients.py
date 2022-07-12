@@ -40,11 +40,11 @@ class TestPageBouncedRecipients(unittest.TestCase):
                 content = [
                     mailslurp_client.models.bounce_recipient_projection.BounceRecipientProjection(
                         id = '0', 
+                        action = '0', 
                         status = '0', 
                         sent_email_id = '0', 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        recipient = '0', 
-                        action = '0', )
+                        recipient = '0', )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
                     offset = 56, 
@@ -57,17 +57,17 @@ class TestPageBouncedRecipients(unittest.TestCase):
                     paged = True, 
                     unpaged = True, ), 
                 total = 56, 
-                total_elements = 56, 
-                total_pages = 56, 
                 last = True, 
+                total_pages = 56, 
+                total_elements = 56, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
                     sorted = True, 
                     unsorted = True, ), 
-                number_of_elements = 56, 
                 first = True, 
+                number_of_elements = 56, 
                 empty = True
             )
         else :

@@ -63,9 +63,9 @@ class TestPageSentEmailWithQueueProjection(unittest.TestCase):
                 total = 56, 
                 size = 56, 
                 number = 56, 
+                total_pages = 56, 
                 number_of_elements = 56, 
                 total_elements = 56, 
-                total_pages = 56, 
                 last = True, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
@@ -91,9 +91,9 @@ class TestPageSentEmailWithQueueProjection(unittest.TestCase):
                     ],
                 size = 56,
                 number = 56,
+                total_pages = 56,
                 number_of_elements = 56,
                 total_elements = 56,
-                total_pages = 56,
         )
 
     def testPageSentEmailWithQueueProjection(self):

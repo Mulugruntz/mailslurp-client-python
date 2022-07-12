@@ -53,7 +53,6 @@ class TestCreateWebhookOptions(unittest.TestCase):
         else :
             return CreateWebhookOptions(
                 url = '0',
-                event_name = 'EMAIL_RECEIVED',
         )
 
     def testCreateWebhookOptions(self):

@@ -291,6 +291,7 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: before
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -314,6 +315,7 @@ class WebhookControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param datetime before: before
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -331,6 +333,7 @@ class WebhookControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'before'
         ]
         all_params.extend(
             [
@@ -355,6 +358,8 @@ class WebhookControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
+            query_params.append(('before', local_var_params['before']))  # noqa: E501
 
         header_params = {}
 

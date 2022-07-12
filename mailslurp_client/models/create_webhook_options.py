@@ -66,7 +66,8 @@ class CreateWebhookOptions(object):
         self.basic_auth = basic_auth
         if name is not None:
             self.name = name
-        self.event_name = event_name
+        if event_name is not None:
+            self.event_name = event_name
         if include_headers is not None:
             self.include_headers = include_headers
 
@@ -159,8 +160,6 @@ class CreateWebhookOptions(object):
         :param event_name: The event_name of this CreateWebhookOptions.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and event_name is None:  # noqa: E501
-            raise ValueError("Invalid value for `event_name`, must not be `None`")  # noqa: E501
         allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ", "BOUNCE", "BOUNCE_RECIPIENT", "NEW_SMS"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
             raise ValueError(

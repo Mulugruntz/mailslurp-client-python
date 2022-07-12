@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | 
 **_from** | **str** |  | [optional] 
-**subject** | **str** |  | [optional] 
 **inbox_id** | **str** |  | 
+**subject** | **str** |  | [optional] 
 **attachments** | **list[str]** |  | [optional] 
 **to** | **list[str]** |  | 
 **created_at** | **datetime** |  | 

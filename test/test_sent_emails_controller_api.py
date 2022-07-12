@@ -63,6 +63,24 @@ class TestSentEmailsControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_sent_delivery_status(self):
+        """Test case for get_sent_delivery_status
+
+        """
+        pass
+
+    def test_get_sent_delivery_statuses(self):
+        """Test case for get_sent_delivery_statuses
+
+        """
+        pass
+
+    def test_get_sent_delivery_statuses_by_sent_id(self):
+        """Test case for get_sent_delivery_statuses_by_sent_id
+
+        """
+        pass
+
     def test_get_sent_email(self):
         """Test case for get_sent_email
 
