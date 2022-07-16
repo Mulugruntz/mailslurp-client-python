@@ -36,9 +36,9 @@ class ThreadProjection(object):
     openapi_types = {
         'name': 'str',
         'id': 'str',
+        'subject': 'str',
         'user_id': 'str',
         'inbox_id': 'str',
-        'subject': 'str',
         'to': 'list[str]',
         'created_at': 'datetime',
         'updated_at': 'datetime',
@@ -50,9 +50,9 @@ class ThreadProjection(object):
     attribute_map = {
         'name': 'name',
         'id': 'id',
+        'subject': 'subject',
         'user_id': 'userId',
         'inbox_id': 'inboxId',
-        'subject': 'subject',
         'to': 'to',
         'created_at': 'createdAt',
         'updated_at': 'updatedAt',
@@ -61,7 +61,7 @@ class ThreadProjection(object):
         'alias_id': 'aliasId'
     }
 
-    def __init__(self, name=None, id=None, user_id=None, inbox_id=None, subject=None, to=None, created_at=None, updated_at=None, bcc=None, cc=None, alias_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, id=None, subject=None, user_id=None, inbox_id=None, to=None, created_at=None, updated_at=None, bcc=None, cc=None, alias_id=None, local_vars_configuration=None):  # noqa: E501
         """ThreadProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -69,9 +69,9 @@ class ThreadProjection(object):
 
         self._name = None
         self._id = None
+        self._subject = None
         self._user_id = None
         self._inbox_id = None
-        self._subject = None
         self._to = None
         self._created_at = None
         self._updated_at = None
@@ -83,10 +83,10 @@ class ThreadProjection(object):
         if name is not None:
             self.name = name
         self.id = id
-        self.user_id = user_id
-        self.inbox_id = inbox_id
         if subject is not None:
             self.subject = subject
+        self.user_id = user_id
+        self.inbox_id = inbox_id
         self.to = to
         self.created_at = created_at
         self.updated_at = updated_at
@@ -145,6 +145,29 @@ class ThreadProjection(object):
         self._id = id
 
     @property
+    def subject(self):
+        """Gets the subject of this ThreadProjection.  # noqa: E501
+
+        Thread subject  # noqa: E501
+
+        :return: The subject of this ThreadProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._subject
+
+    @subject.setter
+    def subject(self, subject):
+        """Sets the subject of this ThreadProjection.
+
+        Thread subject  # noqa: E501
+
+        :param subject: The subject of this ThreadProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._subject = subject
+
+    @property
     def user_id(self):
         """Gets the user_id of this ThreadProjection.  # noqa: E501
 
@@ -193,29 +216,6 @@ class ThreadProjection(object):
             raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
-
-    @property
-    def subject(self):
-        """Gets the subject of this ThreadProjection.  # noqa: E501
-
-        Thread subject  # noqa: E501
-
-        :return: The subject of this ThreadProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._subject
-
-    @subject.setter
-    def subject(self, subject):
-        """Sets the subject of this ThreadProjection.
-
-        Thread subject  # noqa: E501
-
-        :param subject: The subject of this ThreadProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._subject = subject
 
     @property
     def to(self):

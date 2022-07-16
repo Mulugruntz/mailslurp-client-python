@@ -35,6 +35,7 @@ class InboxPreview(object):
     """
     openapi_types = {
         'id': 'str',
+        'domain_id': 'str',
         'email_address': 'str',
         'created_at': 'datetime',
         'favourite': 'bool',
@@ -48,6 +49,7 @@ class InboxPreview(object):
 
     attribute_map = {
         'id': 'id',
+        'domain_id': 'domainId',
         'email_address': 'emailAddress',
         'created_at': 'createdAt',
         'favourite': 'favourite',
@@ -59,13 +61,14 @@ class InboxPreview(object):
         'expires_at': 'expiresAt'
     }
 
-    def __init__(self, id=None, email_address=None, created_at=None, favourite=None, name=None, tags=None, team_access=None, inbox_type=None, virtual_inbox=None, expires_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, domain_id=None, email_address=None, created_at=None, favourite=None, name=None, tags=None, team_access=None, inbox_type=None, virtual_inbox=None, expires_at=None, local_vars_configuration=None):  # noqa: E501
         """InboxPreview - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._id = None
+        self._domain_id = None
         self._email_address = None
         self._created_at = None
         self._favourite = None
@@ -78,6 +81,8 @@ class InboxPreview(object):
         self.discriminator = None
 
         self.id = id
+        if domain_id is not None:
+            self.domain_id = domain_id
         self.email_address = email_address
         self.created_at = created_at
         self.favourite = favourite
@@ -112,6 +117,29 @@ class InboxPreview(object):
             raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
+
+    @property
+    def domain_id(self):
+        """Gets the domain_id of this InboxPreview.  # noqa: E501
+
+        ID of custom domain used by the inbox if any  # noqa: E501
+
+        :return: The domain_id of this InboxPreview.  # noqa: E501
+        :rtype: str
+        """
+        return self._domain_id
+
+    @domain_id.setter
+    def domain_id(self, domain_id):
+        """Sets the domain_id of this InboxPreview.
+
+        ID of custom domain used by the inbox if any  # noqa: E501
+
+        :param domain_id: The domain_id of this InboxPreview.  # noqa: E501
+        :type: str
+        """
+
+        self._domain_id = domain_id
 
     @property
     def email_address(self):

@@ -37,6 +37,7 @@ class SentEmailDto(object):
         'id': 'str',
         'user_id': 'str',
         'inbox_id': 'str',
+        'domain_id': 'str',
         'to': 'list[str]',
         '_from': 'str',
         'reply_to': 'str',
@@ -64,6 +65,7 @@ class SentEmailDto(object):
         'id': 'id',
         'user_id': 'userId',
         'inbox_id': 'inboxId',
+        'domain_id': 'domainId',
         'to': 'to',
         '_from': 'from',
         'reply_to': 'replyTo',
@@ -87,7 +89,7 @@ class SentEmailDto(object):
         'html': 'html'
     }
 
-    def __init__(self, id=None, user_id=None, inbox_id=None, to=None, _from=None, reply_to=None, cc=None, bcc=None, attachments=None, subject=None, body_md5_hash=None, body=None, to_contacts=None, to_group=None, charset=None, is_html=None, sent_at=None, pixel_ids=None, message_id=None, message_ids=None, virtual_send=None, template_id=None, template_variables=None, html=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, inbox_id=None, domain_id=None, to=None, _from=None, reply_to=None, cc=None, bcc=None, attachments=None, subject=None, body_md5_hash=None, body=None, to_contacts=None, to_group=None, charset=None, is_html=None, sent_at=None, pixel_ids=None, message_id=None, message_ids=None, virtual_send=None, template_id=None, template_variables=None, html=None, local_vars_configuration=None):  # noqa: E501
         """SentEmailDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -96,6 +98,7 @@ class SentEmailDto(object):
         self._id = None
         self._user_id = None
         self._inbox_id = None
+        self._domain_id = None
         self._to = None
         self.__from = None
         self._reply_to = None
@@ -122,6 +125,8 @@ class SentEmailDto(object):
         self.id = id
         self.user_id = user_id
         self.inbox_id = inbox_id
+        if domain_id is not None:
+            self.domain_id = domain_id
         if to is not None:
             self.to = to
         if _from is not None:
@@ -238,6 +243,29 @@ class SentEmailDto(object):
             raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
+
+    @property
+    def domain_id(self):
+        """Gets the domain_id of this SentEmailDto.  # noqa: E501
+
+        Domain ID  # noqa: E501
+
+        :return: The domain_id of this SentEmailDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._domain_id
+
+    @domain_id.setter
+    def domain_id(self, domain_id):
+        """Sets the domain_id of this SentEmailDto.
+
+        Domain ID  # noqa: E501
+
+        :param domain_id: The domain_id of this SentEmailDto.  # noqa: E501
+        :type: str
+        """
+
+        self._domain_id = domain_id
 
     @property
     def to(self):

@@ -99,6 +99,12 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_delivery_statuses_by_inbox_id(self):
+        """Test case for get_delivery_statuses_by_inbox_id
+
+        """
+        pass
+
     def test_get_emails(self):
         """Test case for get_emails
 

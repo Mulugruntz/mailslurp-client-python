@@ -38,7 +38,7 @@ class TestPageDeliveryStatus(unittest.TestCase):
         if include_optional :
             return PageDeliveryStatus(
                 content = [
-                    mailslurp_client.models.delivery_status.DeliveryStatus(
+                    mailslurp_client.models.delivery_status_dto.DeliveryStatusDto(
                         id = '0', 
                         user_id = '0', 
                         sent_id = '0', 
@@ -49,6 +49,7 @@ class TestPageDeliveryStatus(unittest.TestCase):
                             '0'
                             ], 
                         smtp_response = '0', 
+                        smtp_status_code = 56, 
                         processing_time_millis = 56, 
                         received = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         subject = '0', 
@@ -59,24 +60,24 @@ class TestPageDeliveryStatus(unittest.TestCase):
                     offset = 56, 
                     sort = mailslurp_client.models.sort.Sort(
                         empty = True, 
-                        sorted = True, 
-                        unsorted = True, ), 
+                        unsorted = True, 
+                        sorted = True, ), 
                     page_number = 56, 
                     page_size = 56, 
                     paged = True, 
                     unpaged = True, ), 
                 total = 56, 
-                last = True, 
                 total_pages = 56, 
                 total_elements = 56, 
+                last = True, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
-                    sorted = True, 
-                    unsorted = True, ), 
-                first = True, 
+                    unsorted = True, 
+                    sorted = True, ), 
                 number_of_elements = 56, 
+                first = True, 
                 empty = True
             )
         else :

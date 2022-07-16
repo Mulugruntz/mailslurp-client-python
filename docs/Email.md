@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **id** | **str** | ID of the email entity | 
 **user_id** | **str** | ID of user that email belongs to | 
 **inbox_id** | **str** | ID of the inbox that received the email | 
+**domain_id** | **str** | ID of the domain that received the email | [optional] 
 **to** | **list[str]** | List of &#x60;To&#x60; recipient email addresses that the email was addressed to. See recipients object for names. | 
 **_from** | **str** | Who the email was sent from. An email address - see fromName for the sender name. | [optional] 
 **sender** | [**Sender**](Sender) |  | [optional] 

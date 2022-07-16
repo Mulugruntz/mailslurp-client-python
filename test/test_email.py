@@ -40,6 +40,7 @@ class TestEmail(unittest.TestCase):
                 id = '0', 
                 user_id = '0', 
                 inbox_id = '0', 
+                domain_id = '0', 
                 to = [
                     '0'
                     ], 

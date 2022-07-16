@@ -128,6 +128,12 @@ class TestSentEmailsControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_wait_for_delivery_statuses(self):
+        """Test case for wait_for_delivery_statuses
+
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

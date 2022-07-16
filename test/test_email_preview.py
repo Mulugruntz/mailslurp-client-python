@@ -38,6 +38,7 @@ class TestEmailPreview(unittest.TestCase):
         if include_optional :
             return EmailPreview(
                 id = '0', 
+                domain_id = '0', 
                 subject = '0', 
                 to = [
                     '0'

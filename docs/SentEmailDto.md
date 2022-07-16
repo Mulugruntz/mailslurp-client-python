@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **id** | **str** | ID of sent email | 
 **user_id** | **str** | User ID | 
 **inbox_id** | **str** | Inbox ID email was sent from | 
+**domain_id** | **str** | Domain ID | [optional] 
 **to** | **list[str]** | Recipients email was sent to | [optional] 
 **_from** | **str** |  | [optional] 
 **reply_to** | **str** |  | [optional] 

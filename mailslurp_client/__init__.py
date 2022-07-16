@@ -15,7 +15,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "15.12.16"
+__version__ = "15.12.17"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -86,7 +86,7 @@ from mailslurp_client.models.create_webhook_options import CreateWebhookOptions
 from mailslurp_client.models.dns_lookup_options import DNSLookupOptions
 from mailslurp_client.models.dns_lookup_result import DNSLookupResult
 from mailslurp_client.models.dns_lookup_results import DNSLookupResults
-from mailslurp_client.models.delivery_status import DeliveryStatus
+from mailslurp_client.models.delivery_status_dto import DeliveryStatusDto
 from mailslurp_client.models.describe_domain_options import DescribeDomainOptions
 from mailslurp_client.models.describe_mail_server_domain_result import DescribeMailServerDomainResult
 from mailslurp_client.models.domain_dto import DomainDto

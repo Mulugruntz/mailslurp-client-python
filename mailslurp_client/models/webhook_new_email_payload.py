@@ -39,6 +39,7 @@ class WebhookNewEmailPayload(object):
         'event_name': 'str',
         'webhook_name': 'str',
         'inbox_id': 'str',
+        'domain_id': 'str',
         'email_id': 'str',
         'created_at': 'datetime',
         'to': 'list[str]',
@@ -55,6 +56,7 @@ class WebhookNewEmailPayload(object):
         'event_name': 'eventName',
         'webhook_name': 'webhookName',
         'inbox_id': 'inboxId',
+        'domain_id': 'domainId',
         'email_id': 'emailId',
         'created_at': 'createdAt',
         'to': 'to',
@@ -65,7 +67,7 @@ class WebhookNewEmailPayload(object):
         'attachment_meta_datas': 'attachmentMetaDatas'
     }
 
-    def __init__(self, message_id=None, webhook_id=None, event_name=None, webhook_name=None, inbox_id=None, email_id=None, created_at=None, to=None, _from=None, cc=None, bcc=None, subject=None, attachment_meta_datas=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, message_id=None, webhook_id=None, event_name=None, webhook_name=None, inbox_id=None, domain_id=None, email_id=None, created_at=None, to=None, _from=None, cc=None, bcc=None, subject=None, attachment_meta_datas=None, local_vars_configuration=None):  # noqa: E501
         """WebhookNewEmailPayload - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -76,6 +78,7 @@ class WebhookNewEmailPayload(object):
         self._event_name = None
         self._webhook_name = None
         self._inbox_id = None
+        self._domain_id = None
         self._email_id = None
         self._created_at = None
         self._to = None
@@ -92,6 +95,8 @@ class WebhookNewEmailPayload(object):
         if webhook_name is not None:
             self.webhook_name = webhook_name
         self.inbox_id = inbox_id
+        if domain_id is not None:
+            self.domain_id = domain_id
         self.email_id = email_id
         self.created_at = created_at
         self.to = to
@@ -230,6 +235,29 @@ class WebhookNewEmailPayload(object):
             raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
+
+    @property
+    def domain_id(self):
+        """Gets the domain_id of this WebhookNewEmailPayload.  # noqa: E501
+
+        Id of the domain that received an email  # noqa: E501
+
+        :return: The domain_id of this WebhookNewEmailPayload.  # noqa: E501
+        :rtype: str
+        """
+        return self._domain_id
+
+    @domain_id.setter
+    def domain_id(self, domain_id):
+        """Sets the domain_id of this WebhookNewEmailPayload.
+
+        Id of the domain that received an email  # noqa: E501
+
+        :param domain_id: The domain_id of this WebhookNewEmailPayload.  # noqa: E501
+        :type: str
+        """
+
+        self._domain_id = domain_id
 
     @property
     def email_id(self):

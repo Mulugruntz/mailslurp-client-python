@@ -1,9 +1,9 @@
-# DeliveryStatus
+# DeliveryStatusDto
 
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] 
+**id** | **str** |  | 
 **user_id** | **str** |  | 
 **sent_id** | **str** |  | [optional] 
 **remote_mta_ip** | **str** |  | [optional] 
@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **reporting_mta** | **str** |  | [optional] 
 **recipients** | **list[str]** |  | [optional] 
 **smtp_response** | **str** |  | [optional] 
+**smtp_status_code** | **int** |  | [optional] 
 **processing_time_millis** | **int** |  | [optional] 
 **received** | **datetime** |  | [optional] 
 **subject** | **str** |  | [optional] 

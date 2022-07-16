@@ -35,6 +35,7 @@ class OrganizationInboxProjection(object):
     """
     openapi_types = {
         'id': 'str',
+        'domain_id': 'str',
         'created_at': 'datetime',
         'name': 'str',
         'email_address': 'str',
@@ -48,6 +49,7 @@ class OrganizationInboxProjection(object):
 
     attribute_map = {
         'id': 'id',
+        'domain_id': 'domainId',
         'created_at': 'createdAt',
         'name': 'name',
         'email_address': 'emailAddress',
@@ -59,13 +61,14 @@ class OrganizationInboxProjection(object):
         'virtual_inbox': 'virtualInbox'
     }
 
-    def __init__(self, id=None, created_at=None, name=None, email_address=None, favourite=None, tags=None, team_access=None, inbox_type=None, read_only=None, virtual_inbox=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, domain_id=None, created_at=None, name=None, email_address=None, favourite=None, tags=None, team_access=None, inbox_type=None, read_only=None, virtual_inbox=None, local_vars_configuration=None):  # noqa: E501
         """OrganizationInboxProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._id = None
+        self._domain_id = None
         self._created_at = None
         self._name = None
         self._email_address = None
@@ -78,6 +81,8 @@ class OrganizationInboxProjection(object):
         self.discriminator = None
 
         self.id = id
+        if domain_id is not None:
+            self.domain_id = domain_id
         self.created_at = created_at
         self.name = name
         self.email_address = email_address
@@ -112,6 +117,29 @@ class OrganizationInboxProjection(object):
             raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
+
+    @property
+    def domain_id(self):
+        """Gets the domain_id of this OrganizationInboxProjection.  # noqa: E501
+
+        ID of custom domain used by the inbox if any  # noqa: E501
+
+        :return: The domain_id of this OrganizationInboxProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._domain_id
+
+    @domain_id.setter
+    def domain_id(self, domain_id):
+        """Sets the domain_id of this OrganizationInboxProjection.
+
+        ID of custom domain used by the inbox if any  # noqa: E501
+
+        :param domain_id: The domain_id of this OrganizationInboxProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._domain_id = domain_id
 
     @property
     def created_at(self):

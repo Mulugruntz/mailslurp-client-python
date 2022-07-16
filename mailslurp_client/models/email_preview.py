@@ -35,6 +35,7 @@ class EmailPreview(object):
     """
     openapi_types = {
         'id': 'str',
+        'domain_id': 'str',
         'subject': 'str',
         'to': 'list[str]',
         '_from': 'str',
@@ -47,6 +48,7 @@ class EmailPreview(object):
 
     attribute_map = {
         'id': 'id',
+        'domain_id': 'domainId',
         'subject': 'subject',
         'to': 'to',
         '_from': 'from',
@@ -57,13 +59,14 @@ class EmailPreview(object):
         'attachments': 'attachments'
     }
 
-    def __init__(self, id=None, subject=None, to=None, _from=None, bcc=None, cc=None, created_at=None, read=None, attachments=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, domain_id=None, subject=None, to=None, _from=None, bcc=None, cc=None, created_at=None, read=None, attachments=None, local_vars_configuration=None):  # noqa: E501
         """EmailPreview - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._id = None
+        self._domain_id = None
         self._subject = None
         self._to = None
         self.__from = None
@@ -75,6 +78,8 @@ class EmailPreview(object):
         self.discriminator = None
 
         self.id = id
+        if domain_id is not None:
+            self.domain_id = domain_id
         self.subject = subject
         self.to = to
         self._from = _from
@@ -108,6 +113,29 @@ class EmailPreview(object):
             raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
+
+    @property
+    def domain_id(self):
+        """Gets the domain_id of this EmailPreview.  # noqa: E501
+
+        ID of the domain that received the email  # noqa: E501
+
+        :return: The domain_id of this EmailPreview.  # noqa: E501
+        :rtype: str
+        """
+        return self._domain_id
+
+    @domain_id.setter
+    def domain_id(self, domain_id):
+        """Sets the domain_id of this EmailPreview.
+
+        ID of the domain that received the email  # noqa: E501
+
+        :param domain_id: The domain_id of this EmailPreview.  # noqa: E501
+        :type: str
+        """
+
+        self._domain_id = domain_id
 
     @property
     def subject(self):

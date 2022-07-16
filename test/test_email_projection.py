@@ -39,11 +39,13 @@ class TestEmailProjection(unittest.TestCase):
             return EmailProjection(
                 id = '0', 
                 _from = '0', 
-                inbox_id = '0', 
                 subject = '0', 
+                inbox_id = '0', 
                 attachments = [
                     '0'
                     ], 
+                body_md5_hash = '0', 
+                body_excerpt = '0', 
                 to = [
                     '0'
                     ], 
@@ -54,10 +56,9 @@ class TestEmailProjection(unittest.TestCase):
                 cc = [
                     '0'
                     ], 
+                domain_id = '0', 
                 team_access = True, 
-                read = True, 
-                body_md5_hash = '0', 
-                body_excerpt = '0'
+                read = True
             )
         else :
             return EmailProjection(

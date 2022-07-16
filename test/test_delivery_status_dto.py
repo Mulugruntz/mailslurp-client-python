@@ -17,11 +17,11 @@ import unittest
 import datetime
 
 import mailslurp_client
-from mailslurp_client.models.delivery_status import DeliveryStatus  # noqa: E501
+from mailslurp_client.models.delivery_status_dto import DeliveryStatusDto  # noqa: E501
 from mailslurp_client.rest import ApiException
 
-class TestDeliveryStatus(unittest.TestCase):
-    """DeliveryStatus unit test stubs"""
+class TestDeliveryStatusDto(unittest.TestCase):
+    """DeliveryStatusDto unit test stubs"""
 
     def setUp(self):
         pass
@@ -30,13 +30,13 @@ class TestDeliveryStatus(unittest.TestCase):
         pass
 
     def make_instance(self, include_optional):
-        """Test DeliveryStatus
+        """Test DeliveryStatusDto
             include_option is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # model = mailslurp_client.models.delivery_status.DeliveryStatus()  # noqa: E501
+        # model = mailslurp_client.models.delivery_status_dto.DeliveryStatusDto()  # noqa: E501
         if include_optional :
-            return DeliveryStatus(
+            return DeliveryStatusDto(
                 id = '0', 
                 user_id = '0', 
                 sent_id = '0', 
@@ -47,6 +47,7 @@ class TestDeliveryStatus(unittest.TestCase):
                     '0'
                     ], 
                 smtp_response = '0', 
+                smtp_status_code = 56, 
                 processing_time_millis = 56, 
                 received = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 subject = '0', 
@@ -54,14 +55,15 @@ class TestDeliveryStatus(unittest.TestCase):
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
-            return DeliveryStatus(
+            return DeliveryStatusDto(
+                id = '0',
                 user_id = '0',
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 
-    def testDeliveryStatus(self):
-        """Test DeliveryStatus"""
+    def testDeliveryStatusDto(self):
+        """Test DeliveryStatusDto"""
         inst_req_only = self.make_instance(include_optional=False)
         inst_req_and_optional = self.make_instance(include_optional=True)
 

@@ -143,7 +143,7 @@ class AttachmentMetaData(object):
     def id(self):
         """Gets the id of this AttachmentMetaData.  # noqa: E501
 
-        ID of attachment  # noqa: E501
+        ID of attachment. Can be used to with attachment controller endpoints to download attachment or with sending methods to attach to an email.  # noqa: E501
 
         :return: The id of this AttachmentMetaData.  # noqa: E501
         :rtype: str
@@ -154,7 +154,7 @@ class AttachmentMetaData(object):
     def id(self, id):
         """Sets the id of this AttachmentMetaData.
 
-        ID of attachment  # noqa: E501
+        ID of attachment. Can be used to with attachment controller endpoints to download attachment or with sending methods to attach to an email.  # noqa: E501
 
         :param id: The id of this AttachmentMetaData.  # noqa: E501
         :type: str

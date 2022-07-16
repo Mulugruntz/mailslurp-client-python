@@ -35,46 +35,46 @@ class BounceRecipientProjection(object):
     """
     openapi_types = {
         'id': 'str',
-        'action': 'str',
         'status': 'str',
         'sent_email_id': 'str',
         'created_at': 'datetime',
-        'recipient': 'str'
+        'recipient': 'str',
+        'action': 'str'
     }
 
     attribute_map = {
         'id': 'id',
-        'action': 'action',
         'status': 'status',
         'sent_email_id': 'sentEmailId',
         'created_at': 'createdAt',
-        'recipient': 'recipient'
+        'recipient': 'recipient',
+        'action': 'action'
     }
 
-    def __init__(self, id=None, action=None, status=None, sent_email_id=None, created_at=None, recipient=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, status=None, sent_email_id=None, created_at=None, recipient=None, action=None, local_vars_configuration=None):  # noqa: E501
         """BounceRecipientProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._id = None
-        self._action = None
         self._status = None
         self._sent_email_id = None
         self._created_at = None
         self._recipient = None
+        self._action = None
         self.discriminator = None
 
         if id is not None:
             self.id = id
-        if action is not None:
-            self.action = action
         if status is not None:
             self.status = status
         if sent_email_id is not None:
             self.sent_email_id = sent_email_id
         self.created_at = created_at
         self.recipient = recipient
+        if action is not None:
+            self.action = action
 
     @property
     def id(self):
@@ -96,27 +96,6 @@ class BounceRecipientProjection(object):
         """
 
         self._id = id
-
-    @property
-    def action(self):
-        """Gets the action of this BounceRecipientProjection.  # noqa: E501
-
-
-        :return: The action of this BounceRecipientProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._action
-
-    @action.setter
-    def action(self, action):
-        """Sets the action of this BounceRecipientProjection.
-
-
-        :param action: The action of this BounceRecipientProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._action = action
 
     @property
     def status(self):
@@ -205,6 +184,27 @@ class BounceRecipientProjection(object):
             raise ValueError("Invalid value for `recipient`, must not be `None`")  # noqa: E501
 
         self._recipient = recipient
+
+    @property
+    def action(self):
+        """Gets the action of this BounceRecipientProjection.  # noqa: E501
+
+
+        :return: The action of this BounceRecipientProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._action
+
+    @action.setter
+    def action(self, action):
+        """Sets the action of this BounceRecipientProjection.
+
+
+        :param action: The action of this BounceRecipientProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._action = action
 
     def to_dict(self):
         """Returns the model properties as a dict"""
