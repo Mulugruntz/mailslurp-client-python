@@ -44,8 +44,6 @@ class TestEmailProjection(unittest.TestCase):
                 attachments = [
                     '0'
                     ], 
-                body_md5_hash = '0', 
-                body_excerpt = '0', 
                 to = [
                     '0'
                     ], 
@@ -58,7 +56,9 @@ class TestEmailProjection(unittest.TestCase):
                     ], 
                 domain_id = '0', 
                 team_access = True, 
-                read = True
+                read = True, 
+                body_md5_hash = '0', 
+                body_excerpt = '0'
             )
         else :
             return EmailProjection(

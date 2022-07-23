@@ -9,8 +9,6 @@ Name | Type | Description | Notes
 **subject** | **str** |  | [optional] 
 **inbox_id** | **str** |  | 
 **attachments** | **list[str]** |  | [optional] 
-**body_md5_hash** | **str** |  | [optional] 
-**body_excerpt** | **str** |  | [optional] 
 **to** | **list[str]** |  | 
 **created_at** | **datetime** |  | 
 **bcc** | **list[str]** |  | [optional] 
@@ -18,6 +16,8 @@ Name | Type | Description | Notes
 **domain_id** | **str** |  | [optional] 
 **team_access** | **bool** |  | 
 **read** | **bool** |  | 
+**body_md5_hash** | **str** |  | [optional] 
+**body_excerpt** | **str** |  | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

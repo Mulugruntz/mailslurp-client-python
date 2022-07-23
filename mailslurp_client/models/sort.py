@@ -35,33 +35,33 @@ class Sort(object):
     """
     openapi_types = {
         'empty': 'bool',
-        'unsorted': 'bool',
-        'sorted': 'bool'
+        'sorted': 'bool',
+        'unsorted': 'bool'
     }
 
     attribute_map = {
         'empty': 'empty',
-        'unsorted': 'unsorted',
-        'sorted': 'sorted'
+        'sorted': 'sorted',
+        'unsorted': 'unsorted'
     }
 
-    def __init__(self, empty=None, unsorted=None, sorted=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, empty=None, sorted=None, unsorted=None, local_vars_configuration=None):  # noqa: E501
         """Sort - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._empty = None
-        self._unsorted = None
         self._sorted = None
+        self._unsorted = None
         self.discriminator = None
 
         if empty is not None:
             self.empty = empty
-        if unsorted is not None:
-            self.unsorted = unsorted
         if sorted is not None:
             self.sorted = sorted
+        if unsorted is not None:
+            self.unsorted = unsorted
 
     @property
     def empty(self):
@@ -85,27 +85,6 @@ class Sort(object):
         self._empty = empty
 
     @property
-    def unsorted(self):
-        """Gets the unsorted of this Sort.  # noqa: E501
-
-
-        :return: The unsorted of this Sort.  # noqa: E501
-        :rtype: bool
-        """
-        return self._unsorted
-
-    @unsorted.setter
-    def unsorted(self, unsorted):
-        """Sets the unsorted of this Sort.
-
-
-        :param unsorted: The unsorted of this Sort.  # noqa: E501
-        :type: bool
-        """
-
-        self._unsorted = unsorted
-
-    @property
     def sorted(self):
         """Gets the sorted of this Sort.  # noqa: E501
 
@@ -125,6 +104,27 @@ class Sort(object):
         """
 
         self._sorted = sorted
+
+    @property
+    def unsorted(self):
+        """Gets the unsorted of this Sort.  # noqa: E501
+
+
+        :return: The unsorted of this Sort.  # noqa: E501
+        :rtype: bool
+        """
+        return self._unsorted
+
+    @unsorted.setter
+    def unsorted(self, unsorted):
+        """Sets the unsorted of this Sort.
+
+
+        :param unsorted: The unsorted of this Sort.  # noqa: E501
+        :type: bool
+        """
+
+        self._unsorted = unsorted
 
     def to_dict(self):
         """Returns the model properties as a dict"""
