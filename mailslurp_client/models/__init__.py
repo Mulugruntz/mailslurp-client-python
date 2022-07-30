@@ -151,8 +151,8 @@ from mailslurp_client.models.sent_email_dto import SentEmailDto
 from mailslurp_client.models.sent_email_projection import SentEmailProjection
 from mailslurp_client.models.set_inbox_favourited_options import SetInboxFavouritedOptions
 from mailslurp_client.models.simple_send_email_options import SimpleSendEmailOptions
+from mailslurp_client.models.sms_dto import SmsDto
 from mailslurp_client.models.sms_match_option import SmsMatchOption
-from mailslurp_client.models.sms_message import SmsMessage
 from mailslurp_client.models.sms_preview import SmsPreview
 from mailslurp_client.models.sms_projection import SmsProjection
 from mailslurp_client.models.sort import Sort
@@ -162,6 +162,7 @@ from mailslurp_client.models.template_projection import TemplateProjection
 from mailslurp_client.models.template_variable import TemplateVariable
 from mailslurp_client.models.test_new_inbox_forwarder_options import TestNewInboxForwarderOptions
 from mailslurp_client.models.test_new_inbox_ruleset_options import TestNewInboxRulesetOptions
+from mailslurp_client.models.test_phone_number_options import TestPhoneNumberOptions
 from mailslurp_client.models.thread_projection import ThreadProjection
 from mailslurp_client.models.tracking_pixel_dto import TrackingPixelDto
 from mailslurp_client.models.tracking_pixel_projection import TrackingPixelProjection
@@ -182,6 +183,7 @@ from mailslurp_client.models.verify_email_address_options import VerifyEmailAddr
 from mailslurp_client.models.verify_webhook_signature_options import VerifyWebhookSignatureOptions
 from mailslurp_client.models.verify_webhook_signature_results import VerifyWebhookSignatureResults
 from mailslurp_client.models.wait_for_conditions import WaitForConditions
+from mailslurp_client.models.wait_for_single_sms_options import WaitForSingleSmsOptions
 from mailslurp_client.models.wait_for_sms_conditions import WaitForSmsConditions
 from mailslurp_client.models.webhook_bounce_payload import WebhookBouncePayload
 from mailslurp_client.models.webhook_bounce_recipient_payload import WebhookBounceRecipientPayload

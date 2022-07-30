@@ -50,6 +50,13 @@ class TestWaitForControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_wait_for_latest_sms(self):
+        """Test case for wait_for_latest_sms
+
+        Wait for the latest SMS message to match the provided filter conditions such as body contains keyword.  # noqa: E501
+        """
+        pass
+
     def test_wait_for_matching_emails(self):
         """Test case for wait_for_matching_emails
 

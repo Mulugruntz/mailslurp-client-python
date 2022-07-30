@@ -163,7 +163,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_sms_message**
-> SmsMessage get_sms_message(sms_id)
+> SmsDto get_sms_message(sms_id)
 
 Get SMS content including body. Expects SMS to exist by ID. For SMS that may not have arrived yet use the WaitForController.
 
@@ -221,7 +221,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SmsMessage**](SmsMessage)
+[**SmsDto**](SmsDto)
 
 ### Authorization
 

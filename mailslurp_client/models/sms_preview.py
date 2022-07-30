@@ -36,6 +36,7 @@ class SmsPreview(object):
     openapi_types = {
         'id': 'str',
         'user_id': 'str',
+        'body': 'str',
         'phone_number': 'str',
         'from_number': 'str',
         'created_at': 'datetime'
@@ -44,12 +45,13 @@ class SmsPreview(object):
     attribute_map = {
         'id': 'id',
         'user_id': 'userId',
+        'body': 'body',
         'phone_number': 'phoneNumber',
         'from_number': 'fromNumber',
         'created_at': 'createdAt'
     }
 
-    def __init__(self, id=None, user_id=None, phone_number=None, from_number=None, created_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, body=None, phone_number=None, from_number=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """SmsPreview - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -57,6 +59,7 @@ class SmsPreview(object):
 
         self._id = None
         self._user_id = None
+        self._body = None
         self._phone_number = None
         self._from_number = None
         self._created_at = None
@@ -64,6 +67,7 @@ class SmsPreview(object):
 
         self.id = id
         self.user_id = user_id
+        self.body = body
         self.phone_number = phone_number
         self.from_number = from_number
         self.created_at = created_at
@@ -113,6 +117,29 @@ class SmsPreview(object):
             raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
+
+    @property
+    def body(self):
+        """Gets the body of this SmsPreview.  # noqa: E501
+
+
+        :return: The body of this SmsPreview.  # noqa: E501
+        :rtype: str
+        """
+        return self._body
+
+    @body.setter
+    def body(self, body):
+        """Sets the body of this SmsPreview.
+
+
+        :param body: The body of this SmsPreview.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and body is None:  # noqa: E501
+            raise ValueError("Invalid value for `body`, must not be `None`")  # noqa: E501
+
+        self._body = body
 
     @property
     def phone_number(self):

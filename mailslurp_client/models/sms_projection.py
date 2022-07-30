@@ -35,42 +35,46 @@ class SmsProjection(object):
     """
     openapi_types = {
         'id': 'str',
+        'body': 'str',
         'user_id': 'str',
         'phone_number': 'str',
         'created_at': 'datetime',
-        'read': 'bool',
-        'from_number': 'str'
+        'from_number': 'str',
+        'read': 'bool'
     }
 
     attribute_map = {
         'id': 'id',
+        'body': 'body',
         'user_id': 'userId',
         'phone_number': 'phoneNumber',
         'created_at': 'createdAt',
-        'read': 'read',
-        'from_number': 'fromNumber'
+        'from_number': 'fromNumber',
+        'read': 'read'
     }
 
-    def __init__(self, id=None, user_id=None, phone_number=None, created_at=None, read=None, from_number=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, body=None, user_id=None, phone_number=None, created_at=None, from_number=None, read=None, local_vars_configuration=None):  # noqa: E501
         """SmsProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._id = None
+        self._body = None
         self._user_id = None
         self._phone_number = None
         self._created_at = None
-        self._read = None
         self._from_number = None
+        self._read = None
         self.discriminator = None
 
         self.id = id
+        self.body = body
         self.user_id = user_id
         self.phone_number = phone_number
         self.created_at = created_at
-        self.read = read
         self.from_number = from_number
+        self.read = read
 
     @property
     def id(self):
@@ -94,6 +98,29 @@ class SmsProjection(object):
             raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
+
+    @property
+    def body(self):
+        """Gets the body of this SmsProjection.  # noqa: E501
+
+
+        :return: The body of this SmsProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._body
+
+    @body.setter
+    def body(self, body):
+        """Sets the body of this SmsProjection.
+
+
+        :param body: The body of this SmsProjection.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and body is None:  # noqa: E501
+            raise ValueError("Invalid value for `body`, must not be `None`")  # noqa: E501
+
+        self._body = body
 
     @property
     def user_id(self):
@@ -165,29 +192,6 @@ class SmsProjection(object):
         self._created_at = created_at
 
     @property
-    def read(self):
-        """Gets the read of this SmsProjection.  # noqa: E501
-
-
-        :return: The read of this SmsProjection.  # noqa: E501
-        :rtype: bool
-        """
-        return self._read
-
-    @read.setter
-    def read(self, read):
-        """Sets the read of this SmsProjection.
-
-
-        :param read: The read of this SmsProjection.  # noqa: E501
-        :type: bool
-        """
-        if self.local_vars_configuration.client_side_validation and read is None:  # noqa: E501
-            raise ValueError("Invalid value for `read`, must not be `None`")  # noqa: E501
-
-        self._read = read
-
-    @property
     def from_number(self):
         """Gets the from_number of this SmsProjection.  # noqa: E501
 
@@ -209,6 +213,29 @@ class SmsProjection(object):
             raise ValueError("Invalid value for `from_number`, must not be `None`")  # noqa: E501
 
         self._from_number = from_number
+
+    @property
+    def read(self):
+        """Gets the read of this SmsProjection.  # noqa: E501
+
+
+        :return: The read of this SmsProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._read
+
+    @read.setter
+    def read(self, read):
+        """Sets the read of this SmsProjection.
+
+
+        :param read: The read of this SmsProjection.  # noqa: E501
+        :type: bool
+        """
+        if self.local_vars_configuration.client_side_validation and read is None:  # noqa: E501
+            raise ValueError("Invalid value for `read`, must not be `None`")  # noqa: E501
+
+        self._read = read
 
     def to_dict(self):
         """Returns the model properties as a dict"""

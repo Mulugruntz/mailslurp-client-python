@@ -35,33 +35,33 @@ class ExpiredInboxRecordProjection(object):
     """
     openapi_types = {
         'id': 'str',
-        'user_id': 'str',
         'email_address': 'str',
+        'user_id': 'str',
         'created_at': 'datetime'
     }
 
     attribute_map = {
         'id': 'id',
-        'user_id': 'userId',
         'email_address': 'emailAddress',
+        'user_id': 'userId',
         'created_at': 'createdAt'
     }
 
-    def __init__(self, id=None, user_id=None, email_address=None, created_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, email_address=None, user_id=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """ExpiredInboxRecordProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._id = None
-        self._user_id = None
         self._email_address = None
+        self._user_id = None
         self._created_at = None
         self.discriminator = None
 
         self.id = id
-        self.user_id = user_id
         self.email_address = email_address
+        self.user_id = user_id
         self.created_at = created_at
 
     @property
@@ -88,29 +88,6 @@ class ExpiredInboxRecordProjection(object):
         self._id = id
 
     @property
-    def user_id(self):
-        """Gets the user_id of this ExpiredInboxRecordProjection.  # noqa: E501
-
-
-        :return: The user_id of this ExpiredInboxRecordProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._user_id
-
-    @user_id.setter
-    def user_id(self, user_id):
-        """Sets the user_id of this ExpiredInboxRecordProjection.
-
-
-        :param user_id: The user_id of this ExpiredInboxRecordProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
-
-        self._user_id = user_id
-
-    @property
     def email_address(self):
         """Gets the email_address of this ExpiredInboxRecordProjection.  # noqa: E501
 
@@ -132,6 +109,29 @@ class ExpiredInboxRecordProjection(object):
             raise ValueError("Invalid value for `email_address`, must not be `None`")  # noqa: E501
 
         self._email_address = email_address
+
+    @property
+    def user_id(self):
+        """Gets the user_id of this ExpiredInboxRecordProjection.  # noqa: E501
+
+
+        :return: The user_id of this ExpiredInboxRecordProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._user_id
+
+    @user_id.setter
+    def user_id(self, user_id):
+        """Sets the user_id of this ExpiredInboxRecordProjection.
+
+
+        :param user_id: The user_id of this ExpiredInboxRecordProjection.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
+
+        self._user_id = user_id
 
     @property
     def created_at(self):

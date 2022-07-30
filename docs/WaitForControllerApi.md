@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**wait_for**](WaitForControllerApi#wait_for) | **POST** /waitFor | Wait for an email to match the provided filter conditions such as subject contains keyword.
 [**wait_for_email_count**](WaitForControllerApi#wait_for_email_count) | **GET** /waitForEmailCount | Wait for and return count number of emails. Hold connection until inbox count matches expected or timeout occurs
 [**wait_for_latest_email**](WaitForControllerApi#wait_for_latest_email) | **GET** /waitForLatestEmail | Fetch inbox&#39;s latest email or if empty wait for an email to arrive
+[**wait_for_latest_sms**](WaitForControllerApi#wait_for_latest_sms) | **POST** /waitForLatestSms | Wait for the latest SMS message to match the provided filter conditions such as body contains keyword.
 [**wait_for_matching_emails**](WaitForControllerApi#wait_for_matching_emails) | **POST** /waitForMatchingEmails | Wait or return list of emails that match simple matching patterns
 [**wait_for_matching_first_email**](WaitForControllerApi#wait_for_matching_first_email) | **POST** /waitForMatchingFirstEmail | Wait for or return the first email that matches provided MatchOptions array
 [**wait_for_nth_email**](WaitForControllerApi#wait_for_nth_email) | **GET** /waitForNthEmail | Wait for or fetch the email with a given index in the inbox specified. If index doesn&#39;t exist waits for it to exist or timeout to occur.
@@ -261,6 +262,83 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: */*
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
+# **wait_for_latest_sms**
+> SmsDto wait_for_latest_sms(wait_for_single_sms_options)
+
+Wait for the latest SMS message to match the provided filter conditions such as body contains keyword.
+
+Wait until a phone number meets given conditions or return immediately if already met
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://python.api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.WaitForControllerApi(api_client)
+    wait_for_single_sms_options = mailslurp_client.WaitForSingleSmsOptions() # WaitForSingleSmsOptions | 
+
+    try:
+        # Wait for the latest SMS message to match the provided filter conditions such as body contains keyword.
+        api_response = api_instance.wait_for_latest_sms(wait_for_single_sms_options)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling WaitForControllerApi->wait_for_latest_sms: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **wait_for_single_sms_options** | [**WaitForSingleSmsOptions**](WaitForSingleSmsOptions)|  | 
+
+### Return type
+
+[**SmsDto**](SmsDto)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: */*
 
 ### HTTP response details

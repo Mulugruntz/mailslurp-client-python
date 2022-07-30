@@ -1,15 +1,14 @@
-# SmsMessage
+# SmsDto
 
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] 
+**id** | **str** |  | 
 **user_id** | **str** |  | 
 **phone_number** | **str** |  | 
 **from_number** | **str** |  | 
 **body** | **str** |  | 
 **read** | **bool** |  | 
-**sid** | **str** |  | 
 **created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 
 

@@ -39,6 +39,7 @@ class TestSmsPreview(unittest.TestCase):
             return SmsPreview(
                 id = '0', 
                 user_id = '0', 
+                body = '0', 
                 phone_number = '0', 
                 from_number = '0', 
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
@@ -47,6 +48,7 @@ class TestSmsPreview(unittest.TestCase):
             return SmsPreview(
                 id = '0',
                 user_id = '0',
+                body = '0',
                 phone_number = '0',
                 from_number = '0',
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),

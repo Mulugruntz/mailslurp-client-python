@@ -5,6 +5,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | 
 **user_id** | **str** |  | 
+**body** | **str** |  | 
 **phone_number** | **str** |  | 
 **from_number** | **str** |  | 
 **created_at** | **datetime** |  | 

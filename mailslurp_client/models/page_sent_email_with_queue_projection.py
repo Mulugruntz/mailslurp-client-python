@@ -40,8 +40,8 @@ class PageSentEmailWithQueueProjection(object):
         'size': 'int',
         'number': 'int',
         'number_of_elements': 'int',
-        'total_elements': 'int',
         'total_pages': 'int',
+        'total_elements': 'int',
         'last': 'bool',
         'sort': 'Sort',
         'first': 'bool',
@@ -55,15 +55,15 @@ class PageSentEmailWithQueueProjection(object):
         'size': 'size',
         'number': 'number',
         'number_of_elements': 'numberOfElements',
-        'total_elements': 'totalElements',
         'total_pages': 'totalPages',
+        'total_elements': 'totalElements',
         'last': 'last',
         'sort': 'sort',
         'first': 'first',
         'empty': 'empty'
     }
 
-    def __init__(self, content=None, pageable=None, total=None, size=None, number=None, number_of_elements=None, total_elements=None, total_pages=None, last=None, sort=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content=None, pageable=None, total=None, size=None, number=None, number_of_elements=None, total_pages=None, total_elements=None, last=None, sort=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
         """PageSentEmailWithQueueProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -75,8 +75,8 @@ class PageSentEmailWithQueueProjection(object):
         self._size = None
         self._number = None
         self._number_of_elements = None
-        self._total_elements = None
         self._total_pages = None
+        self._total_elements = None
         self._last = None
         self._sort = None
         self._first = None
@@ -91,8 +91,8 @@ class PageSentEmailWithQueueProjection(object):
         self.size = size
         self.number = number
         self.number_of_elements = number_of_elements
-        self.total_elements = total_elements
         self.total_pages = total_pages
+        self.total_elements = total_elements
         if last is not None:
             self.last = last
         if sort is not None:
@@ -245,31 +245,6 @@ class PageSentEmailWithQueueProjection(object):
         self._number_of_elements = number_of_elements
 
     @property
-    def total_elements(self):
-        """Gets the total_elements of this PageSentEmailWithQueueProjection.  # noqa: E501
-
-        Total number of items available for querying  # noqa: E501
-
-        :return: The total_elements of this PageSentEmailWithQueueProjection.  # noqa: E501
-        :rtype: int
-        """
-        return self._total_elements
-
-    @total_elements.setter
-    def total_elements(self, total_elements):
-        """Sets the total_elements of this PageSentEmailWithQueueProjection.
-
-        Total number of items available for querying  # noqa: E501
-
-        :param total_elements: The total_elements of this PageSentEmailWithQueueProjection.  # noqa: E501
-        :type: int
-        """
-        if self.local_vars_configuration.client_side_validation and total_elements is None:  # noqa: E501
-            raise ValueError("Invalid value for `total_elements`, must not be `None`")  # noqa: E501
-
-        self._total_elements = total_elements
-
-    @property
     def total_pages(self):
         """Gets the total_pages of this PageSentEmailWithQueueProjection.  # noqa: E501
 
@@ -293,6 +268,31 @@ class PageSentEmailWithQueueProjection(object):
             raise ValueError("Invalid value for `total_pages`, must not be `None`")  # noqa: E501
 
         self._total_pages = total_pages
+
+    @property
+    def total_elements(self):
+        """Gets the total_elements of this PageSentEmailWithQueueProjection.  # noqa: E501
+
+        Total number of items available for querying  # noqa: E501
+
+        :return: The total_elements of this PageSentEmailWithQueueProjection.  # noqa: E501
+        :rtype: int
+        """
+        return self._total_elements
+
+    @total_elements.setter
+    def total_elements(self, total_elements):
+        """Sets the total_elements of this PageSentEmailWithQueueProjection.
+
+        Total number of items available for querying  # noqa: E501
+
+        :param total_elements: The total_elements of this PageSentEmailWithQueueProjection.  # noqa: E501
+        :type: int
+        """
+        if self.local_vars_configuration.client_side_validation and total_elements is None:  # noqa: E501
+            raise ValueError("Invalid value for `total_elements`, must not be `None`")  # noqa: E501
+
+        self._total_elements = total_elements
 
     @property
     def last(self):

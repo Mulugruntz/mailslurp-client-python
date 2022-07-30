@@ -77,6 +77,12 @@ class TestPhoneControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_test_phone_number_send_sms(self):
+        """Test case for test_phone_number_send_sms
+
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

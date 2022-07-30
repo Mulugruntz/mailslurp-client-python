@@ -41,6 +41,7 @@ class TestSentEmailProjection(unittest.TestCase):
                 _from = '0', 
                 user_id = '0', 
                 subject = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 inbox_id = '0', 
                 attachments = [
                     '0'
@@ -48,7 +49,6 @@ class TestSentEmailProjection(unittest.TestCase):
                 to = [
                     '0'
                     ], 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 bcc = [
                     '0'
                     ], 
@@ -62,6 +62,7 @@ class TestSentEmailProjection(unittest.TestCase):
             return SentEmailProjection(
                 id = '0',
                 user_id = '0',
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 inbox_id = '0',
                 attachments = [
                     '0'
@@ -69,7 +70,6 @@ class TestSentEmailProjection(unittest.TestCase):
                 to = [
                     '0'
                     ],
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 bcc = [
                     '0'
                     ],
