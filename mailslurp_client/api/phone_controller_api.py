@@ -709,6 +709,7 @@ class PhoneControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str phone_country: Optional phone country
         :param int page: Optional page index for list pagination
         :param int size: Optional page size for list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
@@ -737,6 +738,7 @@ class PhoneControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str phone_country: Optional phone country
         :param int page: Optional page index for list pagination
         :param int size: Optional page size for list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
@@ -759,6 +761,7 @@ class PhoneControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'phone_country',
             'page',
             'size',
             'sort',
@@ -788,6 +791,8 @@ class PhoneControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'phone_country' in local_var_params and local_var_params['phone_country'] is not None:  # noqa: E501
+            query_params.append(('phoneCountry', local_var_params['phone_country']))  # noqa: E501
         if 'page' in local_var_params and local_var_params['page'] is not None:  # noqa: E501
             query_params.append(('page', local_var_params['page']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
@@ -942,6 +947,7 @@ class PhoneControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param str phone_number_id: (required)
         :param TestPhoneNumberOptions test_phone_number_options: (required)
+        :param str x_test_id:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -967,6 +973,7 @@ class PhoneControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param str phone_number_id: (required)
         :param TestPhoneNumberOptions test_phone_number_options: (required)
+        :param str x_test_id:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -985,7 +992,8 @@ class PhoneControllerApi(object):
 
         all_params = [
             'phone_number_id',
-            'test_phone_number_options'
+            'test_phone_number_options',
+            'x_test_id'
         ]
         all_params.extend(
             [
@@ -1022,6 +1030,8 @@ class PhoneControllerApi(object):
         query_params = []
 
         header_params = {}
+        if 'x_test_id' in local_var_params:
+            header_params['x-test-id'] = local_var_params['x_test_id']  # noqa: E501
 
         form_params = []
         local_var_files = {}

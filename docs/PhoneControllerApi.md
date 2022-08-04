@@ -455,7 +455,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_phone_numbers**
-> PagePhoneNumberProjection get_phone_numbers(page=page, size=size, sort=sort, since=since, before=before)
+> PagePhoneNumberProjection get_phone_numbers(phone_country=phone_country, page=page, size=size, sort=sort, since=since, before=before)
 
 
 
@@ -493,14 +493,15 @@ configuration = mailslurp_client.Configuration(
 with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.PhoneControllerApi(api_client)
-    page = 0 # int | Optional page index for list pagination (optional) (default to 0)
+    phone_country = 'phone_country_example' # str | Optional phone country (optional)
+page = 0 # int | Optional page index for list pagination (optional) (default to 0)
 size = 20 # int | Optional page size for list pagination (optional) (default to 20)
 sort = 'ASC' # str | Optional createdAt sort direction ASC or DESC (optional) (default to 'ASC')
 since = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at after the given timestamp (optional)
 before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before the given timestamp (optional)
 
     try:
-        api_response = api_instance.get_phone_numbers(page=page, size=size, sort=sort, since=since, before=before)
+        api_response = api_instance.get_phone_numbers(phone_country=phone_country, page=page, size=size, sort=sort, since=since, before=before)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling PhoneControllerApi->get_phone_numbers: %s\n" % e)
@@ -510,6 +511,7 @@ before = '2013-10-20T19:20:30+01:00' # datetime | Filter by created at before th
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **phone_country** | **str**| Optional phone country | [optional] 
  **page** | **int**| Optional page index for list pagination | [optional] [default to 0]
  **size** | **int**| Optional page size for list pagination | [optional] [default to 20]
  **sort** | **str**| Optional createdAt sort direction ASC or DESC | [optional] [default to &#39;ASC&#39;]
@@ -607,7 +609,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **test_phone_number_send_sms**
-> test_phone_number_send_sms(phone_number_id, test_phone_number_options)
+> test_phone_number_send_sms(phone_number_id, test_phone_number_options, x_test_id=x_test_id)
 
 
 
@@ -647,9 +649,10 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     api_instance = mailslurp_client.PhoneControllerApi(api_client)
     phone_number_id = 'phone_number_id_example' # str | 
 test_phone_number_options = mailslurp_client.TestPhoneNumberOptions() # TestPhoneNumberOptions | 
+x_test_id = 'x_test_id_example' # str |  (optional)
 
     try:
-        api_instance.test_phone_number_send_sms(phone_number_id, test_phone_number_options)
+        api_instance.test_phone_number_send_sms(phone_number_id, test_phone_number_options, x_test_id=x_test_id)
     except ApiException as e:
         print("Exception when calling PhoneControllerApi->test_phone_number_send_sms: %s\n" % e)
 ```
@@ -660,6 +663,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **phone_number_id** | [**str**]()|  | 
  **test_phone_number_options** | [**TestPhoneNumberOptions**](TestPhoneNumberOptions)|  | 
+ **x_test_id** | **str**|  | [optional] 
 
 ### Return type
 
