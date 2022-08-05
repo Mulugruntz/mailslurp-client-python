@@ -38,6 +38,7 @@ class WebhookDto(object):
         'user_id': 'str',
         'basic_auth': 'bool',
         'name': 'str',
+        'phone_id': 'str',
         'inbox_id': 'str',
         'url': 'str',
         'method': 'str',
@@ -53,6 +54,7 @@ class WebhookDto(object):
         'user_id': 'userId',
         'basic_auth': 'basicAuth',
         'name': 'name',
+        'phone_id': 'phoneId',
         'inbox_id': 'inboxId',
         'url': 'url',
         'method': 'method',
@@ -63,7 +65,7 @@ class WebhookDto(object):
         'request_headers': 'requestHeaders'
     }
 
-    def __init__(self, id=None, user_id=None, basic_auth=None, name=None, inbox_id=None, url=None, method=None, payload_json_schema=None, created_at=None, updated_at=None, event_name=None, request_headers=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, basic_auth=None, name=None, phone_id=None, inbox_id=None, url=None, method=None, payload_json_schema=None, created_at=None, updated_at=None, event_name=None, request_headers=None, local_vars_configuration=None):  # noqa: E501
         """WebhookDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -73,6 +75,7 @@ class WebhookDto(object):
         self._user_id = None
         self._basic_auth = None
         self._name = None
+        self._phone_id = None
         self._inbox_id = None
         self._url = None
         self._method = None
@@ -87,6 +90,7 @@ class WebhookDto(object):
         self.user_id = user_id
         self.basic_auth = basic_auth
         self.name = name
+        self.phone_id = phone_id
         self.inbox_id = inbox_id
         self.url = url
         self.method = method
@@ -196,10 +200,33 @@ class WebhookDto(object):
         self._name = name
 
     @property
+    def phone_id(self):
+        """Gets the phone_id of this WebhookDto.  # noqa: E501
+
+        The phoneNumberId that the Webhook will be triggered by. If null then webhook triggered at account level or inbox level if inboxId set  # noqa: E501
+
+        :return: The phone_id of this WebhookDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._phone_id
+
+    @phone_id.setter
+    def phone_id(self, phone_id):
+        """Sets the phone_id of this WebhookDto.
+
+        The phoneNumberId that the Webhook will be triggered by. If null then webhook triggered at account level or inbox level if inboxId set  # noqa: E501
+
+        :param phone_id: The phone_id of this WebhookDto.  # noqa: E501
+        :type: str
+        """
+
+        self._phone_id = phone_id
+
+    @property
     def inbox_id(self):
         """Gets the inbox_id of this WebhookDto.  # noqa: E501
 
-        The inbox that the Webhook will be triggered by. If null then webhook triggered at account level  # noqa: E501
+        The inbox that the Webhook will be triggered by. If null then webhook triggered at account level or phone level if phoneId set  # noqa: E501
 
         :return: The inbox_id of this WebhookDto.  # noqa: E501
         :rtype: str
@@ -210,7 +237,7 @@ class WebhookDto(object):
     def inbox_id(self, inbox_id):
         """Sets the inbox_id of this WebhookDto.
 
-        The inbox that the Webhook will be triggered by. If null then webhook triggered at account level  # noqa: E501
+        The inbox that the Webhook will be triggered by. If null then webhook triggered at account level or phone level if phoneId set  # noqa: E501
 
         :param inbox_id: The inbox_id of this WebhookDto.  # noqa: E501
         :type: str

@@ -9,9 +9,9 @@ Name | Type | Description | Notes
 **user_id** | **str** |  | 
 **subject** | **str** |  | [optional] 
 **attachments** | **list[str]** |  | 
+**created_at** | **datetime** |  | 
 **inbox_id** | **str** |  | 
 **to** | **list[str]** |  | 
-**created_at** | **datetime** |  | 
 **bcc** | **list[str]** |  | 
 **cc** | **list[str]** |  | 
 **body_md5_hash** | **str** |  | [optional] 

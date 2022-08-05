@@ -41,6 +41,7 @@ class TestWebhookDto(unittest.TestCase):
                 user_id = '0', 
                 basic_auth = True, 
                 name = '0', 
+                phone_id = '0', 
                 inbox_id = '0', 
                 url = '0', 
                 method = 'GET', 

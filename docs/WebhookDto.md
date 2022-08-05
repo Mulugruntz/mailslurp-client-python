@@ -8,7 +8,8 @@ Name | Type | Description | Notes
 **user_id** | **str** | User ID of the Webhook | 
 **basic_auth** | **bool** | Does webhook expect basic authentication? If true it means you created this webhook with a username and password. MailSlurp will use these in the URL to authenticate itself. | 
 **name** | **str** | Name of the webhook | [optional] 
-**inbox_id** | **str** | The inbox that the Webhook will be triggered by. If null then webhook triggered at account level | [optional] 
+**phone_id** | **str** | The phoneNumberId that the Webhook will be triggered by. If null then webhook triggered at account level or inbox level if inboxId set | [optional] 
+**inbox_id** | **str** | The inbox that the Webhook will be triggered by. If null then webhook triggered at account level or phone level if phoneId set | [optional] 
 **url** | **str** | URL of your server that the webhook will be sent to. The schema of the JSON that is sent is described by the payloadJsonSchema. | 
 **method** | **str** | HTTP method that your server endpoint must listen for | 
 **payload_json_schema** | **str** | Deprecated. Fetch JSON Schema for webhook using the getJsonSchemaForWebhookPayload method | 

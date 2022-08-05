@@ -39,9 +39,9 @@ class SentEmailProjection(object):
         'user_id': 'str',
         'subject': 'str',
         'attachments': 'list[str]',
+        'created_at': 'datetime',
         'inbox_id': 'str',
         'to': 'list[str]',
-        'created_at': 'datetime',
         'bcc': 'list[str]',
         'cc': 'list[str]',
         'body_md5_hash': 'str',
@@ -54,16 +54,16 @@ class SentEmailProjection(object):
         'user_id': 'userId',
         'subject': 'subject',
         'attachments': 'attachments',
+        'created_at': 'createdAt',
         'inbox_id': 'inboxId',
         'to': 'to',
-        'created_at': 'createdAt',
         'bcc': 'bcc',
         'cc': 'cc',
         'body_md5_hash': 'bodyMD5Hash',
         'virtual_send': 'virtualSend'
     }
 
-    def __init__(self, id=None, _from=None, user_id=None, subject=None, attachments=None, inbox_id=None, to=None, created_at=None, bcc=None, cc=None, body_md5_hash=None, virtual_send=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, _from=None, user_id=None, subject=None, attachments=None, created_at=None, inbox_id=None, to=None, bcc=None, cc=None, body_md5_hash=None, virtual_send=None, local_vars_configuration=None):  # noqa: E501
         """SentEmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -74,9 +74,9 @@ class SentEmailProjection(object):
         self._user_id = None
         self._subject = None
         self._attachments = None
+        self._created_at = None
         self._inbox_id = None
         self._to = None
-        self._created_at = None
         self._bcc = None
         self._cc = None
         self._body_md5_hash = None
@@ -90,9 +90,9 @@ class SentEmailProjection(object):
         if subject is not None:
             self.subject = subject
         self.attachments = attachments
+        self.created_at = created_at
         self.inbox_id = inbox_id
         self.to = to
-        self.created_at = created_at
         self.bcc = bcc
         self.cc = cc
         if body_md5_hash is not None:
@@ -211,6 +211,29 @@ class SentEmailProjection(object):
         self._attachments = attachments
 
     @property
+    def created_at(self):
+        """Gets the created_at of this SentEmailProjection.  # noqa: E501
+
+
+        :return: The created_at of this SentEmailProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this SentEmailProjection.
+
+
+        :param created_at: The created_at of this SentEmailProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
+
+    @property
     def inbox_id(self):
         """Gets the inbox_id of this SentEmailProjection.  # noqa: E501
 
@@ -255,29 +278,6 @@ class SentEmailProjection(object):
             raise ValueError("Invalid value for `to`, must not be `None`")  # noqa: E501
 
         self._to = to
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this SentEmailProjection.  # noqa: E501
-
-
-        :return: The created_at of this SentEmailProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this SentEmailProjection.
-
-
-        :param created_at: The created_at of this SentEmailProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
 
     @property
     def bcc(self):
