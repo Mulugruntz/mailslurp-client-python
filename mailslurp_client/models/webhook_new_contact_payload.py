@@ -98,16 +98,11 @@ class WebhookNewContactPayload(object):
             self.webhook_name = webhook_name
         self.event_name = event_name
         self.contact_id = contact_id
-        if group_id is not None:
-            self.group_id = group_id
-        if first_name is not None:
-            self.first_name = first_name
-        if last_name is not None:
-            self.last_name = last_name
-        if company is not None:
-            self.company = company
-        if primary_email_address is not None:
-            self.primary_email_address = primary_email_address
+        self.group_id = group_id
+        self.first_name = first_name
+        self.last_name = last_name
+        self.company = company
+        self.primary_email_address = primary_email_address
         self.email_addresses = email_addresses
         self.tags = tags
         if meta_data is not None:
@@ -210,7 +205,7 @@ class WebhookNewContactPayload(object):
         """
         if self.local_vars_configuration.client_side_validation and event_name is None:  # noqa: E501
             raise ValueError("Invalid value for `event_name`, must not be `None`")  # noqa: E501
-        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ", "BOUNCE", "BOUNCE_RECIPIENT", "NEW_SMS"]  # noqa: E501
+        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ", "DELIVERY_STATUS", "BOUNCE", "BOUNCE_RECIPIENT", "NEW_SMS"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `event_name` ({0}), must be one of {1}"  # noqa: E501
@@ -223,6 +218,7 @@ class WebhookNewContactPayload(object):
     def contact_id(self):
         """Gets the contact_id of this WebhookNewContactPayload.  # noqa: E501
 
+        Contact ID  # noqa: E501
 
         :return: The contact_id of this WebhookNewContactPayload.  # noqa: E501
         :rtype: str
@@ -233,6 +229,7 @@ class WebhookNewContactPayload(object):
     def contact_id(self, contact_id):
         """Sets the contact_id of this WebhookNewContactPayload.
 
+        Contact ID  # noqa: E501
 
         :param contact_id: The contact_id of this WebhookNewContactPayload.  # noqa: E501
         :type: str
@@ -246,6 +243,7 @@ class WebhookNewContactPayload(object):
     def group_id(self):
         """Gets the group_id of this WebhookNewContactPayload.  # noqa: E501
 
+        Contact group ID  # noqa: E501
 
         :return: The group_id of this WebhookNewContactPayload.  # noqa: E501
         :rtype: str
@@ -256,6 +254,7 @@ class WebhookNewContactPayload(object):
     def group_id(self, group_id):
         """Sets the group_id of this WebhookNewContactPayload.
 
+        Contact group ID  # noqa: E501
 
         :param group_id: The group_id of this WebhookNewContactPayload.  # noqa: E501
         :type: str
@@ -267,6 +266,7 @@ class WebhookNewContactPayload(object):
     def first_name(self):
         """Gets the first_name of this WebhookNewContactPayload.  # noqa: E501
 
+        Contact first name  # noqa: E501
 
         :return: The first_name of this WebhookNewContactPayload.  # noqa: E501
         :rtype: str
@@ -277,6 +277,7 @@ class WebhookNewContactPayload(object):
     def first_name(self, first_name):
         """Sets the first_name of this WebhookNewContactPayload.
 
+        Contact first name  # noqa: E501
 
         :param first_name: The first_name of this WebhookNewContactPayload.  # noqa: E501
         :type: str
@@ -288,6 +289,7 @@ class WebhookNewContactPayload(object):
     def last_name(self):
         """Gets the last_name of this WebhookNewContactPayload.  # noqa: E501
 
+        Contact last name  # noqa: E501
 
         :return: The last_name of this WebhookNewContactPayload.  # noqa: E501
         :rtype: str
@@ -298,6 +300,7 @@ class WebhookNewContactPayload(object):
     def last_name(self, last_name):
         """Sets the last_name of this WebhookNewContactPayload.
 
+        Contact last name  # noqa: E501
 
         :param last_name: The last_name of this WebhookNewContactPayload.  # noqa: E501
         :type: str
@@ -309,6 +312,7 @@ class WebhookNewContactPayload(object):
     def company(self):
         """Gets the company of this WebhookNewContactPayload.  # noqa: E501
 
+        Contact company name  # noqa: E501
 
         :return: The company of this WebhookNewContactPayload.  # noqa: E501
         :rtype: str
@@ -319,6 +323,7 @@ class WebhookNewContactPayload(object):
     def company(self, company):
         """Sets the company of this WebhookNewContactPayload.
 
+        Contact company name  # noqa: E501
 
         :param company: The company of this WebhookNewContactPayload.  # noqa: E501
         :type: str
@@ -330,6 +335,7 @@ class WebhookNewContactPayload(object):
     def primary_email_address(self):
         """Gets the primary_email_address of this WebhookNewContactPayload.  # noqa: E501
 
+        Primary email address for contact  # noqa: E501
 
         :return: The primary_email_address of this WebhookNewContactPayload.  # noqa: E501
         :rtype: str
@@ -340,6 +346,7 @@ class WebhookNewContactPayload(object):
     def primary_email_address(self, primary_email_address):
         """Sets the primary_email_address of this WebhookNewContactPayload.
 
+        Primary email address for contact  # noqa: E501
 
         :param primary_email_address: The primary_email_address of this WebhookNewContactPayload.  # noqa: E501
         :type: str
@@ -351,6 +358,7 @@ class WebhookNewContactPayload(object):
     def email_addresses(self):
         """Gets the email_addresses of this WebhookNewContactPayload.  # noqa: E501
 
+        Email addresses for contact  # noqa: E501
 
         :return: The email_addresses of this WebhookNewContactPayload.  # noqa: E501
         :rtype: list[str]
@@ -361,6 +369,7 @@ class WebhookNewContactPayload(object):
     def email_addresses(self, email_addresses):
         """Sets the email_addresses of this WebhookNewContactPayload.
 
+        Email addresses for contact  # noqa: E501
 
         :param email_addresses: The email_addresses of this WebhookNewContactPayload.  # noqa: E501
         :type: list[str]
@@ -374,6 +383,7 @@ class WebhookNewContactPayload(object):
     def tags(self):
         """Gets the tags of this WebhookNewContactPayload.  # noqa: E501
 
+        Tags for contact  # noqa: E501
 
         :return: The tags of this WebhookNewContactPayload.  # noqa: E501
         :rtype: list[str]
@@ -384,6 +394,7 @@ class WebhookNewContactPayload(object):
     def tags(self, tags):
         """Sets the tags of this WebhookNewContactPayload.
 
+        Tags for contact  # noqa: E501
 
         :param tags: The tags of this WebhookNewContactPayload.  # noqa: E501
         :type: list[str]
@@ -418,6 +429,7 @@ class WebhookNewContactPayload(object):
     def opt_out(self):
         """Gets the opt_out of this WebhookNewContactPayload.  # noqa: E501
 
+        Has contact opted out of emails  # noqa: E501
 
         :return: The opt_out of this WebhookNewContactPayload.  # noqa: E501
         :rtype: bool
@@ -428,6 +440,7 @@ class WebhookNewContactPayload(object):
     def opt_out(self, opt_out):
         """Sets the opt_out of this WebhookNewContactPayload.
 
+        Has contact opted out of emails  # noqa: E501
 
         :param opt_out: The opt_out of this WebhookNewContactPayload.  # noqa: E501
         :type: bool
@@ -441,6 +454,7 @@ class WebhookNewContactPayload(object):
     def created_at(self):
         """Gets the created_at of this WebhookNewContactPayload.  # noqa: E501
 
+        Date time of event creation  # noqa: E501
 
         :return: The created_at of this WebhookNewContactPayload.  # noqa: E501
         :rtype: datetime
@@ -451,6 +465,7 @@ class WebhookNewContactPayload(object):
     def created_at(self, created_at):
         """Sets the created_at of this WebhookNewContactPayload.
 
+        Date time of event creation  # noqa: E501
 
         :param created_at: The created_at of this WebhookNewContactPayload.  # noqa: E501
         :type: datetime

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **webhook_id** | **str** | ID of webhook entity being triggered | 
 **event_name** | **str** | Name of the event type webhook is being triggered for. | 
 **webhook_name** | **str** | Name of the webhook being triggered | [optional] 
-**inbox_id** | **str** | Id of the inbox that received an email | 
+**inbox_id** | **str** | Id of the inbox | 
 **pixel_id** | **str** | ID of the tracking pixel | 
 **sent_email_id** | **str** | ID of sent email | 
 **recipient** | **str** | Email address for the recipient of the tracking pixel | 

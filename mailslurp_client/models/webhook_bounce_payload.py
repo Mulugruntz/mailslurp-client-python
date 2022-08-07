@@ -155,7 +155,7 @@ class WebhookBouncePayload(object):
         """
         if self.local_vars_configuration.client_side_validation and event_name is None:  # noqa: E501
             raise ValueError("Invalid value for `event_name`, must not be `None`")  # noqa: E501
-        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ", "BOUNCE", "BOUNCE_RECIPIENT", "NEW_SMS"]  # noqa: E501
+        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ", "DELIVERY_STATUS", "BOUNCE", "BOUNCE_RECIPIENT", "NEW_SMS"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `event_name` ({0}), must be one of {1}"  # noqa: E501
@@ -216,6 +216,7 @@ class WebhookBouncePayload(object):
     def sent_to_recipients(self):
         """Gets the sent_to_recipients of this WebhookBouncePayload.  # noqa: E501
 
+        Email sent to recipients  # noqa: E501
 
         :return: The sent_to_recipients of this WebhookBouncePayload.  # noqa: E501
         :rtype: list[str]
@@ -226,6 +227,7 @@ class WebhookBouncePayload(object):
     def sent_to_recipients(self, sent_to_recipients):
         """Sets the sent_to_recipients of this WebhookBouncePayload.
 
+        Email sent to recipients  # noqa: E501
 
         :param sent_to_recipients: The sent_to_recipients of this WebhookBouncePayload.  # noqa: E501
         :type: list[str]
@@ -237,6 +239,7 @@ class WebhookBouncePayload(object):
     def sender(self):
         """Gets the sender of this WebhookBouncePayload.  # noqa: E501
 
+        Sender causing bounce  # noqa: E501
 
         :return: The sender of this WebhookBouncePayload.  # noqa: E501
         :rtype: str
@@ -247,6 +250,7 @@ class WebhookBouncePayload(object):
     def sender(self, sender):
         """Sets the sender of this WebhookBouncePayload.
 
+        Sender causing bounce  # noqa: E501
 
         :param sender: The sender of this WebhookBouncePayload.  # noqa: E501
         :type: str

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **webhook_id** | **str** | ID of webhook entity being triggered | 
 **event_name** | **str** | Name of the event type webhook is being triggered for. | 
 **webhook_name** | **str** | Name of the webhook being triggered | [optional] 
-**inbox_id** | **str** | Id of the inbox that received an email | 
+**inbox_id** | **str** | Id of the inbox | 
 **domain_id** | **str** | Id of the domain that received an email | [optional] 
 **email_id** | **str** | ID of the email that was received. Use this ID for fetching the email with the &#x60;EmailController&#x60;. | 
 **created_at** | **datetime** | Date time of event creation | 

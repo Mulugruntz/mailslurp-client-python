@@ -43,6 +43,7 @@ class TestWebhookProjection(unittest.TestCase):
                 inbox_id = '0', 
                 event_name = 'EMAIL_RECEIVED', 
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                phone_number_id = '0', 
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :

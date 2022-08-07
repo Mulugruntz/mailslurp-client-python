@@ -8,17 +8,17 @@ Name | Type | Description | Notes
 **webhook_id** | **str** | ID of webhook entity being triggered | 
 **webhook_name** | **str** | Name of the webhook being triggered | [optional] 
 **event_name** | **str** | Name of the event type webhook is being triggered for. | 
-**contact_id** | **str** |  | 
-**group_id** | **str** |  | [optional] 
-**first_name** | **str** |  | [optional] 
-**last_name** | **str** |  | [optional] 
-**company** | **str** |  | [optional] 
-**primary_email_address** | **str** |  | [optional] 
-**email_addresses** | **list[str]** |  | 
-**tags** | **list[str]** |  | 
+**contact_id** | **str** | Contact ID | 
+**group_id** | **str** | Contact group ID | [optional] 
+**first_name** | **str** | Contact first name | [optional] 
+**last_name** | **str** | Contact last name | [optional] 
+**company** | **str** | Contact company name | [optional] 
+**primary_email_address** | **str** | Primary email address for contact | [optional] 
+**email_addresses** | **list[str]** | Email addresses for contact | 
+**tags** | **list[str]** | Tags for contact | 
 **meta_data** | [**object**]() |  | [optional] 
-**opt_out** | **bool** |  | 
-**created_at** | **datetime** |  | 
+**opt_out** | **bool** | Has contact opted out of emails | 
+**created_at** | **datetime** | Date time of event creation | 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

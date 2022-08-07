@@ -42,8 +42,8 @@ class TestPageThreadProjection(unittest.TestCase):
                         name = '0', 
                         id = '0', 
                         subject = '0', 
-                        inbox_id = '0', 
                         user_id = '0', 
+                        inbox_id = '0', 
                         to = [
                             '0'
                             ], 
@@ -68,17 +68,17 @@ class TestPageThreadProjection(unittest.TestCase):
                     paged = True, 
                     unpaged = True, ), 
                 total = 56, 
-                last = True, 
                 total_pages = 56, 
                 total_elements = 56, 
+                last = True, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
                     unsorted = True, 
                     sorted = True, ), 
-                first = True, 
                 number_of_elements = 56, 
+                first = True, 
                 empty = True
             )
         else :

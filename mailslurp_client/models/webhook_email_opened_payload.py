@@ -157,7 +157,7 @@ class WebhookEmailOpenedPayload(object):
         """
         if self.local_vars_configuration.client_side_validation and event_name is None:  # noqa: E501
             raise ValueError("Invalid value for `event_name`, must not be `None`")  # noqa: E501
-        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ", "BOUNCE", "BOUNCE_RECIPIENT", "NEW_SMS"]  # noqa: E501
+        allowed_values = ["EMAIL_RECEIVED", "NEW_EMAIL", "NEW_CONTACT", "NEW_ATTACHMENT", "EMAIL_OPENED", "EMAIL_READ", "DELIVERY_STATUS", "BOUNCE", "BOUNCE_RECIPIENT", "NEW_SMS"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and event_name not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `event_name` ({0}), must be one of {1}"  # noqa: E501
@@ -193,7 +193,7 @@ class WebhookEmailOpenedPayload(object):
     def inbox_id(self):
         """Gets the inbox_id of this WebhookEmailOpenedPayload.  # noqa: E501
 
-        Id of the inbox that received an email  # noqa: E501
+        Id of the inbox  # noqa: E501
 
         :return: The inbox_id of this WebhookEmailOpenedPayload.  # noqa: E501
         :rtype: str
@@ -204,7 +204,7 @@ class WebhookEmailOpenedPayload(object):
     def inbox_id(self, inbox_id):
         """Sets the inbox_id of this WebhookEmailOpenedPayload.
 
-        Id of the inbox that received an email  # noqa: E501
+        Id of the inbox  # noqa: E501
 
         :param inbox_id: The inbox_id of this WebhookEmailOpenedPayload.  # noqa: E501
         :type: str

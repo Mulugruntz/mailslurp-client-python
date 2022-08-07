@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **total** | **int** |  | [optional] 
 **size** | **int** | Size of page requested | 
 **number** | **int** | Page number starting at 0 | 
-**total_pages** | **int** | Total number of pages available | 
 **number_of_elements** | **int** | Number of items returned | 
+**total_pages** | **int** | Total number of pages available | 
 **total_elements** | **int** | Total number of items available for querying | 
 **last** | **bool** |  | [optional] 
 **sort** | [**Sort**](Sort) |  | [optional] 

@@ -104,6 +104,13 @@ class TestWebhookControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_phone_number_webhooks_paginated(self):
+        """Test case for get_phone_number_webhooks_paginated
+
+        Get paginated webhooks for a phone number  # noqa: E501
+        """
+        pass
+
     def test_get_test_webhook_payload(self):
         """Test case for get_test_webhook_payload
 
