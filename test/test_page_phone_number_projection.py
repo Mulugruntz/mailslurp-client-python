@@ -41,32 +41,32 @@ class TestPagePhoneNumberProjection(unittest.TestCase):
                     mailslurp_client.models.phone_number_projection.PhoneNumberProjection(
                         id = '0', 
                         user_id = '0', 
+                        phone_country = 'US', 
                         phone_number = '0', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        phone_country = 'US', )
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
                     offset = 56, 
                     sort = mailslurp_client.models.sort.Sort(
                         empty = True, 
-                        unsorted = True, 
-                        sorted = True, ), 
+                        sorted = True, 
+                        unsorted = True, ), 
                     page_number = 56, 
                     page_size = 56, 
                     paged = True, 
                     unpaged = True, ), 
                 total = 56, 
-                total_pages = 56, 
-                total_elements = 56, 
                 last = True, 
+                total_elements = 56, 
+                total_pages = 56, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
-                    unsorted = True, 
-                    sorted = True, ), 
-                number_of_elements = 56, 
+                    sorted = True, 
+                    unsorted = True, ), 
                 first = True, 
+                number_of_elements = 56, 
                 empty = True
             )
         else :

@@ -2716,7 +2716,7 @@ class InboxControllerApi(object):
     def get_inboxes(self, **kwargs):  # noqa: E501
         """List Inboxes and email addresses  # noqa: E501
 
-        List the inboxes you have created. Note use of the more advanced `getAllEmails` is recommended and allows paginated access using a limit and sort parameter.  # noqa: E501
+        List the inboxes you have created. Note use of the more advanced `getAllInboxes` is recommended and allows paginated access using a limit and sort parameter.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_inboxes(async_req=True)
@@ -2744,7 +2744,7 @@ class InboxControllerApi(object):
     def get_inboxes_with_http_info(self, **kwargs):  # noqa: E501
         """List Inboxes and email addresses  # noqa: E501
 
-        List the inboxes you have created. Note use of the more advanced `getAllEmails` is recommended and allows paginated access using a limit and sort parameter.  # noqa: E501
+        List the inboxes you have created. Note use of the more advanced `getAllInboxes` is recommended and allows paginated access using a limit and sort parameter.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.get_inboxes_with_http_info(async_req=True)

@@ -15,7 +15,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "15.13.9"
+__version__ = "15.13.10"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -226,6 +226,7 @@ from mailslurp_client.models.wait_for_single_sms_options import WaitForSingleSms
 from mailslurp_client.models.wait_for_sms_conditions import WaitForSmsConditions
 from mailslurp_client.models.webhook_bounce_payload import WebhookBouncePayload
 from mailslurp_client.models.webhook_bounce_recipient_payload import WebhookBounceRecipientPayload
+from mailslurp_client.models.webhook_delivery_status_payload import WebhookDeliveryStatusPayload
 from mailslurp_client.models.webhook_dto import WebhookDto
 from mailslurp_client.models.webhook_email_opened_payload import WebhookEmailOpenedPayload
 from mailslurp_client.models.webhook_email_read_payload import WebhookEmailReadPayload
@@ -234,6 +235,7 @@ from mailslurp_client.models.webhook_headers import WebhookHeaders
 from mailslurp_client.models.webhook_new_attachment_payload import WebhookNewAttachmentPayload
 from mailslurp_client.models.webhook_new_contact_payload import WebhookNewContactPayload
 from mailslurp_client.models.webhook_new_email_payload import WebhookNewEmailPayload
+from mailslurp_client.models.webhook_new_sms_payload import WebhookNewSmsPayload
 from mailslurp_client.models.webhook_projection import WebhookProjection
 from mailslurp_client.models.webhook_redrive_result import WebhookRedriveResult
 from mailslurp_client.models.webhook_result_dto import WebhookResultDto

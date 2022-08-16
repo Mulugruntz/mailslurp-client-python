@@ -19,12 +19,14 @@ Method | HTTP request | Description
 [**get_test_webhook_payload**](WebhookControllerApi#get_test_webhook_payload) | **GET** /webhooks/test | 
 [**get_test_webhook_payload_bounce**](WebhookControllerApi#get_test_webhook_payload_bounce) | **GET** /webhooks/test/email-bounce-payload | 
 [**get_test_webhook_payload_bounce_recipient**](WebhookControllerApi#get_test_webhook_payload_bounce_recipient) | **GET** /webhooks/test/email-bounce-recipient-payload | 
+[**get_test_webhook_payload_delivery_status**](WebhookControllerApi#get_test_webhook_payload_delivery_status) | **GET** /webhooks/test/delivery-status-payload | Get webhook test payload for delivery status event
 [**get_test_webhook_payload_email_opened**](WebhookControllerApi#get_test_webhook_payload_email_opened) | **GET** /webhooks/test/email-opened-payload | 
 [**get_test_webhook_payload_email_read**](WebhookControllerApi#get_test_webhook_payload_email_read) | **GET** /webhooks/test/email-read-payload | 
 [**get_test_webhook_payload_for_webhook**](WebhookControllerApi#get_test_webhook_payload_for_webhook) | **POST** /webhooks/{webhookId}/example | 
 [**get_test_webhook_payload_new_attachment**](WebhookControllerApi#get_test_webhook_payload_new_attachment) | **GET** /webhooks/test/new-attachment-payload | Get webhook test payload for new attachment event
 [**get_test_webhook_payload_new_contact**](WebhookControllerApi#get_test_webhook_payload_new_contact) | **GET** /webhooks/test/new-contact-payload | Get webhook test payload for new contact event
 [**get_test_webhook_payload_new_email**](WebhookControllerApi#get_test_webhook_payload_new_email) | **GET** /webhooks/test/new-email-payload | Get webhook test payload for new email event
+[**get_test_webhook_payload_new_sms**](WebhookControllerApi#get_test_webhook_payload_new_sms) | **GET** /webhooks/test/new-sms-payload | Get webhook test payload for new sms event
 [**get_webhook**](WebhookControllerApi#get_webhook) | **GET** /webhooks/{webhookId} | Get a webhook
 [**get_webhook_result**](WebhookControllerApi#get_webhook_result) | **GET** /webhooks/results/{webhookResultId} | Get a webhook result for a webhook
 [**get_webhook_results**](WebhookControllerApi#get_webhook_results) | **GET** /webhooks/{webhookId}/results | Get a webhook results for a webhook
@@ -1217,6 +1219,77 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
+# **get_test_webhook_payload_delivery_status**
+> WebhookDeliveryStatusPayload get_test_webhook_payload_delivery_status()
+
+Get webhook test payload for delivery status event
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://python.api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.WebhookControllerApi(api_client)
+    
+    try:
+        # Get webhook test payload for delivery status event
+        api_response = api_instance.get_test_webhook_payload_delivery_status()
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling WebhookControllerApi->get_test_webhook_payload_delivery_status: %s\n" % e)
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**WebhookDeliveryStatusPayload**](WebhookDeliveryStatusPayload)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
 # **get_test_webhook_payload_email_opened**
 > WebhookEmailOpenedPayload get_test_webhook_payload_email_opened()
 
@@ -1633,6 +1706,77 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**WebhookNewEmailPayload**](WebhookNewEmailPayload)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
+# **get_test_webhook_payload_new_sms**
+> WebhookNewSmsPayload get_test_webhook_payload_new_sms()
+
+Get webhook test payload for new sms event
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://python.api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.WebhookControllerApi(api_client)
+    
+    try:
+        # Get webhook test payload for new sms event
+        api_response = api_instance.get_test_webhook_payload_new_sms()
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling WebhookControllerApi->get_test_webhook_payload_new_sms: %s\n" % e)
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**WebhookNewSmsPayload**](WebhookNewSmsPayload)
 
 ### Authorization
 

@@ -129,6 +129,13 @@ class TestWebhookControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_test_webhook_payload_delivery_status(self):
+        """Test case for get_test_webhook_payload_delivery_status
+
+        Get webhook test payload for delivery status event  # noqa: E501
+        """
+        pass
+
     def test_get_test_webhook_payload_email_opened(self):
         """Test case for get_test_webhook_payload_email_opened
 
@@ -165,6 +172,13 @@ class TestWebhookControllerApi(unittest.TestCase):
         """Test case for get_test_webhook_payload_new_email
 
         Get webhook test payload for new email event  # noqa: E501
+        """
+        pass
+
+    def test_get_test_webhook_payload_new_sms(self):
+        """Test case for get_test_webhook_payload_new_sms
+
+        Get webhook test payload for new sms event  # noqa: E501
         """
         pass
 

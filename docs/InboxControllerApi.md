@@ -1800,7 +1800,7 @@ This endpoint does not need any parameter.
 
 List Inboxes and email addresses
 
-List the inboxes you have created. Note use of the more advanced `getAllEmails` is recommended and allows paginated access using a limit and sort parameter.
+List the inboxes you have created. Note use of the more advanced `getAllInboxes` is recommended and allows paginated access using a limit and sort parameter.
 
 ### Example
 

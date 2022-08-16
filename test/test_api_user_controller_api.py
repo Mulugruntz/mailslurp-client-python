@@ -29,14 +29,8 @@ class TestApiUserControllerApi(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def test_get_smtp_password(self):
-        """Test case for get_smtp_password
-
-        """
-        pass
-
-    def test_get_smtp_username(self):
-        """Test case for get_smtp_username
+    def test_get_json_property_as_string(self):
+        """Test case for get_json_property_as_string
 
         """
         pass

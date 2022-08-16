@@ -3499,18 +3499,18 @@ class EmailControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def send_email_source_optional(self, inbox_id, send_email_options, **kwargs):  # noqa: E501
+    def send_email_source_optional(self, send_email_options, **kwargs):  # noqa: E501
         """Send email  # noqa: E501
 
         Alias for `InboxController.sendEmail` method - see original method for full details. Sends an email from a given inbox that you have created. If no inbox is supplied a random inbox will be created for you and used to send the email.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.send_email_source_optional(inbox_id, send_email_options, async_req=True)
+        >>> thread = api.send_email_source_optional(send_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: ID of the inbox you want to send the email from (required)
         :param SendEmailOptions send_email_options: (required)
+        :param str inbox_id: ID of the inbox you want to send the email from
         :param bool use_domain_pool: Use domain pool. Optionally create inbox to send from using the mailslurp domain pool.
         :param bool virtual_send: Optionally create inbox to send from that is a virtual inbox and won't send to external addresses
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -3525,20 +3525,20 @@ class EmailControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.send_email_source_optional_with_http_info(inbox_id, send_email_options, **kwargs)  # noqa: E501
+        return self.send_email_source_optional_with_http_info(send_email_options, **kwargs)  # noqa: E501
 
-    def send_email_source_optional_with_http_info(self, inbox_id, send_email_options, **kwargs):  # noqa: E501
+    def send_email_source_optional_with_http_info(self, send_email_options, **kwargs):  # noqa: E501
         """Send email  # noqa: E501
 
         Alias for `InboxController.sendEmail` method - see original method for full details. Sends an email from a given inbox that you have created. If no inbox is supplied a random inbox will be created for you and used to send the email.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.send_email_source_optional_with_http_info(inbox_id, send_email_options, async_req=True)
+        >>> thread = api.send_email_source_optional_with_http_info(send_email_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: ID of the inbox you want to send the email from (required)
         :param SendEmailOptions send_email_options: (required)
+        :param str inbox_id: ID of the inbox you want to send the email from
         :param bool use_domain_pool: Use domain pool. Optionally create inbox to send from using the mailslurp domain pool.
         :param bool virtual_send: Optionally create inbox to send from that is a virtual inbox and won't send to external addresses
         :param _return_http_data_only: response data without head status code
@@ -3558,8 +3558,8 @@ class EmailControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'inbox_id',
             'send_email_options',
+            'inbox_id',
             'use_domain_pool',
             'virtual_send'
         ]
@@ -3580,10 +3580,6 @@ class EmailControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'inbox_id' is set
-        if self.api_client.client_side_validation and ('inbox_id' not in local_var_params or  # noqa: E501
-                                                        local_var_params['inbox_id'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `inbox_id` when calling `send_email_source_optional`")  # noqa: E501
         # verify the required parameter 'send_email_options' is set
         if self.api_client.client_side_validation and ('send_email_options' not in local_var_params or  # noqa: E501
                                                         local_var_params['send_email_options'] is None):  # noqa: E501
@@ -3592,10 +3588,10 @@ class EmailControllerApi(object):
         collection_formats = {}
 
         path_params = {}
-        if 'inbox_id' in local_var_params:
-            path_params['inboxId'] = local_var_params['inbox_id']  # noqa: E501
 
         query_params = []
+        if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
+            query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
         if 'use_domain_pool' in local_var_params and local_var_params['use_domain_pool'] is not None:  # noqa: E501
             query_params.append(('useDomainPool', local_var_params['use_domain_pool']))  # noqa: E501
         if 'virtual_send' in local_var_params and local_var_params['virtual_send'] is not None:  # noqa: E501

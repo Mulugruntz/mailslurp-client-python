@@ -40,8 +40,8 @@ class TestPageableObject(unittest.TestCase):
                 offset = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
-                    unsorted = True, 
-                    sorted = True, ), 
+                    sorted = True, 
+                    unsorted = True, ), 
                 page_number = 56, 
                 page_size = 56, 
                 paged = True, 
