@@ -42,10 +42,10 @@ class TestPageEmailProjection(unittest.TestCase):
                         id = '0', 
                         from = '0', 
                         subject = '0', 
+                        inbox_id = '0', 
                         attachments = [
                             '0'
                             ], 
-                        inbox_id = '0', 
                         to = [
                             '0'
                             ], 

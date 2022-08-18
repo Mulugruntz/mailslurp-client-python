@@ -43,22 +43,22 @@ class TestPageSentEmailProjection(unittest.TestCase):
                         from = '0', 
                         user_id = '0', 
                         subject = '0', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        attachments = [
-                            '0'
-                            ], 
-                        inbox_id = '0', 
-                        to = [
-                            '0'
-                            ], 
+                        body_md5_hash = '0', 
                         bcc = [
                             '0'
                             ], 
                         cc = [
                             '0'
                             ], 
-                        body_md5_hash = '0', 
-                        virtual_send = True, )
+                        virtual_send = True, 
+                        inbox_id = '0', 
+                        attachments = [
+                            '0'
+                            ], 
+                        to = [
+                            '0'
+                            ], 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
                     offset = 56, 
@@ -92,22 +92,22 @@ class TestPageSentEmailProjection(unittest.TestCase):
                         from = '0', 
                         user_id = '0', 
                         subject = '0', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        attachments = [
-                            '0'
-                            ], 
-                        inbox_id = '0', 
-                        to = [
-                            '0'
-                            ], 
+                        body_md5_hash = '0', 
                         bcc = [
                             '0'
                             ], 
                         cc = [
                             '0'
                             ], 
-                        body_md5_hash = '0', 
-                        virtual_send = True, )
+                        virtual_send = True, 
+                        inbox_id = '0', 
+                        attachments = [
+                            '0'
+                            ], 
+                        to = [
+                            '0'
+                            ], 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ],
                 size = 56,
                 number = 56,

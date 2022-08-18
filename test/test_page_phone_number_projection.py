@@ -41,8 +41,8 @@ class TestPagePhoneNumberProjection(unittest.TestCase):
                     mailslurp_client.models.phone_number_projection.PhoneNumberProjection(
                         id = '0', 
                         user_id = '0', 
-                        phone_country = 'US', 
                         phone_number = '0', 
+                        phone_country = 'US', 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(

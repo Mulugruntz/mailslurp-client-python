@@ -38,14 +38,14 @@ class SentEmailProjection(object):
         '_from': 'str',
         'user_id': 'str',
         'subject': 'str',
-        'created_at': 'datetime',
-        'attachments': 'list[str]',
-        'inbox_id': 'str',
-        'to': 'list[str]',
+        'body_md5_hash': 'str',
         'bcc': 'list[str]',
         'cc': 'list[str]',
-        'body_md5_hash': 'str',
-        'virtual_send': 'bool'
+        'virtual_send': 'bool',
+        'inbox_id': 'str',
+        'attachments': 'list[str]',
+        'to': 'list[str]',
+        'created_at': 'datetime'
     }
 
     attribute_map = {
@@ -53,17 +53,17 @@ class SentEmailProjection(object):
         '_from': 'from',
         'user_id': 'userId',
         'subject': 'subject',
-        'created_at': 'createdAt',
-        'attachments': 'attachments',
-        'inbox_id': 'inboxId',
-        'to': 'to',
+        'body_md5_hash': 'bodyMD5Hash',
         'bcc': 'bcc',
         'cc': 'cc',
-        'body_md5_hash': 'bodyMD5Hash',
-        'virtual_send': 'virtualSend'
+        'virtual_send': 'virtualSend',
+        'inbox_id': 'inboxId',
+        'attachments': 'attachments',
+        'to': 'to',
+        'created_at': 'createdAt'
     }
 
-    def __init__(self, id=None, _from=None, user_id=None, subject=None, created_at=None, attachments=None, inbox_id=None, to=None, bcc=None, cc=None, body_md5_hash=None, virtual_send=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, _from=None, user_id=None, subject=None, body_md5_hash=None, bcc=None, cc=None, virtual_send=None, inbox_id=None, attachments=None, to=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """SentEmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -73,14 +73,14 @@ class SentEmailProjection(object):
         self.__from = None
         self._user_id = None
         self._subject = None
-        self._created_at = None
-        self._attachments = None
-        self._inbox_id = None
-        self._to = None
+        self._body_md5_hash = None
         self._bcc = None
         self._cc = None
-        self._body_md5_hash = None
         self._virtual_send = None
+        self._inbox_id = None
+        self._attachments = None
+        self._to = None
+        self._created_at = None
         self.discriminator = None
 
         self.id = id
@@ -89,15 +89,15 @@ class SentEmailProjection(object):
         self.user_id = user_id
         if subject is not None:
             self.subject = subject
-        self.created_at = created_at
-        self.attachments = attachments
-        self.inbox_id = inbox_id
-        self.to = to
-        self.bcc = bcc
-        self.cc = cc
         if body_md5_hash is not None:
             self.body_md5_hash = body_md5_hash
+        self.bcc = bcc
+        self.cc = cc
         self.virtual_send = virtual_send
+        self.inbox_id = inbox_id
+        self.attachments = attachments
+        self.to = to
+        self.created_at = created_at
 
     @property
     def id(self):
@@ -188,96 +188,25 @@ class SentEmailProjection(object):
         self._subject = subject
 
     @property
-    def created_at(self):
-        """Gets the created_at of this SentEmailProjection.  # noqa: E501
+    def body_md5_hash(self):
+        """Gets the body_md5_hash of this SentEmailProjection.  # noqa: E501
 
 
-        :return: The created_at of this SentEmailProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this SentEmailProjection.
-
-
-        :param created_at: The created_at of this SentEmailProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
-
-    @property
-    def attachments(self):
-        """Gets the attachments of this SentEmailProjection.  # noqa: E501
-
-
-        :return: The attachments of this SentEmailProjection.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._attachments
-
-    @attachments.setter
-    def attachments(self, attachments):
-        """Sets the attachments of this SentEmailProjection.
-
-
-        :param attachments: The attachments of this SentEmailProjection.  # noqa: E501
-        :type: list[str]
-        """
-        if self.local_vars_configuration.client_side_validation and attachments is None:  # noqa: E501
-            raise ValueError("Invalid value for `attachments`, must not be `None`")  # noqa: E501
-
-        self._attachments = attachments
-
-    @property
-    def inbox_id(self):
-        """Gets the inbox_id of this SentEmailProjection.  # noqa: E501
-
-
-        :return: The inbox_id of this SentEmailProjection.  # noqa: E501
+        :return: The body_md5_hash of this SentEmailProjection.  # noqa: E501
         :rtype: str
         """
-        return self._inbox_id
+        return self._body_md5_hash
 
-    @inbox_id.setter
-    def inbox_id(self, inbox_id):
-        """Sets the inbox_id of this SentEmailProjection.
+    @body_md5_hash.setter
+    def body_md5_hash(self, body_md5_hash):
+        """Sets the body_md5_hash of this SentEmailProjection.
 
 
-        :param inbox_id: The inbox_id of this SentEmailProjection.  # noqa: E501
+        :param body_md5_hash: The body_md5_hash of this SentEmailProjection.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
-        self._inbox_id = inbox_id
-
-    @property
-    def to(self):
-        """Gets the to of this SentEmailProjection.  # noqa: E501
-
-
-        :return: The to of this SentEmailProjection.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._to
-
-    @to.setter
-    def to(self, to):
-        """Sets the to of this SentEmailProjection.
-
-
-        :param to: The to of this SentEmailProjection.  # noqa: E501
-        :type: list[str]
-        """
-        if self.local_vars_configuration.client_side_validation and to is None:  # noqa: E501
-            raise ValueError("Invalid value for `to`, must not be `None`")  # noqa: E501
-
-        self._to = to
+        self._body_md5_hash = body_md5_hash
 
     @property
     def bcc(self):
@@ -326,27 +255,6 @@ class SentEmailProjection(object):
         self._cc = cc
 
     @property
-    def body_md5_hash(self):
-        """Gets the body_md5_hash of this SentEmailProjection.  # noqa: E501
-
-
-        :return: The body_md5_hash of this SentEmailProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._body_md5_hash
-
-    @body_md5_hash.setter
-    def body_md5_hash(self, body_md5_hash):
-        """Sets the body_md5_hash of this SentEmailProjection.
-
-
-        :param body_md5_hash: The body_md5_hash of this SentEmailProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._body_md5_hash = body_md5_hash
-
-    @property
     def virtual_send(self):
         """Gets the virtual_send of this SentEmailProjection.  # noqa: E501
 
@@ -368,6 +276,98 @@ class SentEmailProjection(object):
             raise ValueError("Invalid value for `virtual_send`, must not be `None`")  # noqa: E501
 
         self._virtual_send = virtual_send
+
+    @property
+    def inbox_id(self):
+        """Gets the inbox_id of this SentEmailProjection.  # noqa: E501
+
+
+        :return: The inbox_id of this SentEmailProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._inbox_id
+
+    @inbox_id.setter
+    def inbox_id(self, inbox_id):
+        """Sets the inbox_id of this SentEmailProjection.
+
+
+        :param inbox_id: The inbox_id of this SentEmailProjection.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
+
+        self._inbox_id = inbox_id
+
+    @property
+    def attachments(self):
+        """Gets the attachments of this SentEmailProjection.  # noqa: E501
+
+
+        :return: The attachments of this SentEmailProjection.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._attachments
+
+    @attachments.setter
+    def attachments(self, attachments):
+        """Sets the attachments of this SentEmailProjection.
+
+
+        :param attachments: The attachments of this SentEmailProjection.  # noqa: E501
+        :type: list[str]
+        """
+        if self.local_vars_configuration.client_side_validation and attachments is None:  # noqa: E501
+            raise ValueError("Invalid value for `attachments`, must not be `None`")  # noqa: E501
+
+        self._attachments = attachments
+
+    @property
+    def to(self):
+        """Gets the to of this SentEmailProjection.  # noqa: E501
+
+
+        :return: The to of this SentEmailProjection.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._to
+
+    @to.setter
+    def to(self, to):
+        """Sets the to of this SentEmailProjection.
+
+
+        :param to: The to of this SentEmailProjection.  # noqa: E501
+        :type: list[str]
+        """
+        if self.local_vars_configuration.client_side_validation and to is None:  # noqa: E501
+            raise ValueError("Invalid value for `to`, must not be `None`")  # noqa: E501
+
+        self._to = to
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this SentEmailProjection.  # noqa: E501
+
+
+        :return: The created_at of this SentEmailProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this SentEmailProjection.
+
+
+        :param created_at: The created_at of this SentEmailProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
 
     def to_dict(self):
         """Returns the model properties as a dict"""
