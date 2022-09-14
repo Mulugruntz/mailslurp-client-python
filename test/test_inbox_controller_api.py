@@ -99,6 +99,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_all_scheduled_jobs(self):
+        """Test case for get_all_scheduled_jobs
+
+        Get all scheduled email sending jobs for account  # noqa: E501
+        """
+        pass
+
     def test_get_delivery_statuses_by_inbox_id(self):
         """Test case for get_delivery_statuses_by_inbox_id
 
@@ -202,6 +209,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_scheduled_jobs_by_inbox_id(self):
+        """Test case for get_scheduled_jobs_by_inbox_id
+
+        Get all scheduled email sending jobs for the inbox  # noqa: E501
+        """
+        pass
+
     def test_list_inbox_rulesets(self):
         """Test case for list_inbox_rulesets
 
@@ -248,6 +262,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """Test case for send_test_email
 
         Send a test email to inbox  # noqa: E501
+        """
+        pass
+
+    def test_send_with_schedule(self):
+        """Test case for send_with_schedule
+
+        Send email with with delay or schedule  # noqa: E501
         """
         pass
 

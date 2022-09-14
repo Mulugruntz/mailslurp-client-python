@@ -71,6 +71,13 @@ class TestWebhookControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_all_account_webhooks(self):
+        """Test case for get_all_account_webhooks
+
+        List account webhooks Paginated  # noqa: E501
+        """
+        pass
+
     def test_get_all_webhook_results(self):
         """Test case for get_all_webhook_results
 

@@ -15,7 +15,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "15.13.29"
+__version__ = "15.13.30"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -165,6 +165,7 @@ from mailslurp_client.models.page_inbox_ruleset_dto import PageInboxRulesetDto
 from mailslurp_client.models.page_missed_email_projection import PageMissedEmailProjection
 from mailslurp_client.models.page_organization_inbox_projection import PageOrganizationInboxProjection
 from mailslurp_client.models.page_phone_number_projection import PagePhoneNumberProjection
+from mailslurp_client.models.page_scheduled_jobs import PageScheduledJobs
 from mailslurp_client.models.page_sent_email_projection import PageSentEmailProjection
 from mailslurp_client.models.page_sent_email_with_queue_projection import PageSentEmailWithQueueProjection
 from mailslurp_client.models.page_sms_projection import PageSmsProjection
@@ -182,6 +183,7 @@ from mailslurp_client.models.raw_email_json import RawEmailJson
 from mailslurp_client.models.recipient import Recipient
 from mailslurp_client.models.reply_to_alias_email_options import ReplyToAliasEmailOptions
 from mailslurp_client.models.reply_to_email_options import ReplyToEmailOptions
+from mailslurp_client.models.scheduled_job import ScheduledJob
 from mailslurp_client.models.send_email_options import SendEmailOptions
 from mailslurp_client.models.send_smtp_envelope_options import SendSMTPEnvelopeOptions
 from mailslurp_client.models.send_with_queue_result import SendWithQueueResult

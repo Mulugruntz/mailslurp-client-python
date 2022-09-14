@@ -42,10 +42,10 @@ class TestPageableObject(unittest.TestCase):
                     empty = True, 
                     sorted = True, 
                     unsorted = True, ), 
-                page_number = 56, 
-                page_size = 56, 
                 paged = True, 
-                unpaged = True
+                unpaged = True, 
+                page_number = 56, 
+                page_size = 56
             )
         else :
             return PageableObject(
