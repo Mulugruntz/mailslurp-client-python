@@ -43,6 +43,7 @@ class TestWebhookDto(unittest.TestCase):
                 name = '0', 
                 phone_id = '0', 
                 inbox_id = '0', 
+                request_body_template = '0', 
                 url = '0', 
                 method = 'GET', 
                 payload_json_schema = '0', 

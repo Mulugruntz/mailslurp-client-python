@@ -48,7 +48,8 @@ class TestCreateWebhookOptions(unittest.TestCase):
                         mailslurp_client.models.webhook_header_name_value.WebhookHeaderNameValue(
                             name = '0', 
                             value = '0', )
-                        ], )
+                        ], ), 
+                request_body_template = '0'
             )
         else :
             return CreateWebhookOptions(

@@ -42,18 +42,18 @@ class TestPageThreadProjection(unittest.TestCase):
                         name = '0', 
                         id = '0', 
                         subject = '0', 
-                        inbox_id = '0', 
                         user_id = '0', 
+                        inbox_id = '0', 
                         to = [
                             '0'
                             ], 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         bcc = [
                             '0'
                             ], 
                         cc = [
                             '0'
                             ], 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         alias_id = '0', )
                     ], 
@@ -63,10 +63,10 @@ class TestPageThreadProjection(unittest.TestCase):
                         empty = True, 
                         sorted = True, 
                         unsorted = True, ), 
-                    paged = True, 
-                    unpaged = True, 
                     page_number = 56, 
-                    page_size = 56, ), 
+                    page_size = 56, 
+                    paged = True, 
+                    unpaged = True, ), 
                 total = 56, 
                 total_elements = 56, 
                 total_pages = 56, 

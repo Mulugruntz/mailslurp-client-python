@@ -11,9 +11,9 @@ Name | Type | Description | Notes
 **inbox_id** | **str** |  | 
 **attachments** | **list[str]** |  | 
 **to** | **list[str]** |  | 
+**created_at** | **datetime** |  | 
 **bcc** | **list[str]** |  | 
 **cc** | **list[str]** |  | 
-**created_at** | **datetime** |  | 
 **body_md5_hash** | **str** |  | [optional] 
 **virtual_send** | **bool** |  | 
 

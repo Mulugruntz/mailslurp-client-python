@@ -38,7 +38,8 @@ class CreateWebhookOptions(object):
         'basic_auth': 'BasicAuthOptions',
         'name': 'str',
         'event_name': 'str',
-        'include_headers': 'WebhookHeaders'
+        'include_headers': 'WebhookHeaders',
+        'request_body_template': 'str'
     }
 
     attribute_map = {
@@ -46,10 +47,11 @@ class CreateWebhookOptions(object):
         'basic_auth': 'basicAuth',
         'name': 'name',
         'event_name': 'eventName',
-        'include_headers': 'includeHeaders'
+        'include_headers': 'includeHeaders',
+        'request_body_template': 'requestBodyTemplate'
     }
 
-    def __init__(self, url=None, basic_auth=None, name=None, event_name=None, include_headers=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, url=None, basic_auth=None, name=None, event_name=None, include_headers=None, request_body_template=None, local_vars_configuration=None):  # noqa: E501
         """CreateWebhookOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -60,6 +62,7 @@ class CreateWebhookOptions(object):
         self._name = None
         self._event_name = None
         self._include_headers = None
+        self._request_body_template = None
         self.discriminator = None
 
         self.url = url
@@ -70,6 +73,7 @@ class CreateWebhookOptions(object):
             self.event_name = event_name
         if include_headers is not None:
             self.include_headers = include_headers
+        self.request_body_template = request_body_template
 
     @property
     def url(self):
@@ -189,6 +193,29 @@ class CreateWebhookOptions(object):
         """
 
         self._include_headers = include_headers
+
+    @property
+    def request_body_template(self):
+        """Gets the request_body_template of this CreateWebhookOptions.  # noqa: E501
+
+        Template for the JSON body of the webhook request that will be sent to your server. Use Moustache style `{{variableName}}` templating to use parts of the standard webhook payload for the given event.  # noqa: E501
+
+        :return: The request_body_template of this CreateWebhookOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self._request_body_template
+
+    @request_body_template.setter
+    def request_body_template(self, request_body_template):
+        """Sets the request_body_template of this CreateWebhookOptions.
+
+        Template for the JSON body of the webhook request that will be sent to your server. Use Moustache style `{{variableName}}` templating to use parts of the standard webhook payload for the given event.  # noqa: E501
+
+        :param request_body_template: The request_body_template of this CreateWebhookOptions.  # noqa: E501
+        :type: str
+        """
+
+        self._request_body_template = request_body_template
 
     def to_dict(self):
         """Returns the model properties as a dict"""

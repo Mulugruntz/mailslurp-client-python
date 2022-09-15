@@ -40,6 +40,7 @@ class WebhookDto(object):
         'name': 'str',
         'phone_id': 'str',
         'inbox_id': 'str',
+        'request_body_template': 'str',
         'url': 'str',
         'method': 'str',
         'payload_json_schema': 'str',
@@ -56,6 +57,7 @@ class WebhookDto(object):
         'name': 'name',
         'phone_id': 'phoneId',
         'inbox_id': 'inboxId',
+        'request_body_template': 'requestBodyTemplate',
         'url': 'url',
         'method': 'method',
         'payload_json_schema': 'payloadJsonSchema',
@@ -65,7 +67,7 @@ class WebhookDto(object):
         'request_headers': 'requestHeaders'
     }
 
-    def __init__(self, id=None, user_id=None, basic_auth=None, name=None, phone_id=None, inbox_id=None, url=None, method=None, payload_json_schema=None, created_at=None, updated_at=None, event_name=None, request_headers=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, basic_auth=None, name=None, phone_id=None, inbox_id=None, request_body_template=None, url=None, method=None, payload_json_schema=None, created_at=None, updated_at=None, event_name=None, request_headers=None, local_vars_configuration=None):  # noqa: E501
         """WebhookDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -77,6 +79,7 @@ class WebhookDto(object):
         self._name = None
         self._phone_id = None
         self._inbox_id = None
+        self._request_body_template = None
         self._url = None
         self._method = None
         self._payload_json_schema = None
@@ -92,6 +95,7 @@ class WebhookDto(object):
         self.name = name
         self.phone_id = phone_id
         self.inbox_id = inbox_id
+        self.request_body_template = request_body_template
         self.url = url
         self.method = method
         self.payload_json_schema = payload_json_schema
@@ -244,6 +248,29 @@ class WebhookDto(object):
         """
 
         self._inbox_id = inbox_id
+
+    @property
+    def request_body_template(self):
+        """Gets the request_body_template of this WebhookDto.  # noqa: E501
+
+        Request body template for HTTP request that will be sent for the webhook. Use Moustache style template variables to insert values from the original event payload.  # noqa: E501
+
+        :return: The request_body_template of this WebhookDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._request_body_template
+
+    @request_body_template.setter
+    def request_body_template(self, request_body_template):
+        """Sets the request_body_template of this WebhookDto.
+
+        Request body template for HTTP request that will be sent for the webhook. Use Moustache style template variables to insert values from the original event payload.  # noqa: E501
+
+        :param request_body_template: The request_body_template of this WebhookDto.  # noqa: E501
+        :type: str
+        """
+
+        self._request_body_template = request_body_template
 
     @property
     def url(self):
