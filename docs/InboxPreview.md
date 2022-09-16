@@ -1,6 +1,6 @@
 # InboxPreview
 
-Inbox data
+Inbox data preview element.
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

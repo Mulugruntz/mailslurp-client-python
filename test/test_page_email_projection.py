@@ -49,13 +49,13 @@ class TestPageEmailProjection(unittest.TestCase):
                         to = [
                             '0'
                             ], 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         bcc = [
                             '0'
                             ], 
                         cc = [
                             '0'
                             ], 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         domain_id = '0', 
                         read = True, 
                         team_access = True, 
