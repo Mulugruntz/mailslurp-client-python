@@ -53,8 +53,7 @@ class InboxByEmailAddressResult(object):
         self._exists = None
         self.discriminator = None
 
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
+        self.inbox_id = inbox_id
         self.exists = exists
 
     @property

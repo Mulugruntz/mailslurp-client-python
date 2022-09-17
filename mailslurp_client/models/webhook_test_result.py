@@ -56,8 +56,7 @@ class WebhookTestResult(object):
         self._request = None
         self.discriminator = None
 
-        if message is not None:
-            self.message = message
+        self.message = message
         self.response = response
         self.request = request
 

@@ -58,8 +58,7 @@ class Recipient(object):
 
         self.raw_value = raw_value
         self.email_address = email_address
-        if name is not None:
-            self.name = name
+        self.name = name
 
     @property
     def raw_value(self):

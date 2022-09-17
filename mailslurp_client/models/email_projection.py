@@ -39,15 +39,15 @@ class EmailProjection(object):
         'subject': 'str',
         'inbox_id': 'str',
         'attachments': 'list[str]',
+        'created_at': 'datetime',
         'to': 'list[str]',
         'bcc': 'list[str]',
         'cc': 'list[str]',
-        'created_at': 'datetime',
         'domain_id': 'str',
         'read': 'bool',
+        'body_excerpt': 'str',
         'team_access': 'bool',
-        'body_md5_hash': 'str',
-        'body_excerpt': 'str'
+        'body_md5_hash': 'str'
     }
 
     attribute_map = {
@@ -56,18 +56,18 @@ class EmailProjection(object):
         'subject': 'subject',
         'inbox_id': 'inboxId',
         'attachments': 'attachments',
+        'created_at': 'createdAt',
         'to': 'to',
         'bcc': 'bcc',
         'cc': 'cc',
-        'created_at': 'createdAt',
         'domain_id': 'domainId',
         'read': 'read',
+        'body_excerpt': 'bodyExcerpt',
         'team_access': 'teamAccess',
-        'body_md5_hash': 'bodyMD5Hash',
-        'body_excerpt': 'bodyExcerpt'
+        'body_md5_hash': 'bodyMD5Hash'
     }
 
-    def __init__(self, id=None, _from=None, subject=None, inbox_id=None, attachments=None, to=None, bcc=None, cc=None, created_at=None, domain_id=None, read=None, team_access=None, body_md5_hash=None, body_excerpt=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, _from=None, subject=None, inbox_id=None, attachments=None, created_at=None, to=None, bcc=None, cc=None, domain_id=None, read=None, body_excerpt=None, team_access=None, body_md5_hash=None, local_vars_configuration=None):  # noqa: E501
         """EmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -78,39 +78,31 @@ class EmailProjection(object):
         self._subject = None
         self._inbox_id = None
         self._attachments = None
+        self._created_at = None
         self._to = None
         self._bcc = None
         self._cc = None
-        self._created_at = None
         self._domain_id = None
         self._read = None
+        self._body_excerpt = None
         self._team_access = None
         self._body_md5_hash = None
-        self._body_excerpt = None
         self.discriminator = None
 
         self.id = id
-        if _from is not None:
-            self._from = _from
-        if subject is not None:
-            self.subject = subject
+        self._from = _from
+        self.subject = subject
         self.inbox_id = inbox_id
-        if attachments is not None:
-            self.attachments = attachments
-        self.to = to
-        if bcc is not None:
-            self.bcc = bcc
-        if cc is not None:
-            self.cc = cc
+        self.attachments = attachments
         self.created_at = created_at
-        if domain_id is not None:
-            self.domain_id = domain_id
+        self.to = to
+        self.bcc = bcc
+        self.cc = cc
+        self.domain_id = domain_id
         self.read = read
+        self.body_excerpt = body_excerpt
         self.team_access = team_access
-        if body_md5_hash is not None:
-            self.body_md5_hash = body_md5_hash
-        if body_excerpt is not None:
-            self.body_excerpt = body_excerpt
+        self.body_md5_hash = body_md5_hash
 
     @property
     def id(self):
@@ -222,6 +214,29 @@ class EmailProjection(object):
         self._attachments = attachments
 
     @property
+    def created_at(self):
+        """Gets the created_at of this EmailProjection.  # noqa: E501
+
+
+        :return: The created_at of this EmailProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this EmailProjection.
+
+
+        :param created_at: The created_at of this EmailProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
+
+    @property
     def to(self):
         """Gets the to of this EmailProjection.  # noqa: E501
 
@@ -287,29 +302,6 @@ class EmailProjection(object):
         self._cc = cc
 
     @property
-    def created_at(self):
-        """Gets the created_at of this EmailProjection.  # noqa: E501
-
-
-        :return: The created_at of this EmailProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this EmailProjection.
-
-
-        :param created_at: The created_at of this EmailProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
-
-    @property
     def domain_id(self):
         """Gets the domain_id of this EmailProjection.  # noqa: E501
 
@@ -354,6 +346,27 @@ class EmailProjection(object):
         self._read = read
 
     @property
+    def body_excerpt(self):
+        """Gets the body_excerpt of this EmailProjection.  # noqa: E501
+
+
+        :return: The body_excerpt of this EmailProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._body_excerpt
+
+    @body_excerpt.setter
+    def body_excerpt(self, body_excerpt):
+        """Sets the body_excerpt of this EmailProjection.
+
+
+        :param body_excerpt: The body_excerpt of this EmailProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._body_excerpt = body_excerpt
+
+    @property
     def team_access(self):
         """Gets the team_access of this EmailProjection.  # noqa: E501
 
@@ -396,27 +409,6 @@ class EmailProjection(object):
         """
 
         self._body_md5_hash = body_md5_hash
-
-    @property
-    def body_excerpt(self):
-        """Gets the body_excerpt of this EmailProjection.  # noqa: E501
-
-
-        :return: The body_excerpt of this EmailProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._body_excerpt
-
-    @body_excerpt.setter
-    def body_excerpt(self, body_excerpt):
-        """Sets the body_excerpt of this EmailProjection.
-
-
-        :param body_excerpt: The body_excerpt of this EmailProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._body_excerpt = body_excerpt
 
     def to_dict(self):
         """Returns the model properties as a dict"""

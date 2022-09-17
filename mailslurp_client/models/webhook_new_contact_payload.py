@@ -94,8 +94,7 @@ class WebhookNewContactPayload(object):
 
         self.message_id = message_id
         self.webhook_id = webhook_id
-        if webhook_name is not None:
-            self.webhook_name = webhook_name
+        self.webhook_name = webhook_name
         self.event_name = event_name
         self.contact_id = contact_id
         self.group_id = group_id
@@ -105,8 +104,7 @@ class WebhookNewContactPayload(object):
         self.primary_email_address = primary_email_address
         self.email_addresses = email_addresses
         self.tags = tags
-        if meta_data is not None:
-            self.meta_data = meta_data
+        self.meta_data = meta_data
         self.opt_out = opt_out
         self.created_at = created_at
 

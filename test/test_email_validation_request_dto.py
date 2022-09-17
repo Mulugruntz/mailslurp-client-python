@@ -17,11 +17,11 @@ import unittest
 import datetime
 
 import mailslurp_client
-from mailslurp_client.models.email_validation_request import EmailValidationRequest  # noqa: E501
+from mailslurp_client.models.email_validation_request_dto import EmailValidationRequestDto  # noqa: E501
 from mailslurp_client.rest import ApiException
 
-class TestEmailValidationRequest(unittest.TestCase):
-    """EmailValidationRequest unit test stubs"""
+class TestEmailValidationRequestDto(unittest.TestCase):
+    """EmailValidationRequestDto unit test stubs"""
 
     def setUp(self):
         pass
@@ -30,13 +30,13 @@ class TestEmailValidationRequest(unittest.TestCase):
         pass
 
     def make_instance(self, include_optional):
-        """Test EmailValidationRequest
+        """Test EmailValidationRequestDto
             include_option is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # model = mailslurp_client.models.email_validation_request.EmailValidationRequest()  # noqa: E501
+        # model = mailslurp_client.models.email_validation_request_dto.EmailValidationRequestDto()  # noqa: E501
         if include_optional :
-            return EmailValidationRequest(
+            return EmailValidationRequestDto(
                 id = '0', 
                 user_id = '0', 
                 email_address = '0', 
@@ -45,7 +45,8 @@ class TestEmailValidationRequest(unittest.TestCase):
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
-            return EmailValidationRequest(
+            return EmailValidationRequestDto(
+                id = '0',
                 user_id = '0',
                 email_address = '0',
                 is_valid = True,
@@ -53,8 +54,8 @@ class TestEmailValidationRequest(unittest.TestCase):
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 
-    def testEmailValidationRequest(self):
-        """Test EmailValidationRequest"""
+    def testEmailValidationRequestDto(self):
+        """Test EmailValidationRequestDto"""
         inst_req_only = self.make_instance(include_optional=False)
         inst_req_and_optional = self.make_instance(include_optional=True)
 

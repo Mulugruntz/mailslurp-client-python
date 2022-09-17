@@ -76,8 +76,7 @@ class CreateContactOptions(object):
         self.company = company
         self.email_addresses = email_addresses
         self.tags = tags
-        if meta_data is not None:
-            self.meta_data = meta_data
+        self.meta_data = meta_data
         self.opt_out = opt_out
         self.group_id = group_id
 

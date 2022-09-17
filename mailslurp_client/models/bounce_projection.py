@@ -68,13 +68,10 @@ class BounceProjection(object):
         if id is not None:
             self.id = id
         self.sender = sender
-        if subject is not None:
-            self.subject = subject
+        self.subject = subject
         self.created_at = created_at
-        if bounce_mta is not None:
-            self.bounce_mta = bounce_mta
-        if bounce_type is not None:
-            self.bounce_type = bounce_type
+        self.bounce_mta = bounce_mta
+        self.bounce_type = bounce_type
 
     @property
     def id(self):

@@ -67,14 +67,11 @@ class BounceRecipientProjection(object):
 
         if id is not None:
             self.id = id
-        if status is not None:
-            self.status = status
-        if sent_email_id is not None:
-            self.sent_email_id = sent_email_id
+        self.status = status
+        self.sent_email_id = sent_email_id
         self.created_at = created_at
         self.recipient = recipient
-        if action is not None:
-            self.action = action
+        self.action = action
 
     @property
     def id(self):

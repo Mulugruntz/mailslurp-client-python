@@ -61,8 +61,7 @@ class GroupDto(object):
 
         self.id = id
         self.name = name
-        if description is not None:
-            self.description = description
+        self.description = description
         self.created_at = created_at
 
     @property

@@ -8,12 +8,12 @@ Name | Type | Description | Notes
 **_from** | **str** |  | [optional] 
 **user_id** | **str** |  | 
 **subject** | **str** |  | [optional] 
-**inbox_id** | **str** |  | 
+**created_at** | **datetime** |  | 
 **attachments** | **list[str]** |  | 
+**inbox_id** | **str** |  | 
 **to** | **list[str]** |  | 
 **bcc** | **list[str]** |  | 
 **cc** | **list[str]** |  | 
-**created_at** | **datetime** |  | 
 **body_md5_hash** | **str** |  | [optional] 
 **virtual_send** | **bool** |  | 
 

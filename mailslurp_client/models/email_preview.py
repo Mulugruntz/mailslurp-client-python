@@ -78,8 +78,7 @@ class EmailPreview(object):
         self.discriminator = None
 
         self.id = id
-        if domain_id is not None:
-            self.domain_id = domain_id
+        self.domain_id = domain_id
         self.subject = subject
         self.to = to
         self._from = _from

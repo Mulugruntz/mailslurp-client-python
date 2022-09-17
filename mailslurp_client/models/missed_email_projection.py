@@ -63,12 +63,9 @@ class MissedEmailProjection(object):
         self.discriminator = None
 
         self.id = id
-        if _from is not None:
-            self._from = _from
-        if subject is not None:
-            self.subject = subject
-        if user_id is not None:
-            self.user_id = user_id
+        self._from = _from
+        self.subject = subject
+        self.user_id = user_id
         self.created_at = created_at
 
     @property

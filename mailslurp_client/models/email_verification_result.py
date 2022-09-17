@@ -66,8 +66,7 @@ class EmailVerificationResult(object):
         self.port = port
         self.email_address = email_address
         self.is_valid = is_valid
-        if error is not None:
-            self.error = error
+        self.error = error
 
     @property
     def domain_name(self):

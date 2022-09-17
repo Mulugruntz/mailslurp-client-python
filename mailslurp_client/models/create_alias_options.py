@@ -60,10 +60,8 @@ class CreateAliasOptions(object):
         self.discriminator = None
 
         self.email_address = email_address
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
-        if name is not None:
-            self.name = name
+        self.inbox_id = inbox_id
+        self.name = name
         self.use_threads = use_threads
 
     @property

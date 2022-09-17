@@ -76,16 +76,12 @@ class TrackingPixelDto(object):
 
         self.id = id
         self.seen = seen
-        if recipient is not None:
-            self.recipient = recipient
+        self.recipient = recipient
         self.html = html
         self.url = url
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
-        if sent_email_id is not None:
-            self.sent_email_id = sent_email_id
-        if seen_at is not None:
-            self.seen_at = seen_at
+        self.inbox_id = inbox_id
+        self.sent_email_id = sent_email_id
+        self.seen_at = seen_at
         self.created_at = created_at
 
     @property

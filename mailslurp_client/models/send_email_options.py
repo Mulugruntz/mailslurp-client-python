@@ -107,46 +107,26 @@ class SendEmailOptions(object):
         self._validate_email_addresses = None
         self.discriminator = None
 
-        if to_contacts is not None:
-            self.to_contacts = to_contacts
-        if to_group is not None:
-            self.to_group = to_group
-        if to is not None:
-            self.to = to
-        if _from is not None:
-            self._from = _from
-        if cc is not None:
-            self.cc = cc
-        if bcc is not None:
-            self.bcc = bcc
-        if subject is not None:
-            self.subject = subject
-        if reply_to is not None:
-            self.reply_to = reply_to
-        if body is not None:
-            self.body = body
-        if html is not None:
-            self.html = html
-        if is_html is not None:
-            self.is_html = is_html
-        if charset is not None:
-            self.charset = charset
-        if attachments is not None:
-            self.attachments = attachments
-        if template_variables is not None:
-            self.template_variables = template_variables
-        if template is not None:
-            self.template = template
-        if send_strategy is not None:
-            self.send_strategy = send_strategy
-        if use_inbox_name is not None:
-            self.use_inbox_name = use_inbox_name
-        if add_tracking_pixel is not None:
-            self.add_tracking_pixel = add_tracking_pixel
-        if filter_bounced_recipients is not None:
-            self.filter_bounced_recipients = filter_bounced_recipients
-        if validate_email_addresses is not None:
-            self.validate_email_addresses = validate_email_addresses
+        self.to_contacts = to_contacts
+        self.to_group = to_group
+        self.to = to
+        self._from = _from
+        self.cc = cc
+        self.bcc = bcc
+        self.subject = subject
+        self.reply_to = reply_to
+        self.body = body
+        self.html = html
+        self.is_html = is_html
+        self.charset = charset
+        self.attachments = attachments
+        self.template_variables = template_variables
+        self.template = template
+        self.send_strategy = send_strategy
+        self.use_inbox_name = use_inbox_name
+        self.add_tracking_pixel = add_tracking_pixel
+        self.filter_bounced_recipients = filter_bounced_recipients
+        self.validate_email_addresses = validate_email_addresses
 
     @property
     def to_contacts(self):
@@ -513,7 +493,7 @@ class SendEmailOptions(object):
         :param send_strategy: The send_strategy of this SendEmailOptions.  # noqa: E501
         :type: str
         """
-        allowed_values = ["SINGLE_MESSAGE"]  # noqa: E501
+        allowed_values = [None,"SINGLE_MESSAGE"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and send_strategy not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `send_strategy` ({0}), must be one of {1}"  # noqa: E501
@@ -611,7 +591,7 @@ class SendEmailOptions(object):
         :param validate_email_addresses: The validate_email_addresses of this SendEmailOptions.  # noqa: E501
         :type: str
         """
-        allowed_values = ["VALIDATE_FILTER_REMOVE_INVALID", "VALIDATE_ERROR_IF_INVALID", "NO_VALIDATION"]  # noqa: E501
+        allowed_values = [None,"VALIDATE_FILTER_REMOVE_INVALID", "VALIDATE_ERROR_IF_INVALID", "NO_VALIDATION"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and validate_email_addresses not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `validate_email_addresses` ({0}), must be one of {1}"  # noqa: E501

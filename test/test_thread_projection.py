@@ -42,6 +42,8 @@ class TestThreadProjection(unittest.TestCase):
                 subject = '0', 
                 inbox_id = '0', 
                 user_id = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 to = [
                     '0'
                     ], 
@@ -51,8 +53,6 @@ class TestThreadProjection(unittest.TestCase):
                 cc = [
                     '0'
                     ], 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 alias_id = '0'
             )
         else :
@@ -60,11 +60,11 @@ class TestThreadProjection(unittest.TestCase):
                 id = '0',
                 inbox_id = '0',
                 user_id = '0',
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 to = [
                     '0'
                     ],
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 alias_id = '0',
         )
 

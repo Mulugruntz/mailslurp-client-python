@@ -66,16 +66,11 @@ class ExportOptions(object):
         self.discriminator = None
 
         self.output_format = output_format
-        if exclude_previously_exported is not None:
-            self.exclude_previously_exported = exclude_previously_exported
-        if created_earliest_time is not None:
-            self.created_earliest_time = created_earliest_time
-        if created_oldest_time is not None:
-            self.created_oldest_time = created_oldest_time
-        if filter is not None:
-            self.filter = filter
-        if list_separator_token is not None:
-            self.list_separator_token = list_separator_token
+        self.exclude_previously_exported = exclude_previously_exported
+        self.created_earliest_time = created_earliest_time
+        self.created_oldest_time = created_oldest_time
+        self.filter = filter
+        self.list_separator_token = list_separator_token
 
     @property
     def output_format(self):

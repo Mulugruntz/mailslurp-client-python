@@ -73,8 +73,7 @@ class WebhookNewAttachmentPayload(object):
 
         self.message_id = message_id
         self.webhook_id = webhook_id
-        if webhook_name is not None:
-            self.webhook_name = webhook_name
+        self.webhook_name = webhook_name
         self.event_name = event_name
         self.attachment_id = attachment_id
         self.name = name

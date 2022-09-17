@@ -59,13 +59,10 @@ class SimpleSendEmailOptions(object):
         self._subject = None
         self.discriminator = None
 
-        if sender_id is not None:
-            self.sender_id = sender_id
+        self.sender_id = sender_id
         self.to = to
-        if body is not None:
-            self.body = body
-        if subject is not None:
-            self.subject = subject
+        self.body = body
+        self.subject = subject
 
     @property
     def sender_id(self):

@@ -74,8 +74,7 @@ class WebhookEmailReadPayload(object):
         self.message_id = message_id
         self.webhook_id = webhook_id
         self.event_name = event_name
-        if webhook_name is not None:
-            self.webhook_name = webhook_name
+        self.webhook_name = webhook_name
         self.email_id = email_id
         self.inbox_id = inbox_id
         self.email_is_read = email_is_read

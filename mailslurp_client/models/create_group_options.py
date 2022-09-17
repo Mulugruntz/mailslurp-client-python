@@ -54,8 +54,7 @@ class CreateGroupOptions(object):
         self.discriminator = None
 
         self.name = name
-        if description is not None:
-            self.description = description
+        self.description = description
 
     @property
     def name(self):

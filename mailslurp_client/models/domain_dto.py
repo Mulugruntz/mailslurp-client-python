@@ -87,8 +87,7 @@ class DomainDto(object):
         self.dkim_tokens = dkim_tokens
         self.is_verified = is_verified
         self.domain_name_records = domain_name_records
-        if catch_all_inbox_id is not None:
-            self.catch_all_inbox_id = catch_all_inbox_id
+        self.catch_all_inbox_id = catch_all_inbox_id
         self.created_at = created_at
         self.updated_at = updated_at
         self.domain_type = domain_type

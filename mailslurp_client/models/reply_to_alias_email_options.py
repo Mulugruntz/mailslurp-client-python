@@ -76,18 +76,12 @@ class ReplyToAliasEmailOptions(object):
 
         self.body = body
         self.is_html = is_html
-        if charset is not None:
-            self.charset = charset
-        if attachments is not None:
-            self.attachments = attachments
-        if template_variables is not None:
-            self.template_variables = template_variables
-        if template is not None:
-            self.template = template
-        if send_strategy is not None:
-            self.send_strategy = send_strategy
-        if use_inbox_name is not None:
-            self.use_inbox_name = use_inbox_name
+        self.charset = charset
+        self.attachments = attachments
+        self.template_variables = template_variables
+        self.template = template
+        self.send_strategy = send_strategy
+        self.use_inbox_name = use_inbox_name
         if html is not None:
             self.html = html
 
@@ -253,7 +247,7 @@ class ReplyToAliasEmailOptions(object):
         :param send_strategy: The send_strategy of this ReplyToAliasEmailOptions.  # noqa: E501
         :type: str
         """
-        allowed_values = ["SINGLE_MESSAGE"]  # noqa: E501
+        allowed_values = [None,"SINGLE_MESSAGE"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and send_strategy not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `send_strategy` ({0}), must be one of {1}"  # noqa: E501

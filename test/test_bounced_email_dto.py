@@ -56,6 +56,7 @@ class TestBouncedEmailDto(unittest.TestCase):
             )
         else :
             return BouncedEmailDto(
+                id = '0',
                 user_id = '0',
                 notification_type = '0',
                 sender = '0',

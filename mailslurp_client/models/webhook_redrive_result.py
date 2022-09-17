@@ -58,8 +58,7 @@ class WebhookRedriveResult(object):
 
         self.webhook_result_id = webhook_result_id
         self.success = success
-        if message is not None:
-            self.message = message
+        self.message = message
 
     @property
     def webhook_result_id(self):

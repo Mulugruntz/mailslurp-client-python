@@ -81,24 +81,16 @@ class WaitForSmsConditions(object):
         self.discriminator = None
 
         self.phone_number_id = phone_number_id
-        if limit is not None:
-            self.limit = limit
+        self.limit = limit
         self.count = count
-        if delay_timeout is not None:
-            self.delay_timeout = delay_timeout
+        self.delay_timeout = delay_timeout
         self.timeout = timeout
-        if unread_only is not None:
-            self.unread_only = unread_only
-        if count_type is not None:
-            self.count_type = count_type
-        if matches is not None:
-            self.matches = matches
-        if sort_direction is not None:
-            self.sort_direction = sort_direction
-        if since is not None:
-            self.since = since
-        if before is not None:
-            self.before = before
+        self.unread_only = unread_only
+        self.count_type = count_type
+        self.matches = matches
+        self.sort_direction = sort_direction
+        self.since = since
+        self.before = before
 
     @property
     def phone_number_id(self):
@@ -264,7 +256,7 @@ class WaitForSmsConditions(object):
         :param count_type: The count_type of this WaitForSmsConditions.  # noqa: E501
         :type: str
         """
-        allowed_values = ["EXACTLY", "ATLEAST"]  # noqa: E501
+        allowed_values = [None,"EXACTLY", "ATLEAST"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and count_type not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `count_type` ({0}), must be one of {1}"  # noqa: E501
@@ -316,7 +308,7 @@ class WaitForSmsConditions(object):
         :param sort_direction: The sort_direction of this WaitForSmsConditions.  # noqa: E501
         :type: str
         """
-        allowed_values = ["ASC", "DESC"]  # noqa: E501
+        allowed_values = [None,"ASC", "DESC"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and sort_direction not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `sort_direction` ({0}), must be one of {1}"  # noqa: E501

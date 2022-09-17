@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **id** | **str** |  | 
 **body** | **str** |  | 
 **user_id** | **str** |  | 
-**phone_number** | **str** |  | 
 **created_at** | **datetime** |  | 
+**phone_number** | **str** |  | 
 **from_number** | **str** |  | 
 **read** | **bool** |  | 
 

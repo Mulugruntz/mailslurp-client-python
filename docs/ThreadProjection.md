@@ -9,11 +9,11 @@ Name | Type | Description | Notes
 **subject** | **str** | Thread subject | [optional] 
 **inbox_id** | **str** | Inbox ID | 
 **user_id** | **str** | User ID | 
+**created_at** | **datetime** | Created at DateTime | 
+**updated_at** | **datetime** | Updated at DateTime | 
 **to** | **list[str]** | To recipients | 
 **bcc** | **list[str]** | BCC recipients | [optional] 
 **cc** | **list[str]** | CC recipients | [optional] 
-**created_at** | **datetime** | Created at DateTime | 
-**updated_at** | **datetime** | Updated at DateTime | 
 **alias_id** | **str** | Alias ID | 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)

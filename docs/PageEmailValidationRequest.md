@@ -4,11 +4,11 @@ Paginated email validation request records. Page index starts at zero. Projectio
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**content** | [**list[EmailValidationRequest]**](EmailValidationRequest) |  | [optional] 
+**content** | [**list[EmailValidationRequestDto]**](EmailValidationRequestDto) |  | [optional] 
 **pageable** | [**PageableObject**](PageableObject) |  | [optional] 
 **total** | **int** |  | [optional] 
-**total_elements** | **int** |  | [optional] 
 **total_pages** | **int** |  | [optional] 
+**total_elements** | **int** |  | [optional] 
 **last** | **bool** |  | [optional] 
 **size** | **int** |  | [optional] 
 **number** | **int** |  | [optional] 

@@ -37,8 +37,8 @@ class SmsProjection(object):
         'id': 'str',
         'body': 'str',
         'user_id': 'str',
-        'phone_number': 'str',
         'created_at': 'datetime',
+        'phone_number': 'str',
         'from_number': 'str',
         'read': 'bool'
     }
@@ -47,13 +47,13 @@ class SmsProjection(object):
         'id': 'id',
         'body': 'body',
         'user_id': 'userId',
-        'phone_number': 'phoneNumber',
         'created_at': 'createdAt',
+        'phone_number': 'phoneNumber',
         'from_number': 'fromNumber',
         'read': 'read'
     }
 
-    def __init__(self, id=None, body=None, user_id=None, phone_number=None, created_at=None, from_number=None, read=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, body=None, user_id=None, created_at=None, phone_number=None, from_number=None, read=None, local_vars_configuration=None):  # noqa: E501
         """SmsProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -62,8 +62,8 @@ class SmsProjection(object):
         self._id = None
         self._body = None
         self._user_id = None
-        self._phone_number = None
         self._created_at = None
+        self._phone_number = None
         self._from_number = None
         self._read = None
         self.discriminator = None
@@ -71,8 +71,8 @@ class SmsProjection(object):
         self.id = id
         self.body = body
         self.user_id = user_id
-        self.phone_number = phone_number
         self.created_at = created_at
+        self.phone_number = phone_number
         self.from_number = from_number
         self.read = read
 
@@ -146,29 +146,6 @@ class SmsProjection(object):
         self._user_id = user_id
 
     @property
-    def phone_number(self):
-        """Gets the phone_number of this SmsProjection.  # noqa: E501
-
-
-        :return: The phone_number of this SmsProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._phone_number
-
-    @phone_number.setter
-    def phone_number(self, phone_number):
-        """Sets the phone_number of this SmsProjection.
-
-
-        :param phone_number: The phone_number of this SmsProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and phone_number is None:  # noqa: E501
-            raise ValueError("Invalid value for `phone_number`, must not be `None`")  # noqa: E501
-
-        self._phone_number = phone_number
-
-    @property
     def created_at(self):
         """Gets the created_at of this SmsProjection.  # noqa: E501
 
@@ -190,6 +167,29 @@ class SmsProjection(object):
             raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
+
+    @property
+    def phone_number(self):
+        """Gets the phone_number of this SmsProjection.  # noqa: E501
+
+
+        :return: The phone_number of this SmsProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._phone_number
+
+    @phone_number.setter
+    def phone_number(self, phone_number):
+        """Sets the phone_number of this SmsProjection.
+
+
+        :param phone_number: The phone_number of this SmsProjection.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and phone_number is None:  # noqa: E501
+            raise ValueError("Invalid value for `phone_number`, must not be `None`")  # noqa: E501
+
+        self._phone_number = phone_number
 
     @property
     def from_number(self):

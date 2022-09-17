@@ -67,8 +67,7 @@ class DomainPreview(object):
 
         self.id = id
         self.domain = domain
-        if catch_all_inbox_id is not None:
-            self.catch_all_inbox_id = catch_all_inbox_id
+        self.catch_all_inbox_id = catch_all_inbox_id
         self.created_at = created_at
         self.domain_type = domain_type
         self.is_verified = is_verified

@@ -1,10 +1,10 @@
-# MissedEmail
+# MissedEmailDto
 
 Missed email
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] 
+**id** | **str** |  | 
 **user_id** | **str** |  | [optional] 
 **subject** | **str** |  | [optional] 
 **body_excerpt** | **str** |  | [optional] 

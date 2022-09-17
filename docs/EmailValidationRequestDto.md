@@ -1,10 +1,10 @@
-# EmailValidationRequest
+# EmailValidationRequestDto
 
 Email validation request
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] 
+**id** | **str** |  | 
 **user_id** | **str** |  | 
 **email_address** | **str** |  | 
 **is_valid** | **bool** |  | 

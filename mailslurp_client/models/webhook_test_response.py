@@ -53,10 +53,8 @@ class WebhookTestResponse(object):
         self._message = None
         self.discriminator = None
 
-        if status_code is not None:
-            self.status_code = status_code
-        if message is not None:
-            self.message = message
+        self.status_code = status_code
+        self.message = message
 
     @property
     def status_code(self):

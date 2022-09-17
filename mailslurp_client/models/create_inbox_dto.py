@@ -80,8 +80,7 @@ class CreateInboxDto(object):
         self._virtual_inbox = None
         self.discriminator = None
 
-        if email_address is not None:
-            self.email_address = email_address
+        self.email_address = email_address
         self.name = name
         self.description = description
         self.use_domain_pool = use_domain_pool

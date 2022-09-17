@@ -79,19 +79,14 @@ class AliasDto(object):
 
         self.id = id
         self.email_address = email_address
-        if masked_email_address is not None:
-            self.masked_email_address = masked_email_address
+        self.masked_email_address = masked_email_address
         self.user_id = user_id
         self.inbox_id = inbox_id
-        if name is not None:
-            self.name = name
-        if use_threads is not None:
-            self.use_threads = use_threads
+        self.name = name
+        self.use_threads = use_threads
         self.is_verified = is_verified
-        if created_at is not None:
-            self.created_at = created_at
-        if updated_at is not None:
-            self.updated_at = updated_at
+        self.created_at = created_at
+        self.updated_at = updated_at
 
     @property
     def id(self):

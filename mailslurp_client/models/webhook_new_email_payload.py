@@ -92,19 +92,16 @@ class WebhookNewEmailPayload(object):
         self.message_id = message_id
         self.webhook_id = webhook_id
         self.event_name = event_name
-        if webhook_name is not None:
-            self.webhook_name = webhook_name
+        self.webhook_name = webhook_name
         self.inbox_id = inbox_id
-        if domain_id is not None:
-            self.domain_id = domain_id
+        self.domain_id = domain_id
         self.email_id = email_id
         self.created_at = created_at
         self.to = to
         self._from = _from
         self.cc = cc
         self.bcc = bcc
-        if subject is not None:
-            self.subject = subject
+        self.subject = subject
         self.attachment_meta_datas = attachment_meta_datas
 
     @property

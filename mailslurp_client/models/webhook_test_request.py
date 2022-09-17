@@ -62,8 +62,7 @@ class WebhookTestRequest(object):
         self.url = url
         self.method = method
         self.headers = headers
-        if payload is not None:
-            self.payload = payload
+        self.payload = payload
 
     @property
     def url(self):

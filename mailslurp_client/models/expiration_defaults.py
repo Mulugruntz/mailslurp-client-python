@@ -62,12 +62,9 @@ class ExpirationDefaults(object):
         self._next_inbox_allows_permanent = None
         self.discriminator = None
 
-        if default_expiration_millis is not None:
-            self.default_expiration_millis = default_expiration_millis
-        if max_expiration_millis is not None:
-            self.max_expiration_millis = max_expiration_millis
-        if default_expires_at is not None:
-            self.default_expires_at = default_expires_at
+        self.default_expiration_millis = default_expiration_millis
+        self.max_expiration_millis = max_expiration_millis
+        self.default_expires_at = default_expires_at
         self.can_permanent_inbox = can_permanent_inbox
         self.next_inbox_allows_permanent = next_inbox_allows_permanent
 

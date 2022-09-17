@@ -1,6 +1,5 @@
 # AttachmentEntity
 
-Email attachment entity
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------

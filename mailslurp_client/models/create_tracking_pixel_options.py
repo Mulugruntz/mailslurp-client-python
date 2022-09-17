@@ -53,10 +53,8 @@ class CreateTrackingPixelOptions(object):
         self._recipient = None
         self.discriminator = None
 
-        if name is not None:
-            self.name = name
-        if recipient is not None:
-            self.recipient = recipient
+        self.name = name
+        self.recipient = recipient
 
     @property
     def name(self):

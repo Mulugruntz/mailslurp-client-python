@@ -81,22 +81,15 @@ class ContactDto(object):
         self.discriminator = None
 
         self.id = id
-        if group_id is not None:
-            self.group_id = group_id
-        if first_name is not None:
-            self.first_name = first_name
-        if last_name is not None:
-            self.last_name = last_name
-        if company is not None:
-            self.company = company
+        self.group_id = group_id
+        self.first_name = first_name
+        self.last_name = last_name
+        self.company = company
         self.email_addresses = email_addresses
-        if primary_email_address is not None:
-            self.primary_email_address = primary_email_address
+        self.primary_email_address = primary_email_address
         self.tags = tags
-        if meta_data is not None:
-            self.meta_data = meta_data
-        if opt_out is not None:
-            self.opt_out = opt_out
+        self.meta_data = meta_data
+        self.opt_out = opt_out
         self.created_at = created_at
 
     @property

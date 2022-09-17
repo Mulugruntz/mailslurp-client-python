@@ -34,11 +34,11 @@ class PageEmailValidationRequest(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'content': 'list[EmailValidationRequest]',
+        'content': 'list[EmailValidationRequestDto]',
         'pageable': 'PageableObject',
         'total': 'int',
-        'total_elements': 'int',
         'total_pages': 'int',
+        'total_elements': 'int',
         'last': 'bool',
         'size': 'int',
         'number': 'int',
@@ -52,8 +52,8 @@ class PageEmailValidationRequest(object):
         'content': 'content',
         'pageable': 'pageable',
         'total': 'total',
-        'total_elements': 'totalElements',
         'total_pages': 'totalPages',
+        'total_elements': 'totalElements',
         'last': 'last',
         'size': 'size',
         'number': 'number',
@@ -63,7 +63,7 @@ class PageEmailValidationRequest(object):
         'empty': 'empty'
     }
 
-    def __init__(self, content=None, pageable=None, total=None, total_elements=None, total_pages=None, last=None, size=None, number=None, sort=None, number_of_elements=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content=None, pageable=None, total=None, total_pages=None, total_elements=None, last=None, size=None, number=None, sort=None, number_of_elements=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
         """PageEmailValidationRequest - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -72,8 +72,8 @@ class PageEmailValidationRequest(object):
         self._content = None
         self._pageable = None
         self._total = None
-        self._total_elements = None
         self._total_pages = None
+        self._total_elements = None
         self._last = None
         self._size = None
         self._number = None
@@ -89,10 +89,10 @@ class PageEmailValidationRequest(object):
             self.pageable = pageable
         if total is not None:
             self.total = total
-        if total_elements is not None:
-            self.total_elements = total_elements
         if total_pages is not None:
             self.total_pages = total_pages
+        if total_elements is not None:
+            self.total_elements = total_elements
         if last is not None:
             self.last = last
         if size is not None:
@@ -114,7 +114,7 @@ class PageEmailValidationRequest(object):
 
 
         :return: The content of this PageEmailValidationRequest.  # noqa: E501
-        :rtype: list[EmailValidationRequest]
+        :rtype: list[EmailValidationRequestDto]
         """
         return self._content
 
@@ -124,7 +124,7 @@ class PageEmailValidationRequest(object):
 
 
         :param content: The content of this PageEmailValidationRequest.  # noqa: E501
-        :type: list[EmailValidationRequest]
+        :type: list[EmailValidationRequestDto]
         """
 
         self._content = content
@@ -172,27 +172,6 @@ class PageEmailValidationRequest(object):
         self._total = total
 
     @property
-    def total_elements(self):
-        """Gets the total_elements of this PageEmailValidationRequest.  # noqa: E501
-
-
-        :return: The total_elements of this PageEmailValidationRequest.  # noqa: E501
-        :rtype: int
-        """
-        return self._total_elements
-
-    @total_elements.setter
-    def total_elements(self, total_elements):
-        """Sets the total_elements of this PageEmailValidationRequest.
-
-
-        :param total_elements: The total_elements of this PageEmailValidationRequest.  # noqa: E501
-        :type: int
-        """
-
-        self._total_elements = total_elements
-
-    @property
     def total_pages(self):
         """Gets the total_pages of this PageEmailValidationRequest.  # noqa: E501
 
@@ -212,6 +191,27 @@ class PageEmailValidationRequest(object):
         """
 
         self._total_pages = total_pages
+
+    @property
+    def total_elements(self):
+        """Gets the total_elements of this PageEmailValidationRequest.  # noqa: E501
+
+
+        :return: The total_elements of this PageEmailValidationRequest.  # noqa: E501
+        :rtype: int
+        """
+        return self._total_elements
+
+    @total_elements.setter
+    def total_elements(self, total_elements):
+        """Sets the total_elements of this PageEmailValidationRequest.
+
+
+        :param total_elements: The total_elements of this PageEmailValidationRequest.  # noqa: E501
+        :type: int
+        """
+
+        self._total_elements = total_elements
 
     @property
     def last(self):

@@ -81,8 +81,7 @@ class OrganizationInboxProjection(object):
         self.discriminator = None
 
         self.id = id
-        if domain_id is not None:
-            self.domain_id = domain_id
+        self.domain_id = domain_id
         self.created_at = created_at
         self.name = name
         self.email_address = email_address

@@ -333,7 +333,7 @@ class MissedEmailControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: MissedEmail
+        :return: MissedEmailDto
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -360,7 +360,7 @@ class MissedEmailControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: tuple(MissedEmail, status_code(int), headers(HTTPHeaderDict))
+        :return: tuple(MissedEmailDto, status_code(int), headers(HTTPHeaderDict))
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -421,7 +421,7 @@ class MissedEmailControllerApi(object):
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type='MissedEmail',  # noqa: E501
+            response_type='MissedEmailDto',  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get('async_req'),
             _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
@@ -552,7 +552,7 @@ class MissedEmailControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: MissedEmail
+        :return: MissedEmailDto
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -583,7 +583,7 @@ class MissedEmailControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: tuple(MissedEmail, status_code(int), headers(HTTPHeaderDict))
+        :return: tuple(MissedEmailDto, status_code(int), headers(HTTPHeaderDict))
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -660,7 +660,7 @@ class MissedEmailControllerApi(object):
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type='MissedEmail',  # noqa: E501
+            response_type='MissedEmailDto',  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get('async_req'),
             _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501

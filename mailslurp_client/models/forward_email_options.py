@@ -66,16 +66,11 @@ class ForwardEmailOptions(object):
         self.discriminator = None
 
         self.to = to
-        if subject is not None:
-            self.subject = subject
-        if cc is not None:
-            self.cc = cc
-        if bcc is not None:
-            self.bcc = bcc
-        if _from is not None:
-            self._from = _from
-        if use_inbox_name is not None:
-            self.use_inbox_name = use_inbox_name
+        self.subject = subject
+        self.cc = cc
+        self.bcc = bcc
+        self._from = _from
+        self.use_inbox_name = use_inbox_name
 
     @property
     def to(self):

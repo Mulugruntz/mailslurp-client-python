@@ -83,25 +83,17 @@ class BouncedEmailDto(object):
         self._created_at = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
+        self.id = id
         self.user_id = user_id
         self.notification_type = notification_type
-        if sent_to_recipients is not None:
-            self.sent_to_recipients = sent_to_recipients
+        self.sent_to_recipients = sent_to_recipients
         self.sender = sender
-        if bounce_mta is not None:
-            self.bounce_mta = bounce_mta
-        if bounce_type is not None:
-            self.bounce_type = bounce_type
-        if bounce_recipients is not None:
-            self.bounce_recipients = bounce_recipients
-        if bounce_sub_type is not None:
-            self.bounce_sub_type = bounce_sub_type
-        if sent_email_id is not None:
-            self.sent_email_id = sent_email_id
-        if subject is not None:
-            self.subject = subject
+        self.bounce_mta = bounce_mta
+        self.bounce_type = bounce_type
+        self.bounce_recipients = bounce_recipients
+        self.bounce_sub_type = bounce_sub_type
+        self.sent_email_id = sent_email_id
+        self.subject = subject
         self.created_at = created_at
 
     @property
@@ -122,6 +114,8 @@ class BouncedEmailDto(object):
         :param id: The id of this BouncedEmailDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 

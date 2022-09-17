@@ -116,10 +116,6 @@ class ApiUserControllerApi(object):
         if self.api_client.client_side_validation and ('_property' not in local_var_params or  # noqa: E501
                                                         local_var_params['_property'] is None):  # noqa: E501
             raise ApiValueError("Missing the required parameter `_property` when calling `get_json_property_as_string`")  # noqa: E501
-        # verify the required parameter 'body' is set
-        if self.api_client.client_side_validation and ('body' not in local_var_params or  # noqa: E501
-                                                        local_var_params['body'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `body` when calling `get_json_property_as_string`")  # noqa: E501
 
         collection_formats = {}
 

@@ -125,8 +125,7 @@ class Email(object):
         self.id = id
         self.user_id = user_id
         self.inbox_id = inbox_id
-        if domain_id is not None:
-            self.domain_id = domain_id
+        self.domain_id = domain_id
         self.to = to
         self._from = _from
         self.sender = sender

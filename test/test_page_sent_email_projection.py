@@ -43,10 +43,11 @@ class TestPageSentEmailProjection(unittest.TestCase):
                         from = '0', 
                         user_id = '0', 
                         subject = '0', 
-                        inbox_id = '0', 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         attachments = [
                             '0'
                             ], 
+                        inbox_id = '0', 
                         to = [
                             '0'
                             ], 
@@ -56,7 +57,6 @@ class TestPageSentEmailProjection(unittest.TestCase):
                         cc = [
                             '0'
                             ], 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         body_md5_hash = '0', 
                         virtual_send = True, )
                     ], 
@@ -64,8 +64,8 @@ class TestPageSentEmailProjection(unittest.TestCase):
                     offset = 56, 
                     sort = mailslurp_client.models.sort.Sort(
                         empty = True, 
-                        sorted = True, 
-                        unsorted = True, ), 
+                        unsorted = True, 
+                        sorted = True, ), 
                     page_number = 56, 
                     page_size = 56, 
                     paged = True, 
@@ -73,14 +73,14 @@ class TestPageSentEmailProjection(unittest.TestCase):
                 total = 56, 
                 size = 56, 
                 number = 56, 
+                total_pages = 56, 
                 number_of_elements = 56, 
                 total_elements = 56, 
-                total_pages = 56, 
                 last = True, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
-                    sorted = True, 
-                    unsorted = True, ), 
+                    unsorted = True, 
+                    sorted = True, ), 
                 first = True, 
                 empty = True
             )
@@ -92,10 +92,11 @@ class TestPageSentEmailProjection(unittest.TestCase):
                         from = '0', 
                         user_id = '0', 
                         subject = '0', 
-                        inbox_id = '0', 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         attachments = [
                             '0'
                             ], 
+                        inbox_id = '0', 
                         to = [
                             '0'
                             ], 
@@ -105,15 +106,14 @@ class TestPageSentEmailProjection(unittest.TestCase):
                         cc = [
                             '0'
                             ], 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         body_md5_hash = '0', 
                         virtual_send = True, )
                     ],
                 size = 56,
                 number = 56,
+                total_pages = 56,
                 number_of_elements = 56,
                 total_elements = 56,
-                total_pages = 56,
         )
 
     def testPageSentEmailProjection(self):

@@ -38,7 +38,7 @@ class TestPageEmailValidationRequest(unittest.TestCase):
         if include_optional :
             return PageEmailValidationRequest(
                 content = [
-                    mailslurp_client.models.email_validation_request.EmailValidationRequest(
+                    mailslurp_client.models.email_validation_request_dto.EmailValidationRequestDto(
                         id = '0', 
                         user_id = '0', 
                         email_address = '0', 
@@ -50,22 +50,22 @@ class TestPageEmailValidationRequest(unittest.TestCase):
                     offset = 56, 
                     sort = mailslurp_client.models.sort.Sort(
                         empty = True, 
-                        sorted = True, 
-                        unsorted = True, ), 
+                        unsorted = True, 
+                        sorted = True, ), 
                     page_number = 56, 
                     page_size = 56, 
                     paged = True, 
                     unpaged = True, ), 
                 total = 56, 
-                total_elements = 56, 
                 total_pages = 56, 
+                total_elements = 56, 
                 last = True, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
-                    sorted = True, 
-                    unsorted = True, ), 
+                    unsorted = True, 
+                    sorted = True, ), 
                 number_of_elements = 56, 
                 first = True, 
                 empty = True

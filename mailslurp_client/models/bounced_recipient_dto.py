@@ -71,19 +71,13 @@ class BouncedRecipientDto(object):
         self._created_at = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
-        if user_id is not None:
-            self.user_id = user_id
-        if sent_email_id is not None:
-            self.sent_email_id = sent_email_id
+        self.id = id
+        self.user_id = user_id
+        self.sent_email_id = sent_email_id
         self.recipient = recipient
-        if diagnostic_code is not None:
-            self.diagnostic_code = diagnostic_code
-        if action is not None:
-            self.action = action
-        if status is not None:
-            self.status = status
+        self.diagnostic_code = diagnostic_code
+        self.action = action
+        self.status = status
         self.created_at = created_at
 
     @property
@@ -104,6 +98,8 @@ class BouncedRecipientDto(object):
         :param id: The id of this BouncedRecipientDto.  # noqa: E501
         :type: str
         """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
 

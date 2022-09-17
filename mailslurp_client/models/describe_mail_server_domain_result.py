@@ -58,8 +58,7 @@ class DescribeMailServerDomainResult(object):
 
         self.mx_records = mx_records
         self.domain = domain
-        if message is not None:
-            self.message = message
+        self.message = message
 
     @property
     def mx_records(self):

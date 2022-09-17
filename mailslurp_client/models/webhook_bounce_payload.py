@@ -74,14 +74,11 @@ class WebhookBouncePayload(object):
         self.message_id = message_id
         self.webhook_id = webhook_id
         self.event_name = event_name
-        if webhook_name is not None:
-            self.webhook_name = webhook_name
+        self.webhook_name = webhook_name
         self.bounce_id = bounce_id
-        if sent_to_recipients is not None:
-            self.sent_to_recipients = sent_to_recipients
+        self.sent_to_recipients = sent_to_recipients
         self.sender = sender
-        if bounce_recipients is not None:
-            self.bounce_recipients = bounce_recipients
+        self.bounce_recipients = bounce_recipients
 
     @property
     def message_id(self):

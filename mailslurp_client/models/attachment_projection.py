@@ -68,16 +68,13 @@ class AttachmentProjection(object):
         self._content_type = None
         self.discriminator = None
 
-        if name is not None:
-            self.name = name
-        if content_length is not None:
-            self.content_length = content_length
+        self.name = name
+        self.content_length = content_length
         self.user_id = user_id
         self.attachment_id = attachment_id
         self.created_at = created_at
         self.updated_at = updated_at
-        if content_type is not None:
-            self.content_type = content_type
+        self.content_type = content_type
 
     @property
     def name(self):

@@ -125,47 +125,27 @@ class SentEmailDto(object):
         self.id = id
         self.user_id = user_id
         self.inbox_id = inbox_id
-        if domain_id is not None:
-            self.domain_id = domain_id
-        if to is not None:
-            self.to = to
-        if _from is not None:
-            self._from = _from
-        if reply_to is not None:
-            self.reply_to = reply_to
-        if cc is not None:
-            self.cc = cc
-        if bcc is not None:
-            self.bcc = bcc
-        if attachments is not None:
-            self.attachments = attachments
-        if subject is not None:
-            self.subject = subject
-        if body_md5_hash is not None:
-            self.body_md5_hash = body_md5_hash
-        if body is not None:
-            self.body = body
-        if to_contacts is not None:
-            self.to_contacts = to_contacts
-        if to_group is not None:
-            self.to_group = to_group
-        if charset is not None:
-            self.charset = charset
-        if is_html is not None:
-            self.is_html = is_html
+        self.domain_id = domain_id
+        self.to = to
+        self._from = _from
+        self.reply_to = reply_to
+        self.cc = cc
+        self.bcc = bcc
+        self.attachments = attachments
+        self.subject = subject
+        self.body_md5_hash = body_md5_hash
+        self.body = body
+        self.to_contacts = to_contacts
+        self.to_group = to_group
+        self.charset = charset
+        self.is_html = is_html
         self.sent_at = sent_at
-        if pixel_ids is not None:
-            self.pixel_ids = pixel_ids
-        if message_id is not None:
-            self.message_id = message_id
-        if message_ids is not None:
-            self.message_ids = message_ids
-        if virtual_send is not None:
-            self.virtual_send = virtual_send
-        if template_id is not None:
-            self.template_id = template_id
-        if template_variables is not None:
-            self.template_variables = template_variables
+        self.pixel_ids = pixel_ids
+        self.message_id = message_id
+        self.message_ids = message_ids
+        self.virtual_send = virtual_send
+        self.template_id = template_id
+        self.template_variables = template_variables
         if html is not None:
             self.html = html
 
@@ -294,6 +274,7 @@ class SentEmailDto(object):
     def _from(self):
         """Gets the _from of this SentEmailDto.  # noqa: E501
 
+        Sent from address  # noqa: E501
 
         :return: The _from of this SentEmailDto.  # noqa: E501
         :rtype: str
@@ -304,6 +285,7 @@ class SentEmailDto(object):
     def _from(self, _from):
         """Sets the _from of this SentEmailDto.
 
+        Sent from address  # noqa: E501
 
         :param _from: The _from of this SentEmailDto.  # noqa: E501
         :type: str
@@ -445,6 +427,7 @@ class SentEmailDto(object):
     def body(self):
         """Gets the body of this SentEmailDto.  # noqa: E501
 
+        Sent email body  # noqa: E501
 
         :return: The body of this SentEmailDto.  # noqa: E501
         :rtype: str
@@ -455,6 +438,7 @@ class SentEmailDto(object):
     def body(self, body):
         """Sets the body of this SentEmailDto.
 
+        Sent email body  # noqa: E501
 
         :param body: The body of this SentEmailDto.  # noqa: E501
         :type: str

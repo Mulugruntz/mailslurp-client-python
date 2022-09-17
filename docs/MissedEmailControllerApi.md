@@ -188,7 +188,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **get_missed_email**
-> MissedEmail get_missed_email(missed_email_id)
+> MissedEmailDto get_missed_email(missed_email_id)
 
 Get MissedEmail
 
@@ -246,7 +246,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**MissedEmail**](MissedEmail)
+[**MissedEmailDto**](MissedEmailDto)
 
 ### Authorization
 
@@ -337,7 +337,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **wait_for_nth_missed_email**
-> MissedEmail wait_for_nth_missed_email(index, inbox_id=inbox_id, timeout=timeout, since=since, before=before)
+> MissedEmailDto wait_for_nth_missed_email(index, inbox_id=inbox_id, timeout=timeout, since=since, before=before)
 
 Wait for Nth missed email
 
@@ -403,7 +403,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**MissedEmail**](MissedEmail)
+[**MissedEmailDto**](MissedEmailDto)
 
 ### Authorization
 

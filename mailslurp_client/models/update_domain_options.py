@@ -50,8 +50,7 @@ class UpdateDomainOptions(object):
         self._catch_all_inbox_id = None
         self.discriminator = None
 
-        if catch_all_inbox_id is not None:
-            self.catch_all_inbox_id = catch_all_inbox_id
+        self.catch_all_inbox_id = catch_all_inbox_id
 
     @property
     def catch_all_inbox_id(self):

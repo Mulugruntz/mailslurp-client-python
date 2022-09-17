@@ -95,25 +95,19 @@ class WebhookResultDto(object):
         self._seen = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
+        self.id = id
         self.user_id = user_id
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
+        self.inbox_id = inbox_id
         self.webhook_id = webhook_id
         self.webhook_url = webhook_url
         self.message_id = message_id
-        if redrive_id is not None:
-            self.redrive_id = redrive_id
+        self.redrive_id = redrive_id
         self.http_method = http_method
         self.webhook_event = webhook_event
-        if response_status is not None:
-            self.response_status = response_status
+        self.response_status = response_status
         self.response_time_millis = response_time_millis
-        if response_body_extract is not None:
-            self.response_body_extract = response_body_extract
-        if result_type is not None:
-            self.result_type = result_type
+        self.response_body_extract = response_body_extract
+        self.result_type = result_type
         self.created_at = created_at
         self.updated_at = updated_at
         self.seen = seen
@@ -414,7 +408,7 @@ class WebhookResultDto(object):
         :param result_type: The result_type of this WebhookResultDto.  # noqa: E501
         :type: str
         """
-        allowed_values = ["BAD_RESPONSE", "EXCEPTION", "SUCCESS"]  # noqa: E501
+        allowed_values = [None,"BAD_RESPONSE", "EXCEPTION", "SUCCESS"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and result_type not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `result_type` ({0}), must be one of {1}"  # noqa: E501

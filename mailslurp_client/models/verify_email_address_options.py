@@ -59,13 +59,10 @@ class VerifyEmailAddressOptions(object):
         self._port = None
         self.discriminator = None
 
-        if mail_server_domain is not None:
-            self.mail_server_domain = mail_server_domain
+        self.mail_server_domain = mail_server_domain
         self.email_address = email_address
-        if sender_email_address is not None:
-            self.sender_email_address = sender_email_address
-        if port is not None:
-            self.port = port
+        self.sender_email_address = sender_email_address
+        self.port = port
 
     @property
     def mail_server_domain(self):

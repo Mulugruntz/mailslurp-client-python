@@ -53,10 +53,8 @@ class MatchOptions(object):
         self._conditions = None
         self.discriminator = None
 
-        if matches is not None:
-            self.matches = matches
-        if conditions is not None:
-            self.conditions = conditions
+        self.matches = matches
+        self.conditions = conditions
 
     @property
     def matches(self):

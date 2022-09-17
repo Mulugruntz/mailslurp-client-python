@@ -4,7 +4,7 @@ Bounced email
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] 
+**id** | **str** |  | 
 **user_id** | **str** |  | 
 **notification_type** | **str** |  | 
 **sent_to_recipients** | **list[str]** |  | [optional] 

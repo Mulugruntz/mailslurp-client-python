@@ -40,8 +40,8 @@ class WebhookProjection(object):
         'inbox_id': 'str',
         'event_name': 'str',
         'created_at': 'datetime',
-        'phone_number_id': 'str',
-        'updated_at': 'datetime'
+        'updated_at': 'datetime',
+        'phone_number_id': 'str'
     }
 
     attribute_map = {
@@ -51,11 +51,11 @@ class WebhookProjection(object):
         'inbox_id': 'inboxId',
         'event_name': 'eventName',
         'created_at': 'createdAt',
-        'phone_number_id': 'phoneNumberId',
-        'updated_at': 'updatedAt'
+        'updated_at': 'updatedAt',
+        'phone_number_id': 'phoneNumberId'
     }
 
-    def __init__(self, name=None, id=None, url=None, inbox_id=None, event_name=None, created_at=None, phone_number_id=None, updated_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, id=None, url=None, inbox_id=None, event_name=None, created_at=None, updated_at=None, phone_number_id=None, local_vars_configuration=None):  # noqa: E501
         """WebhookProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -67,8 +67,8 @@ class WebhookProjection(object):
         self._inbox_id = None
         self._event_name = None
         self._created_at = None
-        self._phone_number_id = None
         self._updated_at = None
+        self._phone_number_id = None
         self.discriminator = None
 
         if name is not None:
@@ -80,9 +80,9 @@ class WebhookProjection(object):
         if event_name is not None:
             self.event_name = event_name
         self.created_at = created_at
+        self.updated_at = updated_at
         if phone_number_id is not None:
             self.phone_number_id = phone_number_id
-        self.updated_at = updated_at
 
     @property
     def name(self):
@@ -223,27 +223,6 @@ class WebhookProjection(object):
         self._created_at = created_at
 
     @property
-    def phone_number_id(self):
-        """Gets the phone_number_id of this WebhookProjection.  # noqa: E501
-
-
-        :return: The phone_number_id of this WebhookProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._phone_number_id
-
-    @phone_number_id.setter
-    def phone_number_id(self, phone_number_id):
-        """Sets the phone_number_id of this WebhookProjection.
-
-
-        :param phone_number_id: The phone_number_id of this WebhookProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._phone_number_id = phone_number_id
-
-    @property
     def updated_at(self):
         """Gets the updated_at of this WebhookProjection.  # noqa: E501
 
@@ -265,6 +244,27 @@ class WebhookProjection(object):
             raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
 
         self._updated_at = updated_at
+
+    @property
+    def phone_number_id(self):
+        """Gets the phone_number_id of this WebhookProjection.  # noqa: E501
+
+
+        :return: The phone_number_id of this WebhookProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._phone_number_id
+
+    @phone_number_id.setter
+    def phone_number_id(self, phone_number_id):
+        """Sets the phone_number_id of this WebhookProjection.
+
+
+        :param phone_number_id: The phone_number_id of this WebhookProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._phone_number_id = phone_number_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""
