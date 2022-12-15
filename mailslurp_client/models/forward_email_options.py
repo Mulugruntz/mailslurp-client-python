@@ -39,7 +39,8 @@ class ForwardEmailOptions(object):
         'cc': 'list[str]',
         'bcc': 'list[str]',
         '_from': 'str',
-        'use_inbox_name': 'bool'
+        'use_inbox_name': 'bool',
+        'filter_bounced_recipients': 'bool'
     }
 
     attribute_map = {
@@ -48,10 +49,11 @@ class ForwardEmailOptions(object):
         'cc': 'cc',
         'bcc': 'bcc',
         '_from': 'from',
-        'use_inbox_name': 'useInboxName'
+        'use_inbox_name': 'useInboxName',
+        'filter_bounced_recipients': 'filterBouncedRecipients'
     }
 
-    def __init__(self, to=None, subject=None, cc=None, bcc=None, _from=None, use_inbox_name=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, to=None, subject=None, cc=None, bcc=None, _from=None, use_inbox_name=None, filter_bounced_recipients=None, local_vars_configuration=None):  # noqa: E501
         """ForwardEmailOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -63,6 +65,7 @@ class ForwardEmailOptions(object):
         self._bcc = None
         self.__from = None
         self._use_inbox_name = None
+        self._filter_bounced_recipients = None
         self.discriminator = None
 
         self.to = to
@@ -71,6 +74,7 @@ class ForwardEmailOptions(object):
         self.bcc = bcc
         self._from = _from
         self.use_inbox_name = use_inbox_name
+        self.filter_bounced_recipients = filter_bounced_recipients
 
     @property
     def to(self):
@@ -211,6 +215,29 @@ class ForwardEmailOptions(object):
         """
 
         self._use_inbox_name = use_inbox_name
+
+    @property
+    def filter_bounced_recipients(self):
+        """Gets the filter_bounced_recipients of this ForwardEmailOptions.  # noqa: E501
+
+        Filter recipients to remove any bounced recipients from to, bcc, and cc before sending  # noqa: E501
+
+        :return: The filter_bounced_recipients of this ForwardEmailOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._filter_bounced_recipients
+
+    @filter_bounced_recipients.setter
+    def filter_bounced_recipients(self, filter_bounced_recipients):
+        """Sets the filter_bounced_recipients of this ForwardEmailOptions.
+
+        Filter recipients to remove any bounced recipients from to, bcc, and cc before sending  # noqa: E501
+
+        :param filter_bounced_recipients: The filter_bounced_recipients of this ForwardEmailOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._filter_bounced_recipients = filter_bounced_recipients
 
     def to_dict(self):
         """Returns the model properties as a dict"""

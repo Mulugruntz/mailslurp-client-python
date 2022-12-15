@@ -37,25 +37,25 @@ class ContactProjection(object):
         'id': 'str',
         'group_id': 'str',
         'created_at': 'datetime',
-        'email_addresses': 'list[str]',
-        'opt_out': 'bool',
         'first_name': 'str',
         'last_name': 'str',
-        'company': 'str'
+        'company': 'str',
+        'email_addresses': 'list[str]',
+        'opt_out': 'bool'
     }
 
     attribute_map = {
         'id': 'id',
         'group_id': 'groupId',
         'created_at': 'createdAt',
-        'email_addresses': 'emailAddresses',
-        'opt_out': 'optOut',
         'first_name': 'firstName',
         'last_name': 'lastName',
-        'company': 'company'
+        'company': 'company',
+        'email_addresses': 'emailAddresses',
+        'opt_out': 'optOut'
     }
 
-    def __init__(self, id=None, group_id=None, created_at=None, email_addresses=None, opt_out=None, first_name=None, last_name=None, company=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, group_id=None, created_at=None, first_name=None, last_name=None, company=None, email_addresses=None, opt_out=None, local_vars_configuration=None):  # noqa: E501
         """ContactProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -64,21 +64,21 @@ class ContactProjection(object):
         self._id = None
         self._group_id = None
         self._created_at = None
-        self._email_addresses = None
-        self._opt_out = None
         self._first_name = None
         self._last_name = None
         self._company = None
+        self._email_addresses = None
+        self._opt_out = None
         self.discriminator = None
 
         self.id = id
         self.group_id = group_id
         self.created_at = created_at
-        self.email_addresses = email_addresses
-        self.opt_out = opt_out
         self.first_name = first_name
         self.last_name = last_name
         self.company = company
+        self.email_addresses = email_addresses
+        self.opt_out = opt_out
 
     @property
     def id(self):
@@ -148,50 +148,6 @@ class ContactProjection(object):
         self._created_at = created_at
 
     @property
-    def email_addresses(self):
-        """Gets the email_addresses of this ContactProjection.  # noqa: E501
-
-
-        :return: The email_addresses of this ContactProjection.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._email_addresses
-
-    @email_addresses.setter
-    def email_addresses(self, email_addresses):
-        """Sets the email_addresses of this ContactProjection.
-
-
-        :param email_addresses: The email_addresses of this ContactProjection.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._email_addresses = email_addresses
-
-    @property
-    def opt_out(self):
-        """Gets the opt_out of this ContactProjection.  # noqa: E501
-
-
-        :return: The opt_out of this ContactProjection.  # noqa: E501
-        :rtype: bool
-        """
-        return self._opt_out
-
-    @opt_out.setter
-    def opt_out(self, opt_out):
-        """Sets the opt_out of this ContactProjection.
-
-
-        :param opt_out: The opt_out of this ContactProjection.  # noqa: E501
-        :type: bool
-        """
-        if self.local_vars_configuration.client_side_validation and opt_out is None:  # noqa: E501
-            raise ValueError("Invalid value for `opt_out`, must not be `None`")  # noqa: E501
-
-        self._opt_out = opt_out
-
-    @property
     def first_name(self):
         """Gets the first_name of this ContactProjection.  # noqa: E501
 
@@ -253,6 +209,50 @@ class ContactProjection(object):
         """
 
         self._company = company
+
+    @property
+    def email_addresses(self):
+        """Gets the email_addresses of this ContactProjection.  # noqa: E501
+
+
+        :return: The email_addresses of this ContactProjection.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._email_addresses
+
+    @email_addresses.setter
+    def email_addresses(self, email_addresses):
+        """Sets the email_addresses of this ContactProjection.
+
+
+        :param email_addresses: The email_addresses of this ContactProjection.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._email_addresses = email_addresses
+
+    @property
+    def opt_out(self):
+        """Gets the opt_out of this ContactProjection.  # noqa: E501
+
+
+        :return: The opt_out of this ContactProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._opt_out
+
+    @opt_out.setter
+    def opt_out(self, opt_out):
+        """Sets the opt_out of this ContactProjection.
+
+
+        :param opt_out: The opt_out of this ContactProjection.  # noqa: E501
+        :type: bool
+        """
+        if self.local_vars_configuration.client_side_validation and opt_out is None:  # noqa: E501
+            raise ValueError("Invalid value for `opt_out`, must not be `None`")  # noqa: E501
+
+        self._opt_out = opt_out
 
     def to_dict(self):
         """Returns the model properties as a dict"""

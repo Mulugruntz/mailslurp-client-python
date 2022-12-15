@@ -4,6 +4,7 @@ All URIs are relative to *https://python.api.mailslurp.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**cancel_scheduled_job**](InboxControllerApi#cancel_scheduled_job) | **DELETE** /inboxes/scheduled-jobs/{jobId} | Cancel a scheduled email job
 [**create_inbox**](InboxControllerApi#create_inbox) | **POST** /inboxes | Create an inbox email address. An inbox has a real email address and can send and receive emails. Inboxes can be either &#x60;SMTP&#x60; or &#x60;HTTP&#x60; inboxes.
 [**create_inbox_ruleset**](InboxControllerApi#create_inbox_ruleset) | **POST** /inboxes/{inboxId}/rulesets | Create an inbox ruleset
 [**create_inbox_with_defaults**](InboxControllerApi#create_inbox_with_defaults) | **POST** /inboxes/withDefaults | Create an inbox with default options. Uses MailSlurp domain pool address and is private.
@@ -30,6 +31,7 @@ Method | HTTP request | Description
 [**get_inboxes**](InboxControllerApi#get_inboxes) | **GET** /inboxes | List Inboxes and email addresses
 [**get_latest_email_in_inbox**](InboxControllerApi#get_latest_email_in_inbox) | **GET** /inboxes/getLatestEmail | Get latest email in an inbox. Use &#x60;WaitForController&#x60; to get emails that may not have arrived yet.
 [**get_organization_inboxes**](InboxControllerApi#get_organization_inboxes) | **GET** /inboxes/organization | List Organization Inboxes Paginated
+[**get_scheduled_job**](InboxControllerApi#get_scheduled_job) | **GET** /inboxes/scheduled-jobs/{jobId} | Get a scheduled email job
 [**get_scheduled_jobs_by_inbox_id**](InboxControllerApi#get_scheduled_jobs_by_inbox_id) | **GET** /inboxes/{inboxId}/scheduled-jobs | Get all scheduled email sending jobs for the inbox
 [**list_inbox_rulesets**](InboxControllerApi#list_inbox_rulesets) | **GET** /inboxes/{inboxId}/rulesets | List inbox rulesets
 [**list_inbox_tracking_pixels**](InboxControllerApi#list_inbox_tracking_pixels) | **GET** /inboxes/{inboxId}/tracking-pixels | List inbox tracking pixels
@@ -42,6 +44,83 @@ Method | HTTP request | Description
 [**set_inbox_favourited**](InboxControllerApi#set_inbox_favourited) | **PUT** /inboxes/{inboxId}/favourite | Set inbox favourited state
 [**update_inbox**](InboxControllerApi#update_inbox) | **PATCH** /inboxes/{inboxId} | Update Inbox. Change name and description. Email address is not editable.
 
+
+# **cancel_scheduled_job**
+> ScheduledJobDto cancel_scheduled_job(job_id)
+
+Cancel a scheduled email job
+
+Get a scheduled email job and cancel it. Will fail if status of job is already cancelled, failed, or complete.
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://python.api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.InboxControllerApi(api_client)
+    job_id = 'job_id_example' # str | 
+
+    try:
+        # Cancel a scheduled email job
+        api_response = api_instance.cancel_scheduled_job(job_id)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling InboxControllerApi->cancel_scheduled_job: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **job_id** | [**str**]()|  | 
+
+### Return type
+
+[**ScheduledJobDto**](ScheduledJobDto)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **create_inbox**
 > InboxDto create_inbox(email_address=email_address, tags=tags, name=name, description=description, use_domain_pool=use_domain_pool, favourite=favourite, expires_at=expires_at, expires_in=expires_in, allow_team_access=allow_team_access, inbox_type=inbox_type, virtual_inbox=virtual_inbox)
@@ -2132,6 +2211,83 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
+# **get_scheduled_job**
+> ScheduledJobDto get_scheduled_job(job_id)
+
+Get a scheduled email job
+
+Get a scheduled email job details.
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://python.api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.InboxControllerApi(api_client)
+    job_id = 'job_id_example' # str | 
+
+    try:
+        # Get a scheduled email job
+        api_response = api_instance.get_scheduled_job(job_id)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling InboxControllerApi->get_scheduled_job: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **job_id** | [**str**]()|  | 
+
+### Return type
+
+[**ScheduledJobDto**](ScheduledJobDto)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
 # **get_scheduled_jobs_by_inbox_id**
 > PageScheduledJobs get_scheduled_jobs_by_inbox_id(inbox_id, page=page, size=size, sort=sort, since=since, before=before)
 
@@ -2790,7 +2946,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **send_with_schedule**
-> send_with_schedule(inbox_id, send_email_options, send_at_timestamp=send_at_timestamp, send_at_now_plus_seconds=send_at_now_plus_seconds, validate_before_enqueue=validate_before_enqueue)
+> ScheduledJobDto send_with_schedule(inbox_id, send_email_options, send_at_timestamp=send_at_timestamp, send_at_now_plus_seconds=send_at_now_plus_seconds, validate_before_enqueue=validate_before_enqueue)
 
 Send email with with delay or schedule
 
@@ -2838,7 +2994,8 @@ validate_before_enqueue = True # bool | Validate before adding to queue (optiona
 
     try:
         # Send email with with delay or schedule
-        api_instance.send_with_schedule(inbox_id, send_email_options, send_at_timestamp=send_at_timestamp, send_at_now_plus_seconds=send_at_now_plus_seconds, validate_before_enqueue=validate_before_enqueue)
+        api_response = api_instance.send_with_schedule(inbox_id, send_email_options, send_at_timestamp=send_at_timestamp, send_at_now_plus_seconds=send_at_now_plus_seconds, validate_before_enqueue=validate_before_enqueue)
+        pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->send_with_schedule: %s\n" % e)
 ```
@@ -2855,7 +3012,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**ScheduledJobDto**](ScheduledJobDto)
 
 ### Authorization
 
@@ -2864,7 +3021,7 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: Not defined
+ - **Accept**: */*
 
 ### HTTP response details
 | Status code | Description | Response headers |

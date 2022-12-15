@@ -37,8 +37,8 @@ class PageComplaint(object):
         'content': 'list[Complaint]',
         'pageable': 'PageableObject',
         'total': 'int',
-        'total_pages': 'int',
         'total_elements': 'int',
+        'total_pages': 'int',
         'last': 'bool',
         'size': 'int',
         'number': 'int',
@@ -52,8 +52,8 @@ class PageComplaint(object):
         'content': 'content',
         'pageable': 'pageable',
         'total': 'total',
-        'total_pages': 'totalPages',
         'total_elements': 'totalElements',
+        'total_pages': 'totalPages',
         'last': 'last',
         'size': 'size',
         'number': 'number',
@@ -63,7 +63,7 @@ class PageComplaint(object):
         'empty': 'empty'
     }
 
-    def __init__(self, content=None, pageable=None, total=None, total_pages=None, total_elements=None, last=None, size=None, number=None, sort=None, number_of_elements=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content=None, pageable=None, total=None, total_elements=None, total_pages=None, last=None, size=None, number=None, sort=None, number_of_elements=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
         """PageComplaint - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -72,8 +72,8 @@ class PageComplaint(object):
         self._content = None
         self._pageable = None
         self._total = None
-        self._total_pages = None
         self._total_elements = None
+        self._total_pages = None
         self._last = None
         self._size = None
         self._number = None
@@ -89,10 +89,10 @@ class PageComplaint(object):
             self.pageable = pageable
         if total is not None:
             self.total = total
-        if total_pages is not None:
-            self.total_pages = total_pages
         if total_elements is not None:
             self.total_elements = total_elements
+        if total_pages is not None:
+            self.total_pages = total_pages
         if last is not None:
             self.last = last
         if size is not None:
@@ -172,27 +172,6 @@ class PageComplaint(object):
         self._total = total
 
     @property
-    def total_pages(self):
-        """Gets the total_pages of this PageComplaint.  # noqa: E501
-
-
-        :return: The total_pages of this PageComplaint.  # noqa: E501
-        :rtype: int
-        """
-        return self._total_pages
-
-    @total_pages.setter
-    def total_pages(self, total_pages):
-        """Sets the total_pages of this PageComplaint.
-
-
-        :param total_pages: The total_pages of this PageComplaint.  # noqa: E501
-        :type: int
-        """
-
-        self._total_pages = total_pages
-
-    @property
     def total_elements(self):
         """Gets the total_elements of this PageComplaint.  # noqa: E501
 
@@ -212,6 +191,27 @@ class PageComplaint(object):
         """
 
         self._total_elements = total_elements
+
+    @property
+    def total_pages(self):
+        """Gets the total_pages of this PageComplaint.  # noqa: E501
+
+
+        :return: The total_pages of this PageComplaint.  # noqa: E501
+        :rtype: int
+        """
+        return self._total_pages
+
+    @total_pages.setter
+    def total_pages(self, total_pages):
+        """Sets the total_pages of this PageComplaint.
+
+
+        :param total_pages: The total_pages of this PageComplaint.  # noqa: E501
+        :type: int
+        """
+
+        self._total_pages = total_pages
 
     @property
     def last(self):

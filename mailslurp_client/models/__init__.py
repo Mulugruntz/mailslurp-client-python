@@ -91,6 +91,7 @@ from mailslurp_client.models.inbox_by_name_result import InboxByNameResult
 from mailslurp_client.models.inbox_dto import InboxDto
 from mailslurp_client.models.inbox_exists_dto import InboxExistsDto
 from mailslurp_client.models.inbox_forwarder_dto import InboxForwarderDto
+from mailslurp_client.models.inbox_forwarder_event_projection import InboxForwarderEventProjection
 from mailslurp_client.models.inbox_forwarder_test_options import InboxForwarderTestOptions
 from mailslurp_client.models.inbox_forwarder_test_result import InboxForwarderTestResult
 from mailslurp_client.models.inbox_id_item import InboxIdItem
@@ -102,6 +103,7 @@ from mailslurp_client.models.inbox_ruleset_test_result import InboxRulesetTestRe
 from mailslurp_client.models.inline_object import InlineObject
 from mailslurp_client.models.inline_object1 import InlineObject1
 from mailslurp_client.models.json_schema_dto import JSONSchemaDto
+from mailslurp_client.models.list_unsubscribe_recipient_projection import ListUnsubscribeRecipientProjection
 from mailslurp_client.models.match_option import MatchOption
 from mailslurp_client.models.match_options import MatchOptions
 from mailslurp_client.models.missed_email_dto import MissedEmailDto
@@ -121,8 +123,10 @@ from mailslurp_client.models.page_email_validation_request import PageEmailValid
 from mailslurp_client.models.page_expired_inbox_record_projection import PageExpiredInboxRecordProjection
 from mailslurp_client.models.page_group_projection import PageGroupProjection
 from mailslurp_client.models.page_inbox_forwarder_dto import PageInboxForwarderDto
+from mailslurp_client.models.page_inbox_forwarder_events import PageInboxForwarderEvents
 from mailslurp_client.models.page_inbox_projection import PageInboxProjection
 from mailslurp_client.models.page_inbox_ruleset_dto import PageInboxRulesetDto
+from mailslurp_client.models.page_list_unsubscribe_recipients import PageListUnsubscribeRecipients
 from mailslurp_client.models.page_missed_email_projection import PageMissedEmailProjection
 from mailslurp_client.models.page_organization_inbox_projection import PageOrganizationInboxProjection
 from mailslurp_client.models.page_phone_number_projection import PagePhoneNumberProjection
@@ -145,6 +149,7 @@ from mailslurp_client.models.recipient import Recipient
 from mailslurp_client.models.reply_to_alias_email_options import ReplyToAliasEmailOptions
 from mailslurp_client.models.reply_to_email_options import ReplyToEmailOptions
 from mailslurp_client.models.scheduled_job import ScheduledJob
+from mailslurp_client.models.scheduled_job_dto import ScheduledJobDto
 from mailslurp_client.models.send_email_options import SendEmailOptions
 from mailslurp_client.models.send_smtp_envelope_options import SendSMTPEnvelopeOptions
 from mailslurp_client.models.send_with_queue_result import SendWithQueueResult

@@ -57,6 +57,13 @@ class TestInboxForwarderControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_inbox_forwarder_events(self):
+        """Test case for get_inbox_forwarder_events
+
+        Get an inbox forwarder event list  # noqa: E501
+        """
+        pass
+
     def test_get_inbox_forwarders(self):
         """Test case for get_inbox_forwarders
 
@@ -82,6 +89,13 @@ class TestInboxForwarderControllerApi(unittest.TestCase):
         """Test case for test_new_inbox_forwarder
 
         Test new inbox forwarder  # noqa: E501
+        """
+        pass
+
+    def test_update_inbox_forwarder(self):
+        """Test case for update_inbox_forwarder
+
+        Update an inbox forwarder  # noqa: E501
         """
         pass
 

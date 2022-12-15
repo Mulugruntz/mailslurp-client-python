@@ -71,6 +71,13 @@ class TestBounceControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_list_unsubscribe_recipients(self):
+        """Test case for get_list_unsubscribe_recipients
+
+        Get paginated list of unsubscribed recipients.  # noqa: E501
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

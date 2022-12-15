@@ -29,6 +29,13 @@ class TestInboxControllerApi(unittest.TestCase):
     def tearDown(self):
         pass
 
+    def test_cancel_scheduled_job(self):
+        """Test case for cancel_scheduled_job
+
+        Cancel a scheduled email job  # noqa: E501
+        """
+        pass
+
     def test_create_inbox(self):
         """Test case for create_inbox
 
@@ -206,6 +213,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """Test case for get_organization_inboxes
 
         List Organization Inboxes Paginated  # noqa: E501
+        """
+        pass
+
+    def test_get_scheduled_job(self):
+        """Test case for get_scheduled_job
+
+        Get a scheduled email job  # noqa: E501
         """
         pass
 

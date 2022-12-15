@@ -48,7 +48,8 @@ class TestForwardEmailOptions(unittest.TestCase):
                     '0'
                     ], 
                 _from = '0', 
-                use_inbox_name = True
+                use_inbox_name = True, 
+                filter_bounced_recipients = True
             )
         else :
             return ForwardEmailOptions(
