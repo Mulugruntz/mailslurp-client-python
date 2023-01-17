@@ -57,10 +57,10 @@ class TestPageEmailProjection(unittest.TestCase):
                             '0'
                             ], 
                         domain_id = '0', 
-                        team_access = True, 
-                        body_md5_hash = '0', 
                         read = True, 
-                        body_excerpt = '0', )
+                        body_excerpt = '0', 
+                        team_access = True, 
+                        body_md5_hash = '0', )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
                     offset = 56, 

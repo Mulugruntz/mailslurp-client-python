@@ -55,10 +55,10 @@ class TestEmailProjection(unittest.TestCase):
                     '0'
                     ], 
                 domain_id = '0', 
-                team_access = True, 
-                body_md5_hash = '0', 
                 read = True, 
-                body_excerpt = '0'
+                body_excerpt = '0', 
+                team_access = True, 
+                body_md5_hash = '0'
             )
         else :
             return EmailProjection(
@@ -68,8 +68,8 @@ class TestEmailProjection(unittest.TestCase):
                 to = [
                     '0'
                     ],
-                team_access = True,
                 read = True,
+                team_access = True,
         )
 
     def testEmailProjection(self):

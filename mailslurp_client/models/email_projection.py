@@ -44,10 +44,10 @@ class EmailProjection(object):
         'bcc': 'list[str]',
         'cc': 'list[str]',
         'domain_id': 'str',
-        'team_access': 'bool',
-        'body_md5_hash': 'str',
         'read': 'bool',
-        'body_excerpt': 'str'
+        'body_excerpt': 'str',
+        'team_access': 'bool',
+        'body_md5_hash': 'str'
     }
 
     attribute_map = {
@@ -61,13 +61,13 @@ class EmailProjection(object):
         'bcc': 'bcc',
         'cc': 'cc',
         'domain_id': 'domainId',
-        'team_access': 'teamAccess',
-        'body_md5_hash': 'bodyMD5Hash',
         'read': 'read',
-        'body_excerpt': 'bodyExcerpt'
+        'body_excerpt': 'bodyExcerpt',
+        'team_access': 'teamAccess',
+        'body_md5_hash': 'bodyMD5Hash'
     }
 
-    def __init__(self, id=None, _from=None, subject=None, inbox_id=None, attachments=None, created_at=None, to=None, bcc=None, cc=None, domain_id=None, team_access=None, body_md5_hash=None, read=None, body_excerpt=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, _from=None, subject=None, inbox_id=None, attachments=None, created_at=None, to=None, bcc=None, cc=None, domain_id=None, read=None, body_excerpt=None, team_access=None, body_md5_hash=None, local_vars_configuration=None):  # noqa: E501
         """EmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -83,10 +83,10 @@ class EmailProjection(object):
         self._bcc = None
         self._cc = None
         self._domain_id = None
-        self._team_access = None
-        self._body_md5_hash = None
         self._read = None
         self._body_excerpt = None
+        self._team_access = None
+        self._body_md5_hash = None
         self.discriminator = None
 
         self.id = id
@@ -99,10 +99,10 @@ class EmailProjection(object):
         self.bcc = bcc
         self.cc = cc
         self.domain_id = domain_id
-        self.team_access = team_access
-        self.body_md5_hash = body_md5_hash
         self.read = read
         self.body_excerpt = body_excerpt
+        self.team_access = team_access
+        self.body_md5_hash = body_md5_hash
 
     @property
     def id(self):
@@ -323,50 +323,6 @@ class EmailProjection(object):
         self._domain_id = domain_id
 
     @property
-    def team_access(self):
-        """Gets the team_access of this EmailProjection.  # noqa: E501
-
-
-        :return: The team_access of this EmailProjection.  # noqa: E501
-        :rtype: bool
-        """
-        return self._team_access
-
-    @team_access.setter
-    def team_access(self, team_access):
-        """Sets the team_access of this EmailProjection.
-
-
-        :param team_access: The team_access of this EmailProjection.  # noqa: E501
-        :type: bool
-        """
-        if self.local_vars_configuration.client_side_validation and team_access is None:  # noqa: E501
-            raise ValueError("Invalid value for `team_access`, must not be `None`")  # noqa: E501
-
-        self._team_access = team_access
-
-    @property
-    def body_md5_hash(self):
-        """Gets the body_md5_hash of this EmailProjection.  # noqa: E501
-
-
-        :return: The body_md5_hash of this EmailProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._body_md5_hash
-
-    @body_md5_hash.setter
-    def body_md5_hash(self, body_md5_hash):
-        """Sets the body_md5_hash of this EmailProjection.
-
-
-        :param body_md5_hash: The body_md5_hash of this EmailProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._body_md5_hash = body_md5_hash
-
-    @property
     def read(self):
         """Gets the read of this EmailProjection.  # noqa: E501
 
@@ -409,6 +365,50 @@ class EmailProjection(object):
         """
 
         self._body_excerpt = body_excerpt
+
+    @property
+    def team_access(self):
+        """Gets the team_access of this EmailProjection.  # noqa: E501
+
+
+        :return: The team_access of this EmailProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._team_access
+
+    @team_access.setter
+    def team_access(self, team_access):
+        """Sets the team_access of this EmailProjection.
+
+
+        :param team_access: The team_access of this EmailProjection.  # noqa: E501
+        :type: bool
+        """
+        if self.local_vars_configuration.client_side_validation and team_access is None:  # noqa: E501
+            raise ValueError("Invalid value for `team_access`, must not be `None`")  # noqa: E501
+
+        self._team_access = team_access
+
+    @property
+    def body_md5_hash(self):
+        """Gets the body_md5_hash of this EmailProjection.  # noqa: E501
+
+
+        :return: The body_md5_hash of this EmailProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._body_md5_hash
+
+    @body_md5_hash.setter
+    def body_md5_hash(self, body_md5_hash):
+        """Sets the body_md5_hash of this EmailProjection.
+
+
+        :param body_md5_hash: The body_md5_hash of this EmailProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._body_md5_hash = body_md5_hash
 
     def to_dict(self):
         """Returns the model properties as a dict"""
