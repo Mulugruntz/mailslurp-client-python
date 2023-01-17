@@ -58,6 +58,7 @@ class CommonActionsControllerApi(object):
         :param list[str] tags:
         :param bool favourite:
         :param bool virtual_inbox:
+        :param bool use_short_address:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -93,6 +94,7 @@ class CommonActionsControllerApi(object):
         :param list[str] tags:
         :param bool favourite:
         :param bool virtual_inbox:
+        :param bool use_short_address:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -120,7 +122,8 @@ class CommonActionsControllerApi(object):
             'name',
             'tags',
             'favourite',
-            'virtual_inbox'
+            'virtual_inbox',
+            'use_short_address'
         ]
         all_params.extend(
             [
@@ -168,6 +171,8 @@ class CommonActionsControllerApi(object):
             query_params.append(('favourite', local_var_params['favourite']))  # noqa: E501
         if 'virtual_inbox' in local_var_params and local_var_params['virtual_inbox'] is not None:  # noqa: E501
             query_params.append(('virtualInbox', local_var_params['virtual_inbox']))  # noqa: E501
+        if 'use_short_address' in local_var_params and local_var_params['use_short_address'] is not None:  # noqa: E501
+            query_params.append(('useShortAddress', local_var_params['use_short_address']))  # noqa: E501
 
         header_params = {}
 
@@ -219,6 +224,7 @@ class CommonActionsControllerApi(object):
         :param list[str] tags:
         :param bool favourite:
         :param bool virtual_inbox:
+        :param bool use_short_address:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -254,6 +260,7 @@ class CommonActionsControllerApi(object):
         :param list[str] tags:
         :param bool favourite:
         :param bool virtual_inbox:
+        :param bool use_short_address:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -281,7 +288,8 @@ class CommonActionsControllerApi(object):
             'name',
             'tags',
             'favourite',
-            'virtual_inbox'
+            'virtual_inbox',
+            'use_short_address'
         ]
         all_params.extend(
             [
@@ -329,6 +337,8 @@ class CommonActionsControllerApi(object):
             query_params.append(('favourite', local_var_params['favourite']))  # noqa: E501
         if 'virtual_inbox' in local_var_params and local_var_params['virtual_inbox'] is not None:  # noqa: E501
             query_params.append(('virtualInbox', local_var_params['virtual_inbox']))  # noqa: E501
+        if 'use_short_address' in local_var_params and local_var_params['use_short_address'] is not None:  # noqa: E501
+            query_params.append(('useShortAddress', local_var_params['use_short_address']))  # noqa: E501
 
         header_params = {}
 

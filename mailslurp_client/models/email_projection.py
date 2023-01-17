@@ -44,10 +44,10 @@ class EmailProjection(object):
         'bcc': 'list[str]',
         'cc': 'list[str]',
         'domain_id': 'str',
-        'read': 'bool',
-        'body_excerpt': 'str',
         'team_access': 'bool',
-        'body_md5_hash': 'str'
+        'body_md5_hash': 'str',
+        'read': 'bool',
+        'body_excerpt': 'str'
     }
 
     attribute_map = {
@@ -61,13 +61,13 @@ class EmailProjection(object):
         'bcc': 'bcc',
         'cc': 'cc',
         'domain_id': 'domainId',
-        'read': 'read',
-        'body_excerpt': 'bodyExcerpt',
         'team_access': 'teamAccess',
-        'body_md5_hash': 'bodyMD5Hash'
+        'body_md5_hash': 'bodyMD5Hash',
+        'read': 'read',
+        'body_excerpt': 'bodyExcerpt'
     }
 
-    def __init__(self, id=None, _from=None, subject=None, inbox_id=None, attachments=None, created_at=None, to=None, bcc=None, cc=None, domain_id=None, read=None, body_excerpt=None, team_access=None, body_md5_hash=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, _from=None, subject=None, inbox_id=None, attachments=None, created_at=None, to=None, bcc=None, cc=None, domain_id=None, team_access=None, body_md5_hash=None, read=None, body_excerpt=None, local_vars_configuration=None):  # noqa: E501
         """EmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -83,10 +83,10 @@ class EmailProjection(object):
         self._bcc = None
         self._cc = None
         self._domain_id = None
-        self._read = None
-        self._body_excerpt = None
         self._team_access = None
         self._body_md5_hash = None
+        self._read = None
+        self._body_excerpt = None
         self.discriminator = None
 
         self.id = id
@@ -99,10 +99,10 @@ class EmailProjection(object):
         self.bcc = bcc
         self.cc = cc
         self.domain_id = domain_id
-        self.read = read
-        self.body_excerpt = body_excerpt
         self.team_access = team_access
         self.body_md5_hash = body_md5_hash
+        self.read = read
+        self.body_excerpt = body_excerpt
 
     @property
     def id(self):
@@ -323,50 +323,6 @@ class EmailProjection(object):
         self._domain_id = domain_id
 
     @property
-    def read(self):
-        """Gets the read of this EmailProjection.  # noqa: E501
-
-
-        :return: The read of this EmailProjection.  # noqa: E501
-        :rtype: bool
-        """
-        return self._read
-
-    @read.setter
-    def read(self, read):
-        """Sets the read of this EmailProjection.
-
-
-        :param read: The read of this EmailProjection.  # noqa: E501
-        :type: bool
-        """
-        if self.local_vars_configuration.client_side_validation and read is None:  # noqa: E501
-            raise ValueError("Invalid value for `read`, must not be `None`")  # noqa: E501
-
-        self._read = read
-
-    @property
-    def body_excerpt(self):
-        """Gets the body_excerpt of this EmailProjection.  # noqa: E501
-
-
-        :return: The body_excerpt of this EmailProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._body_excerpt
-
-    @body_excerpt.setter
-    def body_excerpt(self, body_excerpt):
-        """Sets the body_excerpt of this EmailProjection.
-
-
-        :param body_excerpt: The body_excerpt of this EmailProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._body_excerpt = body_excerpt
-
-    @property
     def team_access(self):
         """Gets the team_access of this EmailProjection.  # noqa: E501
 
@@ -409,6 +365,50 @@ class EmailProjection(object):
         """
 
         self._body_md5_hash = body_md5_hash
+
+    @property
+    def read(self):
+        """Gets the read of this EmailProjection.  # noqa: E501
+
+
+        :return: The read of this EmailProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._read
+
+    @read.setter
+    def read(self, read):
+        """Sets the read of this EmailProjection.
+
+
+        :param read: The read of this EmailProjection.  # noqa: E501
+        :type: bool
+        """
+        if self.local_vars_configuration.client_side_validation and read is None:  # noqa: E501
+            raise ValueError("Invalid value for `read`, must not be `None`")  # noqa: E501
+
+        self._read = read
+
+    @property
+    def body_excerpt(self):
+        """Gets the body_excerpt of this EmailProjection.  # noqa: E501
+
+
+        :return: The body_excerpt of this EmailProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._body_excerpt
+
+    @body_excerpt.setter
+    def body_excerpt(self, body_excerpt):
+        """Sets the body_excerpt of this EmailProjection.
+
+
+        :param body_excerpt: The body_excerpt of this EmailProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._body_excerpt = body_excerpt
 
     def to_dict(self):
         """Returns the model properties as a dict"""

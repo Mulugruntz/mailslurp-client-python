@@ -14,10 +14,10 @@ Name | Type | Description | Notes
 **bcc** | **list[str]** |  | [optional] 
 **cc** | **list[str]** |  | [optional] 
 **domain_id** | **str** |  | [optional] 
-**read** | **bool** |  | 
-**body_excerpt** | **str** |  | [optional] 
 **team_access** | **bool** |  | 
 **body_md5_hash** | **str** |  | [optional] 
+**read** | **bool** |  | 
+**body_excerpt** | **str** |  | [optional] 
 
 [[Back to Model list]](../README#documentation-for-models) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to README]](../README)
 

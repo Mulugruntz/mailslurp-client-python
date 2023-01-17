@@ -39,13 +39,13 @@ class SentEmailProjection(object):
         'user_id': 'str',
         'subject': 'str',
         'inbox_id': 'str',
-        'body_md5_hash': 'str',
-        'bcc': 'list[str]',
-        'cc': 'list[str]',
-        'virtual_send': 'bool',
         'attachments': 'list[str]',
         'created_at': 'datetime',
-        'to': 'list[str]'
+        'to': 'list[str]',
+        'bcc': 'list[str]',
+        'cc': 'list[str]',
+        'body_md5_hash': 'str',
+        'virtual_send': 'bool'
     }
 
     attribute_map = {
@@ -54,16 +54,16 @@ class SentEmailProjection(object):
         'user_id': 'userId',
         'subject': 'subject',
         'inbox_id': 'inboxId',
-        'body_md5_hash': 'bodyMD5Hash',
-        'bcc': 'bcc',
-        'cc': 'cc',
-        'virtual_send': 'virtualSend',
         'attachments': 'attachments',
         'created_at': 'createdAt',
-        'to': 'to'
+        'to': 'to',
+        'bcc': 'bcc',
+        'cc': 'cc',
+        'body_md5_hash': 'bodyMD5Hash',
+        'virtual_send': 'virtualSend'
     }
 
-    def __init__(self, id=None, _from=None, user_id=None, subject=None, inbox_id=None, body_md5_hash=None, bcc=None, cc=None, virtual_send=None, attachments=None, created_at=None, to=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, _from=None, user_id=None, subject=None, inbox_id=None, attachments=None, created_at=None, to=None, bcc=None, cc=None, body_md5_hash=None, virtual_send=None, local_vars_configuration=None):  # noqa: E501
         """SentEmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -74,13 +74,13 @@ class SentEmailProjection(object):
         self._user_id = None
         self._subject = None
         self._inbox_id = None
-        self._body_md5_hash = None
-        self._bcc = None
-        self._cc = None
-        self._virtual_send = None
         self._attachments = None
         self._created_at = None
         self._to = None
+        self._bcc = None
+        self._cc = None
+        self._body_md5_hash = None
+        self._virtual_send = None
         self.discriminator = None
 
         self.id = id
@@ -90,14 +90,14 @@ class SentEmailProjection(object):
         if subject is not None:
             self.subject = subject
         self.inbox_id = inbox_id
-        if body_md5_hash is not None:
-            self.body_md5_hash = body_md5_hash
-        self.bcc = bcc
-        self.cc = cc
-        self.virtual_send = virtual_send
         self.attachments = attachments
         self.created_at = created_at
         self.to = to
+        self.bcc = bcc
+        self.cc = cc
+        if body_md5_hash is not None:
+            self.body_md5_hash = body_md5_hash
+        self.virtual_send = virtual_send
 
     @property
     def id(self):
@@ -211,96 +211,6 @@ class SentEmailProjection(object):
         self._inbox_id = inbox_id
 
     @property
-    def body_md5_hash(self):
-        """Gets the body_md5_hash of this SentEmailProjection.  # noqa: E501
-
-
-        :return: The body_md5_hash of this SentEmailProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._body_md5_hash
-
-    @body_md5_hash.setter
-    def body_md5_hash(self, body_md5_hash):
-        """Sets the body_md5_hash of this SentEmailProjection.
-
-
-        :param body_md5_hash: The body_md5_hash of this SentEmailProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._body_md5_hash = body_md5_hash
-
-    @property
-    def bcc(self):
-        """Gets the bcc of this SentEmailProjection.  # noqa: E501
-
-
-        :return: The bcc of this SentEmailProjection.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._bcc
-
-    @bcc.setter
-    def bcc(self, bcc):
-        """Sets the bcc of this SentEmailProjection.
-
-
-        :param bcc: The bcc of this SentEmailProjection.  # noqa: E501
-        :type: list[str]
-        """
-        if self.local_vars_configuration.client_side_validation and bcc is None:  # noqa: E501
-            raise ValueError("Invalid value for `bcc`, must not be `None`")  # noqa: E501
-
-        self._bcc = bcc
-
-    @property
-    def cc(self):
-        """Gets the cc of this SentEmailProjection.  # noqa: E501
-
-
-        :return: The cc of this SentEmailProjection.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._cc
-
-    @cc.setter
-    def cc(self, cc):
-        """Sets the cc of this SentEmailProjection.
-
-
-        :param cc: The cc of this SentEmailProjection.  # noqa: E501
-        :type: list[str]
-        """
-        if self.local_vars_configuration.client_side_validation and cc is None:  # noqa: E501
-            raise ValueError("Invalid value for `cc`, must not be `None`")  # noqa: E501
-
-        self._cc = cc
-
-    @property
-    def virtual_send(self):
-        """Gets the virtual_send of this SentEmailProjection.  # noqa: E501
-
-
-        :return: The virtual_send of this SentEmailProjection.  # noqa: E501
-        :rtype: bool
-        """
-        return self._virtual_send
-
-    @virtual_send.setter
-    def virtual_send(self, virtual_send):
-        """Sets the virtual_send of this SentEmailProjection.
-
-
-        :param virtual_send: The virtual_send of this SentEmailProjection.  # noqa: E501
-        :type: bool
-        """
-        if self.local_vars_configuration.client_side_validation and virtual_send is None:  # noqa: E501
-            raise ValueError("Invalid value for `virtual_send`, must not be `None`")  # noqa: E501
-
-        self._virtual_send = virtual_send
-
-    @property
     def attachments(self):
         """Gets the attachments of this SentEmailProjection.  # noqa: E501
 
@@ -368,6 +278,96 @@ class SentEmailProjection(object):
             raise ValueError("Invalid value for `to`, must not be `None`")  # noqa: E501
 
         self._to = to
+
+    @property
+    def bcc(self):
+        """Gets the bcc of this SentEmailProjection.  # noqa: E501
+
+
+        :return: The bcc of this SentEmailProjection.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._bcc
+
+    @bcc.setter
+    def bcc(self, bcc):
+        """Sets the bcc of this SentEmailProjection.
+
+
+        :param bcc: The bcc of this SentEmailProjection.  # noqa: E501
+        :type: list[str]
+        """
+        if self.local_vars_configuration.client_side_validation and bcc is None:  # noqa: E501
+            raise ValueError("Invalid value for `bcc`, must not be `None`")  # noqa: E501
+
+        self._bcc = bcc
+
+    @property
+    def cc(self):
+        """Gets the cc of this SentEmailProjection.  # noqa: E501
+
+
+        :return: The cc of this SentEmailProjection.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._cc
+
+    @cc.setter
+    def cc(self, cc):
+        """Sets the cc of this SentEmailProjection.
+
+
+        :param cc: The cc of this SentEmailProjection.  # noqa: E501
+        :type: list[str]
+        """
+        if self.local_vars_configuration.client_side_validation and cc is None:  # noqa: E501
+            raise ValueError("Invalid value for `cc`, must not be `None`")  # noqa: E501
+
+        self._cc = cc
+
+    @property
+    def body_md5_hash(self):
+        """Gets the body_md5_hash of this SentEmailProjection.  # noqa: E501
+
+
+        :return: The body_md5_hash of this SentEmailProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._body_md5_hash
+
+    @body_md5_hash.setter
+    def body_md5_hash(self, body_md5_hash):
+        """Sets the body_md5_hash of this SentEmailProjection.
+
+
+        :param body_md5_hash: The body_md5_hash of this SentEmailProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._body_md5_hash = body_md5_hash
+
+    @property
+    def virtual_send(self):
+        """Gets the virtual_send of this SentEmailProjection.  # noqa: E501
+
+
+        :return: The virtual_send of this SentEmailProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._virtual_send
+
+    @virtual_send.setter
+    def virtual_send(self, virtual_send):
+        """Sets the virtual_send of this SentEmailProjection.
+
+
+        :param virtual_send: The virtual_send of this SentEmailProjection.  # noqa: E501
+        :type: bool
+        """
+        if self.local_vars_configuration.client_side_validation and virtual_send is None:  # noqa: E501
+            raise ValueError("Invalid value for `virtual_send`, must not be `None`")  # noqa: E501
+
+        self._virtual_send = virtual_send
 
     def to_dict(self):
         """Returns the model properties as a dict"""

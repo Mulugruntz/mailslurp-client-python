@@ -44,7 +44,8 @@ class CreateInboxDto(object):
         'expires_in': 'int',
         'allow_team_access': 'bool',
         'inbox_type': 'str',
-        'virtual_inbox': 'bool'
+        'virtual_inbox': 'bool',
+        'use_short_address': 'bool'
     }
 
     attribute_map = {
@@ -58,10 +59,11 @@ class CreateInboxDto(object):
         'expires_in': 'expiresIn',
         'allow_team_access': 'allowTeamAccess',
         'inbox_type': 'inboxType',
-        'virtual_inbox': 'virtualInbox'
+        'virtual_inbox': 'virtualInbox',
+        'use_short_address': 'useShortAddress'
     }
 
-    def __init__(self, email_address=None, name=None, description=None, use_domain_pool=None, tags=None, expires_at=None, favourite=None, expires_in=None, allow_team_access=None, inbox_type=None, virtual_inbox=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, email_address=None, name=None, description=None, use_domain_pool=None, tags=None, expires_at=None, favourite=None, expires_in=None, allow_team_access=None, inbox_type=None, virtual_inbox=None, use_short_address=None, local_vars_configuration=None):  # noqa: E501
         """CreateInboxDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -78,6 +80,7 @@ class CreateInboxDto(object):
         self._allow_team_access = None
         self._inbox_type = None
         self._virtual_inbox = None
+        self._use_short_address = None
         self.discriminator = None
 
         self.email_address = email_address
@@ -91,6 +94,7 @@ class CreateInboxDto(object):
         self.allow_team_access = allow_team_access
         self.inbox_type = inbox_type
         self.virtual_inbox = virtual_inbox
+        self.use_short_address = use_short_address
 
     @property
     def email_address(self):
@@ -350,6 +354,29 @@ class CreateInboxDto(object):
         """
 
         self._virtual_inbox = virtual_inbox
+
+    @property
+    def use_short_address(self):
+        """Gets the use_short_address of this CreateInboxDto.  # noqa: E501
+
+        Use a shorter email address under 31 characters  # noqa: E501
+
+        :return: The use_short_address of this CreateInboxDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._use_short_address
+
+    @use_short_address.setter
+    def use_short_address(self, use_short_address):
+        """Sets the use_short_address of this CreateInboxDto.
+
+        Use a shorter email address under 31 characters  # noqa: E501
+
+        :param use_short_address: The use_short_address of this CreateInboxDto.  # noqa: E501
+        :type: bool
+        """
+
+        self._use_short_address = use_short_address
 
     def to_dict(self):
         """Returns the model properties as a dict"""
