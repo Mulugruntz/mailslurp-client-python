@@ -35,8 +35,8 @@ class BounceProjection(object):
     """
     openapi_types = {
         'id': 'str',
-        'subject': 'str',
         'sender': 'str',
+        'subject': 'str',
         'created_at': 'datetime',
         'bounce_type': 'str',
         'bounce_mta': 'str'
@@ -44,22 +44,22 @@ class BounceProjection(object):
 
     attribute_map = {
         'id': 'id',
-        'subject': 'subject',
         'sender': 'sender',
+        'subject': 'subject',
         'created_at': 'createdAt',
         'bounce_type': 'bounceType',
         'bounce_mta': 'bounceMta'
     }
 
-    def __init__(self, id=None, subject=None, sender=None, created_at=None, bounce_type=None, bounce_mta=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, sender=None, subject=None, created_at=None, bounce_type=None, bounce_mta=None, local_vars_configuration=None):  # noqa: E501
         """BounceProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._id = None
-        self._subject = None
         self._sender = None
+        self._subject = None
         self._created_at = None
         self._bounce_type = None
         self._bounce_mta = None
@@ -67,8 +67,8 @@ class BounceProjection(object):
 
         if id is not None:
             self.id = id
-        self.subject = subject
         self.sender = sender
+        self.subject = subject
         self.created_at = created_at
         self.bounce_type = bounce_type
         self.bounce_mta = bounce_mta
@@ -95,27 +95,6 @@ class BounceProjection(object):
         self._id = id
 
     @property
-    def subject(self):
-        """Gets the subject of this BounceProjection.  # noqa: E501
-
-
-        :return: The subject of this BounceProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._subject
-
-    @subject.setter
-    def subject(self, subject):
-        """Sets the subject of this BounceProjection.
-
-
-        :param subject: The subject of this BounceProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._subject = subject
-
-    @property
     def sender(self):
         """Gets the sender of this BounceProjection.  # noqa: E501
 
@@ -137,6 +116,27 @@ class BounceProjection(object):
             raise ValueError("Invalid value for `sender`, must not be `None`")  # noqa: E501
 
         self._sender = sender
+
+    @property
+    def subject(self):
+        """Gets the subject of this BounceProjection.  # noqa: E501
+
+
+        :return: The subject of this BounceProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._subject
+
+    @subject.setter
+    def subject(self, subject):
+        """Sets the subject of this BounceProjection.
+
+
+        :param subject: The subject of this BounceProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._subject = subject
 
     @property
     def created_at(self):

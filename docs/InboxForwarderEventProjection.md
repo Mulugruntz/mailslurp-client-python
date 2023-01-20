@@ -7,9 +7,9 @@ Name | Type | Description | Notes
 **message** | **str** |  | [optional] 
 **id** | **str** |  | [optional] 
 **status** | **str** |  | [optional] 
-**user_id** | **str** |  | [optional] 
 **email_id** | **str** |  | [optional] 
 **inbox_id** | **str** |  | [optional] 
+**user_id** | **str** |  | [optional] 
 **created_at** | **datetime** |  | 
 **forwarder_id** | **str** |  | [optional] 
 

@@ -997,6 +997,7 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str email_address: Email address (required)
+        :param bool allow_catch_all:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1022,6 +1023,7 @@ class InboxControllerApi(object):
 
         :param async_req bool: execute request asynchronously
         :param str email_address: Email address (required)
+        :param bool allow_catch_all:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1039,7 +1041,8 @@ class InboxControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'email_address'
+            'email_address',
+            'allow_catch_all'
         ]
         all_params.extend(
             [
@@ -1070,6 +1073,8 @@ class InboxControllerApi(object):
         query_params = []
         if 'email_address' in local_var_params and local_var_params['email_address'] is not None:  # noqa: E501
             query_params.append(('emailAddress', local_var_params['email_address']))  # noqa: E501
+        if 'allow_catch_all' in local_var_params and local_var_params['allow_catch_all'] is not None:  # noqa: E501
+            query_params.append(('allowCatchAll', local_var_params['allow_catch_all']))  # noqa: E501
 
         header_params = {}
 

@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**create_domain**](DomainControllerApi#create_domain) | **POST** /domains | Create Domain
 [**delete_domain**](DomainControllerApi#delete_domain) | **DELETE** /domains/{id} | Delete a domain
 [**get_domain**](DomainControllerApi#get_domain) | **GET** /domains/{id} | Get a domain
+[**get_domain_wildcard_catch_all_inbox**](DomainControllerApi#get_domain_wildcard_catch_all_inbox) | **GET** /domains/{id}/wildcard | Get catch all wild card inbox for domain
 [**get_domains**](DomainControllerApi#get_domains) | **GET** /domains | Get domains
 [**update_domain**](DomainControllerApi#update_domain) | **PUT** /domains/{id} | Update a domain
 
@@ -303,6 +304,83 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**DomainDto**](DomainDto)
+
+### Authorization
+
+[API_KEY](../README#API_KEY)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
+
+# **get_domain_wildcard_catch_all_inbox**
+> InboxDto get_domain_wildcard_catch_all_inbox(id)
+
+Get catch all wild card inbox for domain
+
+Get the catch all inbox for a domain for missed emails
+
+### Example
+
+* Api Key Authentication (API_KEY):
+```python
+from __future__ import print_function
+import time
+import mailslurp_client
+from mailslurp_client.rest import ApiException
+from pprint import pprint
+# Defining the host is optional and defaults to https://python.api.mailslurp.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: API_KEY
+configuration = mailslurp_client.Configuration(
+    host = "https://python.api.mailslurp.com",
+    api_key = {
+        'x-api-key': 'YOUR_API_KEY'
+    }
+)
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with mailslurp_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = mailslurp_client.DomainControllerApi(api_client)
+    id = 'id_example' # str | 
+
+    try:
+        # Get catch all wild card inbox for domain
+        api_response = api_instance.get_domain_wildcard_catch_all_inbox(id)
+        pprint(api_response)
+    except ApiException as e:
+        print("Exception when calling DomainControllerApi->get_domain_wildcard_catch_all_inbox: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | [**str**]()|  | 
+
+### Return type
+
+[**InboxDto**](InboxDto)
 
 ### Authorization
 

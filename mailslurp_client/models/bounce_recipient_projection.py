@@ -36,8 +36,8 @@ class BounceRecipientProjection(object):
     openapi_types = {
         'id': 'str',
         'status': 'str',
-        'sent_email_id': 'str',
         'created_at': 'datetime',
+        'sent_email_id': 'str',
         'recipient': 'str',
         'action': 'str'
     }
@@ -45,13 +45,13 @@ class BounceRecipientProjection(object):
     attribute_map = {
         'id': 'id',
         'status': 'status',
-        'sent_email_id': 'sentEmailId',
         'created_at': 'createdAt',
+        'sent_email_id': 'sentEmailId',
         'recipient': 'recipient',
         'action': 'action'
     }
 
-    def __init__(self, id=None, status=None, sent_email_id=None, created_at=None, recipient=None, action=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, status=None, created_at=None, sent_email_id=None, recipient=None, action=None, local_vars_configuration=None):  # noqa: E501
         """BounceRecipientProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -59,8 +59,8 @@ class BounceRecipientProjection(object):
 
         self._id = None
         self._status = None
-        self._sent_email_id = None
         self._created_at = None
+        self._sent_email_id = None
         self._recipient = None
         self._action = None
         self.discriminator = None
@@ -68,8 +68,8 @@ class BounceRecipientProjection(object):
         if id is not None:
             self.id = id
         self.status = status
-        self.sent_email_id = sent_email_id
         self.created_at = created_at
+        self.sent_email_id = sent_email_id
         self.recipient = recipient
         self.action = action
 
@@ -116,27 +116,6 @@ class BounceRecipientProjection(object):
         self._status = status
 
     @property
-    def sent_email_id(self):
-        """Gets the sent_email_id of this BounceRecipientProjection.  # noqa: E501
-
-
-        :return: The sent_email_id of this BounceRecipientProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._sent_email_id
-
-    @sent_email_id.setter
-    def sent_email_id(self, sent_email_id):
-        """Sets the sent_email_id of this BounceRecipientProjection.
-
-
-        :param sent_email_id: The sent_email_id of this BounceRecipientProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._sent_email_id = sent_email_id
-
-    @property
     def created_at(self):
         """Gets the created_at of this BounceRecipientProjection.  # noqa: E501
 
@@ -158,6 +137,27 @@ class BounceRecipientProjection(object):
             raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
+
+    @property
+    def sent_email_id(self):
+        """Gets the sent_email_id of this BounceRecipientProjection.  # noqa: E501
+
+
+        :return: The sent_email_id of this BounceRecipientProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._sent_email_id
+
+    @sent_email_id.setter
+    def sent_email_id(self, sent_email_id):
+        """Sets the sent_email_id of this BounceRecipientProjection.
+
+
+        :param sent_email_id: The sent_email_id of this BounceRecipientProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._sent_email_id = sent_email_id
 
     @property
     def recipient(self):

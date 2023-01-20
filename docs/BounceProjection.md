@@ -5,8 +5,8 @@ Bounced email event
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | [optional] 
-**subject** | **str** |  | [optional] 
 **sender** | **str** |  | 
+**subject** | **str** |  | [optional] 
 **created_at** | **datetime** |  | 
 **bounce_type** | **str** |  | [optional] 
 **bounce_mta** | **str** |  | [optional] 

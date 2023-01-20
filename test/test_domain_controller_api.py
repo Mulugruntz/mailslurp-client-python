@@ -57,6 +57,13 @@ class TestDomainControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_domain_wildcard_catch_all_inbox(self):
+        """Test case for get_domain_wildcard_catch_all_inbox
+
+        Get catch all wild card inbox for domain  # noqa: E501
+        """
+        pass
+
     def test_get_domains(self):
         """Test case for get_domains
 

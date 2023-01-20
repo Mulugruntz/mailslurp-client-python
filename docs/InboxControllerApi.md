@@ -673,7 +673,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README#documentation-for-api-endpoints) [[Back to Model list]](../README#documentation-for-models) [[Back to README]](../README)
 
 # **does_inbox_exist**
-> InboxExistsDto does_inbox_exist(email_address)
+> InboxExistsDto does_inbox_exist(email_address, allow_catch_all=allow_catch_all)
 
 Does inbox exist
 
@@ -714,10 +714,11 @@ with mailslurp_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mailslurp_client.InboxControllerApi(api_client)
     email_address = 'email_address_example' # str | Email address
+allow_catch_all = True # bool |  (optional)
 
     try:
         # Does inbox exist
-        api_response = api_instance.does_inbox_exist(email_address)
+        api_response = api_instance.does_inbox_exist(email_address, allow_catch_all=allow_catch_all)
         pprint(api_response)
     except ApiException as e:
         print("Exception when calling InboxControllerApi->does_inbox_exist: %s\n" % e)
@@ -728,6 +729,7 @@ with mailslurp_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **email_address** | **str**| Email address | 
+ **allow_catch_all** | **bool**|  | [optional] 
 
 ### Return type
 

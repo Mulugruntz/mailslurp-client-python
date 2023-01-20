@@ -43,9 +43,9 @@ class TestPageWebhookProjection(unittest.TestCase):
                         id = '0', 
                         url = '0', 
                         inbox_id = '0', 
-                        event_name = 'EMAIL_RECEIVED', 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        event_name = 'EMAIL_RECEIVED', 
                         phone_number_id = '0', )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
@@ -59,17 +59,17 @@ class TestPageWebhookProjection(unittest.TestCase):
                     paged = True, 
                     unpaged = True, ), 
                 total = 56, 
+                last = True, 
                 total_elements = 56, 
                 total_pages = 56, 
-                last = True, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
                     sorted = True, 
                     unsorted = True, ), 
-                number_of_elements = 56, 
                 first = True, 
+                number_of_elements = 56, 
                 empty = True
             )
         else :

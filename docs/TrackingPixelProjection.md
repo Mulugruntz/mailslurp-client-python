@@ -6,10 +6,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** |  | [optional] 
 **id** | **str** |  | 
-**user_id** | **str** |  | 
 **inbox_id** | **str** |  | [optional] 
-**sent_email_id** | **str** |  | [optional] 
+**user_id** | **str** |  | 
 **created_at** | **datetime** |  | 
+**sent_email_id** | **str** |  | [optional] 
 **recipient** | **str** |  | [optional] 
 **seen** | **bool** |  | 
 **seen_at** | **datetime** |  | [optional] 
