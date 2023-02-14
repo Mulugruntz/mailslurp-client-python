@@ -6,7 +6,7 @@ MailSlurp is an email API service that lets you create real email addresses in c
 
 ## Quick links
 
-- [Method Documentation](https://docs.mailslurp.com/python/docs/)
+- [Method Documentation](https://mailslurp.github.io/mailslurp-client-python/)
 - [PyPI Package](https://pypi.org/project/mailslurp-client/)
 - [Github Source](https://github.com/mailslurp/mailslurp-client-python)
 - [Send email using SMTP in Python](https://www.mailslurp.com/smtp/python-send-email-smtp/)
@@ -18,7 +18,12 @@ This section describes how to get up and running with the Python client.
 
 See the [examples page](https://www.mailslurp.com/examples/) for more examples and use with common frameworks such as Django, Flask and Pytest.
 
-See the method documentation for a [list of all functions](https://docs.mailslurp.com/ruby/docs/)
+See the method documentation for a [list of all functions](https://mailslurp.github.io/mailslurp-client-python/) or jump to common controllers below:
+
+- [InboxController](https://mailslurp.github.io/mailslurp-client-python/api/inbox_controller_api.html)
+- [EmailController](https://mailslurp.github.io/mailslurp-client-python/api/email_controller_api.html)
+- [SMSController](https://mailslurp.github.io/mailslurp-client-python/api/sms_controller_api.html)
+- [WaitForController](https://mailslurp.github.io/mailslurp-client-python/api/wait_for_controller_api.html)
 
 ### Create API Key
 
@@ -36,7 +41,7 @@ On some systems you may need to install `distutils`.
 
 ### Configure
 
-Once installed you can import `mailslurp_client` and create a configuration with your [API Key](https://app.mailslurp.com).
+Once installed you can import `mailslurp_client` and create a [configuration](https://mailslurp.github.io/mailslurp-client-python/configuration.html) with your [API Key](https://app.mailslurp.com).
 
 ```python
 import mailslurp_client
@@ -45,9 +50,20 @@ configuration = mailslurp_client.Configuration()
 configuration.api_key['x-api-key'] = "your-api-key-here"
 ```
 
+Then you can create API controller instances using the configuration:
+
+```python
+with mailslurp_client.ApiClient(configuration) as api_client:
+
+    # create an inbox using the inbox controller
+    api_instance = mailslurp_client.InboxControllerApi(api_client)
+```
+
+See the [controllers overview](https://mailslurp.github.io/mailslurp-client-python/api/index.html) for all API methods.
+
 ## Common usage
 
-MailSlurp can be used to create email addresses than can send and receive real emails and attachments in Python.
+MailSlurp can be used to create email addresses than can send and receive real emails, SMS, and attachments in Python. 
 
 ### Create an email address
 
@@ -66,11 +82,15 @@ def create_inbox_example():
         assert "mailslurp.com" in inbox.email_address
 ```
 
+See the [inbox controller](https://mailslurp.github.io/mailslurp-client-python/api/inbox_controller_api.html) for more methods.
+
 #### Inbox types
 
 Inboxes can be either `SMTP` or `HTTP` type. Set the inbox type using the `inboxType` property. SMTP inboxes are handled by a custom mailserver and support a wide range of clients while HTTP inboxes use Amazon SES and don't support some older clients like Outlook. SMTP inboxes are recommended for public facing email addresses while HTTP inboxes are best for application testing. Please see the guide on [types of inboxes](https://www.mailslurp.com/guides/smtp-vs-http-email-inboxes/) for more information.
 
 ### List inboxes
+
+List inboxes using the [inbox controller](https://mailslurp.github.io/mailslurp-client-python/api/inbox_controller_api.html):
 
 ```python
 def test_can_list_inboxes(self):
@@ -89,6 +109,7 @@ def test_can_list_inboxes(self):
 ```
 
 ### Send emails
+Send emails with the [inbox controller](https://mailslurp.github.io/mailslurp-client-python/api/inbox_controller_api.html):
 
 ```python
 def send_email_example():
@@ -107,7 +128,7 @@ def send_email_example():
 ```
 
 ### Send email using SMTP
-To use SMTP clients first create an SMTP type inbox and use the inbox controller `get_imap_smtp_access` method to obtain the username, password, port and host.
+To use SMTP clients first create an SMTP type inbox and use the inbox controller `get_imap_smtp_access` method on the [inbox controller](https://mailslurp.github.io/mailslurp-client-python/api/inbox_controller_api.html) to obtain the username, password, port and host.
 
 ```python
 import os
@@ -151,7 +172,7 @@ class Test_MailSlurp_SDK:
 
 ### Use attachments
 
-To send attachments first use the `AttachmentControllerApi` to upload a file or byte stream. Then use the attachment ID returned with subsequent send calls.
+To send attachments first use the [attachment controller](https://mailslurp.github.io/mailslurp-client-python/api/attachment_controller_api.html) to upload a file or byte stream. Then use the attachment ID returned with subsequent send calls.
 
 ```python
 @staticmethod
@@ -173,6 +194,7 @@ def upload_attachment():
 ```
 
 ### Receive emails and extract content
+Use the [wait for controller](https://mailslurp.github.io/mailslurp-client-python/api/wait_for_controller_api.html) to wait for an expected email count to be satisfied and then return those emails.
 
 ```python
 def receive_email_and_extract_content_example():
@@ -253,4 +275,4 @@ def test_validate_email(self):
 
 ## SDK Documentation
 
-See the [guides page](https://www.mailslurp.com/guides/) or [the examples](https://www.github.com/mailslurp/examples) or the [Method Documentation](https://docs.mailslurp.com/ruby/docs/) for full usage.
+See the [guides page](https://www.mailslurp.com/guides/) or [the examples](https://www.github.com/mailslurp/examples) or the [Method Documentation](https://mailslurp.github.io/mailslurp-client-python/) for full usage.
