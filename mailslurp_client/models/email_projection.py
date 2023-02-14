@@ -38,16 +38,16 @@ class EmailProjection(object):
         '_from': 'str',
         'subject': 'str',
         'inbox_id': 'str',
-        'created_at': 'datetime',
         'attachments': 'list[str]',
+        'created_at': 'datetime',
         'to': 'list[str]',
         'bcc': 'list[str]',
         'cc': 'list[str]',
         'domain_id': 'str',
-        'body_md5_hash': 'str',
         'read': 'bool',
         'body_excerpt': 'str',
-        'team_access': 'bool'
+        'team_access': 'bool',
+        'body_md5_hash': 'str'
     }
 
     attribute_map = {
@@ -55,19 +55,19 @@ class EmailProjection(object):
         '_from': 'from',
         'subject': 'subject',
         'inbox_id': 'inboxId',
-        'created_at': 'createdAt',
         'attachments': 'attachments',
+        'created_at': 'createdAt',
         'to': 'to',
         'bcc': 'bcc',
         'cc': 'cc',
         'domain_id': 'domainId',
-        'body_md5_hash': 'bodyMD5Hash',
         'read': 'read',
         'body_excerpt': 'bodyExcerpt',
-        'team_access': 'teamAccess'
+        'team_access': 'teamAccess',
+        'body_md5_hash': 'bodyMD5Hash'
     }
 
-    def __init__(self, id=None, _from=None, subject=None, inbox_id=None, created_at=None, attachments=None, to=None, bcc=None, cc=None, domain_id=None, body_md5_hash=None, read=None, body_excerpt=None, team_access=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, _from=None, subject=None, inbox_id=None, attachments=None, created_at=None, to=None, bcc=None, cc=None, domain_id=None, read=None, body_excerpt=None, team_access=None, body_md5_hash=None, local_vars_configuration=None):  # noqa: E501
         """EmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -77,32 +77,32 @@ class EmailProjection(object):
         self.__from = None
         self._subject = None
         self._inbox_id = None
-        self._created_at = None
         self._attachments = None
+        self._created_at = None
         self._to = None
         self._bcc = None
         self._cc = None
         self._domain_id = None
-        self._body_md5_hash = None
         self._read = None
         self._body_excerpt = None
         self._team_access = None
+        self._body_md5_hash = None
         self.discriminator = None
 
         self.id = id
         self._from = _from
         self.subject = subject
         self.inbox_id = inbox_id
-        self.created_at = created_at
         self.attachments = attachments
+        self.created_at = created_at
         self.to = to
         self.bcc = bcc
         self.cc = cc
         self.domain_id = domain_id
-        self.body_md5_hash = body_md5_hash
         self.read = read
         self.body_excerpt = body_excerpt
         self.team_access = team_access
+        self.body_md5_hash = body_md5_hash
 
     @property
     def id(self):
@@ -193,6 +193,27 @@ class EmailProjection(object):
         self._inbox_id = inbox_id
 
     @property
+    def attachments(self):
+        """Gets the attachments of this EmailProjection.  # noqa: E501
+
+
+        :return: The attachments of this EmailProjection.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._attachments
+
+    @attachments.setter
+    def attachments(self, attachments):
+        """Sets the attachments of this EmailProjection.
+
+
+        :param attachments: The attachments of this EmailProjection.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._attachments = attachments
+
+    @property
     def created_at(self):
         """Gets the created_at of this EmailProjection.  # noqa: E501
 
@@ -214,27 +235,6 @@ class EmailProjection(object):
             raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
-
-    @property
-    def attachments(self):
-        """Gets the attachments of this EmailProjection.  # noqa: E501
-
-
-        :return: The attachments of this EmailProjection.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._attachments
-
-    @attachments.setter
-    def attachments(self, attachments):
-        """Sets the attachments of this EmailProjection.
-
-
-        :param attachments: The attachments of this EmailProjection.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._attachments = attachments
 
     @property
     def to(self):
@@ -323,27 +323,6 @@ class EmailProjection(object):
         self._domain_id = domain_id
 
     @property
-    def body_md5_hash(self):
-        """Gets the body_md5_hash of this EmailProjection.  # noqa: E501
-
-
-        :return: The body_md5_hash of this EmailProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._body_md5_hash
-
-    @body_md5_hash.setter
-    def body_md5_hash(self, body_md5_hash):
-        """Sets the body_md5_hash of this EmailProjection.
-
-
-        :param body_md5_hash: The body_md5_hash of this EmailProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._body_md5_hash = body_md5_hash
-
-    @property
     def read(self):
         """Gets the read of this EmailProjection.  # noqa: E501
 
@@ -409,6 +388,27 @@ class EmailProjection(object):
             raise ValueError("Invalid value for `team_access`, must not be `None`")  # noqa: E501
 
         self._team_access = team_access
+
+    @property
+    def body_md5_hash(self):
+        """Gets the body_md5_hash of this EmailProjection.  # noqa: E501
+
+
+        :return: The body_md5_hash of this EmailProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._body_md5_hash
+
+    @body_md5_hash.setter
+    def body_md5_hash(self, body_md5_hash):
+        """Sets the body_md5_hash of this EmailProjection.
+
+
+        :param body_md5_hash: The body_md5_hash of this EmailProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._body_md5_hash = body_md5_hash
 
     def to_dict(self):
         """Returns the model properties as a dict"""

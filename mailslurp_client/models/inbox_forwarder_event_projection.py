@@ -37,25 +37,25 @@ class InboxForwarderEventProjection(object):
         'message': 'str',
         'id': 'str',
         'status': 'str',
+        'forwarder_id': 'str',
         'email_id': 'str',
         'inbox_id': 'str',
         'user_id': 'str',
-        'created_at': 'datetime',
-        'forwarder_id': 'str'
+        'created_at': 'datetime'
     }
 
     attribute_map = {
         'message': 'message',
         'id': 'id',
         'status': 'status',
+        'forwarder_id': 'forwarderId',
         'email_id': 'emailId',
         'inbox_id': 'inboxId',
         'user_id': 'userId',
-        'created_at': 'createdAt',
-        'forwarder_id': 'forwarderId'
+        'created_at': 'createdAt'
     }
 
-    def __init__(self, message=None, id=None, status=None, email_id=None, inbox_id=None, user_id=None, created_at=None, forwarder_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, message=None, id=None, status=None, forwarder_id=None, email_id=None, inbox_id=None, user_id=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """InboxForwarderEventProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -64,21 +64,21 @@ class InboxForwarderEventProjection(object):
         self._message = None
         self._id = None
         self._status = None
+        self._forwarder_id = None
         self._email_id = None
         self._inbox_id = None
         self._user_id = None
         self._created_at = None
-        self._forwarder_id = None
         self.discriminator = None
 
         self.message = message
         self.id = id
         self.status = status
+        self.forwarder_id = forwarder_id
         self.email_id = email_id
         self.inbox_id = inbox_id
         self.user_id = user_id
         self.created_at = created_at
-        self.forwarder_id = forwarder_id
 
     @property
     def message(self):
@@ -148,6 +148,27 @@ class InboxForwarderEventProjection(object):
             )
 
         self._status = status
+
+    @property
+    def forwarder_id(self):
+        """Gets the forwarder_id of this InboxForwarderEventProjection.  # noqa: E501
+
+
+        :return: The forwarder_id of this InboxForwarderEventProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._forwarder_id
+
+    @forwarder_id.setter
+    def forwarder_id(self, forwarder_id):
+        """Sets the forwarder_id of this InboxForwarderEventProjection.
+
+
+        :param forwarder_id: The forwarder_id of this InboxForwarderEventProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._forwarder_id = forwarder_id
 
     @property
     def email_id(self):
@@ -234,27 +255,6 @@ class InboxForwarderEventProjection(object):
             raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
-
-    @property
-    def forwarder_id(self):
-        """Gets the forwarder_id of this InboxForwarderEventProjection.  # noqa: E501
-
-
-        :return: The forwarder_id of this InboxForwarderEventProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._forwarder_id
-
-    @forwarder_id.setter
-    def forwarder_id(self, forwarder_id):
-        """Sets the forwarder_id of this InboxForwarderEventProjection.
-
-
-        :param forwarder_id: The forwarder_id of this InboxForwarderEventProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._forwarder_id = forwarder_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

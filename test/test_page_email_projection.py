@@ -43,10 +43,10 @@ class TestPageEmailProjection(unittest.TestCase):
                         from = '0', 
                         subject = '0', 
                         inbox_id = '0', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         attachments = [
                             '0'
                             ], 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         to = [
                             '0'
                             ], 
@@ -57,33 +57,33 @@ class TestPageEmailProjection(unittest.TestCase):
                             '0'
                             ], 
                         domain_id = '0', 
-                        body_md5_hash = '0', 
                         read = True, 
                         body_excerpt = '0', 
-                        team_access = True, )
+                        team_access = True, 
+                        body_md5_hash = '0', )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
                     offset = 56, 
                     sort = mailslurp_client.models.sort.Sort(
                         empty = True, 
-                        sorted = True, 
-                        unsorted = True, ), 
+                        unsorted = True, 
+                        sorted = True, ), 
                     page_number = 56, 
                     page_size = 56, 
                     paged = True, 
                     unpaged = True, ), 
                 total = 56, 
-                last = True, 
-                total_elements = 56, 
                 total_pages = 56, 
+                total_elements = 56, 
+                last = True, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
-                    sorted = True, 
-                    unsorted = True, ), 
-                first = True, 
+                    unsorted = True, 
+                    sorted = True, ), 
                 number_of_elements = 56, 
+                first = True, 
                 empty = True
             )
         else :

@@ -34,6 +34,10 @@ class ImapSmtpAccessDetails(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'secure_smtp_server_host': 'str',
+        'secure_smtp_server_port': 'int',
+        'secure_smtp_username': 'str',
+        'secure_smtp_password': 'str',
         'smtp_server_host': 'str',
         'smtp_server_port': 'int',
         'smtp_username': 'str',
@@ -45,6 +49,10 @@ class ImapSmtpAccessDetails(object):
     }
 
     attribute_map = {
+        'secure_smtp_server_host': 'secureSmtpServerHost',
+        'secure_smtp_server_port': 'secureSmtpServerPort',
+        'secure_smtp_username': 'secureSmtpUsername',
+        'secure_smtp_password': 'secureSmtpPassword',
         'smtp_server_host': 'smtpServerHost',
         'smtp_server_port': 'smtpServerPort',
         'smtp_username': 'smtpUsername',
@@ -55,12 +63,16 @@ class ImapSmtpAccessDetails(object):
         'imap_password': 'imapPassword'
     }
 
-    def __init__(self, smtp_server_host=None, smtp_server_port=None, smtp_username=None, smtp_password=None, imap_server_host=None, imap_server_port=None, imap_username=None, imap_password=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, secure_smtp_server_host=None, secure_smtp_server_port=None, secure_smtp_username=None, secure_smtp_password=None, smtp_server_host=None, smtp_server_port=None, smtp_username=None, smtp_password=None, imap_server_host=None, imap_server_port=None, imap_username=None, imap_password=None, local_vars_configuration=None):  # noqa: E501
         """ImapSmtpAccessDetails - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._secure_smtp_server_host = None
+        self._secure_smtp_server_port = None
+        self._secure_smtp_username = None
+        self._secure_smtp_password = None
         self._smtp_server_host = None
         self._smtp_server_port = None
         self._smtp_username = None
@@ -71,6 +83,10 @@ class ImapSmtpAccessDetails(object):
         self._imap_password = None
         self.discriminator = None
 
+        self.secure_smtp_server_host = secure_smtp_server_host
+        self.secure_smtp_server_port = secure_smtp_server_port
+        self.secure_smtp_username = secure_smtp_username
+        self.secure_smtp_password = secure_smtp_password
         self.smtp_server_host = smtp_server_host
         self.smtp_server_port = smtp_server_port
         self.smtp_username = smtp_username
@@ -79,6 +95,106 @@ class ImapSmtpAccessDetails(object):
         self.imap_server_port = imap_server_port
         self.imap_username = imap_username
         self.imap_password = imap_password
+
+    @property
+    def secure_smtp_server_host(self):
+        """Gets the secure_smtp_server_host of this ImapSmtpAccessDetails.  # noqa: E501
+
+        Secure TLS SMTP server host domain  # noqa: E501
+
+        :return: The secure_smtp_server_host of this ImapSmtpAccessDetails.  # noqa: E501
+        :rtype: str
+        """
+        return self._secure_smtp_server_host
+
+    @secure_smtp_server_host.setter
+    def secure_smtp_server_host(self, secure_smtp_server_host):
+        """Sets the secure_smtp_server_host of this ImapSmtpAccessDetails.
+
+        Secure TLS SMTP server host domain  # noqa: E501
+
+        :param secure_smtp_server_host: The secure_smtp_server_host of this ImapSmtpAccessDetails.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and secure_smtp_server_host is None:  # noqa: E501
+            raise ValueError("Invalid value for `secure_smtp_server_host`, must not be `None`")  # noqa: E501
+
+        self._secure_smtp_server_host = secure_smtp_server_host
+
+    @property
+    def secure_smtp_server_port(self):
+        """Gets the secure_smtp_server_port of this ImapSmtpAccessDetails.  # noqa: E501
+
+        Secure TLS SMTP server host port  # noqa: E501
+
+        :return: The secure_smtp_server_port of this ImapSmtpAccessDetails.  # noqa: E501
+        :rtype: int
+        """
+        return self._secure_smtp_server_port
+
+    @secure_smtp_server_port.setter
+    def secure_smtp_server_port(self, secure_smtp_server_port):
+        """Sets the secure_smtp_server_port of this ImapSmtpAccessDetails.
+
+        Secure TLS SMTP server host port  # noqa: E501
+
+        :param secure_smtp_server_port: The secure_smtp_server_port of this ImapSmtpAccessDetails.  # noqa: E501
+        :type: int
+        """
+        if self.local_vars_configuration.client_side_validation and secure_smtp_server_port is None:  # noqa: E501
+            raise ValueError("Invalid value for `secure_smtp_server_port`, must not be `None`")  # noqa: E501
+
+        self._secure_smtp_server_port = secure_smtp_server_port
+
+    @property
+    def secure_smtp_username(self):
+        """Gets the secure_smtp_username of this ImapSmtpAccessDetails.  # noqa: E501
+
+        Secure TLS SMTP username for login  # noqa: E501
+
+        :return: The secure_smtp_username of this ImapSmtpAccessDetails.  # noqa: E501
+        :rtype: str
+        """
+        return self._secure_smtp_username
+
+    @secure_smtp_username.setter
+    def secure_smtp_username(self, secure_smtp_username):
+        """Sets the secure_smtp_username of this ImapSmtpAccessDetails.
+
+        Secure TLS SMTP username for login  # noqa: E501
+
+        :param secure_smtp_username: The secure_smtp_username of this ImapSmtpAccessDetails.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and secure_smtp_username is None:  # noqa: E501
+            raise ValueError("Invalid value for `secure_smtp_username`, must not be `None`")  # noqa: E501
+
+        self._secure_smtp_username = secure_smtp_username
+
+    @property
+    def secure_smtp_password(self):
+        """Gets the secure_smtp_password of this ImapSmtpAccessDetails.  # noqa: E501
+
+        Secure TLS SMTP password for login  # noqa: E501
+
+        :return: The secure_smtp_password of this ImapSmtpAccessDetails.  # noqa: E501
+        :rtype: str
+        """
+        return self._secure_smtp_password
+
+    @secure_smtp_password.setter
+    def secure_smtp_password(self, secure_smtp_password):
+        """Sets the secure_smtp_password of this ImapSmtpAccessDetails.
+
+        Secure TLS SMTP password for login  # noqa: E501
+
+        :param secure_smtp_password: The secure_smtp_password of this ImapSmtpAccessDetails.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and secure_smtp_password is None:  # noqa: E501
+            raise ValueError("Invalid value for `secure_smtp_password`, must not be `None`")  # noqa: E501
+
+        self._secure_smtp_password = secure_smtp_password
 
     @property
     def smtp_server_host(self):
@@ -159,7 +275,7 @@ class ImapSmtpAccessDetails(object):
     def smtp_password(self):
         """Gets the smtp_password of this ImapSmtpAccessDetails.  # noqa: E501
 
-        SMTP  for login  # noqa: E501
+        SMTP password for login  # noqa: E501
 
         :return: The smtp_password of this ImapSmtpAccessDetails.  # noqa: E501
         :rtype: str
@@ -170,7 +286,7 @@ class ImapSmtpAccessDetails(object):
     def smtp_password(self, smtp_password):
         """Sets the smtp_password of this ImapSmtpAccessDetails.
 
-        SMTP  for login  # noqa: E501
+        SMTP password for login  # noqa: E501
 
         :param smtp_password: The smtp_password of this ImapSmtpAccessDetails.  # noqa: E501
         :type: str
