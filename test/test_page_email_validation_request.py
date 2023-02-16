@@ -50,24 +50,24 @@ class TestPageEmailValidationRequest(unittest.TestCase):
                     offset = 56, 
                     sort = mailslurp_client.models.sort.Sort(
                         empty = True, 
-                        unsorted = True, 
-                        sorted = True, ), 
+                        sorted = True, 
+                        unsorted = True, ), 
                     page_number = 56, 
                     page_size = 56, 
                     paged = True, 
                     unpaged = True, ), 
                 total = 56, 
-                total_pages = 56, 
-                total_elements = 56, 
                 last = True, 
+                total_elements = 56, 
+                total_pages = 56, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
-                    unsorted = True, 
-                    sorted = True, ), 
-                number_of_elements = 56, 
+                    sorted = True, 
+                    unsorted = True, ), 
                 first = True, 
+                number_of_elements = 56, 
                 empty = True
             )
         else :

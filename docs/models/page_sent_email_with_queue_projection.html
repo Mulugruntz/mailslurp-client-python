@@ -75,9 +75,9 @@ class PageSentEmailWithQueueProjection(object):
         &#39;total&#39;: &#39;int&#39;,
         &#39;size&#39;: &#39;int&#39;,
         &#39;number&#39;: &#39;int&#39;,
-        &#39;total_pages&#39;: &#39;int&#39;,
         &#39;number_of_elements&#39;: &#39;int&#39;,
         &#39;total_elements&#39;: &#39;int&#39;,
+        &#39;total_pages&#39;: &#39;int&#39;,
         &#39;last&#39;: &#39;bool&#39;,
         &#39;sort&#39;: &#39;Sort&#39;,
         &#39;first&#39;: &#39;bool&#39;,
@@ -90,16 +90,16 @@ class PageSentEmailWithQueueProjection(object):
         &#39;total&#39;: &#39;total&#39;,
         &#39;size&#39;: &#39;size&#39;,
         &#39;number&#39;: &#39;number&#39;,
-        &#39;total_pages&#39;: &#39;totalPages&#39;,
         &#39;number_of_elements&#39;: &#39;numberOfElements&#39;,
         &#39;total_elements&#39;: &#39;totalElements&#39;,
+        &#39;total_pages&#39;: &#39;totalPages&#39;,
         &#39;last&#39;: &#39;last&#39;,
         &#39;sort&#39;: &#39;sort&#39;,
         &#39;first&#39;: &#39;first&#39;,
         &#39;empty&#39;: &#39;empty&#39;
     }
 
-    def __init__(self, content=None, pageable=None, total=None, size=None, number=None, total_pages=None, number_of_elements=None, total_elements=None, last=None, sort=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content=None, pageable=None, total=None, size=None, number=None, number_of_elements=None, total_elements=None, total_pages=None, last=None, sort=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;PageSentEmailWithQueueProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -110,9 +110,9 @@ class PageSentEmailWithQueueProjection(object):
         self._total = None
         self._size = None
         self._number = None
-        self._total_pages = None
         self._number_of_elements = None
         self._total_elements = None
+        self._total_pages = None
         self._last = None
         self._sort = None
         self._first = None
@@ -126,9 +126,9 @@ class PageSentEmailWithQueueProjection(object):
             self.total = total
         self.size = size
         self.number = number
-        self.total_pages = total_pages
         self.number_of_elements = number_of_elements
         self.total_elements = total_elements
+        self.total_pages = total_pages
         if last is not None:
             self.last = last
         if sort is not None:
@@ -256,31 +256,6 @@ class PageSentEmailWithQueueProjection(object):
         self._number = number
 
     @property
-    def total_pages(self):
-        &#34;&#34;&#34;Gets the total_pages of this PageSentEmailWithQueueProjection.  # noqa: E501
-
-        Total number of pages available  # noqa: E501
-
-        :return: The total_pages of this PageSentEmailWithQueueProjection.  # noqa: E501
-        :rtype: int
-        &#34;&#34;&#34;
-        return self._total_pages
-
-    @total_pages.setter
-    def total_pages(self, total_pages):
-        &#34;&#34;&#34;Sets the total_pages of this PageSentEmailWithQueueProjection.
-
-        Total number of pages available  # noqa: E501
-
-        :param total_pages: The total_pages of this PageSentEmailWithQueueProjection.  # noqa: E501
-        :type: int
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and total_pages is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `total_pages`, must not be `None`&#34;)  # noqa: E501
-
-        self._total_pages = total_pages
-
-    @property
     def number_of_elements(self):
         &#34;&#34;&#34;Gets the number_of_elements of this PageSentEmailWithQueueProjection.  # noqa: E501
 
@@ -329,6 +304,31 @@ class PageSentEmailWithQueueProjection(object):
             raise ValueError(&#34;Invalid value for `total_elements`, must not be `None`&#34;)  # noqa: E501
 
         self._total_elements = total_elements
+
+    @property
+    def total_pages(self):
+        &#34;&#34;&#34;Gets the total_pages of this PageSentEmailWithQueueProjection.  # noqa: E501
+
+        Total number of pages available  # noqa: E501
+
+        :return: The total_pages of this PageSentEmailWithQueueProjection.  # noqa: E501
+        :rtype: int
+        &#34;&#34;&#34;
+        return self._total_pages
+
+    @total_pages.setter
+    def total_pages(self, total_pages):
+        &#34;&#34;&#34;Sets the total_pages of this PageSentEmailWithQueueProjection.
+
+        Total number of pages available  # noqa: E501
+
+        :param total_pages: The total_pages of this PageSentEmailWithQueueProjection.  # noqa: E501
+        :type: int
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and total_pages is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `total_pages`, must not be `None`&#34;)  # noqa: E501
+
+        self._total_pages = total_pages
 
     @property
     def last(self):
@@ -472,7 +472,7 @@ class PageSentEmailWithQueueProjection(object):
 <dl>
 <dt id="mailslurp_client.models.page_sent_email_with_queue_projection.PageSentEmailWithQueueProjection"><code class="flex name class">
 <span>class <span class="ident">PageSentEmailWithQueueProjection</span></span>
-<span>(</span><span>content=None, pageable=None, total=None, size=None, number=None, total_pages=None, number_of_elements=None, total_elements=None, last=None, sort=None, first=None, empty=None, local_vars_configuration=None)</span>
+<span>(</span><span>content=None, pageable=None, total=None, size=None, number=None, number_of_elements=None, total_elements=None, total_pages=None, last=None, sort=None, first=None, empty=None, local_vars_configuration=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>NOTE: This class is auto generated by OpenAPI Generator.
@@ -503,9 +503,9 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;total&#39;: &#39;int&#39;,
         &#39;size&#39;: &#39;int&#39;,
         &#39;number&#39;: &#39;int&#39;,
-        &#39;total_pages&#39;: &#39;int&#39;,
         &#39;number_of_elements&#39;: &#39;int&#39;,
         &#39;total_elements&#39;: &#39;int&#39;,
+        &#39;total_pages&#39;: &#39;int&#39;,
         &#39;last&#39;: &#39;bool&#39;,
         &#39;sort&#39;: &#39;Sort&#39;,
         &#39;first&#39;: &#39;bool&#39;,
@@ -518,16 +518,16 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;total&#39;: &#39;total&#39;,
         &#39;size&#39;: &#39;size&#39;,
         &#39;number&#39;: &#39;number&#39;,
-        &#39;total_pages&#39;: &#39;totalPages&#39;,
         &#39;number_of_elements&#39;: &#39;numberOfElements&#39;,
         &#39;total_elements&#39;: &#39;totalElements&#39;,
+        &#39;total_pages&#39;: &#39;totalPages&#39;,
         &#39;last&#39;: &#39;last&#39;,
         &#39;sort&#39;: &#39;sort&#39;,
         &#39;first&#39;: &#39;first&#39;,
         &#39;empty&#39;: &#39;empty&#39;
     }
 
-    def __init__(self, content=None, pageable=None, total=None, size=None, number=None, total_pages=None, number_of_elements=None, total_elements=None, last=None, sort=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content=None, pageable=None, total=None, size=None, number=None, number_of_elements=None, total_elements=None, total_pages=None, last=None, sort=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;PageSentEmailWithQueueProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -538,9 +538,9 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._total = None
         self._size = None
         self._number = None
-        self._total_pages = None
         self._number_of_elements = None
         self._total_elements = None
+        self._total_pages = None
         self._last = None
         self._sort = None
         self._first = None
@@ -554,9 +554,9 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             self.total = total
         self.size = size
         self.number = number
-        self.total_pages = total_pages
         self.number_of_elements = number_of_elements
         self.total_elements = total_elements
+        self.total_pages = total_pages
         if last is not None:
             self.last = last
         if sort is not None:
@@ -684,31 +684,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._number = number
 
     @property
-    def total_pages(self):
-        &#34;&#34;&#34;Gets the total_pages of this PageSentEmailWithQueueProjection.  # noqa: E501
-
-        Total number of pages available  # noqa: E501
-
-        :return: The total_pages of this PageSentEmailWithQueueProjection.  # noqa: E501
-        :rtype: int
-        &#34;&#34;&#34;
-        return self._total_pages
-
-    @total_pages.setter
-    def total_pages(self, total_pages):
-        &#34;&#34;&#34;Sets the total_pages of this PageSentEmailWithQueueProjection.
-
-        Total number of pages available  # noqa: E501
-
-        :param total_pages: The total_pages of this PageSentEmailWithQueueProjection.  # noqa: E501
-        :type: int
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and total_pages is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `total_pages`, must not be `None`&#34;)  # noqa: E501
-
-        self._total_pages = total_pages
-
-    @property
     def number_of_elements(self):
         &#34;&#34;&#34;Gets the number_of_elements of this PageSentEmailWithQueueProjection.  # noqa: E501
 
@@ -757,6 +732,31 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             raise ValueError(&#34;Invalid value for `total_elements`, must not be `None`&#34;)  # noqa: E501
 
         self._total_elements = total_elements
+
+    @property
+    def total_pages(self):
+        &#34;&#34;&#34;Gets the total_pages of this PageSentEmailWithQueueProjection.  # noqa: E501
+
+        Total number of pages available  # noqa: E501
+
+        :return: The total_pages of this PageSentEmailWithQueueProjection.  # noqa: E501
+        :rtype: int
+        &#34;&#34;&#34;
+        return self._total_pages
+
+    @total_pages.setter
+    def total_pages(self, total_pages):
+        &#34;&#34;&#34;Sets the total_pages of this PageSentEmailWithQueueProjection.
+
+        Total number of pages available  # noqa: E501
+
+        :param total_pages: The total_pages of this PageSentEmailWithQueueProjection.  # noqa: E501
+        :type: int
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and total_pages is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `total_pages`, must not be `None`&#34;)  # noqa: E501
+
+        self._total_pages = total_pages
 
     @property
     def last(self):

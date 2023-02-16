@@ -37,14 +37,14 @@ class PageTemplateProjection(object):
         'content': 'list[TemplateProjection]',
         'pageable': 'PageableObject',
         'total': 'int',
-        'total_pages': 'int',
-        'total_elements': 'int',
         'last': 'bool',
+        'total_elements': 'int',
+        'total_pages': 'int',
         'size': 'int',
         'number': 'int',
         'sort': 'Sort',
-        'number_of_elements': 'int',
         'first': 'bool',
+        'number_of_elements': 'int',
         'empty': 'bool'
     }
 
@@ -52,18 +52,18 @@ class PageTemplateProjection(object):
         'content': 'content',
         'pageable': 'pageable',
         'total': 'total',
-        'total_pages': 'totalPages',
-        'total_elements': 'totalElements',
         'last': 'last',
+        'total_elements': 'totalElements',
+        'total_pages': 'totalPages',
         'size': 'size',
         'number': 'number',
         'sort': 'sort',
-        'number_of_elements': 'numberOfElements',
         'first': 'first',
+        'number_of_elements': 'numberOfElements',
         'empty': 'empty'
     }
 
-    def __init__(self, content=None, pageable=None, total=None, total_pages=None, total_elements=None, last=None, size=None, number=None, sort=None, number_of_elements=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content=None, pageable=None, total=None, last=None, total_elements=None, total_pages=None, size=None, number=None, sort=None, first=None, number_of_elements=None, empty=None, local_vars_configuration=None):  # noqa: E501
         """PageTemplateProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -72,14 +72,14 @@ class PageTemplateProjection(object):
         self._content = None
         self._pageable = None
         self._total = None
-        self._total_pages = None
-        self._total_elements = None
         self._last = None
+        self._total_elements = None
+        self._total_pages = None
         self._size = None
         self._number = None
         self._sort = None
-        self._number_of_elements = None
         self._first = None
+        self._number_of_elements = None
         self._empty = None
         self.discriminator = None
 
@@ -89,22 +89,22 @@ class PageTemplateProjection(object):
             self.pageable = pageable
         if total is not None:
             self.total = total
-        if total_pages is not None:
-            self.total_pages = total_pages
-        if total_elements is not None:
-            self.total_elements = total_elements
         if last is not None:
             self.last = last
+        if total_elements is not None:
+            self.total_elements = total_elements
+        if total_pages is not None:
+            self.total_pages = total_pages
         if size is not None:
             self.size = size
         if number is not None:
             self.number = number
         if sort is not None:
             self.sort = sort
-        if number_of_elements is not None:
-            self.number_of_elements = number_of_elements
         if first is not None:
             self.first = first
+        if number_of_elements is not None:
+            self.number_of_elements = number_of_elements
         if empty is not None:
             self.empty = empty
 
@@ -172,25 +172,25 @@ class PageTemplateProjection(object):
         self._total = total
 
     @property
-    def total_pages(self):
-        """Gets the total_pages of this PageTemplateProjection.  # noqa: E501
+    def last(self):
+        """Gets the last of this PageTemplateProjection.  # noqa: E501
 
 
-        :return: The total_pages of this PageTemplateProjection.  # noqa: E501
-        :rtype: int
+        :return: The last of this PageTemplateProjection.  # noqa: E501
+        :rtype: bool
         """
-        return self._total_pages
+        return self._last
 
-    @total_pages.setter
-    def total_pages(self, total_pages):
-        """Sets the total_pages of this PageTemplateProjection.
+    @last.setter
+    def last(self, last):
+        """Sets the last of this PageTemplateProjection.
 
 
-        :param total_pages: The total_pages of this PageTemplateProjection.  # noqa: E501
-        :type: int
+        :param last: The last of this PageTemplateProjection.  # noqa: E501
+        :type: bool
         """
 
-        self._total_pages = total_pages
+        self._last = last
 
     @property
     def total_elements(self):
@@ -214,25 +214,25 @@ class PageTemplateProjection(object):
         self._total_elements = total_elements
 
     @property
-    def last(self):
-        """Gets the last of this PageTemplateProjection.  # noqa: E501
+    def total_pages(self):
+        """Gets the total_pages of this PageTemplateProjection.  # noqa: E501
 
 
-        :return: The last of this PageTemplateProjection.  # noqa: E501
-        :rtype: bool
+        :return: The total_pages of this PageTemplateProjection.  # noqa: E501
+        :rtype: int
         """
-        return self._last
+        return self._total_pages
 
-    @last.setter
-    def last(self, last):
-        """Sets the last of this PageTemplateProjection.
+    @total_pages.setter
+    def total_pages(self, total_pages):
+        """Sets the total_pages of this PageTemplateProjection.
 
 
-        :param last: The last of this PageTemplateProjection.  # noqa: E501
-        :type: bool
+        :param total_pages: The total_pages of this PageTemplateProjection.  # noqa: E501
+        :type: int
         """
 
-        self._last = last
+        self._total_pages = total_pages
 
     @property
     def size(self):
@@ -298,27 +298,6 @@ class PageTemplateProjection(object):
         self._sort = sort
 
     @property
-    def number_of_elements(self):
-        """Gets the number_of_elements of this PageTemplateProjection.  # noqa: E501
-
-
-        :return: The number_of_elements of this PageTemplateProjection.  # noqa: E501
-        :rtype: int
-        """
-        return self._number_of_elements
-
-    @number_of_elements.setter
-    def number_of_elements(self, number_of_elements):
-        """Sets the number_of_elements of this PageTemplateProjection.
-
-
-        :param number_of_elements: The number_of_elements of this PageTemplateProjection.  # noqa: E501
-        :type: int
-        """
-
-        self._number_of_elements = number_of_elements
-
-    @property
     def first(self):
         """Gets the first of this PageTemplateProjection.  # noqa: E501
 
@@ -338,6 +317,27 @@ class PageTemplateProjection(object):
         """
 
         self._first = first
+
+    @property
+    def number_of_elements(self):
+        """Gets the number_of_elements of this PageTemplateProjection.  # noqa: E501
+
+
+        :return: The number_of_elements of this PageTemplateProjection.  # noqa: E501
+        :rtype: int
+        """
+        return self._number_of_elements
+
+    @number_of_elements.setter
+    def number_of_elements(self, number_of_elements):
+        """Sets the number_of_elements of this PageTemplateProjection.
+
+
+        :param number_of_elements: The number_of_elements of this PageTemplateProjection.  # noqa: E501
+        :type: int
+        """
+
+        self._number_of_elements = number_of_elements
 
     @property
     def empty(self):

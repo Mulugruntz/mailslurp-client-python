@@ -74,9 +74,9 @@ class SentEmailProjection(object):
         &#39;_from&#39;: &#39;str&#39;,
         &#39;user_id&#39;: &#39;str&#39;,
         &#39;subject&#39;: &#39;str&#39;,
+        &#39;inbox_id&#39;: &#39;str&#39;,
         &#39;attachments&#39;: &#39;list[str]&#39;,
         &#39;created_at&#39;: &#39;datetime&#39;,
-        &#39;inbox_id&#39;: &#39;str&#39;,
         &#39;to&#39;: &#39;list[str]&#39;,
         &#39;bcc&#39;: &#39;list[str]&#39;,
         &#39;cc&#39;: &#39;list[str]&#39;,
@@ -89,9 +89,9 @@ class SentEmailProjection(object):
         &#39;_from&#39;: &#39;from&#39;,
         &#39;user_id&#39;: &#39;userId&#39;,
         &#39;subject&#39;: &#39;subject&#39;,
+        &#39;inbox_id&#39;: &#39;inboxId&#39;,
         &#39;attachments&#39;: &#39;attachments&#39;,
         &#39;created_at&#39;: &#39;createdAt&#39;,
-        &#39;inbox_id&#39;: &#39;inboxId&#39;,
         &#39;to&#39;: &#39;to&#39;,
         &#39;bcc&#39;: &#39;bcc&#39;,
         &#39;cc&#39;: &#39;cc&#39;,
@@ -99,7 +99,7 @@ class SentEmailProjection(object):
         &#39;virtual_send&#39;: &#39;virtualSend&#39;
     }
 
-    def __init__(self, id=None, _from=None, user_id=None, subject=None, attachments=None, created_at=None, inbox_id=None, to=None, bcc=None, cc=None, body_md5_hash=None, virtual_send=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, _from=None, user_id=None, subject=None, inbox_id=None, attachments=None, created_at=None, to=None, bcc=None, cc=None, body_md5_hash=None, virtual_send=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;SentEmailProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -109,9 +109,9 @@ class SentEmailProjection(object):
         self.__from = None
         self._user_id = None
         self._subject = None
+        self._inbox_id = None
         self._attachments = None
         self._created_at = None
-        self._inbox_id = None
         self._to = None
         self._bcc = None
         self._cc = None
@@ -125,9 +125,9 @@ class SentEmailProjection(object):
         self.user_id = user_id
         if subject is not None:
             self.subject = subject
+        self.inbox_id = inbox_id
         self.attachments = attachments
         self.created_at = created_at
-        self.inbox_id = inbox_id
         self.to = to
         self.bcc = bcc
         self.cc = cc
@@ -224,6 +224,29 @@ class SentEmailProjection(object):
         self._subject = subject
 
     @property
+    def inbox_id(self):
+        &#34;&#34;&#34;Gets the inbox_id of this SentEmailProjection.  # noqa: E501
+
+
+        :return: The inbox_id of this SentEmailProjection.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._inbox_id
+
+    @inbox_id.setter
+    def inbox_id(self, inbox_id):
+        &#34;&#34;&#34;Sets the inbox_id of this SentEmailProjection.
+
+
+        :param inbox_id: The inbox_id of this SentEmailProjection.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `inbox_id`, must not be `None`&#34;)  # noqa: E501
+
+        self._inbox_id = inbox_id
+
+    @property
     def attachments(self):
         &#34;&#34;&#34;Gets the attachments of this SentEmailProjection.  # noqa: E501
 
@@ -268,29 +291,6 @@ class SentEmailProjection(object):
             raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
 
         self._created_at = created_at
-
-    @property
-    def inbox_id(self):
-        &#34;&#34;&#34;Gets the inbox_id of this SentEmailProjection.  # noqa: E501
-
-
-        :return: The inbox_id of this SentEmailProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._inbox_id
-
-    @inbox_id.setter
-    def inbox_id(self, inbox_id):
-        &#34;&#34;&#34;Sets the inbox_id of this SentEmailProjection.
-
-
-        :param inbox_id: The inbox_id of this SentEmailProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `inbox_id`, must not be `None`&#34;)  # noqa: E501
-
-        self._inbox_id = inbox_id
 
     @property
     def to(self):
@@ -463,7 +463,7 @@ class SentEmailProjection(object):
 <dl>
 <dt id="mailslurp_client.models.sent_email_projection.SentEmailProjection"><code class="flex name class">
 <span>class <span class="ident">SentEmailProjection</span></span>
-<span>(</span><span>id=None, user_id=None, subject=None, attachments=None, created_at=None, inbox_id=None, to=None, bcc=None, cc=None, body_md5_hash=None, virtual_send=None, local_vars_configuration=None)</span>
+<span>(</span><span>id=None, user_id=None, subject=None, inbox_id=None, attachments=None, created_at=None, to=None, bcc=None, cc=None, body_md5_hash=None, virtual_send=None, local_vars_configuration=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>NOTE: This class is auto generated by OpenAPI Generator.
@@ -493,9 +493,9 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;_from&#39;: &#39;str&#39;,
         &#39;user_id&#39;: &#39;str&#39;,
         &#39;subject&#39;: &#39;str&#39;,
+        &#39;inbox_id&#39;: &#39;str&#39;,
         &#39;attachments&#39;: &#39;list[str]&#39;,
         &#39;created_at&#39;: &#39;datetime&#39;,
-        &#39;inbox_id&#39;: &#39;str&#39;,
         &#39;to&#39;: &#39;list[str]&#39;,
         &#39;bcc&#39;: &#39;list[str]&#39;,
         &#39;cc&#39;: &#39;list[str]&#39;,
@@ -508,9 +508,9 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;_from&#39;: &#39;from&#39;,
         &#39;user_id&#39;: &#39;userId&#39;,
         &#39;subject&#39;: &#39;subject&#39;,
+        &#39;inbox_id&#39;: &#39;inboxId&#39;,
         &#39;attachments&#39;: &#39;attachments&#39;,
         &#39;created_at&#39;: &#39;createdAt&#39;,
-        &#39;inbox_id&#39;: &#39;inboxId&#39;,
         &#39;to&#39;: &#39;to&#39;,
         &#39;bcc&#39;: &#39;bcc&#39;,
         &#39;cc&#39;: &#39;cc&#39;,
@@ -518,7 +518,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;virtual_send&#39;: &#39;virtualSend&#39;
     }
 
-    def __init__(self, id=None, _from=None, user_id=None, subject=None, attachments=None, created_at=None, inbox_id=None, to=None, bcc=None, cc=None, body_md5_hash=None, virtual_send=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, _from=None, user_id=None, subject=None, inbox_id=None, attachments=None, created_at=None, to=None, bcc=None, cc=None, body_md5_hash=None, virtual_send=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;SentEmailProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -528,9 +528,9 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self.__from = None
         self._user_id = None
         self._subject = None
+        self._inbox_id = None
         self._attachments = None
         self._created_at = None
-        self._inbox_id = None
         self._to = None
         self._bcc = None
         self._cc = None
@@ -544,9 +544,9 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self.user_id = user_id
         if subject is not None:
             self.subject = subject
+        self.inbox_id = inbox_id
         self.attachments = attachments
         self.created_at = created_at
-        self.inbox_id = inbox_id
         self.to = to
         self.bcc = bcc
         self.cc = cc
@@ -643,6 +643,29 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._subject = subject
 
     @property
+    def inbox_id(self):
+        &#34;&#34;&#34;Gets the inbox_id of this SentEmailProjection.  # noqa: E501
+
+
+        :return: The inbox_id of this SentEmailProjection.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._inbox_id
+
+    @inbox_id.setter
+    def inbox_id(self, inbox_id):
+        &#34;&#34;&#34;Sets the inbox_id of this SentEmailProjection.
+
+
+        :param inbox_id: The inbox_id of this SentEmailProjection.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `inbox_id`, must not be `None`&#34;)  # noqa: E501
+
+        self._inbox_id = inbox_id
+
+    @property
     def attachments(self):
         &#34;&#34;&#34;Gets the attachments of this SentEmailProjection.  # noqa: E501
 
@@ -687,29 +710,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
 
         self._created_at = created_at
-
-    @property
-    def inbox_id(self):
-        &#34;&#34;&#34;Gets the inbox_id of this SentEmailProjection.  # noqa: E501
-
-
-        :return: The inbox_id of this SentEmailProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._inbox_id
-
-    @inbox_id.setter
-    def inbox_id(self, inbox_id):
-        &#34;&#34;&#34;Sets the inbox_id of this SentEmailProjection.
-
-
-        :param inbox_id: The inbox_id of this SentEmailProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `inbox_id`, must not be `None`&#34;)  # noqa: E501
-
-        self._inbox_id = inbox_id
 
     @property
     def to(self):

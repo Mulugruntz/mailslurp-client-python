@@ -72,20 +72,20 @@ class PhoneNumberProjection(object):
     openapi_types = {
         &#39;id&#39;: &#39;str&#39;,
         &#39;user_id&#39;: &#39;str&#39;,
+        &#39;phone_country&#39;: &#39;str&#39;,
         &#39;created_at&#39;: &#39;datetime&#39;,
-        &#39;phone_number&#39;: &#39;str&#39;,
-        &#39;phone_country&#39;: &#39;str&#39;
+        &#39;phone_number&#39;: &#39;str&#39;
     }
 
     attribute_map = {
         &#39;id&#39;: &#39;id&#39;,
         &#39;user_id&#39;: &#39;userId&#39;,
+        &#39;phone_country&#39;: &#39;phoneCountry&#39;,
         &#39;created_at&#39;: &#39;createdAt&#39;,
-        &#39;phone_number&#39;: &#39;phoneNumber&#39;,
-        &#39;phone_country&#39;: &#39;phoneCountry&#39;
+        &#39;phone_number&#39;: &#39;phoneNumber&#39;
     }
 
-    def __init__(self, id=None, user_id=None, created_at=None, phone_number=None, phone_country=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, phone_country=None, created_at=None, phone_number=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;PhoneNumberProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -93,16 +93,16 @@ class PhoneNumberProjection(object):
 
         self._id = None
         self._user_id = None
+        self._phone_country = None
         self._created_at = None
         self._phone_number = None
-        self._phone_country = None
         self.discriminator = None
 
         self.id = id
         self.user_id = user_id
+        self.phone_country = phone_country
         self.created_at = created_at
         self.phone_number = phone_number
-        self.phone_country = phone_country
 
     @property
     def id(self):
@@ -151,6 +151,35 @@ class PhoneNumberProjection(object):
         self._user_id = user_id
 
     @property
+    def phone_country(self):
+        &#34;&#34;&#34;Gets the phone_country of this PhoneNumberProjection.  # noqa: E501
+
+
+        :return: The phone_country of this PhoneNumberProjection.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._phone_country
+
+    @phone_country.setter
+    def phone_country(self, phone_country):
+        &#34;&#34;&#34;Sets the phone_country of this PhoneNumberProjection.
+
+
+        :param phone_country: The phone_country of this PhoneNumberProjection.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and phone_country is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `phone_country`, must not be `None`&#34;)  # noqa: E501
+        allowed_values = [&#34;US&#34;, &#34;GB&#34;]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and phone_country not in allowed_values:  # noqa: E501
+            raise ValueError(
+                &#34;Invalid value for `phone_country` ({0}), must be one of {1}&#34;  # noqa: E501
+                .format(phone_country, allowed_values)
+            )
+
+        self._phone_country = phone_country
+
+    @property
     def created_at(self):
         &#34;&#34;&#34;Gets the created_at of this PhoneNumberProjection.  # noqa: E501
 
@@ -195,35 +224,6 @@ class PhoneNumberProjection(object):
             raise ValueError(&#34;Invalid value for `phone_number`, must not be `None`&#34;)  # noqa: E501
 
         self._phone_number = phone_number
-
-    @property
-    def phone_country(self):
-        &#34;&#34;&#34;Gets the phone_country of this PhoneNumberProjection.  # noqa: E501
-
-
-        :return: The phone_country of this PhoneNumberProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._phone_country
-
-    @phone_country.setter
-    def phone_country(self, phone_country):
-        &#34;&#34;&#34;Sets the phone_country of this PhoneNumberProjection.
-
-
-        :param phone_country: The phone_country of this PhoneNumberProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and phone_country is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `phone_country`, must not be `None`&#34;)  # noqa: E501
-        allowed_values = [&#34;US&#34;, &#34;GB&#34;]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and phone_country not in allowed_values:  # noqa: E501
-            raise ValueError(
-                &#34;Invalid value for `phone_country` ({0}), must be one of {1}&#34;  # noqa: E501
-                .format(phone_country, allowed_values)
-            )
-
-        self._phone_country = phone_country
 
     def to_dict(self):
         &#34;&#34;&#34;Returns the model properties as a dict&#34;&#34;&#34;
@@ -283,7 +283,7 @@ class PhoneNumberProjection(object):
 <dl>
 <dt id="mailslurp_client.models.phone_number_projection.PhoneNumberProjection"><code class="flex name class">
 <span>class <span class="ident">PhoneNumberProjection</span></span>
-<span>(</span><span>id=None, user_id=None, created_at=None, phone_number=None, phone_country=None, local_vars_configuration=None)</span>
+<span>(</span><span>id=None, user_id=None, phone_country=None, created_at=None, phone_number=None, local_vars_configuration=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>NOTE: This class is auto generated by OpenAPI Generator.
@@ -311,20 +311,20 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
     openapi_types = {
         &#39;id&#39;: &#39;str&#39;,
         &#39;user_id&#39;: &#39;str&#39;,
+        &#39;phone_country&#39;: &#39;str&#39;,
         &#39;created_at&#39;: &#39;datetime&#39;,
-        &#39;phone_number&#39;: &#39;str&#39;,
-        &#39;phone_country&#39;: &#39;str&#39;
+        &#39;phone_number&#39;: &#39;str&#39;
     }
 
     attribute_map = {
         &#39;id&#39;: &#39;id&#39;,
         &#39;user_id&#39;: &#39;userId&#39;,
+        &#39;phone_country&#39;: &#39;phoneCountry&#39;,
         &#39;created_at&#39;: &#39;createdAt&#39;,
-        &#39;phone_number&#39;: &#39;phoneNumber&#39;,
-        &#39;phone_country&#39;: &#39;phoneCountry&#39;
+        &#39;phone_number&#39;: &#39;phoneNumber&#39;
     }
 
-    def __init__(self, id=None, user_id=None, created_at=None, phone_number=None, phone_country=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, phone_country=None, created_at=None, phone_number=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;PhoneNumberProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -332,16 +332,16 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
 
         self._id = None
         self._user_id = None
+        self._phone_country = None
         self._created_at = None
         self._phone_number = None
-        self._phone_country = None
         self.discriminator = None
 
         self.id = id
         self.user_id = user_id
+        self.phone_country = phone_country
         self.created_at = created_at
         self.phone_number = phone_number
-        self.phone_country = phone_country
 
     @property
     def id(self):
@@ -390,6 +390,35 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._user_id = user_id
 
     @property
+    def phone_country(self):
+        &#34;&#34;&#34;Gets the phone_country of this PhoneNumberProjection.  # noqa: E501
+
+
+        :return: The phone_country of this PhoneNumberProjection.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._phone_country
+
+    @phone_country.setter
+    def phone_country(self, phone_country):
+        &#34;&#34;&#34;Sets the phone_country of this PhoneNumberProjection.
+
+
+        :param phone_country: The phone_country of this PhoneNumberProjection.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and phone_country is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `phone_country`, must not be `None`&#34;)  # noqa: E501
+        allowed_values = [&#34;US&#34;, &#34;GB&#34;]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and phone_country not in allowed_values:  # noqa: E501
+            raise ValueError(
+                &#34;Invalid value for `phone_country` ({0}), must be one of {1}&#34;  # noqa: E501
+                .format(phone_country, allowed_values)
+            )
+
+        self._phone_country = phone_country
+
+    @property
     def created_at(self):
         &#34;&#34;&#34;Gets the created_at of this PhoneNumberProjection.  # noqa: E501
 
@@ -434,35 +463,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             raise ValueError(&#34;Invalid value for `phone_number`, must not be `None`&#34;)  # noqa: E501
 
         self._phone_number = phone_number
-
-    @property
-    def phone_country(self):
-        &#34;&#34;&#34;Gets the phone_country of this PhoneNumberProjection.  # noqa: E501
-
-
-        :return: The phone_country of this PhoneNumberProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._phone_country
-
-    @phone_country.setter
-    def phone_country(self, phone_country):
-        &#34;&#34;&#34;Sets the phone_country of this PhoneNumberProjection.
-
-
-        :param phone_country: The phone_country of this PhoneNumberProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and phone_country is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `phone_country`, must not be `None`&#34;)  # noqa: E501
-        allowed_values = [&#34;US&#34;, &#34;GB&#34;]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and phone_country not in allowed_values:  # noqa: E501
-            raise ValueError(
-                &#34;Invalid value for `phone_country` ({0}), must be one of {1}&#34;  # noqa: E501
-                .format(phone_country, allowed_values)
-            )
-
-        self._phone_country = phone_country
 
     def to_dict(self):
         &#34;&#34;&#34;Returns the model properties as a dict&#34;&#34;&#34;
