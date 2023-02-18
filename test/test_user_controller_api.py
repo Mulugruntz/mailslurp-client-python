@@ -16,15 +16,15 @@ from __future__ import absolute_import
 import unittest
 
 import mailslurp_client
-from mailslurp_client.api.api_user_controller_api import ApiUserControllerApi  # noqa: E501
+from mailslurp_client.api.user_controller_api import UserControllerApi  # noqa: E501
 from mailslurp_client.rest import ApiException
 
 
-class TestApiUserControllerApi(unittest.TestCase):
-    """ApiUserControllerApi unit test stubs"""
+class TestUserControllerApi(unittest.TestCase):
+    """UserControllerApi unit test stubs"""
 
     def setUp(self):
-        self.api = mailslurp_client.api.api_user_controller_api.ApiUserControllerApi()  # noqa: E501
+        self.api = mailslurp_client.api.user_controller_api.UserControllerApi()  # noqa: E501
 
     def tearDown(self):
         pass

@@ -34,6 +34,8 @@ class DomainNameRecord(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'label': 'str',
+        'required': 'bool',
         'record_type': 'str',
         'name': 'str',
         'record_entries': 'list[str]',
@@ -41,28 +43,88 @@ class DomainNameRecord(object):
     }
 
     attribute_map = {
+        'label': 'label',
+        'required': 'required',
         'record_type': 'recordType',
         'name': 'name',
         'record_entries': 'recordEntries',
         'ttl': 'ttl'
     }
 
-    def __init__(self, record_type=None, name=None, record_entries=None, ttl=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, label=None, required=None, record_type=None, name=None, record_entries=None, ttl=None, local_vars_configuration=None):  # noqa: E501
         """DomainNameRecord - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._label = None
+        self._required = None
         self._record_type = None
         self._name = None
         self._record_entries = None
         self._ttl = None
         self.discriminator = None
 
+        self.label = label
+        self.required = required
         self.record_type = record_type
         self.name = name
         self.record_entries = record_entries
         self.ttl = ttl
+
+    @property
+    def label(self):
+        """Gets the label of this DomainNameRecord.  # noqa: E501
+
+        Domain Name Server Record Label  # noqa: E501
+
+        :return: The label of this DomainNameRecord.  # noqa: E501
+        :rtype: str
+        """
+        return self._label
+
+    @label.setter
+    def label(self, label):
+        """Sets the label of this DomainNameRecord.
+
+        Domain Name Server Record Label  # noqa: E501
+
+        :param label: The label of this DomainNameRecord.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and label is None:  # noqa: E501
+            raise ValueError("Invalid value for `label`, must not be `None`")  # noqa: E501
+        allowed_values = ["VERIFICATION", "MX", "SPF", "DKIM", "DMARC"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and label not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `label` ({0}), must be one of {1}"  # noqa: E501
+                .format(label, allowed_values)
+            )
+
+        self._label = label
+
+    @property
+    def required(self):
+        """Gets the required of this DomainNameRecord.  # noqa: E501
+
+
+        :return: The required of this DomainNameRecord.  # noqa: E501
+        :rtype: bool
+        """
+        return self._required
+
+    @required.setter
+    def required(self, required):
+        """Sets the required of this DomainNameRecord.
+
+
+        :param required: The required of this DomainNameRecord.  # noqa: E501
+        :type: bool
+        """
+        if self.local_vars_configuration.client_side_validation and required is None:  # noqa: E501
+            raise ValueError("Invalid value for `required`, must not be `None`")  # noqa: E501
+
+        self._required = required
 
     @property
     def record_type(self):

@@ -37,6 +37,8 @@ class TestDomainNameRecord(unittest.TestCase):
         # model = mailslurp_client.models.domain_name_record.DomainNameRecord()  # noqa: E501
         if include_optional :
             return DomainNameRecord(
+                label = 'VERIFICATION', 
+                required = True, 
                 record_type = 'A', 
                 name = '0', 
                 record_entries = [
@@ -46,6 +48,8 @@ class TestDomainNameRecord(unittest.TestCase):
             )
         else :
             return DomainNameRecord(
+                label = 'VERIFICATION',
+                required = True,
                 record_type = 'A',
                 name = '0',
                 record_entries = [

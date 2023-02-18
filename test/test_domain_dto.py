@@ -47,6 +47,8 @@ class TestDomainDto(unittest.TestCase):
                 is_verified = True, 
                 domain_name_records = [
                     mailslurp_client.models.domain_name_record.DomainNameRecord(
+                        label = 'VERIFICATION', 
+                        required = True, 
                         record_type = 'A', 
                         name = '0', 
                         record_entries = [
@@ -71,6 +73,8 @@ class TestDomainDto(unittest.TestCase):
                 is_verified = True,
                 domain_name_records = [
                     mailslurp_client.models.domain_name_record.DomainNameRecord(
+                        label = 'VERIFICATION', 
+                        required = True, 
                         record_type = 'A', 
                         name = '0', 
                         record_entries = [
