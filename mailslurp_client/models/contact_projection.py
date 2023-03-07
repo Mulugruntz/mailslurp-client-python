@@ -36,6 +36,7 @@ class ContactProjection(object):
     openapi_types = {
         'id': 'str',
         'group_id': 'str',
+        'email_address': 'str',
         'created_at': 'datetime',
         'first_name': 'str',
         'last_name': 'str',
@@ -47,6 +48,7 @@ class ContactProjection(object):
     attribute_map = {
         'id': 'id',
         'group_id': 'groupId',
+        'email_address': 'emailAddress',
         'created_at': 'createdAt',
         'first_name': 'firstName',
         'last_name': 'lastName',
@@ -55,7 +57,7 @@ class ContactProjection(object):
         'opt_out': 'optOut'
     }
 
-    def __init__(self, id=None, group_id=None, created_at=None, first_name=None, last_name=None, company=None, email_addresses=None, opt_out=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, group_id=None, email_address=None, created_at=None, first_name=None, last_name=None, company=None, email_addresses=None, opt_out=None, local_vars_configuration=None):  # noqa: E501
         """ContactProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -63,6 +65,7 @@ class ContactProjection(object):
 
         self._id = None
         self._group_id = None
+        self._email_address = None
         self._created_at = None
         self._first_name = None
         self._last_name = None
@@ -73,6 +76,7 @@ class ContactProjection(object):
 
         self.id = id
         self.group_id = group_id
+        self.email_address = email_address
         self.created_at = created_at
         self.first_name = first_name
         self.last_name = last_name
@@ -123,6 +127,27 @@ class ContactProjection(object):
         """
 
         self._group_id = group_id
+
+    @property
+    def email_address(self):
+        """Gets the email_address of this ContactProjection.  # noqa: E501
+
+
+        :return: The email_address of this ContactProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._email_address
+
+    @email_address.setter
+    def email_address(self, email_address):
+        """Sets the email_address of this ContactProjection.
+
+
+        :param email_address: The email_address of this ContactProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._email_address = email_address
 
     @property
     def created_at(self):

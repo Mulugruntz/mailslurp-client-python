@@ -49,7 +49,8 @@ class TestCreateWebhookOptions(unittest.TestCase):
                             name = '0', 
                             value = '0', )
                         ], ), 
-                request_body_template = '0'
+                request_body_template = '0', 
+                ignore_insecure_ssl_certificates = True
             )
         else :
             return CreateWebhookOptions(

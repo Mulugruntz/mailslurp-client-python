@@ -39,6 +39,7 @@ class TestInboxForwarderDto(unittest.TestCase):
             return InboxForwarderDto(
                 id = '0', 
                 inbox_id = '0', 
+                name = '0', 
                 field = 'RECIPIENTS', 
                 match = '0', 
                 forward_to_recipients = [

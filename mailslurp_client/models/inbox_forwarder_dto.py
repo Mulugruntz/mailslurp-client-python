@@ -36,6 +36,7 @@ class InboxForwarderDto(object):
     openapi_types = {
         'id': 'str',
         'inbox_id': 'str',
+        'name': 'str',
         'field': 'str',
         'match': 'str',
         'forward_to_recipients': 'list[str]',
@@ -45,13 +46,14 @@ class InboxForwarderDto(object):
     attribute_map = {
         'id': 'id',
         'inbox_id': 'inboxId',
+        'name': 'name',
         'field': 'field',
         'match': 'match',
         'forward_to_recipients': 'forwardToRecipients',
         'created_at': 'createdAt'
     }
 
-    def __init__(self, id=None, inbox_id=None, field=None, match=None, forward_to_recipients=None, created_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, inbox_id=None, name=None, field=None, match=None, forward_to_recipients=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """InboxForwarderDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -59,6 +61,7 @@ class InboxForwarderDto(object):
 
         self._id = None
         self._inbox_id = None
+        self._name = None
         self._field = None
         self._match = None
         self._forward_to_recipients = None
@@ -67,6 +70,8 @@ class InboxForwarderDto(object):
 
         self.id = id
         self.inbox_id = inbox_id
+        if name is not None:
+            self.name = name
         self.field = field
         self.match = match
         self.forward_to_recipients = forward_to_recipients
@@ -117,6 +122,27 @@ class InboxForwarderDto(object):
             raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
+
+    @property
+    def name(self):
+        """Gets the name of this InboxForwarderDto.  # noqa: E501
+
+
+        :return: The name of this InboxForwarderDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._name
+
+    @name.setter
+    def name(self, name):
+        """Sets the name of this InboxForwarderDto.
+
+
+        :param name: The name of this InboxForwarderDto.  # noqa: E501
+        :type: str
+        """
+
+        self._name = name
 
     @property
     def field(self):

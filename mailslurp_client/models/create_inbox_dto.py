@@ -35,6 +35,8 @@ class CreateInboxDto(object):
     """
     openapi_types = {
         'email_address': 'str',
+        'domain_name': 'str',
+        'domain_id': 'str',
         'name': 'str',
         'description': 'str',
         'use_domain_pool': 'bool',
@@ -50,6 +52,8 @@ class CreateInboxDto(object):
 
     attribute_map = {
         'email_address': 'emailAddress',
+        'domain_name': 'domainName',
+        'domain_id': 'domainId',
         'name': 'name',
         'description': 'description',
         'use_domain_pool': 'useDomainPool',
@@ -63,13 +67,15 @@ class CreateInboxDto(object):
         'use_short_address': 'useShortAddress'
     }
 
-    def __init__(self, email_address=None, name=None, description=None, use_domain_pool=None, tags=None, expires_at=None, favourite=None, expires_in=None, allow_team_access=None, inbox_type=None, virtual_inbox=None, use_short_address=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, email_address=None, domain_name=None, domain_id=None, name=None, description=None, use_domain_pool=None, tags=None, expires_at=None, favourite=None, expires_in=None, allow_team_access=None, inbox_type=None, virtual_inbox=None, use_short_address=None, local_vars_configuration=None):  # noqa: E501
         """CreateInboxDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._email_address = None
+        self._domain_name = None
+        self._domain_id = None
         self._name = None
         self._description = None
         self._use_domain_pool = None
@@ -84,6 +90,8 @@ class CreateInboxDto(object):
         self.discriminator = None
 
         self.email_address = email_address
+        self.domain_name = domain_name
+        self.domain_id = domain_id
         self.name = name
         self.description = description
         self.use_domain_pool = use_domain_pool
@@ -118,6 +126,52 @@ class CreateInboxDto(object):
         """
 
         self._email_address = email_address
+
+    @property
+    def domain_name(self):
+        """Gets the domain_name of this CreateInboxDto.  # noqa: E501
+
+        FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the `emailAddress` option instead to specify the full custom inbox.  # noqa: E501
+
+        :return: The domain_name of this CreateInboxDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._domain_name
+
+    @domain_name.setter
+    def domain_name(self, domain_name):
+        """Sets the domain_name of this CreateInboxDto.
+
+        FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the `emailAddress` option instead to specify the full custom inbox.  # noqa: E501
+
+        :param domain_name: The domain_name of this CreateInboxDto.  # noqa: E501
+        :type: str
+        """
+
+        self._domain_name = domain_name
+
+    @property
+    def domain_id(self):
+        """Gets the domain_id of this CreateInboxDto.  # noqa: E501
+
+        ID of custom domain to use for email address.  # noqa: E501
+
+        :return: The domain_id of this CreateInboxDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._domain_id
+
+    @domain_id.setter
+    def domain_id(self, domain_id):
+        """Sets the domain_id of this CreateInboxDto.
+
+        ID of custom domain to use for email address.  # noqa: E501
+
+        :param domain_id: The domain_id of this CreateInboxDto.  # noqa: E501
+        :type: str
+        """
+
+        self._domain_id = domain_id
 
     @property
     def name(self):

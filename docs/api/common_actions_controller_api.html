@@ -95,6 +95,8 @@ class CommonActionsControllerApi(object):
         :param bool favourite:
         :param bool virtual_inbox:
         :param bool use_short_address:
+        :param str domain_name:
+        :param str domain_id:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -131,6 +133,8 @@ class CommonActionsControllerApi(object):
         :param bool favourite:
         :param bool virtual_inbox:
         :param bool use_short_address:
+        :param str domain_name:
+        :param str domain_id:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -159,7 +163,9 @@ class CommonActionsControllerApi(object):
             &#39;tags&#39;,
             &#39;favourite&#39;,
             &#39;virtual_inbox&#39;,
-            &#39;use_short_address&#39;
+            &#39;use_short_address&#39;,
+            &#39;domain_name&#39;,
+            &#39;domain_id&#39;
         ]
         all_params.extend(
             [
@@ -209,6 +215,10 @@ class CommonActionsControllerApi(object):
             query_params.append((&#39;virtualInbox&#39;, local_var_params[&#39;virtual_inbox&#39;]))  # noqa: E501
         if &#39;use_short_address&#39; in local_var_params and local_var_params[&#39;use_short_address&#39;] is not None:  # noqa: E501
             query_params.append((&#39;useShortAddress&#39;, local_var_params[&#39;use_short_address&#39;]))  # noqa: E501
+        if &#39;domain_name&#39; in local_var_params and local_var_params[&#39;domain_name&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;domainName&#39;, local_var_params[&#39;domain_name&#39;]))  # noqa: E501
+        if &#39;domain_id&#39; in local_var_params and local_var_params[&#39;domain_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
 
         header_params = {}
 
@@ -261,6 +271,8 @@ class CommonActionsControllerApi(object):
         :param bool favourite:
         :param bool virtual_inbox:
         :param bool use_short_address:
+        :param str domain_name:
+        :param str domain_id:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -297,6 +309,8 @@ class CommonActionsControllerApi(object):
         :param bool favourite:
         :param bool virtual_inbox:
         :param bool use_short_address:
+        :param str domain_name:
+        :param str domain_id:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -325,7 +339,9 @@ class CommonActionsControllerApi(object):
             &#39;tags&#39;,
             &#39;favourite&#39;,
             &#39;virtual_inbox&#39;,
-            &#39;use_short_address&#39;
+            &#39;use_short_address&#39;,
+            &#39;domain_name&#39;,
+            &#39;domain_id&#39;
         ]
         all_params.extend(
             [
@@ -375,6 +391,10 @@ class CommonActionsControllerApi(object):
             query_params.append((&#39;virtualInbox&#39;, local_var_params[&#39;virtual_inbox&#39;]))  # noqa: E501
         if &#39;use_short_address&#39; in local_var_params and local_var_params[&#39;use_short_address&#39;] is not None:  # noqa: E501
             query_params.append((&#39;useShortAddress&#39;, local_var_params[&#39;use_short_address&#39;]))  # noqa: E501
+        if &#39;domain_name&#39; in local_var_params and local_var_params[&#39;domain_name&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;domainName&#39;, local_var_params[&#39;domain_name&#39;]))  # noqa: E501
+        if &#39;domain_id&#39; in local_var_params and local_var_params[&#39;domain_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
 
         header_params = {}
 
@@ -795,6 +815,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param bool favourite:
         :param bool virtual_inbox:
         :param bool use_short_address:
+        :param str domain_name:
+        :param str domain_id:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -831,6 +853,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param bool favourite:
         :param bool virtual_inbox:
         :param bool use_short_address:
+        :param str domain_name:
+        :param str domain_id:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -859,7 +883,9 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             &#39;tags&#39;,
             &#39;favourite&#39;,
             &#39;virtual_inbox&#39;,
-            &#39;use_short_address&#39;
+            &#39;use_short_address&#39;,
+            &#39;domain_name&#39;,
+            &#39;domain_id&#39;
         ]
         all_params.extend(
             [
@@ -909,6 +935,10 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             query_params.append((&#39;virtualInbox&#39;, local_var_params[&#39;virtual_inbox&#39;]))  # noqa: E501
         if &#39;use_short_address&#39; in local_var_params and local_var_params[&#39;use_short_address&#39;] is not None:  # noqa: E501
             query_params.append((&#39;useShortAddress&#39;, local_var_params[&#39;use_short_address&#39;]))  # noqa: E501
+        if &#39;domain_name&#39; in local_var_params and local_var_params[&#39;domain_name&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;domainName&#39;, local_var_params[&#39;domain_name&#39;]))  # noqa: E501
+        if &#39;domain_id&#39; in local_var_params and local_var_params[&#39;domain_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
 
         header_params = {}
 
@@ -961,6 +991,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param bool favourite:
         :param bool virtual_inbox:
         :param bool use_short_address:
+        :param str domain_name:
+        :param str domain_id:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -997,6 +1029,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param bool favourite:
         :param bool virtual_inbox:
         :param bool use_short_address:
+        :param str domain_name:
+        :param str domain_id:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1025,7 +1059,9 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             &#39;tags&#39;,
             &#39;favourite&#39;,
             &#39;virtual_inbox&#39;,
-            &#39;use_short_address&#39;
+            &#39;use_short_address&#39;,
+            &#39;domain_name&#39;,
+            &#39;domain_id&#39;
         ]
         all_params.extend(
             [
@@ -1075,6 +1111,10 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             query_params.append((&#39;virtualInbox&#39;, local_var_params[&#39;virtual_inbox&#39;]))  # noqa: E501
         if &#39;use_short_address&#39; in local_var_params and local_var_params[&#39;use_short_address&#39;] is not None:  # noqa: E501
             query_params.append((&#39;useShortAddress&#39;, local_var_params[&#39;use_short_address&#39;]))  # noqa: E501
+        if &#39;domain_name&#39; in local_var_params and local_var_params[&#39;domain_name&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;domainName&#39;, local_var_params[&#39;domain_name&#39;]))  # noqa: E501
+        if &#39;domain_id&#39; in local_var_params and local_var_params[&#39;domain_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
 
         header_params = {}
 
@@ -1467,6 +1507,8 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param bool favourite:
 :param bool virtual_inbox:
 :param bool use_short_address:
+:param str domain_name:
+:param str domain_id:
 :param _preload_content: if False, the urllib3.HTTPResponse object will
 be returned without reading/decoding response
 data. Default is True.
@@ -1503,6 +1545,8 @@ returns the request thread.</p></div>
     :param bool favourite:
     :param bool virtual_inbox:
     :param bool use_short_address:
+    :param str domain_name:
+    :param str domain_id:
     :param _preload_content: if False, the urllib3.HTTPResponse object will
                              be returned without reading/decoding response
                              data. Default is True.
@@ -1544,6 +1588,8 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param bool favourite:
 :param bool virtual_inbox:
 :param bool use_short_address:
+:param str domain_name:
+:param str domain_id:
 :param _return_http_data_only: response data without head status code
 and headers
 :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1582,6 +1628,8 @@ returns the request thread.</p></div>
     :param bool favourite:
     :param bool virtual_inbox:
     :param bool use_short_address:
+    :param str domain_name:
+    :param str domain_id:
     :param _return_http_data_only: response data without head status code
                                    and headers
     :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1610,7 +1658,9 @@ returns the request thread.</p></div>
         &#39;tags&#39;,
         &#39;favourite&#39;,
         &#39;virtual_inbox&#39;,
-        &#39;use_short_address&#39;
+        &#39;use_short_address&#39;,
+        &#39;domain_name&#39;,
+        &#39;domain_id&#39;
     ]
     all_params.extend(
         [
@@ -1660,6 +1710,10 @@ returns the request thread.</p></div>
         query_params.append((&#39;virtualInbox&#39;, local_var_params[&#39;virtual_inbox&#39;]))  # noqa: E501
     if &#39;use_short_address&#39; in local_var_params and local_var_params[&#39;use_short_address&#39;] is not None:  # noqa: E501
         query_params.append((&#39;useShortAddress&#39;, local_var_params[&#39;use_short_address&#39;]))  # noqa: E501
+    if &#39;domain_name&#39; in local_var_params and local_var_params[&#39;domain_name&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;domainName&#39;, local_var_params[&#39;domain_name&#39;]))  # noqa: E501
+    if &#39;domain_id&#39; in local_var_params and local_var_params[&#39;domain_id&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
 
     header_params = {}
 
@@ -1717,6 +1771,8 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param bool favourite:
 :param bool virtual_inbox:
 :param bool use_short_address:
+:param str domain_name:
+:param str domain_id:
 :param _preload_content: if False, the urllib3.HTTPResponse object will
 be returned without reading/decoding response
 data. Default is True.
@@ -1753,6 +1809,8 @@ returns the request thread.</p></div>
     :param bool favourite:
     :param bool virtual_inbox:
     :param bool use_short_address:
+    :param str domain_name:
+    :param str domain_id:
     :param _preload_content: if False, the urllib3.HTTPResponse object will
                              be returned without reading/decoding response
                              data. Default is True.
@@ -1794,6 +1852,8 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param bool favourite:
 :param bool virtual_inbox:
 :param bool use_short_address:
+:param str domain_name:
+:param str domain_id:
 :param _return_http_data_only: response data without head status code
 and headers
 :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1832,6 +1892,8 @@ returns the request thread.</p></div>
     :param bool favourite:
     :param bool virtual_inbox:
     :param bool use_short_address:
+    :param str domain_name:
+    :param str domain_id:
     :param _return_http_data_only: response data without head status code
                                    and headers
     :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1860,7 +1922,9 @@ returns the request thread.</p></div>
         &#39;tags&#39;,
         &#39;favourite&#39;,
         &#39;virtual_inbox&#39;,
-        &#39;use_short_address&#39;
+        &#39;use_short_address&#39;,
+        &#39;domain_name&#39;,
+        &#39;domain_id&#39;
     ]
     all_params.extend(
         [
@@ -1910,6 +1974,10 @@ returns the request thread.</p></div>
         query_params.append((&#39;virtualInbox&#39;, local_var_params[&#39;virtual_inbox&#39;]))  # noqa: E501
     if &#39;use_short_address&#39; in local_var_params and local_var_params[&#39;use_short_address&#39;] is not None:  # noqa: E501
         query_params.append((&#39;useShortAddress&#39;, local_var_params[&#39;use_short_address&#39;]))  # noqa: E501
+    if &#39;domain_name&#39; in local_var_params and local_var_params[&#39;domain_name&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;domainName&#39;, local_var_params[&#39;domain_name&#39;]))  # noqa: E501
+    if &#39;domain_id&#39; in local_var_params and local_var_params[&#39;domain_id&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
 
     header_params = {}
 

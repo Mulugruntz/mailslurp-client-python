@@ -861,7 +861,7 @@ class SentEmailsControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str sent_id: (required)
+        :param str sent_id: ID of the sent email that you want to get the delivery status of. Sent email object is returned when sending an email (required)
         :param int page: Optional page index in delivery status list pagination
         :param int size: Optional page size in delivery status list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
@@ -891,7 +891,7 @@ class SentEmailsControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str sent_id: (required)
+        :param str sent_id: ID of the sent email that you want to get the delivery status of. Sent email object is returned when sending an email (required)
         :param int page: Optional page index in delivery status list pagination
         :param int size: Optional page size in delivery status list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC

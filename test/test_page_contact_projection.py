@@ -41,6 +41,7 @@ class TestPageContactProjection(unittest.TestCase):
                     mailslurp_client.models.contact_projection.ContactProjection(
                         id = '0', 
                         group_id = '0', 
+                        email_address = '0', 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         first_name = '0', 
                         last_name = '0', 
@@ -61,17 +62,17 @@ class TestPageContactProjection(unittest.TestCase):
                     paged = True, 
                     unpaged = True, ), 
                 total = 56, 
-                last = True, 
                 total_elements = 56, 
                 total_pages = 56, 
+                last = True, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
                     sorted = True, 
                     unsorted = True, ), 
-                first = True, 
                 number_of_elements = 56, 
+                first = True, 
                 empty = True
             )
         else :

@@ -41,6 +41,7 @@ class TestPageInboxForwarderDto(unittest.TestCase):
                     mailslurp_client.models.inbox_forwarder_dto.InboxForwarderDto(
                         id = '0', 
                         inbox_id = '0', 
+                        name = '0', 
                         field = 'RECIPIENTS', 
                         match = '0', 
                         forward_to_recipients = [
@@ -59,17 +60,17 @@ class TestPageInboxForwarderDto(unittest.TestCase):
                     paged = True, 
                     unpaged = True, ), 
                 total = 56, 
-                last = True, 
                 total_elements = 56, 
                 total_pages = 56, 
+                last = True, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
                     sorted = True, 
                     unsorted = True, ), 
-                first = True, 
                 number_of_elements = 56, 
+                first = True, 
                 empty = True
             )
         else :

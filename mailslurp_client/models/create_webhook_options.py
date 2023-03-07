@@ -39,7 +39,8 @@ class CreateWebhookOptions(object):
         'name': 'str',
         'event_name': 'str',
         'include_headers': 'WebhookHeaders',
-        'request_body_template': 'str'
+        'request_body_template': 'str',
+        'ignore_insecure_ssl_certificates': 'bool'
     }
 
     attribute_map = {
@@ -48,10 +49,11 @@ class CreateWebhookOptions(object):
         'name': 'name',
         'event_name': 'eventName',
         'include_headers': 'includeHeaders',
-        'request_body_template': 'requestBodyTemplate'
+        'request_body_template': 'requestBodyTemplate',
+        'ignore_insecure_ssl_certificates': 'ignoreInsecureSslCertificates'
     }
 
-    def __init__(self, url=None, basic_auth=None, name=None, event_name=None, include_headers=None, request_body_template=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, url=None, basic_auth=None, name=None, event_name=None, include_headers=None, request_body_template=None, ignore_insecure_ssl_certificates=None, local_vars_configuration=None):  # noqa: E501
         """CreateWebhookOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -63,6 +65,7 @@ class CreateWebhookOptions(object):
         self._event_name = None
         self._include_headers = None
         self._request_body_template = None
+        self._ignore_insecure_ssl_certificates = None
         self.discriminator = None
 
         self.url = url
@@ -72,6 +75,7 @@ class CreateWebhookOptions(object):
         if include_headers is not None:
             self.include_headers = include_headers
         self.request_body_template = request_body_template
+        self.ignore_insecure_ssl_certificates = ignore_insecure_ssl_certificates
 
     @property
     def url(self):
@@ -214,6 +218,29 @@ class CreateWebhookOptions(object):
         """
 
         self._request_body_template = request_body_template
+
+    @property
+    def ignore_insecure_ssl_certificates(self):
+        """Gets the ignore_insecure_ssl_certificates of this CreateWebhookOptions.  # noqa: E501
+
+        Ignore insecure SSL certificates when sending request. Useful for self-signed certs.  # noqa: E501
+
+        :return: The ignore_insecure_ssl_certificates of this CreateWebhookOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._ignore_insecure_ssl_certificates
+
+    @ignore_insecure_ssl_certificates.setter
+    def ignore_insecure_ssl_certificates(self, ignore_insecure_ssl_certificates):
+        """Sets the ignore_insecure_ssl_certificates of this CreateWebhookOptions.
+
+        Ignore insecure SSL certificates when sending request. Useful for self-signed certs.  # noqa: E501
+
+        :param ignore_insecure_ssl_certificates: The ignore_insecure_ssl_certificates of this CreateWebhookOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._ignore_insecure_ssl_certificates = ignore_insecure_ssl_certificates
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -68,7 +68,7 @@ class CreateAliasOptions(object):
     def email_address(self):
         """Gets the email_address of this CreateAliasOptions.  # noqa: E501
 
-        Email address to be hidden behind alias. Emails sent to the alias email address will be forwarded to this address. If you want to enable replies set useThreads true and the reply-to for the email will allow outbound communication via a thread.  # noqa: E501
+        Email address to be hidden behind alias. Emails sent to the alias email address will be forwarded to this address. If you want to enable replies set useThreads true and the reply-to for the email will allow outbound communication via a thread. Some email addresses may require verification if they are not added as a contact first.  # noqa: E501
 
         :return: The email_address of this CreateAliasOptions.  # noqa: E501
         :rtype: str
@@ -79,7 +79,7 @@ class CreateAliasOptions(object):
     def email_address(self, email_address):
         """Sets the email_address of this CreateAliasOptions.
 
-        Email address to be hidden behind alias. Emails sent to the alias email address will be forwarded to this address. If you want to enable replies set useThreads true and the reply-to for the email will allow outbound communication via a thread.  # noqa: E501
+        Email address to be hidden behind alias. Emails sent to the alias email address will be forwarded to this address. If you want to enable replies set useThreads true and the reply-to for the email will allow outbound communication via a thread. Some email addresses may require verification if they are not added as a contact first.  # noqa: E501
 
         :param email_address: The email_address of this CreateAliasOptions.  # noqa: E501
         :type: str

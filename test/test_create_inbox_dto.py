@@ -38,6 +38,8 @@ class TestCreateInboxDto(unittest.TestCase):
         if include_optional :
             return CreateInboxDto(
                 email_address = '0', 
+                domain_name = '0', 
+                domain_id = '0', 
                 name = '0', 
                 description = '0', 
                 use_domain_pool = True, 

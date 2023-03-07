@@ -55,7 +55,8 @@ class TestWebhookDto(unittest.TestCase):
                         mailslurp_client.models.webhook_header_name_value.WebhookHeaderNameValue(
                             name = '0', 
                             value = '0', )
-                        ], )
+                        ], ), 
+                ignore_insecure_ssl_certificates = True
             )
         else :
             return WebhookDto(

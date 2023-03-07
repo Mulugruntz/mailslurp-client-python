@@ -47,7 +47,8 @@ class WebhookDto(object):
         'created_at': 'datetime',
         'updated_at': 'datetime',
         'event_name': 'str',
-        'request_headers': 'WebhookHeaders'
+        'request_headers': 'WebhookHeaders',
+        'ignore_insecure_ssl_certificates': 'bool'
     }
 
     attribute_map = {
@@ -64,10 +65,11 @@ class WebhookDto(object):
         'created_at': 'createdAt',
         'updated_at': 'updatedAt',
         'event_name': 'eventName',
-        'request_headers': 'requestHeaders'
+        'request_headers': 'requestHeaders',
+        'ignore_insecure_ssl_certificates': 'ignoreInsecureSslCertificates'
     }
 
-    def __init__(self, id=None, user_id=None, basic_auth=None, name=None, phone_id=None, inbox_id=None, request_body_template=None, url=None, method=None, payload_json_schema=None, created_at=None, updated_at=None, event_name=None, request_headers=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, basic_auth=None, name=None, phone_id=None, inbox_id=None, request_body_template=None, url=None, method=None, payload_json_schema=None, created_at=None, updated_at=None, event_name=None, request_headers=None, ignore_insecure_ssl_certificates=None, local_vars_configuration=None):  # noqa: E501
         """WebhookDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -87,6 +89,7 @@ class WebhookDto(object):
         self._updated_at = None
         self._event_name = None
         self._request_headers = None
+        self._ignore_insecure_ssl_certificates = None
         self.discriminator = None
 
         self.id = id
@@ -104,6 +107,7 @@ class WebhookDto(object):
         self.event_name = event_name
         if request_headers is not None:
             self.request_headers = request_headers
+        self.ignore_insecure_ssl_certificates = ignore_insecure_ssl_certificates
 
     @property
     def id(self):
@@ -448,6 +452,29 @@ class WebhookDto(object):
         """
 
         self._request_headers = request_headers
+
+    @property
+    def ignore_insecure_ssl_certificates(self):
+        """Gets the ignore_insecure_ssl_certificates of this WebhookDto.  # noqa: E501
+
+        Should notifier ignore insecure SSL certificates  # noqa: E501
+
+        :return: The ignore_insecure_ssl_certificates of this WebhookDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._ignore_insecure_ssl_certificates
+
+    @ignore_insecure_ssl_certificates.setter
+    def ignore_insecure_ssl_certificates(self, ignore_insecure_ssl_certificates):
+        """Sets the ignore_insecure_ssl_certificates of this WebhookDto.
+
+        Should notifier ignore insecure SSL certificates  # noqa: E501
+
+        :param ignore_insecure_ssl_certificates: The ignore_insecure_ssl_certificates of this WebhookDto.  # noqa: E501
+        :type: bool
+        """
+
+        self._ignore_insecure_ssl_certificates = ignore_insecure_ssl_certificates
 
     def to_dict(self):
         """Returns the model properties as a dict"""

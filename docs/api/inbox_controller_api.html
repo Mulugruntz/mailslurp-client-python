@@ -209,6 +209,8 @@ class InboxControllerApi(object):
         :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.
         :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
         :param bool use_short_address: Use a shorter email address under 31 characters
+        :param str domain_id: ID of custom domain to use for email address.
+        :param str domain_name: FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the `emailAddress` option instead to specify the full custom inbox.
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -245,6 +247,8 @@ class InboxControllerApi(object):
         :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.
         :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
         :param bool use_short_address: Use a shorter email address under 31 characters
+        :param str domain_id: ID of custom domain to use for email address.
+        :param str domain_name: FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the `emailAddress` option instead to specify the full custom inbox.
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -273,7 +277,9 @@ class InboxControllerApi(object):
             &#39;allow_team_access&#39;,
             &#39;inbox_type&#39;,
             &#39;virtual_inbox&#39;,
-            &#39;use_short_address&#39;
+            &#39;use_short_address&#39;,
+            &#39;domain_id&#39;,
+            &#39;domain_name&#39;
         ]
         all_params.extend(
             [
@@ -323,6 +329,10 @@ class InboxControllerApi(object):
             query_params.append((&#39;virtualInbox&#39;, local_var_params[&#39;virtual_inbox&#39;]))  # noqa: E501
         if &#39;use_short_address&#39; in local_var_params and local_var_params[&#39;use_short_address&#39;] is not None:  # noqa: E501
             query_params.append((&#39;useShortAddress&#39;, local_var_params[&#39;use_short_address&#39;]))  # noqa: E501
+        if &#39;domain_id&#39; in local_var_params and local_var_params[&#39;domain_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
+        if &#39;domain_name&#39; in local_var_params and local_var_params[&#39;domain_name&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;domainName&#39;, local_var_params[&#39;domain_name&#39;]))  # noqa: E501
 
         header_params = {}
 
@@ -3016,6 +3026,7 @@ class InboxControllerApi(object):
         :param int size: Optional result size limit. Note an automatic limit of 100 results is applied. See the paginated `getAllEmails` for larger queries.
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param datetime since: Optional filter by created after given date time
+        :param bool exclude_catch_all_inboxes: Optional exclude catch all inboxes
         :param datetime before: Optional filter by created before given date time
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -3044,6 +3055,7 @@ class InboxControllerApi(object):
         :param int size: Optional result size limit. Note an automatic limit of 100 results is applied. See the paginated `getAllEmails` for larger queries.
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param datetime since: Optional filter by created after given date time
+        :param bool exclude_catch_all_inboxes: Optional exclude catch all inboxes
         :param datetime before: Optional filter by created before given date time
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -3065,6 +3077,7 @@ class InboxControllerApi(object):
             &#39;size&#39;,
             &#39;sort&#39;,
             &#39;since&#39;,
+            &#39;exclude_catch_all_inboxes&#39;,
             &#39;before&#39;
         ]
         all_params.extend(
@@ -3098,6 +3111,8 @@ class InboxControllerApi(object):
             query_params.append((&#39;sort&#39;, local_var_params[&#39;sort&#39;]))  # noqa: E501
         if &#39;since&#39; in local_var_params and local_var_params[&#39;since&#39;] is not None:  # noqa: E501
             query_params.append((&#39;since&#39;, local_var_params[&#39;since&#39;]))  # noqa: E501
+        if &#39;exclude_catch_all_inboxes&#39; in local_var_params and local_var_params[&#39;exclude_catch_all_inboxes&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;excludeCatchAllInboxes&#39;, local_var_params[&#39;exclude_catch_all_inboxes&#39;]))  # noqa: E501
         if &#39;before&#39; in local_var_params and local_var_params[&#39;before&#39;] is not None:  # noqa: E501
             query_params.append((&#39;before&#39;, local_var_params[&#39;before&#39;]))  # noqa: E501
 
@@ -5114,6 +5129,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.
         :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
         :param bool use_short_address: Use a shorter email address under 31 characters
+        :param str domain_id: ID of custom domain to use for email address.
+        :param str domain_name: FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the `emailAddress` option instead to specify the full custom inbox.
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -5150,6 +5167,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.
         :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
         :param bool use_short_address: Use a shorter email address under 31 characters
+        :param str domain_id: ID of custom domain to use for email address.
+        :param str domain_name: FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the `emailAddress` option instead to specify the full custom inbox.
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -5178,7 +5197,9 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             &#39;allow_team_access&#39;,
             &#39;inbox_type&#39;,
             &#39;virtual_inbox&#39;,
-            &#39;use_short_address&#39;
+            &#39;use_short_address&#39;,
+            &#39;domain_id&#39;,
+            &#39;domain_name&#39;
         ]
         all_params.extend(
             [
@@ -5228,6 +5249,10 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             query_params.append((&#39;virtualInbox&#39;, local_var_params[&#39;virtual_inbox&#39;]))  # noqa: E501
         if &#39;use_short_address&#39; in local_var_params and local_var_params[&#39;use_short_address&#39;] is not None:  # noqa: E501
             query_params.append((&#39;useShortAddress&#39;, local_var_params[&#39;use_short_address&#39;]))  # noqa: E501
+        if &#39;domain_id&#39; in local_var_params and local_var_params[&#39;domain_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
+        if &#39;domain_name&#39; in local_var_params and local_var_params[&#39;domain_name&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;domainName&#39;, local_var_params[&#39;domain_name&#39;]))  # noqa: E501
 
         header_params = {}
 
@@ -7921,6 +7946,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param int size: Optional result size limit. Note an automatic limit of 100 results is applied. See the paginated `getAllEmails` for larger queries.
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param datetime since: Optional filter by created after given date time
+        :param bool exclude_catch_all_inboxes: Optional exclude catch all inboxes
         :param datetime before: Optional filter by created before given date time
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -7949,6 +7975,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param int size: Optional result size limit. Note an automatic limit of 100 results is applied. See the paginated `getAllEmails` for larger queries.
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param datetime since: Optional filter by created after given date time
+        :param bool exclude_catch_all_inboxes: Optional exclude catch all inboxes
         :param datetime before: Optional filter by created before given date time
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -7970,6 +7997,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             &#39;size&#39;,
             &#39;sort&#39;,
             &#39;since&#39;,
+            &#39;exclude_catch_all_inboxes&#39;,
             &#39;before&#39;
         ]
         all_params.extend(
@@ -8003,6 +8031,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             query_params.append((&#39;sort&#39;, local_var_params[&#39;sort&#39;]))  # noqa: E501
         if &#39;since&#39; in local_var_params and local_var_params[&#39;since&#39;] is not None:  # noqa: E501
             query_params.append((&#39;since&#39;, local_var_params[&#39;since&#39;]))  # noqa: E501
+        if &#39;exclude_catch_all_inboxes&#39; in local_var_params and local_var_params[&#39;exclude_catch_all_inboxes&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;excludeCatchAllInboxes&#39;, local_var_params[&#39;exclude_catch_all_inboxes&#39;]))  # noqa: E501
         if &#39;before&#39; in local_var_params and local_var_params[&#39;before&#39;] is not None:  # noqa: E501
             query_params.append((&#39;before&#39;, local_var_params[&#39;before&#39;]))  # noqa: E501
 
@@ -10053,6 +10083,8 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at <code>mx.mailslurp.com</code>.
 :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
 :param bool use_short_address: Use a shorter email address under 31 characters
+:param str domain_id: ID of custom domain to use for email address.
+:param str domain_name: FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the <code>emailAddress</code> option instead to specify the full custom inbox.
 :param _preload_content: if False, the urllib3.HTTPResponse object will
 be returned without reading/decoding response
 data. Default is True.
@@ -10089,6 +10121,8 @@ returns the request thread.</p></div>
     :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.
     :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
     :param bool use_short_address: Use a shorter email address under 31 characters
+    :param str domain_id: ID of custom domain to use for email address.
+    :param str domain_name: FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the `emailAddress` option instead to specify the full custom inbox.
     :param _preload_content: if False, the urllib3.HTTPResponse object will
                              be returned without reading/decoding response
                              data. Default is True.
@@ -10480,6 +10514,8 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at <code>mx.mailslurp.com</code>.
 :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
 :param bool use_short_address: Use a shorter email address under 31 characters
+:param str domain_id: ID of custom domain to use for email address.
+:param str domain_name: FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the <code>emailAddress</code> option instead to specify the full custom inbox.
 :param _return_http_data_only: response data without head status code
 and headers
 :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -10518,6 +10554,8 @@ returns the request thread.</p></div>
     :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.
     :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
     :param bool use_short_address: Use a shorter email address under 31 characters
+    :param str domain_id: ID of custom domain to use for email address.
+    :param str domain_name: FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the `emailAddress` option instead to specify the full custom inbox.
     :param _return_http_data_only: response data without head status code
                                    and headers
     :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -10546,7 +10584,9 @@ returns the request thread.</p></div>
         &#39;allow_team_access&#39;,
         &#39;inbox_type&#39;,
         &#39;virtual_inbox&#39;,
-        &#39;use_short_address&#39;
+        &#39;use_short_address&#39;,
+        &#39;domain_id&#39;,
+        &#39;domain_name&#39;
     ]
     all_params.extend(
         [
@@ -10596,6 +10636,10 @@ returns the request thread.</p></div>
         query_params.append((&#39;virtualInbox&#39;, local_var_params[&#39;virtual_inbox&#39;]))  # noqa: E501
     if &#39;use_short_address&#39; in local_var_params and local_var_params[&#39;use_short_address&#39;] is not None:  # noqa: E501
         query_params.append((&#39;useShortAddress&#39;, local_var_params[&#39;use_short_address&#39;]))  # noqa: E501
+    if &#39;domain_id&#39; in local_var_params and local_var_params[&#39;domain_id&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
+    if &#39;domain_name&#39; in local_var_params and local_var_params[&#39;domain_name&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;domainName&#39;, local_var_params[&#39;domain_name&#39;]))  # noqa: E501
 
     header_params = {}
 
@@ -14368,6 +14412,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param int size: Optional result size limit. Note an automatic limit of 100 results is applied. See the paginated <code>getAllEmails</code> for larger queries.
 :param str sort: Optional createdAt sort direction ASC or DESC
 :param datetime since: Optional filter by created after given date time
+:param bool exclude_catch_all_inboxes: Optional exclude catch all inboxes
 :param datetime before: Optional filter by created before given date time
 :param _preload_content: if False, the urllib3.HTTPResponse object will
 be returned without reading/decoding response
@@ -14396,6 +14441,7 @@ returns the request thread.</p></div>
     :param int size: Optional result size limit. Note an automatic limit of 100 results is applied. See the paginated `getAllEmails` for larger queries.
     :param str sort: Optional createdAt sort direction ASC or DESC
     :param datetime since: Optional filter by created after given date time
+    :param bool exclude_catch_all_inboxes: Optional exclude catch all inboxes
     :param datetime before: Optional filter by created before given date time
     :param _preload_content: if False, the urllib3.HTTPResponse object will
                              be returned without reading/decoding response
@@ -14429,6 +14475,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param int size: Optional result size limit. Note an automatic limit of 100 results is applied. See the paginated <code>getAllEmails</code> for larger queries.
 :param str sort: Optional createdAt sort direction ASC or DESC
 :param datetime since: Optional filter by created after given date time
+:param bool exclude_catch_all_inboxes: Optional exclude catch all inboxes
 :param datetime before: Optional filter by created before given date time
 :param _return_http_data_only: response data without head status code
 and headers
@@ -14459,6 +14506,7 @@ returns the request thread.</p></div>
     :param int size: Optional result size limit. Note an automatic limit of 100 results is applied. See the paginated `getAllEmails` for larger queries.
     :param str sort: Optional createdAt sort direction ASC or DESC
     :param datetime since: Optional filter by created after given date time
+    :param bool exclude_catch_all_inboxes: Optional exclude catch all inboxes
     :param datetime before: Optional filter by created before given date time
     :param _return_http_data_only: response data without head status code
                                    and headers
@@ -14480,6 +14528,7 @@ returns the request thread.</p></div>
         &#39;size&#39;,
         &#39;sort&#39;,
         &#39;since&#39;,
+        &#39;exclude_catch_all_inboxes&#39;,
         &#39;before&#39;
     ]
     all_params.extend(
@@ -14513,6 +14562,8 @@ returns the request thread.</p></div>
         query_params.append((&#39;sort&#39;, local_var_params[&#39;sort&#39;]))  # noqa: E501
     if &#39;since&#39; in local_var_params and local_var_params[&#39;since&#39;] is not None:  # noqa: E501
         query_params.append((&#39;since&#39;, local_var_params[&#39;since&#39;]))  # noqa: E501
+    if &#39;exclude_catch_all_inboxes&#39; in local_var_params and local_var_params[&#39;exclude_catch_all_inboxes&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;excludeCatchAllInboxes&#39;, local_var_params[&#39;exclude_catch_all_inboxes&#39;]))  # noqa: E501
     if &#39;before&#39; in local_var_params and local_var_params[&#39;before&#39;] is not None:  # noqa: E501
         query_params.append((&#39;before&#39;, local_var_params[&#39;before&#39;]))  # noqa: E501
 

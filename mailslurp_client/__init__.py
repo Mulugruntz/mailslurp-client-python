@@ -15,7 +15,7 @@
 
 from __future__ import absolute_import
 
-__version__ = "15.16.22"
+__version__ = "15.17.0"
 
 # import apis into sdk package
 from mailslurp_client.api.alias_controller_api import AliasControllerApi
@@ -33,6 +33,7 @@ from mailslurp_client.api.form_controller_api import FormControllerApi
 from mailslurp_client.api.group_controller_api import GroupControllerApi
 from mailslurp_client.api.inbox_controller_api import InboxControllerApi
 from mailslurp_client.api.inbox_forwarder_controller_api import InboxForwarderControllerApi
+from mailslurp_client.api.inbox_replier_controller_api import InboxReplierControllerApi
 from mailslurp_client.api.inbox_ruleset_controller_api import InboxRulesetControllerApi
 from mailslurp_client.api.mail_server_controller_api import MailServerControllerApi
 from mailslurp_client.api.missed_email_controller_api import MissedEmailControllerApi
@@ -79,6 +80,7 @@ from mailslurp_client.models.create_emergency_address_options import CreateEmerg
 from mailslurp_client.models.create_group_options import CreateGroupOptions
 from mailslurp_client.models.create_inbox_dto import CreateInboxDto
 from mailslurp_client.models.create_inbox_forwarder_options import CreateInboxForwarderOptions
+from mailslurp_client.models.create_inbox_replier_options import CreateInboxReplierOptions
 from mailslurp_client.models.create_inbox_ruleset_options import CreateInboxRulesetOptions
 from mailslurp_client.models.create_template_options import CreateTemplateOptions
 from mailslurp_client.models.create_tracking_pixel_options import CreateTrackingPixelOptions
@@ -136,6 +138,8 @@ from mailslurp_client.models.inbox_forwarder_test_result import InboxForwarderTe
 from mailslurp_client.models.inbox_id_item import InboxIdItem
 from mailslurp_client.models.inbox_ids_result import InboxIdsResult
 from mailslurp_client.models.inbox_preview import InboxPreview
+from mailslurp_client.models.inbox_replier_dto import InboxReplierDto
+from mailslurp_client.models.inbox_replier_event_projection import InboxReplierEventProjection
 from mailslurp_client.models.inbox_ruleset_dto import InboxRulesetDto
 from mailslurp_client.models.inbox_ruleset_test_options import InboxRulesetTestOptions
 from mailslurp_client.models.inbox_ruleset_test_result import InboxRulesetTestResult
@@ -164,6 +168,8 @@ from mailslurp_client.models.page_group_projection import PageGroupProjection
 from mailslurp_client.models.page_inbox_forwarder_dto import PageInboxForwarderDto
 from mailslurp_client.models.page_inbox_forwarder_events import PageInboxForwarderEvents
 from mailslurp_client.models.page_inbox_projection import PageInboxProjection
+from mailslurp_client.models.page_inbox_replier_dto import PageInboxReplierDto
+from mailslurp_client.models.page_inbox_replier_events import PageInboxReplierEvents
 from mailslurp_client.models.page_inbox_ruleset_dto import PageInboxRulesetDto
 from mailslurp_client.models.page_list_unsubscribe_recipients import PageListUnsubscribeRecipients
 from mailslurp_client.models.page_missed_email_projection import PageMissedEmailProjection
@@ -219,6 +225,7 @@ from mailslurp_client.models.update_alias_options import UpdateAliasOptions
 from mailslurp_client.models.update_domain_options import UpdateDomainOptions
 from mailslurp_client.models.update_group_contacts import UpdateGroupContacts
 from mailslurp_client.models.update_inbox_options import UpdateInboxOptions
+from mailslurp_client.models.update_inbox_replier_options import UpdateInboxReplierOptions
 from mailslurp_client.models.upload_attachment_options import UploadAttachmentOptions
 from mailslurp_client.models.user_info_dto import UserInfoDto
 from mailslurp_client.models.validate_email_address_list_options import ValidateEmailAddressListOptions
