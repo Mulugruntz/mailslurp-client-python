@@ -48,7 +48,8 @@ class WebhookDto(object):
         'updated_at': 'datetime',
         'event_name': 'str',
         'request_headers': 'WebhookHeaders',
-        'ignore_insecure_ssl_certificates': 'bool'
+        'ignore_insecure_ssl_certificates': 'bool',
+        'use_static_ip_range': 'bool'
     }
 
     attribute_map = {
@@ -66,10 +67,11 @@ class WebhookDto(object):
         'updated_at': 'updatedAt',
         'event_name': 'eventName',
         'request_headers': 'requestHeaders',
-        'ignore_insecure_ssl_certificates': 'ignoreInsecureSslCertificates'
+        'ignore_insecure_ssl_certificates': 'ignoreInsecureSslCertificates',
+        'use_static_ip_range': 'useStaticIpRange'
     }
 
-    def __init__(self, id=None, user_id=None, basic_auth=None, name=None, phone_id=None, inbox_id=None, request_body_template=None, url=None, method=None, payload_json_schema=None, created_at=None, updated_at=None, event_name=None, request_headers=None, ignore_insecure_ssl_certificates=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, basic_auth=None, name=None, phone_id=None, inbox_id=None, request_body_template=None, url=None, method=None, payload_json_schema=None, created_at=None, updated_at=None, event_name=None, request_headers=None, ignore_insecure_ssl_certificates=None, use_static_ip_range=None, local_vars_configuration=None):  # noqa: E501
         """WebhookDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -90,6 +92,7 @@ class WebhookDto(object):
         self._event_name = None
         self._request_headers = None
         self._ignore_insecure_ssl_certificates = None
+        self._use_static_ip_range = None
         self.discriminator = None
 
         self.id = id
@@ -108,6 +111,7 @@ class WebhookDto(object):
         if request_headers is not None:
             self.request_headers = request_headers
         self.ignore_insecure_ssl_certificates = ignore_insecure_ssl_certificates
+        self.use_static_ip_range = use_static_ip_range
 
     @property
     def id(self):
@@ -475,6 +479,29 @@ class WebhookDto(object):
         """
 
         self._ignore_insecure_ssl_certificates = ignore_insecure_ssl_certificates
+
+    @property
+    def use_static_ip_range(self):
+        """Gets the use_static_ip_range of this WebhookDto.  # noqa: E501
+
+        Should notifier use static IP range when sending webhook payload  # noqa: E501
+
+        :return: The use_static_ip_range of this WebhookDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._use_static_ip_range
+
+    @use_static_ip_range.setter
+    def use_static_ip_range(self, use_static_ip_range):
+        """Sets the use_static_ip_range of this WebhookDto.
+
+        Should notifier use static IP range when sending webhook payload  # noqa: E501
+
+        :param use_static_ip_range: The use_static_ip_range of this WebhookDto.  # noqa: E501
+        :type: bool
+        """
+
+        self._use_static_ip_range = use_static_ip_range
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -37,10 +37,12 @@ class InboxReplierEventProjection(object):
         'message': 'str',
         'id': 'str',
         'status': 'str',
+        'recipients': 'list[str]',
         'user_id': 'str',
         'email_id': 'str',
         'inbox_id': 'str',
         'created_at': 'datetime',
+        'sent_id': 'str',
         'replier_id': 'str'
     }
 
@@ -48,14 +50,16 @@ class InboxReplierEventProjection(object):
         'message': 'message',
         'id': 'id',
         'status': 'status',
+        'recipients': 'recipients',
         'user_id': 'userId',
         'email_id': 'emailId',
         'inbox_id': 'inboxId',
         'created_at': 'createdAt',
+        'sent_id': 'sentId',
         'replier_id': 'replierId'
     }
 
-    def __init__(self, message=None, id=None, status=None, user_id=None, email_id=None, inbox_id=None, created_at=None, replier_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, message=None, id=None, status=None, recipients=None, user_id=None, email_id=None, inbox_id=None, created_at=None, sent_id=None, replier_id=None, local_vars_configuration=None):  # noqa: E501
         """InboxReplierEventProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -64,20 +68,24 @@ class InboxReplierEventProjection(object):
         self._message = None
         self._id = None
         self._status = None
+        self._recipients = None
         self._user_id = None
         self._email_id = None
         self._inbox_id = None
         self._created_at = None
+        self._sent_id = None
         self._replier_id = None
         self.discriminator = None
 
         self.message = message
         self.id = id
         self.status = status
+        self.recipients = recipients
         self.user_id = user_id
         self.email_id = email_id
         self.inbox_id = inbox_id
         self.created_at = created_at
+        self.sent_id = sent_id
         self.replier_id = replier_id
 
     @property
@@ -148,6 +156,27 @@ class InboxReplierEventProjection(object):
             )
 
         self._status = status
+
+    @property
+    def recipients(self):
+        """Gets the recipients of this InboxReplierEventProjection.  # noqa: E501
+
+
+        :return: The recipients of this InboxReplierEventProjection.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._recipients
+
+    @recipients.setter
+    def recipients(self, recipients):
+        """Sets the recipients of this InboxReplierEventProjection.
+
+
+        :param recipients: The recipients of this InboxReplierEventProjection.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._recipients = recipients
 
     @property
     def user_id(self):
@@ -234,6 +263,27 @@ class InboxReplierEventProjection(object):
             raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
+
+    @property
+    def sent_id(self):
+        """Gets the sent_id of this InboxReplierEventProjection.  # noqa: E501
+
+
+        :return: The sent_id of this InboxReplierEventProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._sent_id
+
+    @sent_id.setter
+    def sent_id(self, sent_id):
+        """Sets the sent_id of this InboxReplierEventProjection.
+
+
+        :param sent_id: The sent_id of this InboxReplierEventProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._sent_id = sent_id
 
     @property
     def replier_id(self):

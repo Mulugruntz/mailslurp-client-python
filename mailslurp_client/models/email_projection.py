@@ -37,8 +37,8 @@ class EmailProjection(object):
         'id': 'str',
         '_from': 'str',
         'subject': 'str',
-        'attachments': 'list[str]',
         'inbox_id': 'str',
+        'attachments': 'list[str]',
         'created_at': 'datetime',
         'to': 'list[str]',
         'bcc': 'list[str]',
@@ -54,8 +54,8 @@ class EmailProjection(object):
         'id': 'id',
         '_from': 'from',
         'subject': 'subject',
-        'attachments': 'attachments',
         'inbox_id': 'inboxId',
+        'attachments': 'attachments',
         'created_at': 'createdAt',
         'to': 'to',
         'bcc': 'bcc',
@@ -67,7 +67,7 @@ class EmailProjection(object):
         'body_md5_hash': 'bodyMD5Hash'
     }
 
-    def __init__(self, id=None, _from=None, subject=None, attachments=None, inbox_id=None, created_at=None, to=None, bcc=None, cc=None, domain_id=None, read=None, body_excerpt=None, team_access=None, body_md5_hash=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, _from=None, subject=None, inbox_id=None, attachments=None, created_at=None, to=None, bcc=None, cc=None, domain_id=None, read=None, body_excerpt=None, team_access=None, body_md5_hash=None, local_vars_configuration=None):  # noqa: E501
         """EmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -76,8 +76,8 @@ class EmailProjection(object):
         self._id = None
         self.__from = None
         self._subject = None
-        self._attachments = None
         self._inbox_id = None
+        self._attachments = None
         self._created_at = None
         self._to = None
         self._bcc = None
@@ -92,8 +92,8 @@ class EmailProjection(object):
         self.id = id
         self._from = _from
         self.subject = subject
-        self.attachments = attachments
         self.inbox_id = inbox_id
+        self.attachments = attachments
         self.created_at = created_at
         self.to = to
         self.bcc = bcc
@@ -170,27 +170,6 @@ class EmailProjection(object):
         self._subject = subject
 
     @property
-    def attachments(self):
-        """Gets the attachments of this EmailProjection.  # noqa: E501
-
-
-        :return: The attachments of this EmailProjection.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._attachments
-
-    @attachments.setter
-    def attachments(self, attachments):
-        """Sets the attachments of this EmailProjection.
-
-
-        :param attachments: The attachments of this EmailProjection.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._attachments = attachments
-
-    @property
     def inbox_id(self):
         """Gets the inbox_id of this EmailProjection.  # noqa: E501
 
@@ -212,6 +191,27 @@ class EmailProjection(object):
             raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
+
+    @property
+    def attachments(self):
+        """Gets the attachments of this EmailProjection.  # noqa: E501
+
+
+        :return: The attachments of this EmailProjection.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._attachments
+
+    @attachments.setter
+    def attachments(self, attachments):
+        """Sets the attachments of this EmailProjection.
+
+
+        :param attachments: The attachments of this EmailProjection.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._attachments = attachments
 
     @property
     def created_at(self):

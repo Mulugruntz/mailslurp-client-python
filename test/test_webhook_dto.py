@@ -56,7 +56,8 @@ class TestWebhookDto(unittest.TestCase):
                             name = '0', 
                             value = '0', )
                         ], ), 
-                ignore_insecure_ssl_certificates = True
+                ignore_insecure_ssl_certificates = True, 
+                use_static_ip_range = True
             )
         else :
             return WebhookDto(

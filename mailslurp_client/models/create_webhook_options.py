@@ -40,6 +40,7 @@ class CreateWebhookOptions(object):
         'event_name': 'str',
         'include_headers': 'WebhookHeaders',
         'request_body_template': 'str',
+        'use_static_ip_range': 'bool',
         'ignore_insecure_ssl_certificates': 'bool'
     }
 
@@ -50,10 +51,11 @@ class CreateWebhookOptions(object):
         'event_name': 'eventName',
         'include_headers': 'includeHeaders',
         'request_body_template': 'requestBodyTemplate',
+        'use_static_ip_range': 'useStaticIpRange',
         'ignore_insecure_ssl_certificates': 'ignoreInsecureSslCertificates'
     }
 
-    def __init__(self, url=None, basic_auth=None, name=None, event_name=None, include_headers=None, request_body_template=None, ignore_insecure_ssl_certificates=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, url=None, basic_auth=None, name=None, event_name=None, include_headers=None, request_body_template=None, use_static_ip_range=False, ignore_insecure_ssl_certificates=None, local_vars_configuration=None):  # noqa: E501
         """CreateWebhookOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -65,6 +67,7 @@ class CreateWebhookOptions(object):
         self._event_name = None
         self._include_headers = None
         self._request_body_template = None
+        self._use_static_ip_range = None
         self._ignore_insecure_ssl_certificates = None
         self.discriminator = None
 
@@ -75,6 +78,7 @@ class CreateWebhookOptions(object):
         if include_headers is not None:
             self.include_headers = include_headers
         self.request_body_template = request_body_template
+        self.use_static_ip_range = use_static_ip_range
         self.ignore_insecure_ssl_certificates = ignore_insecure_ssl_certificates
 
     @property
@@ -218,6 +222,29 @@ class CreateWebhookOptions(object):
         """
 
         self._request_body_template = request_body_template
+
+    @property
+    def use_static_ip_range(self):
+        """Gets the use_static_ip_range of this CreateWebhookOptions.  # noqa: E501
+
+        Use static IP range when calling webhook endpoint  # noqa: E501
+
+        :return: The use_static_ip_range of this CreateWebhookOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._use_static_ip_range
+
+    @use_static_ip_range.setter
+    def use_static_ip_range(self, use_static_ip_range):
+        """Sets the use_static_ip_range of this CreateWebhookOptions.
+
+        Use static IP range when calling webhook endpoint  # noqa: E501
+
+        :param use_static_ip_range: The use_static_ip_range of this CreateWebhookOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._use_static_ip_range = use_static_ip_range
 
     @property
     def ignore_insecure_ssl_certificates(self):
