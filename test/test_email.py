@@ -78,6 +78,11 @@ class TestEmail(unittest.TestCase):
                 headers = {
                     'key' : '0'
                     }, 
+                headers_map = {
+                    'key' : [
+                        '0'
+                        ]
+                    }, 
                 attachments = [
                     '0'
                     ], 

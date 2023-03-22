@@ -46,6 +46,7 @@ class Email(object):
         'cc': 'list[str]',
         'bcc': 'list[str]',
         'headers': 'dict(str, str)',
+        'headers_map': 'dict(str, list[str])',
         'attachments': 'list[str]',
         'subject': 'str',
         'body': 'str',
@@ -74,6 +75,7 @@ class Email(object):
         'cc': 'cc',
         'bcc': 'bcc',
         'headers': 'headers',
+        'headers_map': 'headersMap',
         'attachments': 'attachments',
         'subject': 'subject',
         'body': 'body',
@@ -89,7 +91,7 @@ class Email(object):
         'html': 'html'
     }
 
-    def __init__(self, id=None, user_id=None, inbox_id=None, domain_id=None, to=None, _from=None, sender=None, recipients=None, reply_to=None, cc=None, bcc=None, headers=None, attachments=None, subject=None, body=None, body_excerpt=None, body_md5_hash=None, is_html=None, charset=None, analysis=None, created_at=None, updated_at=None, read=None, team_access=None, html=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, inbox_id=None, domain_id=None, to=None, _from=None, sender=None, recipients=None, reply_to=None, cc=None, bcc=None, headers=None, headers_map=None, attachments=None, subject=None, body=None, body_excerpt=None, body_md5_hash=None, is_html=None, charset=None, analysis=None, created_at=None, updated_at=None, read=None, team_access=None, html=None, local_vars_configuration=None):  # noqa: E501
         """Email - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -107,6 +109,7 @@ class Email(object):
         self._cc = None
         self._bcc = None
         self._headers = None
+        self._headers_map = None
         self._attachments = None
         self._subject = None
         self._body = None
@@ -134,6 +137,7 @@ class Email(object):
         self.cc = cc
         self.bcc = bcc
         self.headers = headers
+        self.headers_map = headers_map
         self.attachments = attachments
         self.subject = subject
         self.body = body
@@ -428,6 +432,29 @@ class Email(object):
         """
 
         self._headers = headers
+
+    @property
+    def headers_map(self):
+        """Gets the headers_map of this Email.  # noqa: E501
+
+        Multi-value map of SMTP headers attached to email  # noqa: E501
+
+        :return: The headers_map of this Email.  # noqa: E501
+        :rtype: dict(str, list[str])
+        """
+        return self._headers_map
+
+    @headers_map.setter
+    def headers_map(self, headers_map):
+        """Sets the headers_map of this Email.
+
+        Multi-value map of SMTP headers attached to email  # noqa: E501
+
+        :param headers_map: The headers_map of this Email.  # noqa: E501
+        :type: dict(str, list[str])
+        """
+
+        self._headers_map = headers_map
 
     @property
     def attachments(self):

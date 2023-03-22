@@ -70,8 +70,7 @@ class InboxForwarderDto(object):
 
         self.id = id
         self.inbox_id = inbox_id
-        if name is not None:
-            self.name = name
+        self.name = name
         self.field = field
         self.match = match
         self.forward_to_recipients = forward_to_recipients
@@ -127,6 +126,7 @@ class InboxForwarderDto(object):
     def name(self):
         """Gets the name of this InboxForwarderDto.  # noqa: E501
 
+        Name of inbox forwarder  # noqa: E501
 
         :return: The name of this InboxForwarderDto.  # noqa: E501
         :rtype: str
@@ -137,6 +137,7 @@ class InboxForwarderDto(object):
     def name(self, name):
         """Sets the name of this InboxForwarderDto.
 
+        Name of inbox forwarder  # noqa: E501
 
         :param name: The name of this InboxForwarderDto.  # noqa: E501
         :type: str
@@ -148,6 +149,7 @@ class InboxForwarderDto(object):
     def field(self):
         """Gets the field of this InboxForwarderDto.  # noqa: E501
 
+        Which field to match against  # noqa: E501
 
         :return: The field of this InboxForwarderDto.  # noqa: E501
         :rtype: str
@@ -158,6 +160,7 @@ class InboxForwarderDto(object):
     def field(self, field):
         """Sets the field of this InboxForwarderDto.
 
+        Which field to match against  # noqa: E501
 
         :param field: The field of this InboxForwarderDto.  # noqa: E501
         :type: str
@@ -177,6 +180,7 @@ class InboxForwarderDto(object):
     def match(self):
         """Gets the match of this InboxForwarderDto.  # noqa: E501
 
+        Wild-card type pattern to apply to field  # noqa: E501
 
         :return: The match of this InboxForwarderDto.  # noqa: E501
         :rtype: str
@@ -187,6 +191,7 @@ class InboxForwarderDto(object):
     def match(self, match):
         """Sets the match of this InboxForwarderDto.
 
+        Wild-card type pattern to apply to field  # noqa: E501
 
         :param match: The match of this InboxForwarderDto.  # noqa: E501
         :type: str
@@ -200,6 +205,7 @@ class InboxForwarderDto(object):
     def forward_to_recipients(self):
         """Gets the forward_to_recipients of this InboxForwarderDto.  # noqa: E501
 
+        Who to send forwarded email to  # noqa: E501
 
         :return: The forward_to_recipients of this InboxForwarderDto.  # noqa: E501
         :rtype: list[str]
@@ -210,6 +216,7 @@ class InboxForwarderDto(object):
     def forward_to_recipients(self, forward_to_recipients):
         """Sets the forward_to_recipients of this InboxForwarderDto.
 
+        Who to send forwarded email to  # noqa: E501
 
         :param forward_to_recipients: The forward_to_recipients of this InboxForwarderDto.  # noqa: E501
         :type: list[str]

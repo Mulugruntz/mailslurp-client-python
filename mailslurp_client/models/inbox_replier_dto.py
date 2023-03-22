@@ -91,23 +91,16 @@ class InboxReplierDto(object):
 
         self.id = id
         self.inbox_id = inbox_id
-        if name is not None:
-            self.name = name
+        self.name = name
         self.field = field
         self.match = match
-        if reply_to is not None:
-            self.reply_to = reply_to
-        if subject is not None:
-            self.subject = subject
-        if _from is not None:
-            self._from = _from
-        if charset is not None:
-            self.charset = charset
+        self.reply_to = reply_to
+        self.subject = subject
+        self._from = _from
+        self.charset = charset
         self.is_html = is_html
-        if template_id is not None:
-            self.template_id = template_id
-        if template_variables is not None:
-            self.template_variables = template_variables
+        self.template_id = template_id
+        self.template_variables = template_variables
         self.ignore_reply_to = ignore_reply_to
         self.created_at = created_at
 

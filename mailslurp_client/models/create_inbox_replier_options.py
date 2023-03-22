@@ -94,8 +94,7 @@ class CreateInboxReplierOptions(object):
         self.subject = subject
         self._from = _from
         self.charset = charset
-        if ignore_reply_to is not None:
-            self.ignore_reply_to = ignore_reply_to
+        self.ignore_reply_to = ignore_reply_to
         self.is_html = is_html
         self.body = body
         self.template_id = template_id
@@ -184,7 +183,7 @@ class CreateInboxReplierOptions(object):
     def match(self):
         """Gets the match of this CreateInboxReplierOptions.  # noqa: E501
 
-        String or wildcard style match for field specified when evaluating reply rules  # noqa: E501
+        String or wildcard style match for field specified when evaluating reply rules. Use `*` to match anything.  # noqa: E501
 
         :return: The match of this CreateInboxReplierOptions.  # noqa: E501
         :rtype: str
@@ -195,7 +194,7 @@ class CreateInboxReplierOptions(object):
     def match(self, match):
         """Sets the match of this CreateInboxReplierOptions.
 
-        String or wildcard style match for field specified when evaluating reply rules  # noqa: E501
+        String or wildcard style match for field specified when evaluating reply rules. Use `*` to match anything.  # noqa: E501
 
         :param match: The match of this CreateInboxReplierOptions.  # noqa: E501
         :type: str

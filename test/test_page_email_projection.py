@@ -42,21 +42,21 @@ class TestPageEmailProjection(unittest.TestCase):
                         id = '0', 
                         from = '0', 
                         subject = '0', 
-                        inbox_id = '0', 
                         attachments = [
                             '0'
                             ], 
+                        inbox_id = '0', 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         to = [
                             '0'
                             ], 
+                        domain_id = '0', 
                         bcc = [
                             '0'
                             ], 
                         cc = [
                             '0'
                             ], 
-                        domain_id = '0', 
                         read = True, 
                         body_excerpt = '0', 
                         team_access = True, 

@@ -87,28 +87,18 @@ class UpdateInboxReplierOptions(object):
         self.discriminator = None
 
         self.inbox_id = inbox_id
-        if name is not None:
-            self.name = name
+        self.name = name
         self.field = field
         self.match = match
-        if reply_to is not None:
-            self.reply_to = reply_to
-        if subject is not None:
-            self.subject = subject
-        if _from is not None:
-            self._from = _from
-        if charset is not None:
-            self.charset = charset
-        if is_html is not None:
-            self.is_html = is_html
-        if ignore_reply_to is not None:
-            self.ignore_reply_to = ignore_reply_to
-        if body is not None:
-            self.body = body
-        if template_id is not None:
-            self.template_id = template_id
-        if template_variables is not None:
-            self.template_variables = template_variables
+        self.reply_to = reply_to
+        self.subject = subject
+        self._from = _from
+        self.charset = charset
+        self.is_html = is_html
+        self.ignore_reply_to = ignore_reply_to
+        self.body = body
+        self.template_id = template_id
+        self.template_variables = template_variables
 
     @property
     def inbox_id(self):
