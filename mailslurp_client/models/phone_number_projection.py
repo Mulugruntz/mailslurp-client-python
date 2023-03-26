@@ -37,19 +37,19 @@ class PhoneNumberProjection(object):
         'id': 'str',
         'user_id': 'str',
         'created_at': 'datetime',
-        'phone_country': 'str',
-        'phone_number': 'str'
+        'phone_number': 'str',
+        'phone_country': 'str'
     }
 
     attribute_map = {
         'id': 'id',
         'user_id': 'userId',
         'created_at': 'createdAt',
-        'phone_country': 'phoneCountry',
-        'phone_number': 'phoneNumber'
+        'phone_number': 'phoneNumber',
+        'phone_country': 'phoneCountry'
     }
 
-    def __init__(self, id=None, user_id=None, created_at=None, phone_country=None, phone_number=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, created_at=None, phone_number=None, phone_country=None, local_vars_configuration=None):  # noqa: E501
         """PhoneNumberProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -58,15 +58,15 @@ class PhoneNumberProjection(object):
         self._id = None
         self._user_id = None
         self._created_at = None
-        self._phone_country = None
         self._phone_number = None
+        self._phone_country = None
         self.discriminator = None
 
         self.id = id
         self.user_id = user_id
         self.created_at = created_at
-        self.phone_country = phone_country
         self.phone_number = phone_number
+        self.phone_country = phone_country
 
     @property
     def id(self):
@@ -138,6 +138,29 @@ class PhoneNumberProjection(object):
         self._created_at = created_at
 
     @property
+    def phone_number(self):
+        """Gets the phone_number of this PhoneNumberProjection.  # noqa: E501
+
+
+        :return: The phone_number of this PhoneNumberProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._phone_number
+
+    @phone_number.setter
+    def phone_number(self, phone_number):
+        """Sets the phone_number of this PhoneNumberProjection.
+
+
+        :param phone_number: The phone_number of this PhoneNumberProjection.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and phone_number is None:  # noqa: E501
+            raise ValueError("Invalid value for `phone_number`, must not be `None`")  # noqa: E501
+
+        self._phone_number = phone_number
+
+    @property
     def phone_country(self):
         """Gets the phone_country of this PhoneNumberProjection.  # noqa: E501
 
@@ -165,29 +188,6 @@ class PhoneNumberProjection(object):
             )
 
         self._phone_country = phone_country
-
-    @property
-    def phone_number(self):
-        """Gets the phone_number of this PhoneNumberProjection.  # noqa: E501
-
-
-        :return: The phone_number of this PhoneNumberProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._phone_number
-
-    @phone_number.setter
-    def phone_number(self, phone_number):
-        """Sets the phone_number of this PhoneNumberProjection.
-
-
-        :param phone_number: The phone_number of this PhoneNumberProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and phone_number is None:  # noqa: E501
-            raise ValueError("Invalid value for `phone_number`, must not be `None`")  # noqa: E501
-
-        self._phone_number = phone_number
 
     def to_dict(self):
         """Returns the model properties as a dict"""
