@@ -39,7 +39,8 @@ class DomainPreview(object):
         'catch_all_inbox_id': 'str',
         'created_at': 'datetime',
         'domain_type': 'str',
-        'is_verified': 'bool'
+        'is_verified': 'bool',
+        'has_missing_records': 'bool'
     }
 
     attribute_map = {
@@ -48,10 +49,11 @@ class DomainPreview(object):
         'catch_all_inbox_id': 'catchAllInboxId',
         'created_at': 'createdAt',
         'domain_type': 'domainType',
-        'is_verified': 'isVerified'
+        'is_verified': 'isVerified',
+        'has_missing_records': 'hasMissingRecords'
     }
 
-    def __init__(self, id=None, domain=None, catch_all_inbox_id=None, created_at=None, domain_type=None, is_verified=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, domain=None, catch_all_inbox_id=None, created_at=None, domain_type=None, is_verified=None, has_missing_records=None, local_vars_configuration=None):  # noqa: E501
         """DomainPreview - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -63,6 +65,7 @@ class DomainPreview(object):
         self._created_at = None
         self._domain_type = None
         self._is_verified = None
+        self._has_missing_records = None
         self.discriminator = None
 
         self.id = id
@@ -71,6 +74,7 @@ class DomainPreview(object):
         self.created_at = created_at
         self.domain_type = domain_type
         self.is_verified = is_verified
+        self.has_missing_records = has_missing_records
 
     @property
     def id(self):
@@ -215,6 +219,29 @@ class DomainPreview(object):
             raise ValueError("Invalid value for `is_verified`, must not be `None`")  # noqa: E501
 
         self._is_verified = is_verified
+
+    @property
+    def has_missing_records(self):
+        """Gets the has_missing_records of this DomainPreview.  # noqa: E501
+
+
+        :return: The has_missing_records of this DomainPreview.  # noqa: E501
+        :rtype: bool
+        """
+        return self._has_missing_records
+
+    @has_missing_records.setter
+    def has_missing_records(self, has_missing_records):
+        """Sets the has_missing_records of this DomainPreview.
+
+
+        :param has_missing_records: The has_missing_records of this DomainPreview.  # noqa: E501
+        :type: bool
+        """
+        if self.local_vars_configuration.client_side_validation and has_missing_records is None:  # noqa: E501
+            raise ValueError("Invalid value for `has_missing_records`, must not be `None`")  # noqa: E501
+
+        self._has_missing_records = has_missing_records
 
     def to_dict(self):
         """Returns the model properties as a dict"""

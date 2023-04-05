@@ -52,6 +52,7 @@ from mailslurp_client.models.delivery_status_dto import DeliveryStatusDto
 from mailslurp_client.models.describe_domain_options import DescribeDomainOptions
 from mailslurp_client.models.describe_mail_server_domain_result import DescribeMailServerDomainResult
 from mailslurp_client.models.domain_dto import DomainDto
+from mailslurp_client.models.domain_issues_dto import DomainIssuesDto
 from mailslurp_client.models.domain_name_record import DomainNameRecord
 from mailslurp_client.models.domain_preview import DomainPreview
 from mailslurp_client.models.download_attachment_dto import DownloadAttachmentDto

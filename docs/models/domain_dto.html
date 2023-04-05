@@ -75,6 +75,8 @@ class DomainDto(object):
         &#39;domain&#39;: &#39;str&#39;,
         &#39;verification_token&#39;: &#39;str&#39;,
         &#39;dkim_tokens&#39;: &#39;list[str]&#39;,
+        &#39;missing_records_message&#39;: &#39;str&#39;,
+        &#39;has_missing_records&#39;: &#39;bool&#39;,
         &#39;is_verified&#39;: &#39;bool&#39;,
         &#39;domain_name_records&#39;: &#39;list[DomainNameRecord]&#39;,
         &#39;catch_all_inbox_id&#39;: &#39;str&#39;,
@@ -89,6 +91,8 @@ class DomainDto(object):
         &#39;domain&#39;: &#39;domain&#39;,
         &#39;verification_token&#39;: &#39;verificationToken&#39;,
         &#39;dkim_tokens&#39;: &#39;dkimTokens&#39;,
+        &#39;missing_records_message&#39;: &#39;missingRecordsMessage&#39;,
+        &#39;has_missing_records&#39;: &#39;hasMissingRecords&#39;,
         &#39;is_verified&#39;: &#39;isVerified&#39;,
         &#39;domain_name_records&#39;: &#39;domainNameRecords&#39;,
         &#39;catch_all_inbox_id&#39;: &#39;catchAllInboxId&#39;,
@@ -97,7 +101,7 @@ class DomainDto(object):
         &#39;domain_type&#39;: &#39;domainType&#39;
     }
 
-    def __init__(self, id=None, user_id=None, domain=None, verification_token=None, dkim_tokens=None, is_verified=None, domain_name_records=None, catch_all_inbox_id=None, created_at=None, updated_at=None, domain_type=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, domain=None, verification_token=None, dkim_tokens=None, missing_records_message=None, has_missing_records=None, is_verified=None, domain_name_records=None, catch_all_inbox_id=None, created_at=None, updated_at=None, domain_type=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;DomainDto - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -108,6 +112,8 @@ class DomainDto(object):
         self._domain = None
         self._verification_token = None
         self._dkim_tokens = None
+        self._missing_records_message = None
+        self._has_missing_records = None
         self._is_verified = None
         self._domain_name_records = None
         self._catch_all_inbox_id = None
@@ -121,6 +127,8 @@ class DomainDto(object):
         self.domain = domain
         self.verification_token = verification_token
         self.dkim_tokens = dkim_tokens
+        self.missing_records_message = missing_records_message
+        self.has_missing_records = has_missing_records
         self.is_verified = is_verified
         self.domain_name_records = domain_name_records
         self.catch_all_inbox_id = catch_all_inbox_id
@@ -248,6 +256,54 @@ class DomainDto(object):
             raise ValueError(&#34;Invalid value for `dkim_tokens`, must not be `None`&#34;)  # noqa: E501
 
         self._dkim_tokens = dkim_tokens
+
+    @property
+    def missing_records_message(self):
+        &#34;&#34;&#34;Gets the missing_records_message of this DomainDto.  # noqa: E501
+
+        If the domain is missing records then show which pairs are missing.  # noqa: E501
+
+        :return: The missing_records_message of this DomainDto.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._missing_records_message
+
+    @missing_records_message.setter
+    def missing_records_message(self, missing_records_message):
+        &#34;&#34;&#34;Sets the missing_records_message of this DomainDto.
+
+        If the domain is missing records then show which pairs are missing.  # noqa: E501
+
+        :param missing_records_message: The missing_records_message of this DomainDto.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+
+        self._missing_records_message = missing_records_message
+
+    @property
+    def has_missing_records(self):
+        &#34;&#34;&#34;Gets the has_missing_records of this DomainDto.  # noqa: E501
+
+        Whether the domain has missing required records. If true then see the domain in the dashboard app.  # noqa: E501
+
+        :return: The has_missing_records of this DomainDto.  # noqa: E501
+        :rtype: bool
+        &#34;&#34;&#34;
+        return self._has_missing_records
+
+    @has_missing_records.setter
+    def has_missing_records(self, has_missing_records):
+        &#34;&#34;&#34;Sets the has_missing_records of this DomainDto.
+
+        Whether the domain has missing required records. If true then see the domain in the dashboard app.  # noqa: E501
+
+        :param has_missing_records: The has_missing_records of this DomainDto.  # noqa: E501
+        :type: bool
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and has_missing_records is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `has_missing_records`, must not be `None`&#34;)  # noqa: E501
+
+        self._has_missing_records = has_missing_records
 
     @property
     def is_verified(self):
@@ -457,7 +513,7 @@ class DomainDto(object):
 <dl>
 <dt id="mailslurp_client.models.domain_dto.DomainDto"><code class="flex name class">
 <span>class <span class="ident">DomainDto</span></span>
-<span>(</span><span>id=None, user_id=None, domain=None, verification_token=None, dkim_tokens=None, is_verified=None, domain_name_records=None, catch_all_inbox_id=None, created_at=None, updated_at=None, domain_type=None, local_vars_configuration=None)</span>
+<span>(</span><span>id=None, user_id=None, domain=None, verification_token=None, dkim_tokens=None, missing_records_message=None, has_missing_records=None, is_verified=None, domain_name_records=None, catch_all_inbox_id=None, created_at=None, updated_at=None, domain_type=None, local_vars_configuration=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>NOTE: This class is auto generated by OpenAPI Generator.
@@ -488,6 +544,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;domain&#39;: &#39;str&#39;,
         &#39;verification_token&#39;: &#39;str&#39;,
         &#39;dkim_tokens&#39;: &#39;list[str]&#39;,
+        &#39;missing_records_message&#39;: &#39;str&#39;,
+        &#39;has_missing_records&#39;: &#39;bool&#39;,
         &#39;is_verified&#39;: &#39;bool&#39;,
         &#39;domain_name_records&#39;: &#39;list[DomainNameRecord]&#39;,
         &#39;catch_all_inbox_id&#39;: &#39;str&#39;,
@@ -502,6 +560,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;domain&#39;: &#39;domain&#39;,
         &#39;verification_token&#39;: &#39;verificationToken&#39;,
         &#39;dkim_tokens&#39;: &#39;dkimTokens&#39;,
+        &#39;missing_records_message&#39;: &#39;missingRecordsMessage&#39;,
+        &#39;has_missing_records&#39;: &#39;hasMissingRecords&#39;,
         &#39;is_verified&#39;: &#39;isVerified&#39;,
         &#39;domain_name_records&#39;: &#39;domainNameRecords&#39;,
         &#39;catch_all_inbox_id&#39;: &#39;catchAllInboxId&#39;,
@@ -510,7 +570,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;domain_type&#39;: &#39;domainType&#39;
     }
 
-    def __init__(self, id=None, user_id=None, domain=None, verification_token=None, dkim_tokens=None, is_verified=None, domain_name_records=None, catch_all_inbox_id=None, created_at=None, updated_at=None, domain_type=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, domain=None, verification_token=None, dkim_tokens=None, missing_records_message=None, has_missing_records=None, is_verified=None, domain_name_records=None, catch_all_inbox_id=None, created_at=None, updated_at=None, domain_type=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;DomainDto - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -521,6 +581,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._domain = None
         self._verification_token = None
         self._dkim_tokens = None
+        self._missing_records_message = None
+        self._has_missing_records = None
         self._is_verified = None
         self._domain_name_records = None
         self._catch_all_inbox_id = None
@@ -534,6 +596,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self.domain = domain
         self.verification_token = verification_token
         self.dkim_tokens = dkim_tokens
+        self.missing_records_message = missing_records_message
+        self.has_missing_records = has_missing_records
         self.is_verified = is_verified
         self.domain_name_records = domain_name_records
         self.catch_all_inbox_id = catch_all_inbox_id
@@ -661,6 +725,54 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             raise ValueError(&#34;Invalid value for `dkim_tokens`, must not be `None`&#34;)  # noqa: E501
 
         self._dkim_tokens = dkim_tokens
+
+    @property
+    def missing_records_message(self):
+        &#34;&#34;&#34;Gets the missing_records_message of this DomainDto.  # noqa: E501
+
+        If the domain is missing records then show which pairs are missing.  # noqa: E501
+
+        :return: The missing_records_message of this DomainDto.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._missing_records_message
+
+    @missing_records_message.setter
+    def missing_records_message(self, missing_records_message):
+        &#34;&#34;&#34;Sets the missing_records_message of this DomainDto.
+
+        If the domain is missing records then show which pairs are missing.  # noqa: E501
+
+        :param missing_records_message: The missing_records_message of this DomainDto.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+
+        self._missing_records_message = missing_records_message
+
+    @property
+    def has_missing_records(self):
+        &#34;&#34;&#34;Gets the has_missing_records of this DomainDto.  # noqa: E501
+
+        Whether the domain has missing required records. If true then see the domain in the dashboard app.  # noqa: E501
+
+        :return: The has_missing_records of this DomainDto.  # noqa: E501
+        :rtype: bool
+        &#34;&#34;&#34;
+        return self._has_missing_records
+
+    @has_missing_records.setter
+    def has_missing_records(self, has_missing_records):
+        &#34;&#34;&#34;Sets the has_missing_records of this DomainDto.
+
+        Whether the domain has missing required records. If true then see the domain in the dashboard app.  # noqa: E501
+
+        :param has_missing_records: The has_missing_records of this DomainDto.  # noqa: E501
+        :type: bool
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and has_missing_records is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `has_missing_records`, must not be `None`&#34;)  # noqa: E501
+
+        self._has_missing_records = has_missing_records
 
     @property
     def is_verified(self):
@@ -1018,6 +1130,31 @@ def domain_type(self):
     return self._domain_type</code></pre>
 </details>
 </dd>
+<dt id="mailslurp_client.models.domain_dto.DomainDto.has_missing_records"><code class="name">var <span class="ident">has_missing_records</span></code></dt>
+<dd>
+<div class="desc"><p>Gets the has_missing_records of this DomainDto.
+# noqa: E501</p>
+<p>Whether the domain has missing required records. If true then see the domain in the dashboard app.
+# noqa: E501</p>
+<p>:return: The has_missing_records of this DomainDto.
+# noqa: E501
+:rtype: bool</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def has_missing_records(self):
+    &#34;&#34;&#34;Gets the has_missing_records of this DomainDto.  # noqa: E501
+
+    Whether the domain has missing required records. If true then see the domain in the dashboard app.  # noqa: E501
+
+    :return: The has_missing_records of this DomainDto.  # noqa: E501
+    :rtype: bool
+    &#34;&#34;&#34;
+    return self._has_missing_records</code></pre>
+</details>
+</dd>
 <dt id="mailslurp_client.models.domain_dto.DomainDto.id"><code class="name">var <span class="ident">id</span></code></dt>
 <dd>
 <div class="desc"><p>Gets the id of this DomainDto.
@@ -1063,6 +1200,31 @@ def is_verified(self):
     :rtype: bool
     &#34;&#34;&#34;
     return self._is_verified</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.models.domain_dto.DomainDto.missing_records_message"><code class="name">var <span class="ident">missing_records_message</span></code></dt>
+<dd>
+<div class="desc"><p>Gets the missing_records_message of this DomainDto.
+# noqa: E501</p>
+<p>If the domain is missing records then show which pairs are missing.
+# noqa: E501</p>
+<p>:return: The missing_records_message of this DomainDto.
+# noqa: E501
+:rtype: str</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def missing_records_message(self):
+    &#34;&#34;&#34;Gets the missing_records_message of this DomainDto.  # noqa: E501
+
+    If the domain is missing records then show which pairs are missing.  # noqa: E501
+
+    :return: The missing_records_message of this DomainDto.  # noqa: E501
+    :rtype: str
+    &#34;&#34;&#34;
+    return self._missing_records_message</code></pre>
 </details>
 </dd>
 <dt id="mailslurp_client.models.domain_dto.DomainDto.updated_at"><code class="name">var <span class="ident">updated_at</span></code></dt>
@@ -1205,7 +1367,7 @@ def verification_token(self):
 <ul>
 <li>
 <h4><code><a title="mailslurp_client.models.domain_dto.DomainDto" href="#mailslurp_client.models.domain_dto.DomainDto">DomainDto</a></code></h4>
-<ul class="two-column">
+<ul class="">
 <li><code><a title="mailslurp_client.models.domain_dto.DomainDto.attribute_map" href="#mailslurp_client.models.domain_dto.DomainDto.attribute_map">attribute_map</a></code></li>
 <li><code><a title="mailslurp_client.models.domain_dto.DomainDto.catch_all_inbox_id" href="#mailslurp_client.models.domain_dto.DomainDto.catch_all_inbox_id">catch_all_inbox_id</a></code></li>
 <li><code><a title="mailslurp_client.models.domain_dto.DomainDto.created_at" href="#mailslurp_client.models.domain_dto.DomainDto.created_at">created_at</a></code></li>
@@ -1213,8 +1375,10 @@ def verification_token(self):
 <li><code><a title="mailslurp_client.models.domain_dto.DomainDto.domain" href="#mailslurp_client.models.domain_dto.DomainDto.domain">domain</a></code></li>
 <li><code><a title="mailslurp_client.models.domain_dto.DomainDto.domain_name_records" href="#mailslurp_client.models.domain_dto.DomainDto.domain_name_records">domain_name_records</a></code></li>
 <li><code><a title="mailslurp_client.models.domain_dto.DomainDto.domain_type" href="#mailslurp_client.models.domain_dto.DomainDto.domain_type">domain_type</a></code></li>
+<li><code><a title="mailslurp_client.models.domain_dto.DomainDto.has_missing_records" href="#mailslurp_client.models.domain_dto.DomainDto.has_missing_records">has_missing_records</a></code></li>
 <li><code><a title="mailslurp_client.models.domain_dto.DomainDto.id" href="#mailslurp_client.models.domain_dto.DomainDto.id">id</a></code></li>
 <li><code><a title="mailslurp_client.models.domain_dto.DomainDto.is_verified" href="#mailslurp_client.models.domain_dto.DomainDto.is_verified">is_verified</a></code></li>
+<li><code><a title="mailslurp_client.models.domain_dto.DomainDto.missing_records_message" href="#mailslurp_client.models.domain_dto.DomainDto.missing_records_message">missing_records_message</a></code></li>
 <li><code><a title="mailslurp_client.models.domain_dto.DomainDto.openapi_types" href="#mailslurp_client.models.domain_dto.DomainDto.openapi_types">openapi_types</a></code></li>
 <li><code><a title="mailslurp_client.models.domain_dto.DomainDto.to_dict" href="#mailslurp_client.models.domain_dto.DomainDto.to_dict">to_dict</a></code></li>
 <li><code><a title="mailslurp_client.models.domain_dto.DomainDto.to_str" href="#mailslurp_client.models.domain_dto.DomainDto.to_str">to_str</a></code></li>

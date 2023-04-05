@@ -73,14 +73,14 @@ class PageTrackingPixelProjection(object):
         &#39;content&#39;: &#39;list[TrackingPixelProjection]&#39;,
         &#39;pageable&#39;: &#39;PageableObject&#39;,
         &#39;total&#39;: &#39;int&#39;,
-        &#39;last&#39;: &#39;bool&#39;,
         &#39;total_elements&#39;: &#39;int&#39;,
         &#39;total_pages&#39;: &#39;int&#39;,
+        &#39;last&#39;: &#39;bool&#39;,
         &#39;size&#39;: &#39;int&#39;,
         &#39;number&#39;: &#39;int&#39;,
         &#39;sort&#39;: &#39;Sort&#39;,
-        &#39;first&#39;: &#39;bool&#39;,
         &#39;number_of_elements&#39;: &#39;int&#39;,
+        &#39;first&#39;: &#39;bool&#39;,
         &#39;empty&#39;: &#39;bool&#39;
     }
 
@@ -88,18 +88,18 @@ class PageTrackingPixelProjection(object):
         &#39;content&#39;: &#39;content&#39;,
         &#39;pageable&#39;: &#39;pageable&#39;,
         &#39;total&#39;: &#39;total&#39;,
-        &#39;last&#39;: &#39;last&#39;,
         &#39;total_elements&#39;: &#39;totalElements&#39;,
         &#39;total_pages&#39;: &#39;totalPages&#39;,
+        &#39;last&#39;: &#39;last&#39;,
         &#39;size&#39;: &#39;size&#39;,
         &#39;number&#39;: &#39;number&#39;,
         &#39;sort&#39;: &#39;sort&#39;,
-        &#39;first&#39;: &#39;first&#39;,
         &#39;number_of_elements&#39;: &#39;numberOfElements&#39;,
+        &#39;first&#39;: &#39;first&#39;,
         &#39;empty&#39;: &#39;empty&#39;
     }
 
-    def __init__(self, content=None, pageable=None, total=None, last=None, total_elements=None, total_pages=None, size=None, number=None, sort=None, first=None, number_of_elements=None, empty=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content=None, pageable=None, total=None, total_elements=None, total_pages=None, last=None, size=None, number=None, sort=None, number_of_elements=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;PageTrackingPixelProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -108,14 +108,14 @@ class PageTrackingPixelProjection(object):
         self._content = None
         self._pageable = None
         self._total = None
-        self._last = None
         self._total_elements = None
         self._total_pages = None
+        self._last = None
         self._size = None
         self._number = None
         self._sort = None
-        self._first = None
         self._number_of_elements = None
+        self._first = None
         self._empty = None
         self.discriminator = None
 
@@ -125,22 +125,22 @@ class PageTrackingPixelProjection(object):
             self.pageable = pageable
         if total is not None:
             self.total = total
-        if last is not None:
-            self.last = last
         if total_elements is not None:
             self.total_elements = total_elements
         if total_pages is not None:
             self.total_pages = total_pages
+        if last is not None:
+            self.last = last
         if size is not None:
             self.size = size
         if number is not None:
             self.number = number
         if sort is not None:
             self.sort = sort
-        if first is not None:
-            self.first = first
         if number_of_elements is not None:
             self.number_of_elements = number_of_elements
+        if first is not None:
+            self.first = first
         if empty is not None:
             self.empty = empty
 
@@ -208,27 +208,6 @@ class PageTrackingPixelProjection(object):
         self._total = total
 
     @property
-    def last(self):
-        &#34;&#34;&#34;Gets the last of this PageTrackingPixelProjection.  # noqa: E501
-
-
-        :return: The last of this PageTrackingPixelProjection.  # noqa: E501
-        :rtype: bool
-        &#34;&#34;&#34;
-        return self._last
-
-    @last.setter
-    def last(self, last):
-        &#34;&#34;&#34;Sets the last of this PageTrackingPixelProjection.
-
-
-        :param last: The last of this PageTrackingPixelProjection.  # noqa: E501
-        :type: bool
-        &#34;&#34;&#34;
-
-        self._last = last
-
-    @property
     def total_elements(self):
         &#34;&#34;&#34;Gets the total_elements of this PageTrackingPixelProjection.  # noqa: E501
 
@@ -269,6 +248,27 @@ class PageTrackingPixelProjection(object):
         &#34;&#34;&#34;
 
         self._total_pages = total_pages
+
+    @property
+    def last(self):
+        &#34;&#34;&#34;Gets the last of this PageTrackingPixelProjection.  # noqa: E501
+
+
+        :return: The last of this PageTrackingPixelProjection.  # noqa: E501
+        :rtype: bool
+        &#34;&#34;&#34;
+        return self._last
+
+    @last.setter
+    def last(self, last):
+        &#34;&#34;&#34;Sets the last of this PageTrackingPixelProjection.
+
+
+        :param last: The last of this PageTrackingPixelProjection.  # noqa: E501
+        :type: bool
+        &#34;&#34;&#34;
+
+        self._last = last
 
     @property
     def size(self):
@@ -334,27 +334,6 @@ class PageTrackingPixelProjection(object):
         self._sort = sort
 
     @property
-    def first(self):
-        &#34;&#34;&#34;Gets the first of this PageTrackingPixelProjection.  # noqa: E501
-
-
-        :return: The first of this PageTrackingPixelProjection.  # noqa: E501
-        :rtype: bool
-        &#34;&#34;&#34;
-        return self._first
-
-    @first.setter
-    def first(self, first):
-        &#34;&#34;&#34;Sets the first of this PageTrackingPixelProjection.
-
-
-        :param first: The first of this PageTrackingPixelProjection.  # noqa: E501
-        :type: bool
-        &#34;&#34;&#34;
-
-        self._first = first
-
-    @property
     def number_of_elements(self):
         &#34;&#34;&#34;Gets the number_of_elements of this PageTrackingPixelProjection.  # noqa: E501
 
@@ -374,6 +353,27 @@ class PageTrackingPixelProjection(object):
         &#34;&#34;&#34;
 
         self._number_of_elements = number_of_elements
+
+    @property
+    def first(self):
+        &#34;&#34;&#34;Gets the first of this PageTrackingPixelProjection.  # noqa: E501
+
+
+        :return: The first of this PageTrackingPixelProjection.  # noqa: E501
+        :rtype: bool
+        &#34;&#34;&#34;
+        return self._first
+
+    @first.setter
+    def first(self, first):
+        &#34;&#34;&#34;Sets the first of this PageTrackingPixelProjection.
+
+
+        :param first: The first of this PageTrackingPixelProjection.  # noqa: E501
+        :type: bool
+        &#34;&#34;&#34;
+
+        self._first = first
 
     @property
     def empty(self):
@@ -454,7 +454,7 @@ class PageTrackingPixelProjection(object):
 <dl>
 <dt id="mailslurp_client.models.page_tracking_pixel_projection.PageTrackingPixelProjection"><code class="flex name class">
 <span>class <span class="ident">PageTrackingPixelProjection</span></span>
-<span>(</span><span>content=None, pageable=None, total=None, last=None, total_elements=None, total_pages=None, size=None, number=None, sort=None, first=None, number_of_elements=None, empty=None, local_vars_configuration=None)</span>
+<span>(</span><span>content=None, pageable=None, total=None, total_elements=None, total_pages=None, last=None, size=None, number=None, sort=None, number_of_elements=None, first=None, empty=None, local_vars_configuration=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>NOTE: This class is auto generated by OpenAPI Generator.
@@ -483,14 +483,14 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;content&#39;: &#39;list[TrackingPixelProjection]&#39;,
         &#39;pageable&#39;: &#39;PageableObject&#39;,
         &#39;total&#39;: &#39;int&#39;,
-        &#39;last&#39;: &#39;bool&#39;,
         &#39;total_elements&#39;: &#39;int&#39;,
         &#39;total_pages&#39;: &#39;int&#39;,
+        &#39;last&#39;: &#39;bool&#39;,
         &#39;size&#39;: &#39;int&#39;,
         &#39;number&#39;: &#39;int&#39;,
         &#39;sort&#39;: &#39;Sort&#39;,
-        &#39;first&#39;: &#39;bool&#39;,
         &#39;number_of_elements&#39;: &#39;int&#39;,
+        &#39;first&#39;: &#39;bool&#39;,
         &#39;empty&#39;: &#39;bool&#39;
     }
 
@@ -498,18 +498,18 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;content&#39;: &#39;content&#39;,
         &#39;pageable&#39;: &#39;pageable&#39;,
         &#39;total&#39;: &#39;total&#39;,
-        &#39;last&#39;: &#39;last&#39;,
         &#39;total_elements&#39;: &#39;totalElements&#39;,
         &#39;total_pages&#39;: &#39;totalPages&#39;,
+        &#39;last&#39;: &#39;last&#39;,
         &#39;size&#39;: &#39;size&#39;,
         &#39;number&#39;: &#39;number&#39;,
         &#39;sort&#39;: &#39;sort&#39;,
-        &#39;first&#39;: &#39;first&#39;,
         &#39;number_of_elements&#39;: &#39;numberOfElements&#39;,
+        &#39;first&#39;: &#39;first&#39;,
         &#39;empty&#39;: &#39;empty&#39;
     }
 
-    def __init__(self, content=None, pageable=None, total=None, last=None, total_elements=None, total_pages=None, size=None, number=None, sort=None, first=None, number_of_elements=None, empty=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content=None, pageable=None, total=None, total_elements=None, total_pages=None, last=None, size=None, number=None, sort=None, number_of_elements=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;PageTrackingPixelProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -518,14 +518,14 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._content = None
         self._pageable = None
         self._total = None
-        self._last = None
         self._total_elements = None
         self._total_pages = None
+        self._last = None
         self._size = None
         self._number = None
         self._sort = None
-        self._first = None
         self._number_of_elements = None
+        self._first = None
         self._empty = None
         self.discriminator = None
 
@@ -535,22 +535,22 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             self.pageable = pageable
         if total is not None:
             self.total = total
-        if last is not None:
-            self.last = last
         if total_elements is not None:
             self.total_elements = total_elements
         if total_pages is not None:
             self.total_pages = total_pages
+        if last is not None:
+            self.last = last
         if size is not None:
             self.size = size
         if number is not None:
             self.number = number
         if sort is not None:
             self.sort = sort
-        if first is not None:
-            self.first = first
         if number_of_elements is not None:
             self.number_of_elements = number_of_elements
+        if first is not None:
+            self.first = first
         if empty is not None:
             self.empty = empty
 
@@ -618,27 +618,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._total = total
 
     @property
-    def last(self):
-        &#34;&#34;&#34;Gets the last of this PageTrackingPixelProjection.  # noqa: E501
-
-
-        :return: The last of this PageTrackingPixelProjection.  # noqa: E501
-        :rtype: bool
-        &#34;&#34;&#34;
-        return self._last
-
-    @last.setter
-    def last(self, last):
-        &#34;&#34;&#34;Sets the last of this PageTrackingPixelProjection.
-
-
-        :param last: The last of this PageTrackingPixelProjection.  # noqa: E501
-        :type: bool
-        &#34;&#34;&#34;
-
-        self._last = last
-
-    @property
     def total_elements(self):
         &#34;&#34;&#34;Gets the total_elements of this PageTrackingPixelProjection.  # noqa: E501
 
@@ -679,6 +658,27 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#34;&#34;&#34;
 
         self._total_pages = total_pages
+
+    @property
+    def last(self):
+        &#34;&#34;&#34;Gets the last of this PageTrackingPixelProjection.  # noqa: E501
+
+
+        :return: The last of this PageTrackingPixelProjection.  # noqa: E501
+        :rtype: bool
+        &#34;&#34;&#34;
+        return self._last
+
+    @last.setter
+    def last(self, last):
+        &#34;&#34;&#34;Sets the last of this PageTrackingPixelProjection.
+
+
+        :param last: The last of this PageTrackingPixelProjection.  # noqa: E501
+        :type: bool
+        &#34;&#34;&#34;
+
+        self._last = last
 
     @property
     def size(self):
@@ -744,27 +744,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._sort = sort
 
     @property
-    def first(self):
-        &#34;&#34;&#34;Gets the first of this PageTrackingPixelProjection.  # noqa: E501
-
-
-        :return: The first of this PageTrackingPixelProjection.  # noqa: E501
-        :rtype: bool
-        &#34;&#34;&#34;
-        return self._first
-
-    @first.setter
-    def first(self, first):
-        &#34;&#34;&#34;Sets the first of this PageTrackingPixelProjection.
-
-
-        :param first: The first of this PageTrackingPixelProjection.  # noqa: E501
-        :type: bool
-        &#34;&#34;&#34;
-
-        self._first = first
-
-    @property
     def number_of_elements(self):
         &#34;&#34;&#34;Gets the number_of_elements of this PageTrackingPixelProjection.  # noqa: E501
 
@@ -784,6 +763,27 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#34;&#34;&#34;
 
         self._number_of_elements = number_of_elements
+
+    @property
+    def first(self):
+        &#34;&#34;&#34;Gets the first of this PageTrackingPixelProjection.  # noqa: E501
+
+
+        :return: The first of this PageTrackingPixelProjection.  # noqa: E501
+        :rtype: bool
+        &#34;&#34;&#34;
+        return self._first
+
+    @first.setter
+    def first(self, first):
+        &#34;&#34;&#34;Sets the first of this PageTrackingPixelProjection.
+
+
+        :param first: The first of this PageTrackingPixelProjection.  # noqa: E501
+        :type: bool
+        &#34;&#34;&#34;
+
+        self._first = first
 
     @property
     def empty(self):

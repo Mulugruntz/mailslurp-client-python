@@ -362,7 +362,7 @@ class EmergencyAddress(object):
         &#34;&#34;&#34;
         if self.local_vars_configuration.client_side_validation and phone_country is None:  # noqa: E501
             raise ValueError(&#34;Invalid value for `phone_country`, must not be `None`&#34;)  # noqa: E501
-        allowed_values = [&#34;US&#34;, &#34;GB&#34;]  # noqa: E501
+        allowed_values = [&#34;US&#34;, &#34;GB&#34;, &#34;AU&#34;]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and phone_country not in allowed_values:  # noqa: E501
             raise ValueError(
                 &#34;Invalid value for `phone_country` ({0}), must be one of {1}&#34;  # noqa: E501
@@ -816,7 +816,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#34;&#34;&#34;
         if self.local_vars_configuration.client_side_validation and phone_country is None:  # noqa: E501
             raise ValueError(&#34;Invalid value for `phone_country`, must not be `None`&#34;)  # noqa: E501
-        allowed_values = [&#34;US&#34;, &#34;GB&#34;]  # noqa: E501
+        allowed_values = [&#34;US&#34;, &#34;GB&#34;, &#34;AU&#34;]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and phone_country not in allowed_values:  # noqa: E501
             raise ValueError(
                 &#34;Invalid value for `phone_country` ({0}), must be one of {1}&#34;  # noqa: E501

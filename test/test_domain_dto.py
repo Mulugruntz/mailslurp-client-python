@@ -44,6 +44,8 @@ class TestDomainDto(unittest.TestCase):
                 dkim_tokens = [
                     '0'
                     ], 
+                missing_records_message = '0', 
+                has_missing_records = True, 
                 is_verified = True, 
                 domain_name_records = [
                     mailslurp_client.models.domain_name_record.DomainNameRecord(
@@ -70,6 +72,7 @@ class TestDomainDto(unittest.TestCase):
                 dkim_tokens = [
                     '0'
                     ],
+                has_missing_records = True,
                 is_verified = True,
                 domain_name_records = [
                     mailslurp_client.models.domain_name_record.DomainNameRecord(

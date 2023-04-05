@@ -212,7 +212,7 @@ class CreateEmergencyAddressOptions(object):
         """
         if self.local_vars_configuration.client_side_validation and iso_country_code is None:  # noqa: E501
             raise ValueError("Invalid value for `iso_country_code`, must not be `None`")  # noqa: E501
-        allowed_values = ["US", "GB"]  # noqa: E501
+        allowed_values = ["US", "GB", "AU"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and iso_country_code not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `iso_country_code` ({0}), must be one of {1}"  # noqa: E501
