@@ -2,10 +2,10 @@ from setuptools import setup, find_packages
 
 setup(
     name="mailslurp-client",
-    version="15.17.5",
+    version="15.17.6",
     description="Official MailSlurp Python SDK Email API",
     author="MailSlurp",
-    author_email="support@mailslurp.zendesk.com",
+    author_email="contact@mailslurp.dev",
     url="https://www.mailslurp.com/python",
     keywords=["MailSlurp", "Email", "SMTP", "Mailer", "MailSlurp API", "Test"],
     install_requires=["urllib3 >= 1.15", "six >= 1.10", "certifi", "python-dateutil"],

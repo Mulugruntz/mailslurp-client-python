@@ -69,7 +69,8 @@ class InboxRulesetDto(object):
         self.discriminator = None
 
         self.id = id
-        self.inbox_id = inbox_id
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
         self.scope = scope
         self.action = action
         self.target = target
@@ -117,8 +118,6 @@ class InboxRulesetDto(object):
         :param inbox_id: The inbox_id of this InboxRulesetDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
 

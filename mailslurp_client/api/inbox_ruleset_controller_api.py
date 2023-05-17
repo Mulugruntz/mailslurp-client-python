@@ -37,18 +37,18 @@ class InboxRulesetControllerApi(object):
             api_client = ApiClient()
         self.api_client = api_client
 
-    def create_new_inbox_ruleset(self, inbox_id, create_inbox_ruleset_options, **kwargs):  # noqa: E501
+    def create_new_inbox_ruleset(self, create_inbox_ruleset_options, **kwargs):  # noqa: E501
         """Create an inbox ruleset  # noqa: E501
 
         Create a new inbox rule for forwarding, blocking, and allowing emails when sending and receiving  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_new_inbox_ruleset(inbox_id, create_inbox_ruleset_options, async_req=True)
+        >>> thread = api.create_new_inbox_ruleset(create_inbox_ruleset_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: Inbox id to attach ruleset to (required)
         :param CreateInboxRulesetOptions create_inbox_ruleset_options: (required)
+        :param str inbox_id: Inbox id to attach ruleset to
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -61,20 +61,20 @@ class InboxRulesetControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.create_new_inbox_ruleset_with_http_info(inbox_id, create_inbox_ruleset_options, **kwargs)  # noqa: E501
+        return self.create_new_inbox_ruleset_with_http_info(create_inbox_ruleset_options, **kwargs)  # noqa: E501
 
-    def create_new_inbox_ruleset_with_http_info(self, inbox_id, create_inbox_ruleset_options, **kwargs):  # noqa: E501
+    def create_new_inbox_ruleset_with_http_info(self, create_inbox_ruleset_options, **kwargs):  # noqa: E501
         """Create an inbox ruleset  # noqa: E501
 
         Create a new inbox rule for forwarding, blocking, and allowing emails when sending and receiving  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.create_new_inbox_ruleset_with_http_info(inbox_id, create_inbox_ruleset_options, async_req=True)
+        >>> thread = api.create_new_inbox_ruleset_with_http_info(create_inbox_ruleset_options, async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: Inbox id to attach ruleset to (required)
         :param CreateInboxRulesetOptions create_inbox_ruleset_options: (required)
+        :param str inbox_id: Inbox id to attach ruleset to
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -92,8 +92,8 @@ class InboxRulesetControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'inbox_id',
-            'create_inbox_ruleset_options'
+            'create_inbox_ruleset_options',
+            'inbox_id'
         ]
         all_params.extend(
             [
@@ -112,10 +112,6 @@ class InboxRulesetControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'inbox_id' is set
-        if self.api_client.client_side_validation and ('inbox_id' not in local_var_params or  # noqa: E501
-                                                        local_var_params['inbox_id'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `inbox_id` when calling `create_new_inbox_ruleset`")  # noqa: E501
         # verify the required parameter 'create_inbox_ruleset_options' is set
         if self.api_client.client_side_validation and ('create_inbox_ruleset_options' not in local_var_params or  # noqa: E501
                                                         local_var_params['create_inbox_ruleset_options'] is None):  # noqa: E501

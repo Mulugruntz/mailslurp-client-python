@@ -105,7 +105,8 @@ class InboxRulesetDto(object):
         self.discriminator = None
 
         self.id = id
-        self.inbox_id = inbox_id
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
         self.scope = scope
         self.action = action
         self.target = target
@@ -153,8 +154,6 @@ class InboxRulesetDto(object):
         :param inbox_id: The inbox_id of this InboxRulesetDto.  # noqa: E501
         :type: str
         &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `inbox_id`, must not be `None`&#34;)  # noqa: E501
 
         self._inbox_id = inbox_id
 
@@ -410,7 +409,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self.discriminator = None
 
         self.id = id
-        self.inbox_id = inbox_id
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
         self.scope = scope
         self.action = action
         self.target = target
@@ -458,8 +458,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param inbox_id: The inbox_id of this InboxRulesetDto.  # noqa: E501
         :type: str
         &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `inbox_id`, must not be `None`&#34;)  # noqa: E501
 
         self._inbox_id = inbox_id
 

@@ -40,8 +40,8 @@ class TestSentEmailProjection(unittest.TestCase):
                 id = '0', 
                 _from = '0', 
                 subject = '0', 
-                user_id = '0', 
                 inbox_id = '0', 
+                user_id = '0', 
                 attachments = [
                     '0'
                     ], 
@@ -61,8 +61,8 @@ class TestSentEmailProjection(unittest.TestCase):
         else :
             return SentEmailProjection(
                 id = '0',
-                user_id = '0',
                 inbox_id = '0',
+                user_id = '0',
                 attachments = [
                     '0'
                     ],

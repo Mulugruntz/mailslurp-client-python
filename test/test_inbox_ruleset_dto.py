@@ -48,7 +48,6 @@ class TestInboxRulesetDto(unittest.TestCase):
         else :
             return InboxRulesetDto(
                 id = '0',
-                inbox_id = '0',
                 scope = 'RECEIVING_EMAILS',
                 action = 'BLOCK',
                 target = '0',

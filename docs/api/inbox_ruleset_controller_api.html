@@ -73,18 +73,18 @@ class InboxRulesetControllerApi(object):
             api_client = ApiClient()
         self.api_client = api_client
 
-    def create_new_inbox_ruleset(self, inbox_id, create_inbox_ruleset_options, **kwargs):  # noqa: E501
+    def create_new_inbox_ruleset(self, create_inbox_ruleset_options, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Create an inbox ruleset  # noqa: E501
 
         Create a new inbox rule for forwarding, blocking, and allowing emails when sending and receiving  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        &gt;&gt;&gt; thread = api.create_new_inbox_ruleset(inbox_id, create_inbox_ruleset_options, async_req=True)
+        &gt;&gt;&gt; thread = api.create_new_inbox_ruleset(create_inbox_ruleset_options, async_req=True)
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: Inbox id to attach ruleset to (required)
         :param CreateInboxRulesetOptions create_inbox_ruleset_options: (required)
+        :param str inbox_id: Inbox id to attach ruleset to
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -97,20 +97,20 @@ class InboxRulesetControllerApi(object):
                  returns the request thread.
         &#34;&#34;&#34;
         kwargs[&#39;_return_http_data_only&#39;] = True
-        return self.create_new_inbox_ruleset_with_http_info(inbox_id, create_inbox_ruleset_options, **kwargs)  # noqa: E501
+        return self.create_new_inbox_ruleset_with_http_info(create_inbox_ruleset_options, **kwargs)  # noqa: E501
 
-    def create_new_inbox_ruleset_with_http_info(self, inbox_id, create_inbox_ruleset_options, **kwargs):  # noqa: E501
+    def create_new_inbox_ruleset_with_http_info(self, create_inbox_ruleset_options, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Create an inbox ruleset  # noqa: E501
 
         Create a new inbox rule for forwarding, blocking, and allowing emails when sending and receiving  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        &gt;&gt;&gt; thread = api.create_new_inbox_ruleset_with_http_info(inbox_id, create_inbox_ruleset_options, async_req=True)
+        &gt;&gt;&gt; thread = api.create_new_inbox_ruleset_with_http_info(create_inbox_ruleset_options, async_req=True)
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: Inbox id to attach ruleset to (required)
         :param CreateInboxRulesetOptions create_inbox_ruleset_options: (required)
+        :param str inbox_id: Inbox id to attach ruleset to
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -128,8 +128,8 @@ class InboxRulesetControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            &#39;inbox_id&#39;,
-            &#39;create_inbox_ruleset_options&#39;
+            &#39;create_inbox_ruleset_options&#39;,
+            &#39;inbox_id&#39;
         ]
         all_params.extend(
             [
@@ -148,10 +148,6 @@ class InboxRulesetControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params[&#39;kwargs&#39;]
-        # verify the required parameter &#39;inbox_id&#39; is set
-        if self.api_client.client_side_validation and (&#39;inbox_id&#39; not in local_var_params or  # noqa: E501
-                                                        local_var_params[&#39;inbox_id&#39;] is None):  # noqa: E501
-            raise ApiValueError(&#34;Missing the required parameter `inbox_id` when calling `create_new_inbox_ruleset`&#34;)  # noqa: E501
         # verify the required parameter &#39;create_inbox_ruleset_options&#39; is set
         if self.api_client.client_side_validation and (&#39;create_inbox_ruleset_options&#39; not in local_var_params or  # noqa: E501
                                                         local_var_params[&#39;create_inbox_ruleset_options&#39;] is None):  # noqa: E501
@@ -1076,18 +1072,18 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             api_client = ApiClient()
         self.api_client = api_client
 
-    def create_new_inbox_ruleset(self, inbox_id, create_inbox_ruleset_options, **kwargs):  # noqa: E501
+    def create_new_inbox_ruleset(self, create_inbox_ruleset_options, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Create an inbox ruleset  # noqa: E501
 
         Create a new inbox rule for forwarding, blocking, and allowing emails when sending and receiving  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        &gt;&gt;&gt; thread = api.create_new_inbox_ruleset(inbox_id, create_inbox_ruleset_options, async_req=True)
+        &gt;&gt;&gt; thread = api.create_new_inbox_ruleset(create_inbox_ruleset_options, async_req=True)
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: Inbox id to attach ruleset to (required)
         :param CreateInboxRulesetOptions create_inbox_ruleset_options: (required)
+        :param str inbox_id: Inbox id to attach ruleset to
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1100,20 +1096,20 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
                  returns the request thread.
         &#34;&#34;&#34;
         kwargs[&#39;_return_http_data_only&#39;] = True
-        return self.create_new_inbox_ruleset_with_http_info(inbox_id, create_inbox_ruleset_options, **kwargs)  # noqa: E501
+        return self.create_new_inbox_ruleset_with_http_info(create_inbox_ruleset_options, **kwargs)  # noqa: E501
 
-    def create_new_inbox_ruleset_with_http_info(self, inbox_id, create_inbox_ruleset_options, **kwargs):  # noqa: E501
+    def create_new_inbox_ruleset_with_http_info(self, create_inbox_ruleset_options, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Create an inbox ruleset  # noqa: E501
 
         Create a new inbox rule for forwarding, blocking, and allowing emails when sending and receiving  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        &gt;&gt;&gt; thread = api.create_new_inbox_ruleset_with_http_info(inbox_id, create_inbox_ruleset_options, async_req=True)
+        &gt;&gt;&gt; thread = api.create_new_inbox_ruleset_with_http_info(create_inbox_ruleset_options, async_req=True)
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str inbox_id: Inbox id to attach ruleset to (required)
         :param CreateInboxRulesetOptions create_inbox_ruleset_options: (required)
+        :param str inbox_id: Inbox id to attach ruleset to
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1131,8 +1127,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         local_var_params = locals()
 
         all_params = [
-            &#39;inbox_id&#39;,
-            &#39;create_inbox_ruleset_options&#39;
+            &#39;create_inbox_ruleset_options&#39;,
+            &#39;inbox_id&#39;
         ]
         all_params.extend(
             [
@@ -1151,10 +1147,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
                 )
             local_var_params[key] = val
         del local_var_params[&#39;kwargs&#39;]
-        # verify the required parameter &#39;inbox_id&#39; is set
-        if self.api_client.client_side_validation and (&#39;inbox_id&#39; not in local_var_params or  # noqa: E501
-                                                        local_var_params[&#39;inbox_id&#39;] is None):  # noqa: E501
-            raise ApiValueError(&#34;Missing the required parameter `inbox_id` when calling `create_new_inbox_ruleset`&#34;)  # noqa: E501
         # verify the required parameter &#39;create_inbox_ruleset_options&#39; is set
         if self.api_client.client_side_validation and (&#39;create_inbox_ruleset_options&#39; not in local_var_params or  # noqa: E501
                                                         local_var_params[&#39;create_inbox_ruleset_options&#39;] is None):  # noqa: E501
@@ -2048,7 +2040,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
 <h3>Methods</h3>
 <dl>
 <dt id="mailslurp_client.api.inbox_ruleset_controller_api.InboxRulesetControllerApi.create_new_inbox_ruleset"><code class="name flex">
-<span>def <span class="ident">create_new_inbox_ruleset</span></span>(<span>self, inbox_id, create_inbox_ruleset_options, **kwargs)</span>
+<span>def <span class="ident">create_new_inbox_ruleset</span></span>(<span>self, create_inbox_ruleset_options, **kwargs)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Create an inbox ruleset
@@ -2057,12 +2049,12 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
 # noqa: E501
 This method makes a synchronous HTTP request by default. To make an
 asynchronous HTTP request, please pass async_req=True</p>
-<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.create_new_inbox_ruleset(inbox_id, create_inbox_ruleset_options, async_req=True)
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.create_new_inbox_ruleset(create_inbox_ruleset_options, async_req=True)
 &gt;&gt;&gt; result = thread.get()
 </code></pre>
 <p>:param async_req bool: execute request asynchronously
-:param str inbox_id: Inbox id to attach ruleset to (required)
 :param CreateInboxRulesetOptions create_inbox_ruleset_options: (required)
+:param str inbox_id: Inbox id to attach ruleset to
 :param _preload_content: if False, the urllib3.HTTPResponse object will
 be returned without reading/decoding response
 data. Default is True.
@@ -2077,18 +2069,18 @@ returns the request thread.</p></div>
 <summary>
 <span>Expand source code</span>
 </summary>
-<pre><code class="python">def create_new_inbox_ruleset(self, inbox_id, create_inbox_ruleset_options, **kwargs):  # noqa: E501
+<pre><code class="python">def create_new_inbox_ruleset(self, create_inbox_ruleset_options, **kwargs):  # noqa: E501
     &#34;&#34;&#34;Create an inbox ruleset  # noqa: E501
 
     Create a new inbox rule for forwarding, blocking, and allowing emails when sending and receiving  # noqa: E501
     This method makes a synchronous HTTP request by default. To make an
     asynchronous HTTP request, please pass async_req=True
-    &gt;&gt;&gt; thread = api.create_new_inbox_ruleset(inbox_id, create_inbox_ruleset_options, async_req=True)
+    &gt;&gt;&gt; thread = api.create_new_inbox_ruleset(create_inbox_ruleset_options, async_req=True)
     &gt;&gt;&gt; result = thread.get()
 
     :param async_req bool: execute request asynchronously
-    :param str inbox_id: Inbox id to attach ruleset to (required)
     :param CreateInboxRulesetOptions create_inbox_ruleset_options: (required)
+    :param str inbox_id: Inbox id to attach ruleset to
     :param _preload_content: if False, the urllib3.HTTPResponse object will
                              be returned without reading/decoding response
                              data. Default is True.
@@ -2101,11 +2093,11 @@ returns the request thread.</p></div>
              returns the request thread.
     &#34;&#34;&#34;
     kwargs[&#39;_return_http_data_only&#39;] = True
-    return self.create_new_inbox_ruleset_with_http_info(inbox_id, create_inbox_ruleset_options, **kwargs)  # noqa: E501</code></pre>
+    return self.create_new_inbox_ruleset_with_http_info(create_inbox_ruleset_options, **kwargs)  # noqa: E501</code></pre>
 </details>
 </dd>
 <dt id="mailslurp_client.api.inbox_ruleset_controller_api.InboxRulesetControllerApi.create_new_inbox_ruleset_with_http_info"><code class="name flex">
-<span>def <span class="ident">create_new_inbox_ruleset_with_http_info</span></span>(<span>self, inbox_id, create_inbox_ruleset_options, **kwargs)</span>
+<span>def <span class="ident">create_new_inbox_ruleset_with_http_info</span></span>(<span>self, create_inbox_ruleset_options, **kwargs)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Create an inbox ruleset
@@ -2114,12 +2106,12 @@ returns the request thread.</p></div>
 # noqa: E501
 This method makes a synchronous HTTP request by default. To make an
 asynchronous HTTP request, please pass async_req=True</p>
-<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.create_new_inbox_ruleset_with_http_info(inbox_id, create_inbox_ruleset_options, async_req=True)
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.create_new_inbox_ruleset_with_http_info(create_inbox_ruleset_options, async_req=True)
 &gt;&gt;&gt; result = thread.get()
 </code></pre>
 <p>:param async_req bool: execute request asynchronously
-:param str inbox_id: Inbox id to attach ruleset to (required)
 :param CreateInboxRulesetOptions create_inbox_ruleset_options: (required)
+:param str inbox_id: Inbox id to attach ruleset to
 :param _return_http_data_only: response data without head status code
 and headers
 :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -2136,18 +2128,18 @@ returns the request thread.</p></div>
 <summary>
 <span>Expand source code</span>
 </summary>
-<pre><code class="python">def create_new_inbox_ruleset_with_http_info(self, inbox_id, create_inbox_ruleset_options, **kwargs):  # noqa: E501
+<pre><code class="python">def create_new_inbox_ruleset_with_http_info(self, create_inbox_ruleset_options, **kwargs):  # noqa: E501
     &#34;&#34;&#34;Create an inbox ruleset  # noqa: E501
 
     Create a new inbox rule for forwarding, blocking, and allowing emails when sending and receiving  # noqa: E501
     This method makes a synchronous HTTP request by default. To make an
     asynchronous HTTP request, please pass async_req=True
-    &gt;&gt;&gt; thread = api.create_new_inbox_ruleset_with_http_info(inbox_id, create_inbox_ruleset_options, async_req=True)
+    &gt;&gt;&gt; thread = api.create_new_inbox_ruleset_with_http_info(create_inbox_ruleset_options, async_req=True)
     &gt;&gt;&gt; result = thread.get()
 
     :param async_req bool: execute request asynchronously
-    :param str inbox_id: Inbox id to attach ruleset to (required)
     :param CreateInboxRulesetOptions create_inbox_ruleset_options: (required)
+    :param str inbox_id: Inbox id to attach ruleset to
     :param _return_http_data_only: response data without head status code
                                    and headers
     :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -2165,8 +2157,8 @@ returns the request thread.</p></div>
     local_var_params = locals()
 
     all_params = [
-        &#39;inbox_id&#39;,
-        &#39;create_inbox_ruleset_options&#39;
+        &#39;create_inbox_ruleset_options&#39;,
+        &#39;inbox_id&#39;
     ]
     all_params.extend(
         [
@@ -2185,10 +2177,6 @@ returns the request thread.</p></div>
             )
         local_var_params[key] = val
     del local_var_params[&#39;kwargs&#39;]
-    # verify the required parameter &#39;inbox_id&#39; is set
-    if self.api_client.client_side_validation and (&#39;inbox_id&#39; not in local_var_params or  # noqa: E501
-                                                    local_var_params[&#39;inbox_id&#39;] is None):  # noqa: E501
-        raise ApiValueError(&#34;Missing the required parameter `inbox_id` when calling `create_new_inbox_ruleset`&#34;)  # noqa: E501
     # verify the required parameter &#39;create_inbox_ruleset_options&#39; is set
     if self.api_client.client_side_validation and (&#39;create_inbox_ruleset_options&#39; not in local_var_params or  # noqa: E501
                                                     local_var_params[&#39;create_inbox_ruleset_options&#39;] is None):  # noqa: E501
