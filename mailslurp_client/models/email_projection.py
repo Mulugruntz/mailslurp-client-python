@@ -36,8 +36,8 @@ class EmailProjection(object):
     openapi_types = {
         'id': 'str',
         '_from': 'str',
-        'inbox_id': 'str',
         'subject': 'str',
+        'inbox_id': 'str',
         'attachments': 'list[str]',
         'created_at': 'datetime',
         'to': 'list[str]',
@@ -53,8 +53,8 @@ class EmailProjection(object):
     attribute_map = {
         'id': 'id',
         '_from': 'from',
-        'inbox_id': 'inboxId',
         'subject': 'subject',
+        'inbox_id': 'inboxId',
         'attachments': 'attachments',
         'created_at': 'createdAt',
         'to': 'to',
@@ -67,7 +67,7 @@ class EmailProjection(object):
         'body_md5_hash': 'bodyMD5Hash'
     }
 
-    def __init__(self, id=None, _from=None, inbox_id=None, subject=None, attachments=None, created_at=None, to=None, bcc=None, cc=None, domain_id=None, read=None, body_excerpt=None, team_access=None, body_md5_hash=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, _from=None, subject=None, inbox_id=None, attachments=None, created_at=None, to=None, bcc=None, cc=None, domain_id=None, read=None, body_excerpt=None, team_access=None, body_md5_hash=None, local_vars_configuration=None):  # noqa: E501
         """EmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -75,8 +75,8 @@ class EmailProjection(object):
 
         self._id = None
         self.__from = None
-        self._inbox_id = None
         self._subject = None
+        self._inbox_id = None
         self._attachments = None
         self._created_at = None
         self._to = None
@@ -91,8 +91,8 @@ class EmailProjection(object):
 
         self.id = id
         self._from = _from
-        self.inbox_id = inbox_id
         self.subject = subject
+        self.inbox_id = inbox_id
         self.attachments = attachments
         self.created_at = created_at
         self.to = to
@@ -149,6 +149,27 @@ class EmailProjection(object):
         self.__from = _from
 
     @property
+    def subject(self):
+        """Gets the subject of this EmailProjection.  # noqa: E501
+
+
+        :return: The subject of this EmailProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._subject
+
+    @subject.setter
+    def subject(self, subject):
+        """Sets the subject of this EmailProjection.
+
+
+        :param subject: The subject of this EmailProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._subject = subject
+
+    @property
     def inbox_id(self):
         """Gets the inbox_id of this EmailProjection.  # noqa: E501
 
@@ -170,27 +191,6 @@ class EmailProjection(object):
             raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
-
-    @property
-    def subject(self):
-        """Gets the subject of this EmailProjection.  # noqa: E501
-
-
-        :return: The subject of this EmailProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._subject
-
-    @subject.setter
-    def subject(self, subject):
-        """Sets the subject of this EmailProjection.
-
-
-        :param subject: The subject of this EmailProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._subject = subject
 
     @property
     def attachments(self):

@@ -65,11 +65,23 @@ from mailslurp_client.models.bounced_recipient_dto import BouncedRecipientDto
 from mailslurp_client.models.bulk_send_email_options import BulkSendEmailOptions
 from mailslurp_client.models.complaint import Complaint
 from mailslurp_client.models.condition_option import ConditionOption
+from mailslurp_client.models.connector_dto import ConnectorDto
+from mailslurp_client.models.connector_projection import ConnectorProjection
+from mailslurp_client.models.connector_sync_event_dto import ConnectorSyncEventDto
+from mailslurp_client.models.connector_sync_event_projection import ConnectorSyncEventProjection
+from mailslurp_client.models.connector_sync_request_result import ConnectorSyncRequestResult
+from mailslurp_client.models.connector_sync_request_result_exception import ConnectorSyncRequestResultException
+from mailslurp_client.models.connector_sync_request_result_exception_cause import ConnectorSyncRequestResultExceptionCause
+from mailslurp_client.models.connector_sync_request_result_exception_cause_stack_trace import ConnectorSyncRequestResultExceptionCauseStackTrace
+from mailslurp_client.models.connector_sync_request_result_exception_cause_suppressed import ConnectorSyncRequestResultExceptionCauseSuppressed
+from mailslurp_client.models.connector_sync_result import ConnectorSyncResult
 from mailslurp_client.models.contact_dto import ContactDto
 from mailslurp_client.models.contact_projection import ContactProjection
 from mailslurp_client.models.content_match_options import ContentMatchOptions
 from mailslurp_client.models.count_dto import CountDto
 from mailslurp_client.models.create_alias_options import CreateAliasOptions
+from mailslurp_client.models.create_connector_imap_options import CreateConnectorImapOptions
+from mailslurp_client.models.create_connector_options import CreateConnectorOptions
 from mailslurp_client.models.create_contact_options import CreateContactOptions
 from mailslurp_client.models.create_domain_options import CreateDomainOptions
 from mailslurp_client.models.create_emergency_address_options import CreateEmergencyAddressOptions
@@ -155,6 +167,8 @@ from mailslurp_client.models.page_attachment_entity import PageAttachmentEntity
 from mailslurp_client.models.page_bounced_email import PageBouncedEmail
 from mailslurp_client.models.page_bounced_recipients import PageBouncedRecipients
 from mailslurp_client.models.page_complaint import PageComplaint
+from mailslurp_client.models.page_connector import PageConnector
+from mailslurp_client.models.page_connector_sync_events import PageConnectorSyncEvents
 from mailslurp_client.models.page_contact_projection import PageContactProjection
 from mailslurp_client.models.page_delivery_status import PageDeliveryStatus
 from mailslurp_client.models.page_email_preview import PageEmailPreview
@@ -314,6 +328,46 @@ from mailslurp_client.models.webhook_test_result import WebhookTestResult</code>
 <dd>
 <div class="desc"><p>MailSlurp API …</p></div>
 </dd>
+<dt><code class="name"><a title="mailslurp_client.models.connector_dto" href="connector_dto.html">mailslurp_client.models.connector_dto</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
+<dt><code class="name"><a title="mailslurp_client.models.connector_projection" href="connector_projection.html">mailslurp_client.models.connector_projection</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
+<dt><code class="name"><a title="mailslurp_client.models.connector_sync_event_dto" href="connector_sync_event_dto.html">mailslurp_client.models.connector_sync_event_dto</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
+<dt><code class="name"><a title="mailslurp_client.models.connector_sync_event_projection" href="connector_sync_event_projection.html">mailslurp_client.models.connector_sync_event_projection</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
+<dt><code class="name"><a title="mailslurp_client.models.connector_sync_request_result" href="connector_sync_request_result.html">mailslurp_client.models.connector_sync_request_result</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
+<dt><code class="name"><a title="mailslurp_client.models.connector_sync_request_result_exception" href="connector_sync_request_result_exception.html">mailslurp_client.models.connector_sync_request_result_exception</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
+<dt><code class="name"><a title="mailslurp_client.models.connector_sync_request_result_exception_cause" href="connector_sync_request_result_exception_cause.html">mailslurp_client.models.connector_sync_request_result_exception_cause</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
+<dt><code class="name"><a title="mailslurp_client.models.connector_sync_request_result_exception_cause_stack_trace" href="connector_sync_request_result_exception_cause_stack_trace.html">mailslurp_client.models.connector_sync_request_result_exception_cause_stack_trace</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
+<dt><code class="name"><a title="mailslurp_client.models.connector_sync_request_result_exception_cause_suppressed" href="connector_sync_request_result_exception_cause_suppressed.html">mailslurp_client.models.connector_sync_request_result_exception_cause_suppressed</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
+<dt><code class="name"><a title="mailslurp_client.models.connector_sync_result" href="connector_sync_result.html">mailslurp_client.models.connector_sync_result</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
 <dt><code class="name"><a title="mailslurp_client.models.contact_dto" href="contact_dto.html">mailslurp_client.models.contact_dto</a></code></dt>
 <dd>
 <div class="desc"><p>MailSlurp API …</p></div>
@@ -331,6 +385,14 @@ from mailslurp_client.models.webhook_test_result import WebhookTestResult</code>
 <div class="desc"><p>MailSlurp API …</p></div>
 </dd>
 <dt><code class="name"><a title="mailslurp_client.models.create_alias_options" href="create_alias_options.html">mailslurp_client.models.create_alias_options</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
+<dt><code class="name"><a title="mailslurp_client.models.create_connector_imap_options" href="create_connector_imap_options.html">mailslurp_client.models.create_connector_imap_options</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
+<dt><code class="name"><a title="mailslurp_client.models.create_connector_options" href="create_connector_options.html">mailslurp_client.models.create_connector_options</a></code></dt>
 <dd>
 <div class="desc"><p>MailSlurp API …</p></div>
 </dd>
@@ -671,6 +733,14 @@ from mailslurp_client.models.webhook_test_result import WebhookTestResult</code>
 <div class="desc"><p>MailSlurp API …</p></div>
 </dd>
 <dt><code class="name"><a title="mailslurp_client.models.page_complaint" href="page_complaint.html">mailslurp_client.models.page_complaint</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
+<dt><code class="name"><a title="mailslurp_client.models.page_connector" href="page_connector.html">mailslurp_client.models.page_connector</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
+<dt><code class="name"><a title="mailslurp_client.models.page_connector_sync_events" href="page_connector_sync_events.html">mailslurp_client.models.page_connector_sync_events</a></code></dt>
 <dd>
 <div class="desc"><p>MailSlurp API …</p></div>
 </dd>
@@ -1102,11 +1172,23 @@ from mailslurp_client.models.webhook_test_result import WebhookTestResult</code>
 <li><code><a title="mailslurp_client.models.bulk_send_email_options" href="bulk_send_email_options.html">mailslurp_client.models.bulk_send_email_options</a></code></li>
 <li><code><a title="mailslurp_client.models.complaint" href="complaint.html">mailslurp_client.models.complaint</a></code></li>
 <li><code><a title="mailslurp_client.models.condition_option" href="condition_option.html">mailslurp_client.models.condition_option</a></code></li>
+<li><code><a title="mailslurp_client.models.connector_dto" href="connector_dto.html">mailslurp_client.models.connector_dto</a></code></li>
+<li><code><a title="mailslurp_client.models.connector_projection" href="connector_projection.html">mailslurp_client.models.connector_projection</a></code></li>
+<li><code><a title="mailslurp_client.models.connector_sync_event_dto" href="connector_sync_event_dto.html">mailslurp_client.models.connector_sync_event_dto</a></code></li>
+<li><code><a title="mailslurp_client.models.connector_sync_event_projection" href="connector_sync_event_projection.html">mailslurp_client.models.connector_sync_event_projection</a></code></li>
+<li><code><a title="mailslurp_client.models.connector_sync_request_result" href="connector_sync_request_result.html">mailslurp_client.models.connector_sync_request_result</a></code></li>
+<li><code><a title="mailslurp_client.models.connector_sync_request_result_exception" href="connector_sync_request_result_exception.html">mailslurp_client.models.connector_sync_request_result_exception</a></code></li>
+<li><code><a title="mailslurp_client.models.connector_sync_request_result_exception_cause" href="connector_sync_request_result_exception_cause.html">mailslurp_client.models.connector_sync_request_result_exception_cause</a></code></li>
+<li><code><a title="mailslurp_client.models.connector_sync_request_result_exception_cause_stack_trace" href="connector_sync_request_result_exception_cause_stack_trace.html">mailslurp_client.models.connector_sync_request_result_exception_cause_stack_trace</a></code></li>
+<li><code><a title="mailslurp_client.models.connector_sync_request_result_exception_cause_suppressed" href="connector_sync_request_result_exception_cause_suppressed.html">mailslurp_client.models.connector_sync_request_result_exception_cause_suppressed</a></code></li>
+<li><code><a title="mailslurp_client.models.connector_sync_result" href="connector_sync_result.html">mailslurp_client.models.connector_sync_result</a></code></li>
 <li><code><a title="mailslurp_client.models.contact_dto" href="contact_dto.html">mailslurp_client.models.contact_dto</a></code></li>
 <li><code><a title="mailslurp_client.models.contact_projection" href="contact_projection.html">mailslurp_client.models.contact_projection</a></code></li>
 <li><code><a title="mailslurp_client.models.content_match_options" href="content_match_options.html">mailslurp_client.models.content_match_options</a></code></li>
 <li><code><a title="mailslurp_client.models.count_dto" href="count_dto.html">mailslurp_client.models.count_dto</a></code></li>
 <li><code><a title="mailslurp_client.models.create_alias_options" href="create_alias_options.html">mailslurp_client.models.create_alias_options</a></code></li>
+<li><code><a title="mailslurp_client.models.create_connector_imap_options" href="create_connector_imap_options.html">mailslurp_client.models.create_connector_imap_options</a></code></li>
+<li><code><a title="mailslurp_client.models.create_connector_options" href="create_connector_options.html">mailslurp_client.models.create_connector_options</a></code></li>
 <li><code><a title="mailslurp_client.models.create_contact_options" href="create_contact_options.html">mailslurp_client.models.create_contact_options</a></code></li>
 <li><code><a title="mailslurp_client.models.create_domain_options" href="create_domain_options.html">mailslurp_client.models.create_domain_options</a></code></li>
 <li><code><a title="mailslurp_client.models.create_emergency_address_options" href="create_emergency_address_options.html">mailslurp_client.models.create_emergency_address_options</a></code></li>
@@ -1192,6 +1274,8 @@ from mailslurp_client.models.webhook_test_result import WebhookTestResult</code>
 <li><code><a title="mailslurp_client.models.page_bounced_email" href="page_bounced_email.html">mailslurp_client.models.page_bounced_email</a></code></li>
 <li><code><a title="mailslurp_client.models.page_bounced_recipients" href="page_bounced_recipients.html">mailslurp_client.models.page_bounced_recipients</a></code></li>
 <li><code><a title="mailslurp_client.models.page_complaint" href="page_complaint.html">mailslurp_client.models.page_complaint</a></code></li>
+<li><code><a title="mailslurp_client.models.page_connector" href="page_connector.html">mailslurp_client.models.page_connector</a></code></li>
+<li><code><a title="mailslurp_client.models.page_connector_sync_events" href="page_connector_sync_events.html">mailslurp_client.models.page_connector_sync_events</a></code></li>
 <li><code><a title="mailslurp_client.models.page_contact_projection" href="page_contact_projection.html">mailslurp_client.models.page_contact_projection</a></code></li>
 <li><code><a title="mailslurp_client.models.page_delivery_status" href="page_delivery_status.html">mailslurp_client.models.page_delivery_status</a></code></li>
 <li><code><a title="mailslurp_client.models.page_email_preview" href="page_email_preview.html">mailslurp_client.models.page_email_preview</a></code></li>

@@ -69,8 +69,7 @@ class InboxRulesetDto(object):
         self.discriminator = None
 
         self.id = id
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
+        self.inbox_id = inbox_id
         self.scope = scope
         self.action = action
         self.target = target

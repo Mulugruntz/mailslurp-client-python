@@ -41,8 +41,8 @@ class TestPageEmailProjection(unittest.TestCase):
                     mailslurp_client.models.email_projection.EmailProjection(
                         id = '0', 
                         from = '0', 
-                        inbox_id = '0', 
                         subject = '0', 
+                        inbox_id = '0', 
                         attachments = [
                             '0'
                             ], 

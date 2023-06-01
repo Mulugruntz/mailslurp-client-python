@@ -73,10 +73,10 @@ class InboxReplierEventProjection(object):
         &#39;message&#39;: &#39;str&#39;,
         &#39;id&#39;: &#39;str&#39;,
         &#39;status&#39;: &#39;str&#39;,
+        &#39;recipients&#39;: &#39;list[str]&#39;,
         &#39;email_id&#39;: &#39;str&#39;,
         &#39;inbox_id&#39;: &#39;str&#39;,
         &#39;user_id&#39;: &#39;str&#39;,
-        &#39;recipients&#39;: &#39;list[str]&#39;,
         &#39;created_at&#39;: &#39;datetime&#39;,
         &#39;sent_id&#39;: &#39;str&#39;,
         &#39;replier_id&#39;: &#39;str&#39;
@@ -86,16 +86,16 @@ class InboxReplierEventProjection(object):
         &#39;message&#39;: &#39;message&#39;,
         &#39;id&#39;: &#39;id&#39;,
         &#39;status&#39;: &#39;status&#39;,
+        &#39;recipients&#39;: &#39;recipients&#39;,
         &#39;email_id&#39;: &#39;emailId&#39;,
         &#39;inbox_id&#39;: &#39;inboxId&#39;,
         &#39;user_id&#39;: &#39;userId&#39;,
-        &#39;recipients&#39;: &#39;recipients&#39;,
         &#39;created_at&#39;: &#39;createdAt&#39;,
         &#39;sent_id&#39;: &#39;sentId&#39;,
         &#39;replier_id&#39;: &#39;replierId&#39;
     }
 
-    def __init__(self, message=None, id=None, status=None, email_id=None, inbox_id=None, user_id=None, recipients=None, created_at=None, sent_id=None, replier_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, message=None, id=None, status=None, recipients=None, email_id=None, inbox_id=None, user_id=None, created_at=None, sent_id=None, replier_id=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;InboxReplierEventProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -104,10 +104,10 @@ class InboxReplierEventProjection(object):
         self._message = None
         self._id = None
         self._status = None
+        self._recipients = None
         self._email_id = None
         self._inbox_id = None
         self._user_id = None
-        self._recipients = None
         self._created_at = None
         self._sent_id = None
         self._replier_id = None
@@ -116,10 +116,10 @@ class InboxReplierEventProjection(object):
         self.message = message
         self.id = id
         self.status = status
+        self.recipients = recipients
         self.email_id = email_id
         self.inbox_id = inbox_id
         self.user_id = user_id
-        self.recipients = recipients
         self.created_at = created_at
         self.sent_id = sent_id
         self.replier_id = replier_id
@@ -194,6 +194,27 @@ class InboxReplierEventProjection(object):
         self._status = status
 
     @property
+    def recipients(self):
+        &#34;&#34;&#34;Gets the recipients of this InboxReplierEventProjection.  # noqa: E501
+
+
+        :return: The recipients of this InboxReplierEventProjection.  # noqa: E501
+        :rtype: list[str]
+        &#34;&#34;&#34;
+        return self._recipients
+
+    @recipients.setter
+    def recipients(self, recipients):
+        &#34;&#34;&#34;Sets the recipients of this InboxReplierEventProjection.
+
+
+        :param recipients: The recipients of this InboxReplierEventProjection.  # noqa: E501
+        :type: list[str]
+        &#34;&#34;&#34;
+
+        self._recipients = recipients
+
+    @property
     def email_id(self):
         &#34;&#34;&#34;Gets the email_id of this InboxReplierEventProjection.  # noqa: E501
 
@@ -255,27 +276,6 @@ class InboxReplierEventProjection(object):
         &#34;&#34;&#34;
 
         self._user_id = user_id
-
-    @property
-    def recipients(self):
-        &#34;&#34;&#34;Gets the recipients of this InboxReplierEventProjection.  # noqa: E501
-
-
-        :return: The recipients of this InboxReplierEventProjection.  # noqa: E501
-        :rtype: list[str]
-        &#34;&#34;&#34;
-        return self._recipients
-
-    @recipients.setter
-    def recipients(self, recipients):
-        &#34;&#34;&#34;Sets the recipients of this InboxReplierEventProjection.
-
-
-        :param recipients: The recipients of this InboxReplierEventProjection.  # noqa: E501
-        :type: list[str]
-        &#34;&#34;&#34;
-
-        self._recipients = recipients
 
     @property
     def created_at(self):
@@ -400,7 +400,7 @@ class InboxReplierEventProjection(object):
 <dl>
 <dt id="mailslurp_client.models.inbox_replier_event_projection.InboxReplierEventProjection"><code class="flex name class">
 <span>class <span class="ident">InboxReplierEventProjection</span></span>
-<span>(</span><span>message=None, id=None, status=None, email_id=None, inbox_id=None, user_id=None, recipients=None, created_at=None, sent_id=None, replier_id=None, local_vars_configuration=None)</span>
+<span>(</span><span>message=None, id=None, status=None, recipients=None, email_id=None, inbox_id=None, user_id=None, created_at=None, sent_id=None, replier_id=None, local_vars_configuration=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>NOTE: This class is auto generated by OpenAPI Generator.
@@ -429,10 +429,10 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;message&#39;: &#39;str&#39;,
         &#39;id&#39;: &#39;str&#39;,
         &#39;status&#39;: &#39;str&#39;,
+        &#39;recipients&#39;: &#39;list[str]&#39;,
         &#39;email_id&#39;: &#39;str&#39;,
         &#39;inbox_id&#39;: &#39;str&#39;,
         &#39;user_id&#39;: &#39;str&#39;,
-        &#39;recipients&#39;: &#39;list[str]&#39;,
         &#39;created_at&#39;: &#39;datetime&#39;,
         &#39;sent_id&#39;: &#39;str&#39;,
         &#39;replier_id&#39;: &#39;str&#39;
@@ -442,16 +442,16 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;message&#39;: &#39;message&#39;,
         &#39;id&#39;: &#39;id&#39;,
         &#39;status&#39;: &#39;status&#39;,
+        &#39;recipients&#39;: &#39;recipients&#39;,
         &#39;email_id&#39;: &#39;emailId&#39;,
         &#39;inbox_id&#39;: &#39;inboxId&#39;,
         &#39;user_id&#39;: &#39;userId&#39;,
-        &#39;recipients&#39;: &#39;recipients&#39;,
         &#39;created_at&#39;: &#39;createdAt&#39;,
         &#39;sent_id&#39;: &#39;sentId&#39;,
         &#39;replier_id&#39;: &#39;replierId&#39;
     }
 
-    def __init__(self, message=None, id=None, status=None, email_id=None, inbox_id=None, user_id=None, recipients=None, created_at=None, sent_id=None, replier_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, message=None, id=None, status=None, recipients=None, email_id=None, inbox_id=None, user_id=None, created_at=None, sent_id=None, replier_id=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;InboxReplierEventProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -460,10 +460,10 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._message = None
         self._id = None
         self._status = None
+        self._recipients = None
         self._email_id = None
         self._inbox_id = None
         self._user_id = None
-        self._recipients = None
         self._created_at = None
         self._sent_id = None
         self._replier_id = None
@@ -472,10 +472,10 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self.message = message
         self.id = id
         self.status = status
+        self.recipients = recipients
         self.email_id = email_id
         self.inbox_id = inbox_id
         self.user_id = user_id
-        self.recipients = recipients
         self.created_at = created_at
         self.sent_id = sent_id
         self.replier_id = replier_id
@@ -550,6 +550,27 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._status = status
 
     @property
+    def recipients(self):
+        &#34;&#34;&#34;Gets the recipients of this InboxReplierEventProjection.  # noqa: E501
+
+
+        :return: The recipients of this InboxReplierEventProjection.  # noqa: E501
+        :rtype: list[str]
+        &#34;&#34;&#34;
+        return self._recipients
+
+    @recipients.setter
+    def recipients(self, recipients):
+        &#34;&#34;&#34;Sets the recipients of this InboxReplierEventProjection.
+
+
+        :param recipients: The recipients of this InboxReplierEventProjection.  # noqa: E501
+        :type: list[str]
+        &#34;&#34;&#34;
+
+        self._recipients = recipients
+
+    @property
     def email_id(self):
         &#34;&#34;&#34;Gets the email_id of this InboxReplierEventProjection.  # noqa: E501
 
@@ -611,27 +632,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#34;&#34;&#34;
 
         self._user_id = user_id
-
-    @property
-    def recipients(self):
-        &#34;&#34;&#34;Gets the recipients of this InboxReplierEventProjection.  # noqa: E501
-
-
-        :return: The recipients of this InboxReplierEventProjection.  # noqa: E501
-        :rtype: list[str]
-        &#34;&#34;&#34;
-        return self._recipients
-
-    @recipients.setter
-    def recipients(self, recipients):
-        &#34;&#34;&#34;Sets the recipients of this InboxReplierEventProjection.
-
-
-        :param recipients: The recipients of this InboxReplierEventProjection.  # noqa: E501
-        :type: list[str]
-        &#34;&#34;&#34;
-
-        self._recipients = recipients
 
     @property
     def created_at(self):

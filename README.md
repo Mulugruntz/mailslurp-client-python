@@ -6,6 +6,7 @@ MailSlurp is an email API service that lets you create real email addresses in c
 
 ## Quick links
 
+- [API documentation](https://docs.mailslurp.com/api/)
 - [Method Documentation](https://python.mailslurp.com/)
 - [PyPI Package](https://pypi.org/project/mailslurp-client/)
 - [Github Source](https://github.com/mailslurp/mailslurp-client-python)

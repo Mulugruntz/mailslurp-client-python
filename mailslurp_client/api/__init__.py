@@ -8,6 +8,7 @@ from mailslurp_client.api.attachment_controller_api import AttachmentControllerA
 from mailslurp_client.api.bounce_controller_api import BounceControllerApi
 from mailslurp_client.api.bulk_actions_controller_api import BulkActionsControllerApi
 from mailslurp_client.api.common_actions_controller_api import CommonActionsControllerApi
+from mailslurp_client.api.connector_controller_api import ConnectorControllerApi
 from mailslurp_client.api.contact_controller_api import ContactControllerApi
 from mailslurp_client.api.domain_controller_api import DomainControllerApi
 from mailslurp_client.api.email_controller_api import EmailControllerApi

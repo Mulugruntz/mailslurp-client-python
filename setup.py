@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="mailslurp-client",
-    version="15.17.6",
+    version="15.17.7",
     description="Official MailSlurp Python SDK Email API",
     author="MailSlurp",
     author_email="contact@mailslurp.dev",
@@ -20,6 +20,7 @@ MailSlurp is an email API service that lets you create real email addresses in c
 
 ## Quick links
 
+- [API documentation](https://docs.mailslurp.com/api/)
 - [Method Documentation](https://python.mailslurp.com/)
 - [PyPI Package](https://pypi.org/project/mailslurp-client/)
 - [Github Source](https://github.com/mailslurp/mailslurp-client-python)
