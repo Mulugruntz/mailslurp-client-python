@@ -57,6 +57,13 @@ class TestSmsControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_unread_sms_count(self):
+        """Test case for get_unread_sms_count
+
+        Get unread SMS count  # noqa: E501
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

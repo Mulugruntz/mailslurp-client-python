@@ -43,8 +43,8 @@ class EmailProjection(object):
         'to': 'list[str]',
         'bcc': 'list[str]',
         'cc': 'list[str]',
-        'domain_id': 'str',
         'read': 'bool',
+        'domain_id': 'str',
         'body_excerpt': 'str',
         'team_access': 'bool',
         'body_md5_hash': 'str'
@@ -60,14 +60,14 @@ class EmailProjection(object):
         'to': 'to',
         'bcc': 'bcc',
         'cc': 'cc',
-        'domain_id': 'domainId',
         'read': 'read',
+        'domain_id': 'domainId',
         'body_excerpt': 'bodyExcerpt',
         'team_access': 'teamAccess',
         'body_md5_hash': 'bodyMD5Hash'
     }
 
-    def __init__(self, id=None, _from=None, subject=None, inbox_id=None, attachments=None, created_at=None, to=None, bcc=None, cc=None, domain_id=None, read=None, body_excerpt=None, team_access=None, body_md5_hash=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, _from=None, subject=None, inbox_id=None, attachments=None, created_at=None, to=None, bcc=None, cc=None, read=None, domain_id=None, body_excerpt=None, team_access=None, body_md5_hash=None, local_vars_configuration=None):  # noqa: E501
         """EmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -82,8 +82,8 @@ class EmailProjection(object):
         self._to = None
         self._bcc = None
         self._cc = None
-        self._domain_id = None
         self._read = None
+        self._domain_id = None
         self._body_excerpt = None
         self._team_access = None
         self._body_md5_hash = None
@@ -98,8 +98,8 @@ class EmailProjection(object):
         self.to = to
         self.bcc = bcc
         self.cc = cc
-        self.domain_id = domain_id
         self.read = read
+        self.domain_id = domain_id
         self.body_excerpt = body_excerpt
         self.team_access = team_access
         self.body_md5_hash = body_md5_hash
@@ -302,27 +302,6 @@ class EmailProjection(object):
         self._cc = cc
 
     @property
-    def domain_id(self):
-        """Gets the domain_id of this EmailProjection.  # noqa: E501
-
-
-        :return: The domain_id of this EmailProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._domain_id
-
-    @domain_id.setter
-    def domain_id(self, domain_id):
-        """Sets the domain_id of this EmailProjection.
-
-
-        :param domain_id: The domain_id of this EmailProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._domain_id = domain_id
-
-    @property
     def read(self):
         """Gets the read of this EmailProjection.  # noqa: E501
 
@@ -344,6 +323,27 @@ class EmailProjection(object):
             raise ValueError("Invalid value for `read`, must not be `None`")  # noqa: E501
 
         self._read = read
+
+    @property
+    def domain_id(self):
+        """Gets the domain_id of this EmailProjection.  # noqa: E501
+
+
+        :return: The domain_id of this EmailProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._domain_id
+
+    @domain_id.setter
+    def domain_id(self, domain_id):
+        """Sets the domain_id of this EmailProjection.
+
+
+        :param domain_id: The domain_id of this EmailProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._domain_id = domain_id
 
     @property
     def body_excerpt(self):

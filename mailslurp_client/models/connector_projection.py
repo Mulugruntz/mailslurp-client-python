@@ -38,10 +38,10 @@ class ConnectorProjection(object):
         'inbox_id': 'str',
         'user_id': 'str',
         'created_at': 'datetime',
-        'sync_enabled': 'bool',
         'connector_type': 'str',
         'sync_schedule_type': 'str',
-        'sync_interval': 'int'
+        'sync_interval': 'int',
+        'sync_enabled': 'bool'
     }
 
     attribute_map = {
@@ -49,13 +49,13 @@ class ConnectorProjection(object):
         'inbox_id': 'inboxId',
         'user_id': 'userId',
         'created_at': 'createdAt',
-        'sync_enabled': 'syncEnabled',
         'connector_type': 'connectorType',
         'sync_schedule_type': 'syncScheduleType',
-        'sync_interval': 'syncInterval'
+        'sync_interval': 'syncInterval',
+        'sync_enabled': 'syncEnabled'
     }
 
-    def __init__(self, id=None, inbox_id=None, user_id=None, created_at=None, sync_enabled=None, connector_type=None, sync_schedule_type=None, sync_interval=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, inbox_id=None, user_id=None, created_at=None, connector_type=None, sync_schedule_type=None, sync_interval=None, sync_enabled=None, local_vars_configuration=None):  # noqa: E501
         """ConnectorProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -65,10 +65,10 @@ class ConnectorProjection(object):
         self._inbox_id = None
         self._user_id = None
         self._created_at = None
-        self._sync_enabled = None
         self._connector_type = None
         self._sync_schedule_type = None
         self._sync_interval = None
+        self._sync_enabled = None
         self.discriminator = None
 
         if id is not None:
@@ -76,11 +76,11 @@ class ConnectorProjection(object):
         self.inbox_id = inbox_id
         self.user_id = user_id
         self.created_at = created_at
-        self.sync_enabled = sync_enabled
         self.connector_type = connector_type
         self.sync_schedule_type = sync_schedule_type
         if sync_interval is not None:
             self.sync_interval = sync_interval
+        self.sync_enabled = sync_enabled
 
     @property
     def id(self):
@@ -173,29 +173,6 @@ class ConnectorProjection(object):
         self._created_at = created_at
 
     @property
-    def sync_enabled(self):
-        """Gets the sync_enabled of this ConnectorProjection.  # noqa: E501
-
-
-        :return: The sync_enabled of this ConnectorProjection.  # noqa: E501
-        :rtype: bool
-        """
-        return self._sync_enabled
-
-    @sync_enabled.setter
-    def sync_enabled(self, sync_enabled):
-        """Sets the sync_enabled of this ConnectorProjection.
-
-
-        :param sync_enabled: The sync_enabled of this ConnectorProjection.  # noqa: E501
-        :type: bool
-        """
-        if self.local_vars_configuration.client_side_validation and sync_enabled is None:  # noqa: E501
-            raise ValueError("Invalid value for `sync_enabled`, must not be `None`")  # noqa: E501
-
-        self._sync_enabled = sync_enabled
-
-    @property
     def connector_type(self):
         """Gets the connector_type of this ConnectorProjection.  # noqa: E501
 
@@ -273,6 +250,29 @@ class ConnectorProjection(object):
         """
 
         self._sync_interval = sync_interval
+
+    @property
+    def sync_enabled(self):
+        """Gets the sync_enabled of this ConnectorProjection.  # noqa: E501
+
+
+        :return: The sync_enabled of this ConnectorProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._sync_enabled
+
+    @sync_enabled.setter
+    def sync_enabled(self, sync_enabled):
+        """Sets the sync_enabled of this ConnectorProjection.
+
+
+        :param sync_enabled: The sync_enabled of this ConnectorProjection.  # noqa: E501
+        :type: bool
+        """
+        if self.local_vars_configuration.client_side_validation and sync_enabled is None:  # noqa: E501
+            raise ValueError("Invalid value for `sync_enabled`, must not be `None`")  # noqa: E501
+
+        self._sync_enabled = sync_enabled
 
     def to_dict(self):
         """Returns the model properties as a dict"""

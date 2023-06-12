@@ -56,8 +56,8 @@ class TestPageEmailProjection(unittest.TestCase):
                         cc = [
                             '0'
                             ], 
-                        domain_id = '0', 
                         read = True, 
+                        domain_id = '0', 
                         body_excerpt = '0', 
                         team_access = True, 
                         body_md5_hash = '0', )
@@ -73,17 +73,17 @@ class TestPageEmailProjection(unittest.TestCase):
                     paged = True, 
                     unpaged = True, ), 
                 total = 56, 
-                last = True, 
                 total_elements = 56, 
                 total_pages = 56, 
+                last = True, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort.Sort(
                     empty = True, 
                     sorted = True, 
                     unsorted = True, ), 
-                first = True, 
                 number_of_elements = 56, 
+                first = True, 
                 empty = True
             )
         else :

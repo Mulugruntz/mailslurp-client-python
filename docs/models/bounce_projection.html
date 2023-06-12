@@ -71,43 +71,43 @@ class BounceProjection(object):
     &#34;&#34;&#34;
     openapi_types = {
         &#39;id&#39;: &#39;str&#39;,
-        &#39;sender&#39;: &#39;str&#39;,
         &#39;subject&#39;: &#39;str&#39;,
+        &#39;sender&#39;: &#39;str&#39;,
         &#39;created_at&#39;: &#39;datetime&#39;,
-        &#39;bounce_mta&#39;: &#39;str&#39;,
-        &#39;bounce_type&#39;: &#39;str&#39;
+        &#39;bounce_type&#39;: &#39;str&#39;,
+        &#39;bounce_mta&#39;: &#39;str&#39;
     }
 
     attribute_map = {
         &#39;id&#39;: &#39;id&#39;,
-        &#39;sender&#39;: &#39;sender&#39;,
         &#39;subject&#39;: &#39;subject&#39;,
+        &#39;sender&#39;: &#39;sender&#39;,
         &#39;created_at&#39;: &#39;createdAt&#39;,
-        &#39;bounce_mta&#39;: &#39;bounceMta&#39;,
-        &#39;bounce_type&#39;: &#39;bounceType&#39;
+        &#39;bounce_type&#39;: &#39;bounceType&#39;,
+        &#39;bounce_mta&#39;: &#39;bounceMta&#39;
     }
 
-    def __init__(self, id=None, sender=None, subject=None, created_at=None, bounce_mta=None, bounce_type=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, subject=None, sender=None, created_at=None, bounce_type=None, bounce_mta=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;BounceProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._id = None
-        self._sender = None
         self._subject = None
+        self._sender = None
         self._created_at = None
-        self._bounce_mta = None
         self._bounce_type = None
+        self._bounce_mta = None
         self.discriminator = None
 
         if id is not None:
             self.id = id
-        self.sender = sender
         self.subject = subject
+        self.sender = sender
         self.created_at = created_at
-        self.bounce_mta = bounce_mta
         self.bounce_type = bounce_type
+        self.bounce_mta = bounce_mta
 
     @property
     def id(self):
@@ -129,6 +129,27 @@ class BounceProjection(object):
         &#34;&#34;&#34;
 
         self._id = id
+
+    @property
+    def subject(self):
+        &#34;&#34;&#34;Gets the subject of this BounceProjection.  # noqa: E501
+
+
+        :return: The subject of this BounceProjection.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._subject
+
+    @subject.setter
+    def subject(self, subject):
+        &#34;&#34;&#34;Sets the subject of this BounceProjection.
+
+
+        :param subject: The subject of this BounceProjection.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+
+        self._subject = subject
 
     @property
     def sender(self):
@@ -154,27 +175,6 @@ class BounceProjection(object):
         self._sender = sender
 
     @property
-    def subject(self):
-        &#34;&#34;&#34;Gets the subject of this BounceProjection.  # noqa: E501
-
-
-        :return: The subject of this BounceProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._subject
-
-    @subject.setter
-    def subject(self, subject):
-        &#34;&#34;&#34;Sets the subject of this BounceProjection.
-
-
-        :param subject: The subject of this BounceProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-
-        self._subject = subject
-
-    @property
     def created_at(self):
         &#34;&#34;&#34;Gets the created_at of this BounceProjection.  # noqa: E501
 
@@ -198,27 +198,6 @@ class BounceProjection(object):
         self._created_at = created_at
 
     @property
-    def bounce_mta(self):
-        &#34;&#34;&#34;Gets the bounce_mta of this BounceProjection.  # noqa: E501
-
-
-        :return: The bounce_mta of this BounceProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._bounce_mta
-
-    @bounce_mta.setter
-    def bounce_mta(self, bounce_mta):
-        &#34;&#34;&#34;Sets the bounce_mta of this BounceProjection.
-
-
-        :param bounce_mta: The bounce_mta of this BounceProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-
-        self._bounce_mta = bounce_mta
-
-    @property
     def bounce_type(self):
         &#34;&#34;&#34;Gets the bounce_type of this BounceProjection.  # noqa: E501
 
@@ -238,6 +217,27 @@ class BounceProjection(object):
         &#34;&#34;&#34;
 
         self._bounce_type = bounce_type
+
+    @property
+    def bounce_mta(self):
+        &#34;&#34;&#34;Gets the bounce_mta of this BounceProjection.  # noqa: E501
+
+
+        :return: The bounce_mta of this BounceProjection.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._bounce_mta
+
+    @bounce_mta.setter
+    def bounce_mta(self, bounce_mta):
+        &#34;&#34;&#34;Sets the bounce_mta of this BounceProjection.
+
+
+        :param bounce_mta: The bounce_mta of this BounceProjection.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+
+        self._bounce_mta = bounce_mta
 
     def to_dict(self):
         &#34;&#34;&#34;Returns the model properties as a dict&#34;&#34;&#34;
@@ -297,7 +297,7 @@ class BounceProjection(object):
 <dl>
 <dt id="mailslurp_client.models.bounce_projection.BounceProjection"><code class="flex name class">
 <span>class <span class="ident">BounceProjection</span></span>
-<span>(</span><span>id=None, sender=None, subject=None, created_at=None, bounce_mta=None, bounce_type=None, local_vars_configuration=None)</span>
+<span>(</span><span>id=None, subject=None, sender=None, created_at=None, bounce_type=None, bounce_mta=None, local_vars_configuration=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>NOTE: This class is auto generated by OpenAPI Generator.
@@ -324,43 +324,43 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
     &#34;&#34;&#34;
     openapi_types = {
         &#39;id&#39;: &#39;str&#39;,
-        &#39;sender&#39;: &#39;str&#39;,
         &#39;subject&#39;: &#39;str&#39;,
+        &#39;sender&#39;: &#39;str&#39;,
         &#39;created_at&#39;: &#39;datetime&#39;,
-        &#39;bounce_mta&#39;: &#39;str&#39;,
-        &#39;bounce_type&#39;: &#39;str&#39;
+        &#39;bounce_type&#39;: &#39;str&#39;,
+        &#39;bounce_mta&#39;: &#39;str&#39;
     }
 
     attribute_map = {
         &#39;id&#39;: &#39;id&#39;,
-        &#39;sender&#39;: &#39;sender&#39;,
         &#39;subject&#39;: &#39;subject&#39;,
+        &#39;sender&#39;: &#39;sender&#39;,
         &#39;created_at&#39;: &#39;createdAt&#39;,
-        &#39;bounce_mta&#39;: &#39;bounceMta&#39;,
-        &#39;bounce_type&#39;: &#39;bounceType&#39;
+        &#39;bounce_type&#39;: &#39;bounceType&#39;,
+        &#39;bounce_mta&#39;: &#39;bounceMta&#39;
     }
 
-    def __init__(self, id=None, sender=None, subject=None, created_at=None, bounce_mta=None, bounce_type=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, subject=None, sender=None, created_at=None, bounce_type=None, bounce_mta=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;BounceProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._id = None
-        self._sender = None
         self._subject = None
+        self._sender = None
         self._created_at = None
-        self._bounce_mta = None
         self._bounce_type = None
+        self._bounce_mta = None
         self.discriminator = None
 
         if id is not None:
             self.id = id
-        self.sender = sender
         self.subject = subject
+        self.sender = sender
         self.created_at = created_at
-        self.bounce_mta = bounce_mta
         self.bounce_type = bounce_type
+        self.bounce_mta = bounce_mta
 
     @property
     def id(self):
@@ -382,6 +382,27 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#34;&#34;&#34;
 
         self._id = id
+
+    @property
+    def subject(self):
+        &#34;&#34;&#34;Gets the subject of this BounceProjection.  # noqa: E501
+
+
+        :return: The subject of this BounceProjection.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._subject
+
+    @subject.setter
+    def subject(self, subject):
+        &#34;&#34;&#34;Sets the subject of this BounceProjection.
+
+
+        :param subject: The subject of this BounceProjection.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+
+        self._subject = subject
 
     @property
     def sender(self):
@@ -407,27 +428,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._sender = sender
 
     @property
-    def subject(self):
-        &#34;&#34;&#34;Gets the subject of this BounceProjection.  # noqa: E501
-
-
-        :return: The subject of this BounceProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._subject
-
-    @subject.setter
-    def subject(self, subject):
-        &#34;&#34;&#34;Sets the subject of this BounceProjection.
-
-
-        :param subject: The subject of this BounceProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-
-        self._subject = subject
-
-    @property
     def created_at(self):
         &#34;&#34;&#34;Gets the created_at of this BounceProjection.  # noqa: E501
 
@@ -451,27 +451,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._created_at = created_at
 
     @property
-    def bounce_mta(self):
-        &#34;&#34;&#34;Gets the bounce_mta of this BounceProjection.  # noqa: E501
-
-
-        :return: The bounce_mta of this BounceProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._bounce_mta
-
-    @bounce_mta.setter
-    def bounce_mta(self, bounce_mta):
-        &#34;&#34;&#34;Sets the bounce_mta of this BounceProjection.
-
-
-        :param bounce_mta: The bounce_mta of this BounceProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-
-        self._bounce_mta = bounce_mta
-
-    @property
     def bounce_type(self):
         &#34;&#34;&#34;Gets the bounce_type of this BounceProjection.  # noqa: E501
 
@@ -491,6 +470,27 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#34;&#34;&#34;
 
         self._bounce_type = bounce_type
+
+    @property
+    def bounce_mta(self):
+        &#34;&#34;&#34;Gets the bounce_mta of this BounceProjection.  # noqa: E501
+
+
+        :return: The bounce_mta of this BounceProjection.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._bounce_mta
+
+    @bounce_mta.setter
+    def bounce_mta(self, bounce_mta):
+        &#34;&#34;&#34;Sets the bounce_mta of this BounceProjection.
+
+
+        :param bounce_mta: The bounce_mta of this BounceProjection.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+
+        self._bounce_mta = bounce_mta
 
     def to_dict(self):
         &#34;&#34;&#34;Returns the model properties as a dict&#34;&#34;&#34;

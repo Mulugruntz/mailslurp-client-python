@@ -54,8 +54,8 @@ class TestEmailProjection(unittest.TestCase):
                 cc = [
                     '0'
                     ], 
-                domain_id = '0', 
                 read = True, 
+                domain_id = '0', 
                 body_excerpt = '0', 
                 team_access = True, 
                 body_md5_hash = '0'
