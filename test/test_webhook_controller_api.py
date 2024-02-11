@@ -210,6 +210,13 @@ class TestWebhookControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_webhook_results_count(self):
+        """Test case for get_webhook_results_count
+
+        Get a webhook results count for a webhook  # noqa: E501
+        """
+        pass
+
     def test_get_webhook_results_unseen_error_count(self):
         """Test case for get_webhook_results_unseen_error_count
 
@@ -221,6 +228,13 @@ class TestWebhookControllerApi(unittest.TestCase):
         """Test case for get_webhooks
 
         Get all webhooks for an Inbox  # noqa: E501
+        """
+        pass
+
+    def test_redrive_all_webhook_results(self):
+        """Test case for redrive_all_webhook_results
+
+        Redrive all webhook results that have failed status  # noqa: E501
         """
         pass
 
@@ -249,6 +263,13 @@ class TestWebhookControllerApi(unittest.TestCase):
         """Test case for verify_webhook_signature
 
         Verify a webhook payload signature  # noqa: E501
+        """
+        pass
+
+    def test_wait_for_webhook_results(self):
+        """Test case for wait_for_webhook_results
+
+        Wait for webhook results for a webhook  # noqa: E501
         """
         pass
 

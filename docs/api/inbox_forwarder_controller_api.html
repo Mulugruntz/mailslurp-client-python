@@ -416,10 +416,244 @@ class InboxForwarderControllerApi(object):
             _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
             collection_formats=collection_formats)
 
+    def get_all_inbox_forwarder_events(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get all inbox forwarder events  # noqa: E501
+
+        Get all inbox forwarder events  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_all_inbox_forwarder_events(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param int page: Optional page index in inbox forwarder event list pagination
+        :param int size: Optional page size in inbox forwarder event list pagination
+        :param str sort: Optional createdAt sort direction ASC or DESC
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: PageInboxForwarderEvents
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_all_inbox_forwarder_events_with_http_info(**kwargs)  # noqa: E501
+
+    def get_all_inbox_forwarder_events_with_http_info(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get all inbox forwarder events  # noqa: E501
+
+        Get all inbox forwarder events  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_all_inbox_forwarder_events_with_http_info(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param int page: Optional page index in inbox forwarder event list pagination
+        :param int size: Optional page size in inbox forwarder event list pagination
+        :param str sort: Optional createdAt sort direction ASC or DESC
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(PageInboxForwarderEvents, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;page&#39;,
+            &#39;size&#39;,
+            &#39;sort&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_all_inbox_forwarder_events&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;page&#39; in local_var_params and local_var_params[&#39;page&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;page&#39;, local_var_params[&#39;page&#39;]))  # noqa: E501
+        if &#39;size&#39; in local_var_params and local_var_params[&#39;size&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;size&#39;, local_var_params[&#39;size&#39;]))  # noqa: E501
+        if &#39;sort&#39; in local_var_params and local_var_params[&#39;sort&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;sort&#39;, local_var_params[&#39;sort&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/forwarders/events&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;PageInboxForwarderEvents&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def get_forwarder_event(self, event_id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get a forwarder event  # noqa: E501
+
+        Get forwarder event  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_forwarder_event(event_id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str event_id: ID of inbox forwarder event (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: InboxForwarderEventDto
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_forwarder_event_with_http_info(event_id, **kwargs)  # noqa: E501
+
+    def get_forwarder_event_with_http_info(self, event_id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get a forwarder event  # noqa: E501
+
+        Get forwarder event  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_forwarder_event_with_http_info(event_id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str event_id: ID of inbox forwarder event (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(InboxForwarderEventDto, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;event_id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_forwarder_event&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;event_id&#39; is set
+        if self.api_client.client_side_validation and (&#39;event_id&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;event_id&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `event_id` when calling `get_forwarder_event`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if &#39;event_id&#39; in local_var_params:
+            path_params[&#39;eventId&#39;] = local_var_params[&#39;event_id&#39;]  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/forwarders/events/{eventId}&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;InboxForwarderEventDto&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
     def get_inbox_forwarder(self, id, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Get an inbox forwarder  # noqa: E501
 
-        Get inbox ruleset  # noqa: E501
+        Get inbox forwarder  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         &gt;&gt;&gt; thread = api.get_inbox_forwarder(id, async_req=True)
@@ -444,7 +678,7 @@ class InboxForwarderControllerApi(object):
     def get_inbox_forwarder_with_http_info(self, id, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Get an inbox forwarder  # noqa: E501
 
-        Get inbox ruleset  # noqa: E501
+        Get inbox forwarder  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         &gt;&gt;&gt; thread = api.get_inbox_forwarder_with_http_info(id, async_req=True)
@@ -530,10 +764,133 @@ class InboxForwarderControllerApi(object):
             _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
             collection_formats=collection_formats)
 
+    def get_inbox_forwarder_event(self, id, event_id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get an inbox forwarder event  # noqa: E501
+
+        Get inbox forwarder event  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_inbox_forwarder_event(id, event_id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: ID of inbox forwarder (required)
+        :param str event_id: ID of inbox forwarder event (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: InboxForwarderEventDto
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_inbox_forwarder_event_with_http_info(id, event_id, **kwargs)  # noqa: E501
+
+    def get_inbox_forwarder_event_with_http_info(self, id, event_id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get an inbox forwarder event  # noqa: E501
+
+        Get inbox forwarder event  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_inbox_forwarder_event_with_http_info(id, event_id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: ID of inbox forwarder (required)
+        :param str event_id: ID of inbox forwarder event (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(InboxForwarderEventDto, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;id&#39;,
+            &#39;event_id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_inbox_forwarder_event&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;id&#39; is set
+        if self.api_client.client_side_validation and (&#39;id&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;id&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `id` when calling `get_inbox_forwarder_event`&#34;)  # noqa: E501
+        # verify the required parameter &#39;event_id&#39; is set
+        if self.api_client.client_side_validation and (&#39;event_id&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;event_id&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `event_id` when calling `get_inbox_forwarder_event`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if &#39;id&#39; in local_var_params:
+            path_params[&#39;id&#39;] = local_var_params[&#39;id&#39;]  # noqa: E501
+        if &#39;event_id&#39; in local_var_params:
+            path_params[&#39;eventId&#39;] = local_var_params[&#39;event_id&#39;]  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/forwarders/{id}/events/{eventId}&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;InboxForwarderEventDto&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
     def get_inbox_forwarder_events(self, id, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Get an inbox forwarder event list  # noqa: E501
 
-        Get inbox ruleset events  # noqa: E501
+        Get inbox forwarder events  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         &gt;&gt;&gt; thread = api.get_inbox_forwarder_events(id, async_req=True)
@@ -561,7 +918,7 @@ class InboxForwarderControllerApi(object):
     def get_inbox_forwarder_events_with_http_info(self, id, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Get an inbox forwarder event list  # noqa: E501
 
-        Get inbox ruleset events  # noqa: E501
+        Get inbox forwarder events  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         &gt;&gt;&gt; thread = api.get_inbox_forwarder_events_with_http_info(id, async_req=True)
@@ -1174,7 +1531,7 @@ class InboxForwarderControllerApi(object):
     def update_inbox_forwarder(self, id, create_inbox_forwarder_options, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Update an inbox forwarder  # noqa: E501
 
-        Update inbox ruleset  # noqa: E501
+        Update inbox forwarder  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         &gt;&gt;&gt; thread = api.update_inbox_forwarder(id, create_inbox_forwarder_options, async_req=True)
@@ -1200,7 +1557,7 @@ class InboxForwarderControllerApi(object):
     def update_inbox_forwarder_with_http_info(self, id, create_inbox_forwarder_options, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Update an inbox forwarder  # noqa: E501
 
-        Update inbox ruleset  # noqa: E501
+        Update inbox forwarder  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         &gt;&gt;&gt; thread = api.update_inbox_forwarder_with_http_info(id, create_inbox_forwarder_options, async_req=True)
@@ -1675,10 +2032,244 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
             collection_formats=collection_formats)
 
+    def get_all_inbox_forwarder_events(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get all inbox forwarder events  # noqa: E501
+
+        Get all inbox forwarder events  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_all_inbox_forwarder_events(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param int page: Optional page index in inbox forwarder event list pagination
+        :param int size: Optional page size in inbox forwarder event list pagination
+        :param str sort: Optional createdAt sort direction ASC or DESC
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: PageInboxForwarderEvents
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_all_inbox_forwarder_events_with_http_info(**kwargs)  # noqa: E501
+
+    def get_all_inbox_forwarder_events_with_http_info(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get all inbox forwarder events  # noqa: E501
+
+        Get all inbox forwarder events  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_all_inbox_forwarder_events_with_http_info(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param int page: Optional page index in inbox forwarder event list pagination
+        :param int size: Optional page size in inbox forwarder event list pagination
+        :param str sort: Optional createdAt sort direction ASC or DESC
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(PageInboxForwarderEvents, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;page&#39;,
+            &#39;size&#39;,
+            &#39;sort&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_all_inbox_forwarder_events&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;page&#39; in local_var_params and local_var_params[&#39;page&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;page&#39;, local_var_params[&#39;page&#39;]))  # noqa: E501
+        if &#39;size&#39; in local_var_params and local_var_params[&#39;size&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;size&#39;, local_var_params[&#39;size&#39;]))  # noqa: E501
+        if &#39;sort&#39; in local_var_params and local_var_params[&#39;sort&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;sort&#39;, local_var_params[&#39;sort&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/forwarders/events&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;PageInboxForwarderEvents&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def get_forwarder_event(self, event_id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get a forwarder event  # noqa: E501
+
+        Get forwarder event  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_forwarder_event(event_id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str event_id: ID of inbox forwarder event (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: InboxForwarderEventDto
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_forwarder_event_with_http_info(event_id, **kwargs)  # noqa: E501
+
+    def get_forwarder_event_with_http_info(self, event_id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get a forwarder event  # noqa: E501
+
+        Get forwarder event  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_forwarder_event_with_http_info(event_id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str event_id: ID of inbox forwarder event (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(InboxForwarderEventDto, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;event_id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_forwarder_event&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;event_id&#39; is set
+        if self.api_client.client_side_validation and (&#39;event_id&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;event_id&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `event_id` when calling `get_forwarder_event`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if &#39;event_id&#39; in local_var_params:
+            path_params[&#39;eventId&#39;] = local_var_params[&#39;event_id&#39;]  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/forwarders/events/{eventId}&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;InboxForwarderEventDto&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
     def get_inbox_forwarder(self, id, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Get an inbox forwarder  # noqa: E501
 
-        Get inbox ruleset  # noqa: E501
+        Get inbox forwarder  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         &gt;&gt;&gt; thread = api.get_inbox_forwarder(id, async_req=True)
@@ -1703,7 +2294,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
     def get_inbox_forwarder_with_http_info(self, id, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Get an inbox forwarder  # noqa: E501
 
-        Get inbox ruleset  # noqa: E501
+        Get inbox forwarder  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         &gt;&gt;&gt; thread = api.get_inbox_forwarder_with_http_info(id, async_req=True)
@@ -1789,10 +2380,133 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
             collection_formats=collection_formats)
 
+    def get_inbox_forwarder_event(self, id, event_id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get an inbox forwarder event  # noqa: E501
+
+        Get inbox forwarder event  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_inbox_forwarder_event(id, event_id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: ID of inbox forwarder (required)
+        :param str event_id: ID of inbox forwarder event (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: InboxForwarderEventDto
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_inbox_forwarder_event_with_http_info(id, event_id, **kwargs)  # noqa: E501
+
+    def get_inbox_forwarder_event_with_http_info(self, id, event_id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get an inbox forwarder event  # noqa: E501
+
+        Get inbox forwarder event  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_inbox_forwarder_event_with_http_info(id, event_id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: ID of inbox forwarder (required)
+        :param str event_id: ID of inbox forwarder event (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(InboxForwarderEventDto, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;id&#39;,
+            &#39;event_id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_inbox_forwarder_event&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;id&#39; is set
+        if self.api_client.client_side_validation and (&#39;id&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;id&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `id` when calling `get_inbox_forwarder_event`&#34;)  # noqa: E501
+        # verify the required parameter &#39;event_id&#39; is set
+        if self.api_client.client_side_validation and (&#39;event_id&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;event_id&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `event_id` when calling `get_inbox_forwarder_event`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if &#39;id&#39; in local_var_params:
+            path_params[&#39;id&#39;] = local_var_params[&#39;id&#39;]  # noqa: E501
+        if &#39;event_id&#39; in local_var_params:
+            path_params[&#39;eventId&#39;] = local_var_params[&#39;event_id&#39;]  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/forwarders/{id}/events/{eventId}&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;InboxForwarderEventDto&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
     def get_inbox_forwarder_events(self, id, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Get an inbox forwarder event list  # noqa: E501
 
-        Get inbox ruleset events  # noqa: E501
+        Get inbox forwarder events  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         &gt;&gt;&gt; thread = api.get_inbox_forwarder_events(id, async_req=True)
@@ -1820,7 +2534,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
     def get_inbox_forwarder_events_with_http_info(self, id, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Get an inbox forwarder event list  # noqa: E501
 
-        Get inbox ruleset events  # noqa: E501
+        Get inbox forwarder events  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         &gt;&gt;&gt; thread = api.get_inbox_forwarder_events_with_http_info(id, async_req=True)
@@ -2433,7 +3147,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
     def update_inbox_forwarder(self, id, create_inbox_forwarder_options, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Update an inbox forwarder  # noqa: E501
 
-        Update inbox ruleset  # noqa: E501
+        Update inbox forwarder  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         &gt;&gt;&gt; thread = api.update_inbox_forwarder(id, create_inbox_forwarder_options, async_req=True)
@@ -2459,7 +3173,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
     def update_inbox_forwarder_with_http_info(self, id, create_inbox_forwarder_options, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Update an inbox forwarder  # noqa: E501
 
-        Update inbox ruleset  # noqa: E501
+        Update inbox forwarder  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         &gt;&gt;&gt; thread = api.update_inbox_forwarder_with_http_info(id, create_inbox_forwarder_options, async_req=True)
@@ -3090,13 +3804,375 @@ returns the request thread.</p></div>
         collection_formats=collection_formats)</code></pre>
 </details>
 </dd>
+<dt id="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_all_inbox_forwarder_events"><code class="name flex">
+<span>def <span class="ident">get_all_inbox_forwarder_events</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get all inbox forwarder events
+# noqa: E501</p>
+<p>Get all inbox forwarder events
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_all_inbox_forwarder_events(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param int page: Optional page index in inbox forwarder event list pagination
+:param int size: Optional page size in inbox forwarder event list pagination
+:param str sort: Optional createdAt sort direction ASC or DESC
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: PageInboxForwarderEvents
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_all_inbox_forwarder_events(self, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Get all inbox forwarder events  # noqa: E501
+
+    Get all inbox forwarder events  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_all_inbox_forwarder_events(async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param int page: Optional page index in inbox forwarder event list pagination
+    :param int size: Optional page size in inbox forwarder event list pagination
+    :param str sort: Optional createdAt sort direction ASC or DESC
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: PageInboxForwarderEvents
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.get_all_inbox_forwarder_events_with_http_info(**kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_all_inbox_forwarder_events_with_http_info"><code class="name flex">
+<span>def <span class="ident">get_all_inbox_forwarder_events_with_http_info</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get all inbox forwarder events
+# noqa: E501</p>
+<p>Get all inbox forwarder events
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_all_inbox_forwarder_events_with_http_info(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param int page: Optional page index in inbox forwarder event list pagination
+:param int size: Optional page size in inbox forwarder event list pagination
+:param str sort: Optional createdAt sort direction ASC or DESC
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: tuple(PageInboxForwarderEvents, status_code(int), headers(HTTPHeaderDict))
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_all_inbox_forwarder_events_with_http_info(self, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Get all inbox forwarder events  # noqa: E501
+
+    Get all inbox forwarder events  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_all_inbox_forwarder_events_with_http_info(async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param int page: Optional page index in inbox forwarder event list pagination
+    :param int size: Optional page size in inbox forwarder event list pagination
+    :param str sort: Optional createdAt sort direction ASC or DESC
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: tuple(PageInboxForwarderEvents, status_code(int), headers(HTTPHeaderDict))
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;page&#39;,
+        &#39;size&#39;,
+        &#39;sort&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method get_all_inbox_forwarder_events&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+
+    collection_formats = {}
+
+    path_params = {}
+
+    query_params = []
+    if &#39;page&#39; in local_var_params and local_var_params[&#39;page&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;page&#39;, local_var_params[&#39;page&#39;]))  # noqa: E501
+    if &#39;size&#39; in local_var_params and local_var_params[&#39;size&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;size&#39;, local_var_params[&#39;size&#39;]))  # noqa: E501
+    if &#39;sort&#39; in local_var_params and local_var_params[&#39;sort&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;sort&#39;, local_var_params[&#39;sort&#39;]))  # noqa: E501
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    # HTTP header `Accept`
+    header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+        [&#39;*/*&#39;])  # noqa: E501
+
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/forwarders/events&#39;, &#39;GET&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=&#39;PageInboxForwarderEvents&#39;,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_forwarder_event"><code class="name flex">
+<span>def <span class="ident">get_forwarder_event</span></span>(<span>self, event_id, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get a forwarder event
+# noqa: E501</p>
+<p>Get forwarder event
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_forwarder_event(event_id, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str event_id: ID of inbox forwarder event (required)
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: InboxForwarderEventDto
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_forwarder_event(self, event_id, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Get a forwarder event  # noqa: E501
+
+    Get forwarder event  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_forwarder_event(event_id, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str event_id: ID of inbox forwarder event (required)
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: InboxForwarderEventDto
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.get_forwarder_event_with_http_info(event_id, **kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_forwarder_event_with_http_info"><code class="name flex">
+<span>def <span class="ident">get_forwarder_event_with_http_info</span></span>(<span>self, event_id, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get a forwarder event
+# noqa: E501</p>
+<p>Get forwarder event
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_forwarder_event_with_http_info(event_id, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str event_id: ID of inbox forwarder event (required)
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: tuple(InboxForwarderEventDto, status_code(int), headers(HTTPHeaderDict))
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_forwarder_event_with_http_info(self, event_id, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Get a forwarder event  # noqa: E501
+
+    Get forwarder event  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_forwarder_event_with_http_info(event_id, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str event_id: ID of inbox forwarder event (required)
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: tuple(InboxForwarderEventDto, status_code(int), headers(HTTPHeaderDict))
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;event_id&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method get_forwarder_event&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+    # verify the required parameter &#39;event_id&#39; is set
+    if self.api_client.client_side_validation and (&#39;event_id&#39; not in local_var_params or  # noqa: E501
+                                                    local_var_params[&#39;event_id&#39;] is None):  # noqa: E501
+        raise ApiValueError(&#34;Missing the required parameter `event_id` when calling `get_forwarder_event`&#34;)  # noqa: E501
+
+    collection_formats = {}
+
+    path_params = {}
+    if &#39;event_id&#39; in local_var_params:
+        path_params[&#39;eventId&#39;] = local_var_params[&#39;event_id&#39;]  # noqa: E501
+
+    query_params = []
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    # HTTP header `Accept`
+    header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+        [&#39;*/*&#39;])  # noqa: E501
+
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/forwarders/events/{eventId}&#39;, &#39;GET&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=&#39;InboxForwarderEventDto&#39;,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
+</details>
+</dd>
 <dt id="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_inbox_forwarder"><code class="name flex">
 <span>def <span class="ident">get_inbox_forwarder</span></span>(<span>self, id, **kwargs)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Get an inbox forwarder
 # noqa: E501</p>
-<p>Get inbox ruleset
+<p>Get inbox forwarder
 # noqa: E501
 This method makes a synchronous HTTP request by default. To make an
 asynchronous HTTP request, please pass async_req=True</p>
@@ -3122,7 +4198,7 @@ returns the request thread.</p></div>
 <pre><code class="python">def get_inbox_forwarder(self, id, **kwargs):  # noqa: E501
     &#34;&#34;&#34;Get an inbox forwarder  # noqa: E501
 
-    Get inbox ruleset  # noqa: E501
+    Get inbox forwarder  # noqa: E501
     This method makes a synchronous HTTP request by default. To make an
     asynchronous HTTP request, please pass async_req=True
     &gt;&gt;&gt; thread = api.get_inbox_forwarder(id, async_req=True)
@@ -3145,13 +4221,200 @@ returns the request thread.</p></div>
     return self.get_inbox_forwarder_with_http_info(id, **kwargs)  # noqa: E501</code></pre>
 </details>
 </dd>
+<dt id="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_inbox_forwarder_event"><code class="name flex">
+<span>def <span class="ident">get_inbox_forwarder_event</span></span>(<span>self, id, event_id, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get an inbox forwarder event
+# noqa: E501</p>
+<p>Get inbox forwarder event
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_inbox_forwarder_event(id, event_id, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str id: ID of inbox forwarder (required)
+:param str event_id: ID of inbox forwarder event (required)
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: InboxForwarderEventDto
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_inbox_forwarder_event(self, id, event_id, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Get an inbox forwarder event  # noqa: E501
+
+    Get inbox forwarder event  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_inbox_forwarder_event(id, event_id, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str id: ID of inbox forwarder (required)
+    :param str event_id: ID of inbox forwarder event (required)
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: InboxForwarderEventDto
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.get_inbox_forwarder_event_with_http_info(id, event_id, **kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_inbox_forwarder_event_with_http_info"><code class="name flex">
+<span>def <span class="ident">get_inbox_forwarder_event_with_http_info</span></span>(<span>self, id, event_id, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get an inbox forwarder event
+# noqa: E501</p>
+<p>Get inbox forwarder event
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_inbox_forwarder_event_with_http_info(id, event_id, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str id: ID of inbox forwarder (required)
+:param str event_id: ID of inbox forwarder event (required)
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: tuple(InboxForwarderEventDto, status_code(int), headers(HTTPHeaderDict))
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_inbox_forwarder_event_with_http_info(self, id, event_id, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Get an inbox forwarder event  # noqa: E501
+
+    Get inbox forwarder event  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_inbox_forwarder_event_with_http_info(id, event_id, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str id: ID of inbox forwarder (required)
+    :param str event_id: ID of inbox forwarder event (required)
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: tuple(InboxForwarderEventDto, status_code(int), headers(HTTPHeaderDict))
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;id&#39;,
+        &#39;event_id&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method get_inbox_forwarder_event&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+    # verify the required parameter &#39;id&#39; is set
+    if self.api_client.client_side_validation and (&#39;id&#39; not in local_var_params or  # noqa: E501
+                                                    local_var_params[&#39;id&#39;] is None):  # noqa: E501
+        raise ApiValueError(&#34;Missing the required parameter `id` when calling `get_inbox_forwarder_event`&#34;)  # noqa: E501
+    # verify the required parameter &#39;event_id&#39; is set
+    if self.api_client.client_side_validation and (&#39;event_id&#39; not in local_var_params or  # noqa: E501
+                                                    local_var_params[&#39;event_id&#39;] is None):  # noqa: E501
+        raise ApiValueError(&#34;Missing the required parameter `event_id` when calling `get_inbox_forwarder_event`&#34;)  # noqa: E501
+
+    collection_formats = {}
+
+    path_params = {}
+    if &#39;id&#39; in local_var_params:
+        path_params[&#39;id&#39;] = local_var_params[&#39;id&#39;]  # noqa: E501
+    if &#39;event_id&#39; in local_var_params:
+        path_params[&#39;eventId&#39;] = local_var_params[&#39;event_id&#39;]  # noqa: E501
+
+    query_params = []
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    # HTTP header `Accept`
+    header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+        [&#39;*/*&#39;])  # noqa: E501
+
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/forwarders/{id}/events/{eventId}&#39;, &#39;GET&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=&#39;InboxForwarderEventDto&#39;,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
+</details>
+</dd>
 <dt id="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_inbox_forwarder_events"><code class="name flex">
 <span>def <span class="ident">get_inbox_forwarder_events</span></span>(<span>self, id, **kwargs)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>Get an inbox forwarder event list
 # noqa: E501</p>
-<p>Get inbox ruleset events
+<p>Get inbox forwarder events
 # noqa: E501
 This method makes a synchronous HTTP request by default. To make an
 asynchronous HTTP request, please pass async_req=True</p>
@@ -3180,7 +4443,7 @@ returns the request thread.</p></div>
 <pre><code class="python">def get_inbox_forwarder_events(self, id, **kwargs):  # noqa: E501
     &#34;&#34;&#34;Get an inbox forwarder event list  # noqa: E501
 
-    Get inbox ruleset events  # noqa: E501
+    Get inbox forwarder events  # noqa: E501
     This method makes a synchronous HTTP request by default. To make an
     asynchronous HTTP request, please pass async_req=True
     &gt;&gt;&gt; thread = api.get_inbox_forwarder_events(id, async_req=True)
@@ -3212,7 +4475,7 @@ returns the request thread.</p></div>
 <dd>
 <div class="desc"><p>Get an inbox forwarder event list
 # noqa: E501</p>
-<p>Get inbox ruleset events
+<p>Get inbox forwarder events
 # noqa: E501
 This method makes a synchronous HTTP request by default. To make an
 asynchronous HTTP request, please pass async_req=True</p>
@@ -3243,7 +4506,7 @@ returns the request thread.</p></div>
 <pre><code class="python">def get_inbox_forwarder_events_with_http_info(self, id, **kwargs):  # noqa: E501
     &#34;&#34;&#34;Get an inbox forwarder event list  # noqa: E501
 
-    Get inbox ruleset events  # noqa: E501
+    Get inbox forwarder events  # noqa: E501
     This method makes a synchronous HTTP request by default. To make an
     asynchronous HTTP request, please pass async_req=True
     &gt;&gt;&gt; thread = api.get_inbox_forwarder_events_with_http_info(id, async_req=True)
@@ -3348,7 +4611,7 @@ returns the request thread.</p></div>
 <dd>
 <div class="desc"><p>Get an inbox forwarder
 # noqa: E501</p>
-<p>Get inbox ruleset
+<p>Get inbox forwarder
 # noqa: E501
 This method makes a synchronous HTTP request by default. To make an
 asynchronous HTTP request, please pass async_req=True</p>
@@ -3376,7 +4639,7 @@ returns the request thread.</p></div>
 <pre><code class="python">def get_inbox_forwarder_with_http_info(self, id, **kwargs):  # noqa: E501
     &#34;&#34;&#34;Get an inbox forwarder  # noqa: E501
 
-    Get inbox ruleset  # noqa: E501
+    Get inbox forwarder  # noqa: E501
     This method makes a synchronous HTTP request by default. To make an
     asynchronous HTTP request, please pass async_req=True
     &gt;&gt;&gt; thread = api.get_inbox_forwarder_with_http_info(id, async_req=True)
@@ -4245,7 +5508,7 @@ returns the request thread.</p></div>
 <dd>
 <div class="desc"><p>Update an inbox forwarder
 # noqa: E501</p>
-<p>Update inbox ruleset
+<p>Update inbox forwarder
 # noqa: E501
 This method makes a synchronous HTTP request by default. To make an
 asynchronous HTTP request, please pass async_req=True</p>
@@ -4272,7 +5535,7 @@ returns the request thread.</p></div>
 <pre><code class="python">def update_inbox_forwarder(self, id, create_inbox_forwarder_options, **kwargs):  # noqa: E501
     &#34;&#34;&#34;Update an inbox forwarder  # noqa: E501
 
-    Update inbox ruleset  # noqa: E501
+    Update inbox forwarder  # noqa: E501
     This method makes a synchronous HTTP request by default. To make an
     asynchronous HTTP request, please pass async_req=True
     &gt;&gt;&gt; thread = api.update_inbox_forwarder(id, create_inbox_forwarder_options, async_req=True)
@@ -4302,7 +5565,7 @@ returns the request thread.</p></div>
 <dd>
 <div class="desc"><p>Update an inbox forwarder
 # noqa: E501</p>
-<p>Update inbox ruleset
+<p>Update inbox forwarder
 # noqa: E501
 This method makes a synchronous HTTP request by default. To make an
 asynchronous HTTP request, please pass async_req=True</p>
@@ -4331,7 +5594,7 @@ returns the request thread.</p></div>
 <pre><code class="python">def update_inbox_forwarder_with_http_info(self, id, create_inbox_forwarder_options, **kwargs):  # noqa: E501
     &#34;&#34;&#34;Update an inbox forwarder  # noqa: E501
 
-    Update inbox ruleset  # noqa: E501
+    Update inbox forwarder  # noqa: E501
     This method makes a synchronous HTTP request by default. To make an
     asynchronous HTTP request, please pass async_req=True
     &gt;&gt;&gt; thread = api.update_inbox_forwarder_with_http_info(id, create_inbox_forwarder_options, async_req=True)
@@ -4457,7 +5720,13 @@ returns the request thread.</p></div>
 <li><code><a title="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.delete_inbox_forwarder_with_http_info" href="#mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.delete_inbox_forwarder_with_http_info">delete_inbox_forwarder_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.delete_inbox_forwarders" href="#mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.delete_inbox_forwarders">delete_inbox_forwarders</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.delete_inbox_forwarders_with_http_info" href="#mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.delete_inbox_forwarders_with_http_info">delete_inbox_forwarders_with_http_info</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_all_inbox_forwarder_events" href="#mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_all_inbox_forwarder_events">get_all_inbox_forwarder_events</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_all_inbox_forwarder_events_with_http_info" href="#mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_all_inbox_forwarder_events_with_http_info">get_all_inbox_forwarder_events_with_http_info</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_forwarder_event" href="#mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_forwarder_event">get_forwarder_event</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_forwarder_event_with_http_info" href="#mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_forwarder_event_with_http_info">get_forwarder_event_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_inbox_forwarder" href="#mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_inbox_forwarder">get_inbox_forwarder</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_inbox_forwarder_event" href="#mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_inbox_forwarder_event">get_inbox_forwarder_event</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_inbox_forwarder_event_with_http_info" href="#mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_inbox_forwarder_event_with_http_info">get_inbox_forwarder_event_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_inbox_forwarder_events" href="#mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_inbox_forwarder_events">get_inbox_forwarder_events</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_inbox_forwarder_events_with_http_info" href="#mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_inbox_forwarder_events_with_http_info">get_inbox_forwarder_events_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_inbox_forwarder_with_http_info" href="#mailslurp_client.api.inbox_forwarder_controller_api.InboxForwarderControllerApi.get_inbox_forwarder_with_http_info">get_inbox_forwarder_with_http_info</a></code></li>

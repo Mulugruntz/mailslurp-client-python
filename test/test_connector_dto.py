@@ -38,6 +38,7 @@ class TestConnectorDto(unittest.TestCase):
         if include_optional :
             return ConnectorDto(
                 id = '0', 
+                enabled = True, 
                 user_id = '0', 
                 connector_type = 'IMAP', 
                 connector_auth_type = 'PLAIN_TEXT', 
@@ -49,11 +50,14 @@ class TestConnectorDto(unittest.TestCase):
                 imap_username = '0', 
                 imap_password = '0', 
                 imap_ssl = True, 
+                select_folder = '0', 
+                search_terms = '0', 
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else :
             return ConnectorDto(
                 id = '0',
+                enabled = True,
                 user_id = '0',
                 connector_type = 'IMAP',
                 connector_auth_type = 'PLAIN_TEXT',

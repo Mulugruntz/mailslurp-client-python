@@ -34,99 +34,55 @@ class ContactProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'id': 'str',
-        'group_id': 'str',
         'email_address': 'str',
-        'created_at': 'datetime',
+        'email_addresses': 'list[str]',
         'first_name': 'str',
         'last_name': 'str',
         'company': 'str',
-        'email_addresses': 'list[str]',
-        'opt_out': 'bool'
+        'opt_out': 'bool',
+        'created_at': 'datetime',
+        'id': 'str',
+        'group_id': 'str'
     }
 
     attribute_map = {
-        'id': 'id',
-        'group_id': 'groupId',
         'email_address': 'emailAddress',
-        'created_at': 'createdAt',
+        'email_addresses': 'emailAddresses',
         'first_name': 'firstName',
         'last_name': 'lastName',
         'company': 'company',
-        'email_addresses': 'emailAddresses',
-        'opt_out': 'optOut'
+        'opt_out': 'optOut',
+        'created_at': 'createdAt',
+        'id': 'id',
+        'group_id': 'groupId'
     }
 
-    def __init__(self, id=None, group_id=None, email_address=None, created_at=None, first_name=None, last_name=None, company=None, email_addresses=None, opt_out=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, email_address=None, email_addresses=None, first_name=None, last_name=None, company=None, opt_out=None, created_at=None, id=None, group_id=None, local_vars_configuration=None):  # noqa: E501
         """ContactProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._id = None
-        self._group_id = None
         self._email_address = None
-        self._created_at = None
+        self._email_addresses = None
         self._first_name = None
         self._last_name = None
         self._company = None
-        self._email_addresses = None
         self._opt_out = None
+        self._created_at = None
+        self._id = None
+        self._group_id = None
         self.discriminator = None
 
-        self.id = id
-        self.group_id = group_id
         self.email_address = email_address
-        self.created_at = created_at
+        self.email_addresses = email_addresses
         self.first_name = first_name
         self.last_name = last_name
         self.company = company
-        self.email_addresses = email_addresses
         self.opt_out = opt_out
-
-    @property
-    def id(self):
-        """Gets the id of this ContactProjection.  # noqa: E501
-
-
-        :return: The id of this ContactProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        """Sets the id of this ContactProjection.
-
-
-        :param id: The id of this ContactProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
-            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
-
-        self._id = id
-
-    @property
-    def group_id(self):
-        """Gets the group_id of this ContactProjection.  # noqa: E501
-
-
-        :return: The group_id of this ContactProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._group_id
-
-    @group_id.setter
-    def group_id(self, group_id):
-        """Sets the group_id of this ContactProjection.
-
-
-        :param group_id: The group_id of this ContactProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._group_id = group_id
+        self.created_at = created_at
+        self.id = id
+        self.group_id = group_id
 
     @property
     def email_address(self):
@@ -150,27 +106,25 @@ class ContactProjection(object):
         self._email_address = email_address
 
     @property
-    def created_at(self):
-        """Gets the created_at of this ContactProjection.  # noqa: E501
+    def email_addresses(self):
+        """Gets the email_addresses of this ContactProjection.  # noqa: E501
 
 
-        :return: The created_at of this ContactProjection.  # noqa: E501
-        :rtype: datetime
+        :return: The email_addresses of this ContactProjection.  # noqa: E501
+        :rtype: list[str]
         """
-        return self._created_at
+        return self._email_addresses
 
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this ContactProjection.
+    @email_addresses.setter
+    def email_addresses(self, email_addresses):
+        """Sets the email_addresses of this ContactProjection.
 
 
-        :param created_at: The created_at of this ContactProjection.  # noqa: E501
-        :type: datetime
+        :param email_addresses: The email_addresses of this ContactProjection.  # noqa: E501
+        :type: list[str]
         """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
-        self._created_at = created_at
+        self._email_addresses = email_addresses
 
     @property
     def first_name(self):
@@ -236,27 +190,6 @@ class ContactProjection(object):
         self._company = company
 
     @property
-    def email_addresses(self):
-        """Gets the email_addresses of this ContactProjection.  # noqa: E501
-
-
-        :return: The email_addresses of this ContactProjection.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._email_addresses
-
-    @email_addresses.setter
-    def email_addresses(self, email_addresses):
-        """Sets the email_addresses of this ContactProjection.
-
-
-        :param email_addresses: The email_addresses of this ContactProjection.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._email_addresses = email_addresses
-
-    @property
     def opt_out(self):
         """Gets the opt_out of this ContactProjection.  # noqa: E501
 
@@ -274,10 +207,75 @@ class ContactProjection(object):
         :param opt_out: The opt_out of this ContactProjection.  # noqa: E501
         :type: bool
         """
-        if self.local_vars_configuration.client_side_validation and opt_out is None:  # noqa: E501
-            raise ValueError("Invalid value for `opt_out`, must not be `None`")  # noqa: E501
 
         self._opt_out = opt_out
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this ContactProjection.  # noqa: E501
+
+
+        :return: The created_at of this ContactProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this ContactProjection.
+
+
+        :param created_at: The created_at of this ContactProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
+
+    @property
+    def id(self):
+        """Gets the id of this ContactProjection.  # noqa: E501
+
+
+        :return: The id of this ContactProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        """Sets the id of this ContactProjection.
+
+
+        :param id: The id of this ContactProjection.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
+
+        self._id = id
+
+    @property
+    def group_id(self):
+        """Gets the group_id of this ContactProjection.  # noqa: E501
+
+
+        :return: The group_id of this ContactProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._group_id
+
+    @group_id.setter
+    def group_id(self, group_id):
+        """Sets the group_id of this ContactProjection.
+
+
+        :param group_id: The group_id of this ContactProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._group_id = group_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

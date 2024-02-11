@@ -43,6 +43,7 @@ class TestBouncedRecipientDto(unittest.TestCase):
                 recipient = '0', 
                 diagnostic_code = '0', 
                 action = '0', 
+                bounce_type = '0', 
                 status = '0', 
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )

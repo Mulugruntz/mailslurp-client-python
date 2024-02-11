@@ -897,6 +897,15 @@ class WebhookControllerApi(object):
         :param datetime since: Filter by created at after the given timestamp
         :param datetime before: Filter by created at before the given timestamp
         :param bool unseen_only: Filter for unseen exceptions only
+        :param str result_type: Filter by result type
+        :param str event_name: Filter by event name
+        :param int min_status_code: Minimum response status
+        :param int max_status_code: Maximum response status
+        :param str inbox_id: Inbox ID
+        :param str sms_id: Sms ID
+        :param str attachment_id: Attachment ID
+        :param str email_id: Email ID
+        :param str phone_id: Phone ID
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -927,6 +936,15 @@ class WebhookControllerApi(object):
         :param datetime since: Filter by created at after the given timestamp
         :param datetime before: Filter by created at before the given timestamp
         :param bool unseen_only: Filter for unseen exceptions only
+        :param str result_type: Filter by result type
+        :param str event_name: Filter by event name
+        :param int min_status_code: Minimum response status
+        :param int max_status_code: Maximum response status
+        :param str inbox_id: Inbox ID
+        :param str sms_id: Sms ID
+        :param str attachment_id: Attachment ID
+        :param str email_id: Email ID
+        :param str phone_id: Phone ID
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -950,7 +968,16 @@ class WebhookControllerApi(object):
             'search_filter',
             'since',
             'before',
-            'unseen_only'
+            'unseen_only',
+            'result_type',
+            'event_name',
+            'min_status_code',
+            'max_status_code',
+            'inbox_id',
+            'sms_id',
+            'attachment_id',
+            'email_id',
+            'phone_id'
         ]
         all_params.extend(
             [
@@ -989,6 +1016,24 @@ class WebhookControllerApi(object):
             query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'unseen_only' in local_var_params and local_var_params['unseen_only'] is not None:  # noqa: E501
             query_params.append(('unseenOnly', local_var_params['unseen_only']))  # noqa: E501
+        if 'result_type' in local_var_params and local_var_params['result_type'] is not None:  # noqa: E501
+            query_params.append(('resultType', local_var_params['result_type']))  # noqa: E501
+        if 'event_name' in local_var_params and local_var_params['event_name'] is not None:  # noqa: E501
+            query_params.append(('eventName', local_var_params['event_name']))  # noqa: E501
+        if 'min_status_code' in local_var_params and local_var_params['min_status_code'] is not None:  # noqa: E501
+            query_params.append(('minStatusCode', local_var_params['min_status_code']))  # noqa: E501
+        if 'max_status_code' in local_var_params and local_var_params['max_status_code'] is not None:  # noqa: E501
+            query_params.append(('maxStatusCode', local_var_params['max_status_code']))  # noqa: E501
+        if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
+            query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
+        if 'sms_id' in local_var_params and local_var_params['sms_id'] is not None:  # noqa: E501
+            query_params.append(('smsId', local_var_params['sms_id']))  # noqa: E501
+        if 'attachment_id' in local_var_params and local_var_params['attachment_id'] is not None:  # noqa: E501
+            query_params.append(('attachmentId', local_var_params['attachment_id']))  # noqa: E501
+        if 'email_id' in local_var_params and local_var_params['email_id'] is not None:  # noqa: E501
+            query_params.append(('emailId', local_var_params['email_id']))  # noqa: E501
+        if 'phone_id' in local_var_params and local_var_params['phone_id'] is not None:  # noqa: E501
+            query_params.append(('phoneId', local_var_params['phone_id']))  # noqa: E501
 
         header_params = {}
 
@@ -3079,6 +3124,15 @@ class WebhookControllerApi(object):
         :param datetime since: Filter by created at after the given timestamp
         :param datetime before: Filter by created at before the given timestamp
         :param bool unseen_only: Filter for unseen exceptions only
+        :param str result_type: Filter by result type
+        :param str event_name: Filter by event name
+        :param int min_status_code: Minimum response status
+        :param int max_status_code: Maximum response status
+        :param str inbox_id: Inbox ID
+        :param str sms_id: Sms ID
+        :param str attachment_id: Attachment ID
+        :param str email_id: Email ID
+        :param str phone_id: Phone ID
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -3110,6 +3164,15 @@ class WebhookControllerApi(object):
         :param datetime since: Filter by created at after the given timestamp
         :param datetime before: Filter by created at before the given timestamp
         :param bool unseen_only: Filter for unseen exceptions only
+        :param str result_type: Filter by result type
+        :param str event_name: Filter by event name
+        :param int min_status_code: Minimum response status
+        :param int max_status_code: Maximum response status
+        :param str inbox_id: Inbox ID
+        :param str sms_id: Sms ID
+        :param str attachment_id: Attachment ID
+        :param str email_id: Email ID
+        :param str phone_id: Phone ID
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -3134,7 +3197,16 @@ class WebhookControllerApi(object):
             'search_filter',
             'since',
             'before',
-            'unseen_only'
+            'unseen_only',
+            'result_type',
+            'event_name',
+            'min_status_code',
+            'max_status_code',
+            'inbox_id',
+            'sms_id',
+            'attachment_id',
+            'email_id',
+            'phone_id'
         ]
         all_params.extend(
             [
@@ -3179,6 +3251,24 @@ class WebhookControllerApi(object):
             query_params.append(('before', local_var_params['before']))  # noqa: E501
         if 'unseen_only' in local_var_params and local_var_params['unseen_only'] is not None:  # noqa: E501
             query_params.append(('unseenOnly', local_var_params['unseen_only']))  # noqa: E501
+        if 'result_type' in local_var_params and local_var_params['result_type'] is not None:  # noqa: E501
+            query_params.append(('resultType', local_var_params['result_type']))  # noqa: E501
+        if 'event_name' in local_var_params and local_var_params['event_name'] is not None:  # noqa: E501
+            query_params.append(('eventName', local_var_params['event_name']))  # noqa: E501
+        if 'min_status_code' in local_var_params and local_var_params['min_status_code'] is not None:  # noqa: E501
+            query_params.append(('minStatusCode', local_var_params['min_status_code']))  # noqa: E501
+        if 'max_status_code' in local_var_params and local_var_params['max_status_code'] is not None:  # noqa: E501
+            query_params.append(('maxStatusCode', local_var_params['max_status_code']))  # noqa: E501
+        if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
+            query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
+        if 'sms_id' in local_var_params and local_var_params['sms_id'] is not None:  # noqa: E501
+            query_params.append(('smsId', local_var_params['sms_id']))  # noqa: E501
+        if 'attachment_id' in local_var_params and local_var_params['attachment_id'] is not None:  # noqa: E501
+            query_params.append(('attachmentId', local_var_params['attachment_id']))  # noqa: E501
+        if 'email_id' in local_var_params and local_var_params['email_id'] is not None:  # noqa: E501
+            query_params.append(('emailId', local_var_params['email_id']))  # noqa: E501
+        if 'phone_id' in local_var_params and local_var_params['phone_id'] is not None:  # noqa: E501
+            query_params.append(('phoneId', local_var_params['phone_id']))  # noqa: E501
 
         header_params = {}
 
@@ -3202,6 +3292,118 @@ class WebhookControllerApi(object):
             post_params=form_params,
             files=local_var_files,
             response_type='PageWebhookResult',  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats)
+
+    def get_webhook_results_count(self, webhook_id, **kwargs):  # noqa: E501
+        """Get a webhook results count for a webhook  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.get_webhook_results_count(webhook_id, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str webhook_id: ID of webhook to get results for (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: CountDto
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+        kwargs['_return_http_data_only'] = True
+        return self.get_webhook_results_count_with_http_info(webhook_id, **kwargs)  # noqa: E501
+
+    def get_webhook_results_count_with_http_info(self, webhook_id, **kwargs):  # noqa: E501
+        """Get a webhook results count for a webhook  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.get_webhook_results_count_with_http_info(webhook_id, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str webhook_id: ID of webhook to get results for (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(CountDto, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+
+        local_var_params = locals()
+
+        all_params = [
+            'webhook_id'
+        ]
+        all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout'
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method get_webhook_results_count" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+        # verify the required parameter 'webhook_id' is set
+        if self.api_client.client_side_validation and ('webhook_id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['webhook_id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `webhook_id` when calling `get_webhook_results_count`")  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if 'webhook_id' in local_var_params:
+            path_params['webhookId'] = local_var_params['webhook_id']  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['*/*'])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['API_KEY']  # noqa: E501
+
+        return self.api_client.call_api(
+            '/webhooks/{webhookId}/results/count', 'GET',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type='CountDto',  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get('async_req'),
             _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
@@ -3417,6 +3619,111 @@ class WebhookControllerApi(object):
             post_params=form_params,
             files=local_var_files,
             response_type='list[WebhookDto]',  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats)
+
+    def redrive_all_webhook_results(self, **kwargs):  # noqa: E501
+        """Redrive all webhook results that have failed status  # noqa: E501
+
+        Allows you to resend webhook payloads for any recorded webhook result that failed to deliver the payload.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.redrive_all_webhook_results(async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: WebhookRedriveAllResult
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+        kwargs['_return_http_data_only'] = True
+        return self.redrive_all_webhook_results_with_http_info(**kwargs)  # noqa: E501
+
+    def redrive_all_webhook_results_with_http_info(self, **kwargs):  # noqa: E501
+        """Redrive all webhook results that have failed status  # noqa: E501
+
+        Allows you to resend webhook payloads for any recorded webhook result that failed to deliver the payload.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.redrive_all_webhook_results_with_http_info(async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(WebhookRedriveAllResult, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+
+        local_var_params = locals()
+
+        all_params = [
+        ]
+        all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout'
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method redrive_all_webhook_results" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['*/*'])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['API_KEY']  # noqa: E501
+
+        return self.api_client.call_api(
+            '/webhooks/results/redrive', 'POST',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type='WebhookRedriveAllResult',  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get('async_req'),
             _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
@@ -3886,6 +4193,142 @@ class WebhookControllerApi(object):
             post_params=form_params,
             files=local_var_files,
             response_type='VerifyWebhookSignatureResults',  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats)
+
+    def wait_for_webhook_results(self, webhook_id, expected_count, timeout, **kwargs):  # noqa: E501
+        """Wait for webhook results for a webhook  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.wait_for_webhook_results(webhook_id, expected_count, timeout, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str webhook_id: ID of webhook to get results for (required)
+        :param int expected_count: Expected result count (required)
+        :param int timeout: Max time to wait in milliseconds (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: list[WebhookResultDto]
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+        kwargs['_return_http_data_only'] = True
+        return self.wait_for_webhook_results_with_http_info(webhook_id, expected_count, timeout, **kwargs)  # noqa: E501
+
+    def wait_for_webhook_results_with_http_info(self, webhook_id, expected_count, timeout, **kwargs):  # noqa: E501
+        """Wait for webhook results for a webhook  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.wait_for_webhook_results_with_http_info(webhook_id, expected_count, timeout, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str webhook_id: ID of webhook to get results for (required)
+        :param int expected_count: Expected result count (required)
+        :param int timeout: Max time to wait in milliseconds (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(list[WebhookResultDto], status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+
+        local_var_params = locals()
+
+        all_params = [
+            'webhook_id',
+            'expected_count',
+            'timeout'
+        ]
+        all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout'
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method wait_for_webhook_results" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+        # verify the required parameter 'webhook_id' is set
+        if self.api_client.client_side_validation and ('webhook_id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['webhook_id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `webhook_id` when calling `wait_for_webhook_results`")  # noqa: E501
+        # verify the required parameter 'expected_count' is set
+        if self.api_client.client_side_validation and ('expected_count' not in local_var_params or  # noqa: E501
+                                                        local_var_params['expected_count'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `expected_count` when calling `wait_for_webhook_results`")  # noqa: E501
+        # verify the required parameter 'timeout' is set
+        if self.api_client.client_side_validation and ('timeout' not in local_var_params or  # noqa: E501
+                                                        local_var_params['timeout'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `timeout` when calling `wait_for_webhook_results`")  # noqa: E501
+
+        if self.api_client.client_side_validation and 'expected_count' in local_var_params and local_var_params['expected_count'] > 100:  # noqa: E501
+            raise ApiValueError("Invalid value for parameter `expected_count` when calling `wait_for_webhook_results`, must be a value less than or equal to `100`")  # noqa: E501
+        if self.api_client.client_side_validation and 'timeout' in local_var_params and local_var_params['timeout'] > 300000:  # noqa: E501
+            raise ApiValueError("Invalid value for parameter `timeout` when calling `wait_for_webhook_results`, must be a value less than or equal to `300000`")  # noqa: E501
+        if self.api_client.client_side_validation and 'timeout' in local_var_params and local_var_params['timeout'] < 1000:  # noqa: E501
+            raise ApiValueError("Invalid value for parameter `timeout` when calling `wait_for_webhook_results`, must be a value greater than or equal to `1000`")  # noqa: E501
+        collection_formats = {}
+
+        path_params = {}
+        if 'webhook_id' in local_var_params:
+            path_params['webhookId'] = local_var_params['webhook_id']  # noqa: E501
+
+        query_params = []
+        if 'expected_count' in local_var_params and local_var_params['expected_count'] is not None:  # noqa: E501
+            query_params.append(('expectedCount', local_var_params['expected_count']))  # noqa: E501
+        if 'timeout' in local_var_params and local_var_params['timeout'] is not None:  # noqa: E501
+            query_params.append(('timeout', local_var_params['timeout']))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['*/*'])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['API_KEY']  # noqa: E501
+
+        return self.api_client.call_api(
+            '/webhooks/{webhookId}/wait', 'GET',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type='list[WebhookResultDto]',  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get('async_req'),
             _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501

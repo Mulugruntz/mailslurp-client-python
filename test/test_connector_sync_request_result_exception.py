@@ -46,15 +46,10 @@ class TestConnectorSyncRequestResultException(unittest.TestCase):
                             method_name = '0', 
                             file_name = '0', 
                             line_number = 56, 
-                            native_method = True, 
-                            class_name = '0', )
+                            class_name = '0', 
+                            native_method = True, )
                         ], 
                     message = '0', 
-                    suppressed = [
-                        mailslurp_client.models.connector_sync_request_result_exception_cause_suppressed.ConnectorSyncRequestResult_exception_cause_suppressed(
-                            message = '0', 
-                            localized_message = '0', )
-                        ], 
                     localized_message = '0', ), 
                 stack_trace = [
                     mailslurp_client.models.connector_sync_request_result_exception_cause_stack_trace.ConnectorSyncRequestResult_exception_cause_stackTrace(
@@ -64,12 +59,12 @@ class TestConnectorSyncRequestResultException(unittest.TestCase):
                         method_name = '0', 
                         file_name = '0', 
                         line_number = 56, 
-                        native_method = True, 
-                        class_name = '0', )
+                        class_name = '0', 
+                        native_method = True, )
                     ], 
                 message = '0', 
                 suppressed = [
-                    mailslurp_client.models.connector_sync_request_result_exception_cause_suppressed.ConnectorSyncRequestResult_exception_cause_suppressed(
+                    mailslurp_client.models.connector_sync_request_result_exception_cause.ConnectorSyncRequestResult_exception_cause(
                         stack_trace = [
                             mailslurp_client.models.connector_sync_request_result_exception_cause_stack_trace.ConnectorSyncRequestResult_exception_cause_stackTrace(
                                 class_loader_name = '0', 
@@ -78,8 +73,8 @@ class TestConnectorSyncRequestResultException(unittest.TestCase):
                                 method_name = '0', 
                                 file_name = '0', 
                                 line_number = 56, 
-                                native_method = True, 
-                                class_name = '0', )
+                                class_name = '0', 
+                                native_method = True, )
                             ], 
                         message = '0', 
                         localized_message = '0', )

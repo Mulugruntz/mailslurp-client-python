@@ -51,7 +51,8 @@ class TestInboxDto(unittest.TestCase):
                     ], 
                 inbox_type = 'HTTP_INBOX', 
                 read_only = True, 
-                virtual_inbox = True
+                virtual_inbox = True, 
+                functions_as = 'ALIAS'
             )
         else :
             return InboxDto(

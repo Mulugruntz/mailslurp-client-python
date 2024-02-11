@@ -71,6 +71,7 @@ class ConnectorDto(object):
     &#34;&#34;&#34;
     openapi_types = {
         &#39;id&#39;: &#39;str&#39;,
+        &#39;enabled&#39;: &#39;bool&#39;,
         &#39;user_id&#39;: &#39;str&#39;,
         &#39;connector_type&#39;: &#39;str&#39;,
         &#39;connector_auth_type&#39;: &#39;str&#39;,
@@ -82,11 +83,14 @@ class ConnectorDto(object):
         &#39;imap_username&#39;: &#39;str&#39;,
         &#39;imap_password&#39;: &#39;str&#39;,
         &#39;imap_ssl&#39;: &#39;bool&#39;,
+        &#39;select_folder&#39;: &#39;str&#39;,
+        &#39;search_terms&#39;: &#39;str&#39;,
         &#39;created_at&#39;: &#39;datetime&#39;
     }
 
     attribute_map = {
         &#39;id&#39;: &#39;id&#39;,
+        &#39;enabled&#39;: &#39;enabled&#39;,
         &#39;user_id&#39;: &#39;userId&#39;,
         &#39;connector_type&#39;: &#39;connectorType&#39;,
         &#39;connector_auth_type&#39;: &#39;connectorAuthType&#39;,
@@ -98,16 +102,19 @@ class ConnectorDto(object):
         &#39;imap_username&#39;: &#39;imapUsername&#39;,
         &#39;imap_password&#39;: &#39;imapPassword&#39;,
         &#39;imap_ssl&#39;: &#39;imapSsl&#39;,
+        &#39;select_folder&#39;: &#39;selectFolder&#39;,
+        &#39;search_terms&#39;: &#39;searchTerms&#39;,
         &#39;created_at&#39;: &#39;createdAt&#39;
     }
 
-    def __init__(self, id=None, user_id=None, connector_type=None, connector_auth_type=None, sync_enabled=None, sync_schedule_type=None, sync_interval=None, imap_host=None, imap_port=None, imap_username=None, imap_password=None, imap_ssl=None, created_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, enabled=None, user_id=None, connector_type=None, connector_auth_type=None, sync_enabled=None, sync_schedule_type=None, sync_interval=None, imap_host=None, imap_port=None, imap_username=None, imap_password=None, imap_ssl=None, select_folder=None, search_terms=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;ConnectorDto - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._id = None
+        self._enabled = None
         self._user_id = None
         self._connector_type = None
         self._connector_auth_type = None
@@ -119,10 +126,13 @@ class ConnectorDto(object):
         self._imap_username = None
         self._imap_password = None
         self._imap_ssl = None
+        self._select_folder = None
+        self._search_terms = None
         self._created_at = None
         self.discriminator = None
 
         self.id = id
+        self.enabled = enabled
         self.user_id = user_id
         self.connector_type = connector_type
         self.connector_auth_type = connector_auth_type
@@ -140,6 +150,10 @@ class ConnectorDto(object):
             self.imap_password = imap_password
         if imap_ssl is not None:
             self.imap_ssl = imap_ssl
+        if select_folder is not None:
+            self.select_folder = select_folder
+        if search_terms is not None:
+            self.search_terms = search_terms
         self.created_at = created_at
 
     @property
@@ -164,6 +178,29 @@ class ConnectorDto(object):
             raise ValueError(&#34;Invalid value for `id`, must not be `None`&#34;)  # noqa: E501
 
         self._id = id
+
+    @property
+    def enabled(self):
+        &#34;&#34;&#34;Gets the enabled of this ConnectorDto.  # noqa: E501
+
+
+        :return: The enabled of this ConnectorDto.  # noqa: E501
+        :rtype: bool
+        &#34;&#34;&#34;
+        return self._enabled
+
+    @enabled.setter
+    def enabled(self, enabled):
+        &#34;&#34;&#34;Sets the enabled of this ConnectorDto.
+
+
+        :param enabled: The enabled of this ConnectorDto.  # noqa: E501
+        :type: bool
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and enabled is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `enabled`, must not be `None`&#34;)  # noqa: E501
+
+        self._enabled = enabled
 
     @property
     def user_id(self):
@@ -423,6 +460,48 @@ class ConnectorDto(object):
         &#34;&#34;&#34;
 
         self._imap_ssl = imap_ssl
+
+    @property
+    def select_folder(self):
+        &#34;&#34;&#34;Gets the select_folder of this ConnectorDto.  # noqa: E501
+
+
+        :return: The select_folder of this ConnectorDto.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._select_folder
+
+    @select_folder.setter
+    def select_folder(self, select_folder):
+        &#34;&#34;&#34;Sets the select_folder of this ConnectorDto.
+
+
+        :param select_folder: The select_folder of this ConnectorDto.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+
+        self._select_folder = select_folder
+
+    @property
+    def search_terms(self):
+        &#34;&#34;&#34;Gets the search_terms of this ConnectorDto.  # noqa: E501
+
+
+        :return: The search_terms of this ConnectorDto.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._search_terms
+
+    @search_terms.setter
+    def search_terms(self, search_terms):
+        &#34;&#34;&#34;Sets the search_terms of this ConnectorDto.
+
+
+        :param search_terms: The search_terms of this ConnectorDto.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+
+        self._search_terms = search_terms
 
     @property
     def created_at(self):
@@ -505,7 +584,7 @@ class ConnectorDto(object):
 <dl>
 <dt id="mailslurp_client.models.connector_dto.ConnectorDto"><code class="flex name class">
 <span>class <span class="ident">ConnectorDto</span></span>
-<span>(</span><span>id=None, user_id=None, connector_type=None, connector_auth_type=None, sync_enabled=None, sync_schedule_type=None, sync_interval=None, imap_host=None, imap_port=None, imap_username=None, imap_password=None, imap_ssl=None, created_at=None, local_vars_configuration=None)</span>
+<span>(</span><span>id=None, enabled=None, user_id=None, connector_type=None, connector_auth_type=None, sync_enabled=None, sync_schedule_type=None, sync_interval=None, imap_host=None, imap_port=None, imap_username=None, imap_password=None, imap_ssl=None, select_folder=None, search_terms=None, created_at=None, local_vars_configuration=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>NOTE: This class is auto generated by OpenAPI Generator.
@@ -532,6 +611,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
     &#34;&#34;&#34;
     openapi_types = {
         &#39;id&#39;: &#39;str&#39;,
+        &#39;enabled&#39;: &#39;bool&#39;,
         &#39;user_id&#39;: &#39;str&#39;,
         &#39;connector_type&#39;: &#39;str&#39;,
         &#39;connector_auth_type&#39;: &#39;str&#39;,
@@ -543,11 +623,14 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;imap_username&#39;: &#39;str&#39;,
         &#39;imap_password&#39;: &#39;str&#39;,
         &#39;imap_ssl&#39;: &#39;bool&#39;,
+        &#39;select_folder&#39;: &#39;str&#39;,
+        &#39;search_terms&#39;: &#39;str&#39;,
         &#39;created_at&#39;: &#39;datetime&#39;
     }
 
     attribute_map = {
         &#39;id&#39;: &#39;id&#39;,
+        &#39;enabled&#39;: &#39;enabled&#39;,
         &#39;user_id&#39;: &#39;userId&#39;,
         &#39;connector_type&#39;: &#39;connectorType&#39;,
         &#39;connector_auth_type&#39;: &#39;connectorAuthType&#39;,
@@ -559,16 +642,19 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;imap_username&#39;: &#39;imapUsername&#39;,
         &#39;imap_password&#39;: &#39;imapPassword&#39;,
         &#39;imap_ssl&#39;: &#39;imapSsl&#39;,
+        &#39;select_folder&#39;: &#39;selectFolder&#39;,
+        &#39;search_terms&#39;: &#39;searchTerms&#39;,
         &#39;created_at&#39;: &#39;createdAt&#39;
     }
 
-    def __init__(self, id=None, user_id=None, connector_type=None, connector_auth_type=None, sync_enabled=None, sync_schedule_type=None, sync_interval=None, imap_host=None, imap_port=None, imap_username=None, imap_password=None, imap_ssl=None, created_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, enabled=None, user_id=None, connector_type=None, connector_auth_type=None, sync_enabled=None, sync_schedule_type=None, sync_interval=None, imap_host=None, imap_port=None, imap_username=None, imap_password=None, imap_ssl=None, select_folder=None, search_terms=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;ConnectorDto - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._id = None
+        self._enabled = None
         self._user_id = None
         self._connector_type = None
         self._connector_auth_type = None
@@ -580,10 +666,13 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._imap_username = None
         self._imap_password = None
         self._imap_ssl = None
+        self._select_folder = None
+        self._search_terms = None
         self._created_at = None
         self.discriminator = None
 
         self.id = id
+        self.enabled = enabled
         self.user_id = user_id
         self.connector_type = connector_type
         self.connector_auth_type = connector_auth_type
@@ -601,6 +690,10 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             self.imap_password = imap_password
         if imap_ssl is not None:
             self.imap_ssl = imap_ssl
+        if select_folder is not None:
+            self.select_folder = select_folder
+        if search_terms is not None:
+            self.search_terms = search_terms
         self.created_at = created_at
 
     @property
@@ -625,6 +718,29 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             raise ValueError(&#34;Invalid value for `id`, must not be `None`&#34;)  # noqa: E501
 
         self._id = id
+
+    @property
+    def enabled(self):
+        &#34;&#34;&#34;Gets the enabled of this ConnectorDto.  # noqa: E501
+
+
+        :return: The enabled of this ConnectorDto.  # noqa: E501
+        :rtype: bool
+        &#34;&#34;&#34;
+        return self._enabled
+
+    @enabled.setter
+    def enabled(self, enabled):
+        &#34;&#34;&#34;Sets the enabled of this ConnectorDto.
+
+
+        :param enabled: The enabled of this ConnectorDto.  # noqa: E501
+        :type: bool
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and enabled is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `enabled`, must not be `None`&#34;)  # noqa: E501
+
+        self._enabled = enabled
 
     @property
     def user_id(self):
@@ -884,6 +1000,48 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#34;&#34;&#34;
 
         self._imap_ssl = imap_ssl
+
+    @property
+    def select_folder(self):
+        &#34;&#34;&#34;Gets the select_folder of this ConnectorDto.  # noqa: E501
+
+
+        :return: The select_folder of this ConnectorDto.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._select_folder
+
+    @select_folder.setter
+    def select_folder(self, select_folder):
+        &#34;&#34;&#34;Sets the select_folder of this ConnectorDto.
+
+
+        :param select_folder: The select_folder of this ConnectorDto.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+
+        self._select_folder = select_folder
+
+    @property
+    def search_terms(self):
+        &#34;&#34;&#34;Gets the search_terms of this ConnectorDto.  # noqa: E501
+
+
+        :return: The search_terms of this ConnectorDto.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._search_terms
+
+    @search_terms.setter
+    def search_terms(self, search_terms):
+        &#34;&#34;&#34;Sets the search_terms of this ConnectorDto.
+
+
+        :param search_terms: The search_terms of this ConnectorDto.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+
+        self._search_terms = search_terms
 
     @property
     def created_at(self):
@@ -1033,6 +1191,28 @@ def created_at(self):
     return self._created_at</code></pre>
 </details>
 </dd>
+<dt id="mailslurp_client.models.connector_dto.ConnectorDto.enabled"><code class="name">var <span class="ident">enabled</span></code></dt>
+<dd>
+<div class="desc"><p>Gets the enabled of this ConnectorDto.
+# noqa: E501</p>
+<p>:return: The enabled of this ConnectorDto.
+# noqa: E501
+:rtype: bool</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def enabled(self):
+    &#34;&#34;&#34;Gets the enabled of this ConnectorDto.  # noqa: E501
+
+
+    :return: The enabled of this ConnectorDto.  # noqa: E501
+    :rtype: bool
+    &#34;&#34;&#34;
+    return self._enabled</code></pre>
+</details>
+</dd>
 <dt id="mailslurp_client.models.connector_dto.ConnectorDto.id"><code class="name">var <span class="ident">id</span></code></dt>
 <dd>
 <div class="desc"><p>Gets the id of this ConnectorDto.
@@ -1163,6 +1343,50 @@ def imap_username(self):
     :rtype: str
     &#34;&#34;&#34;
     return self._imap_username</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.models.connector_dto.ConnectorDto.search_terms"><code class="name">var <span class="ident">search_terms</span></code></dt>
+<dd>
+<div class="desc"><p>Gets the search_terms of this ConnectorDto.
+# noqa: E501</p>
+<p>:return: The search_terms of this ConnectorDto.
+# noqa: E501
+:rtype: str</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def search_terms(self):
+    &#34;&#34;&#34;Gets the search_terms of this ConnectorDto.  # noqa: E501
+
+
+    :return: The search_terms of this ConnectorDto.  # noqa: E501
+    :rtype: str
+    &#34;&#34;&#34;
+    return self._search_terms</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.models.connector_dto.ConnectorDto.select_folder"><code class="name">var <span class="ident">select_folder</span></code></dt>
+<dd>
+<div class="desc"><p>Gets the select_folder of this ConnectorDto.
+# noqa: E501</p>
+<p>:return: The select_folder of this ConnectorDto.
+# noqa: E501
+:rtype: str</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def select_folder(self):
+    &#34;&#34;&#34;Gets the select_folder of this ConnectorDto.  # noqa: E501
+
+
+    :return: The select_folder of this ConnectorDto.  # noqa: E501
+    :rtype: str
+    &#34;&#34;&#34;
+    return self._select_folder</code></pre>
 </details>
 </dd>
 <dt id="mailslurp_client.models.connector_dto.ConnectorDto.sync_enabled"><code class="name">var <span class="ident">sync_enabled</span></code></dt>
@@ -1329,6 +1553,7 @@ def user_id(self):
 <li><code><a title="mailslurp_client.models.connector_dto.ConnectorDto.connector_auth_type" href="#mailslurp_client.models.connector_dto.ConnectorDto.connector_auth_type">connector_auth_type</a></code></li>
 <li><code><a title="mailslurp_client.models.connector_dto.ConnectorDto.connector_type" href="#mailslurp_client.models.connector_dto.ConnectorDto.connector_type">connector_type</a></code></li>
 <li><code><a title="mailslurp_client.models.connector_dto.ConnectorDto.created_at" href="#mailslurp_client.models.connector_dto.ConnectorDto.created_at">created_at</a></code></li>
+<li><code><a title="mailslurp_client.models.connector_dto.ConnectorDto.enabled" href="#mailslurp_client.models.connector_dto.ConnectorDto.enabled">enabled</a></code></li>
 <li><code><a title="mailslurp_client.models.connector_dto.ConnectorDto.id" href="#mailslurp_client.models.connector_dto.ConnectorDto.id">id</a></code></li>
 <li><code><a title="mailslurp_client.models.connector_dto.ConnectorDto.imap_host" href="#mailslurp_client.models.connector_dto.ConnectorDto.imap_host">imap_host</a></code></li>
 <li><code><a title="mailslurp_client.models.connector_dto.ConnectorDto.imap_password" href="#mailslurp_client.models.connector_dto.ConnectorDto.imap_password">imap_password</a></code></li>
@@ -1336,6 +1561,8 @@ def user_id(self):
 <li><code><a title="mailslurp_client.models.connector_dto.ConnectorDto.imap_ssl" href="#mailslurp_client.models.connector_dto.ConnectorDto.imap_ssl">imap_ssl</a></code></li>
 <li><code><a title="mailslurp_client.models.connector_dto.ConnectorDto.imap_username" href="#mailslurp_client.models.connector_dto.ConnectorDto.imap_username">imap_username</a></code></li>
 <li><code><a title="mailslurp_client.models.connector_dto.ConnectorDto.openapi_types" href="#mailslurp_client.models.connector_dto.ConnectorDto.openapi_types">openapi_types</a></code></li>
+<li><code><a title="mailslurp_client.models.connector_dto.ConnectorDto.search_terms" href="#mailslurp_client.models.connector_dto.ConnectorDto.search_terms">search_terms</a></code></li>
+<li><code><a title="mailslurp_client.models.connector_dto.ConnectorDto.select_folder" href="#mailslurp_client.models.connector_dto.ConnectorDto.select_folder">select_folder</a></code></li>
 <li><code><a title="mailslurp_client.models.connector_dto.ConnectorDto.sync_enabled" href="#mailslurp_client.models.connector_dto.ConnectorDto.sync_enabled">sync_enabled</a></code></li>
 <li><code><a title="mailslurp_client.models.connector_dto.ConnectorDto.sync_interval" href="#mailslurp_client.models.connector_dto.ConnectorDto.sync_interval">sync_interval</a></code></li>
 <li><code><a title="mailslurp_client.models.connector_dto.ConnectorDto.sync_schedule_type" href="#mailslurp_client.models.connector_dto.ConnectorDto.sync_schedule_type">sync_schedule_type</a></code></li>

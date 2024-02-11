@@ -35,6 +35,7 @@ class ConnectorDto(object):
     """
     openapi_types = {
         'id': 'str',
+        'enabled': 'bool',
         'user_id': 'str',
         'connector_type': 'str',
         'connector_auth_type': 'str',
@@ -46,11 +47,14 @@ class ConnectorDto(object):
         'imap_username': 'str',
         'imap_password': 'str',
         'imap_ssl': 'bool',
+        'select_folder': 'str',
+        'search_terms': 'str',
         'created_at': 'datetime'
     }
 
     attribute_map = {
         'id': 'id',
+        'enabled': 'enabled',
         'user_id': 'userId',
         'connector_type': 'connectorType',
         'connector_auth_type': 'connectorAuthType',
@@ -62,16 +66,19 @@ class ConnectorDto(object):
         'imap_username': 'imapUsername',
         'imap_password': 'imapPassword',
         'imap_ssl': 'imapSsl',
+        'select_folder': 'selectFolder',
+        'search_terms': 'searchTerms',
         'created_at': 'createdAt'
     }
 
-    def __init__(self, id=None, user_id=None, connector_type=None, connector_auth_type=None, sync_enabled=None, sync_schedule_type=None, sync_interval=None, imap_host=None, imap_port=None, imap_username=None, imap_password=None, imap_ssl=None, created_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, enabled=None, user_id=None, connector_type=None, connector_auth_type=None, sync_enabled=None, sync_schedule_type=None, sync_interval=None, imap_host=None, imap_port=None, imap_username=None, imap_password=None, imap_ssl=None, select_folder=None, search_terms=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """ConnectorDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._id = None
+        self._enabled = None
         self._user_id = None
         self._connector_type = None
         self._connector_auth_type = None
@@ -83,10 +90,13 @@ class ConnectorDto(object):
         self._imap_username = None
         self._imap_password = None
         self._imap_ssl = None
+        self._select_folder = None
+        self._search_terms = None
         self._created_at = None
         self.discriminator = None
 
         self.id = id
+        self.enabled = enabled
         self.user_id = user_id
         self.connector_type = connector_type
         self.connector_auth_type = connector_auth_type
@@ -104,6 +114,10 @@ class ConnectorDto(object):
             self.imap_password = imap_password
         if imap_ssl is not None:
             self.imap_ssl = imap_ssl
+        if select_folder is not None:
+            self.select_folder = select_folder
+        if search_terms is not None:
+            self.search_terms = search_terms
         self.created_at = created_at
 
     @property
@@ -128,6 +142,29 @@ class ConnectorDto(object):
             raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
+
+    @property
+    def enabled(self):
+        """Gets the enabled of this ConnectorDto.  # noqa: E501
+
+
+        :return: The enabled of this ConnectorDto.  # noqa: E501
+        :rtype: bool
+        """
+        return self._enabled
+
+    @enabled.setter
+    def enabled(self, enabled):
+        """Sets the enabled of this ConnectorDto.
+
+
+        :param enabled: The enabled of this ConnectorDto.  # noqa: E501
+        :type: bool
+        """
+        if self.local_vars_configuration.client_side_validation and enabled is None:  # noqa: E501
+            raise ValueError("Invalid value for `enabled`, must not be `None`")  # noqa: E501
+
+        self._enabled = enabled
 
     @property
     def user_id(self):
@@ -387,6 +424,48 @@ class ConnectorDto(object):
         """
 
         self._imap_ssl = imap_ssl
+
+    @property
+    def select_folder(self):
+        """Gets the select_folder of this ConnectorDto.  # noqa: E501
+
+
+        :return: The select_folder of this ConnectorDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._select_folder
+
+    @select_folder.setter
+    def select_folder(self, select_folder):
+        """Sets the select_folder of this ConnectorDto.
+
+
+        :param select_folder: The select_folder of this ConnectorDto.  # noqa: E501
+        :type: str
+        """
+
+        self._select_folder = select_folder
+
+    @property
+    def search_terms(self):
+        """Gets the search_terms of this ConnectorDto.  # noqa: E501
+
+
+        :return: The search_terms of this ConnectorDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._search_terms
+
+    @search_terms.setter
+    def search_terms(self, search_terms):
+        """Sets the search_terms of this ConnectorDto.
+
+
+        :param search_terms: The search_terms of this ConnectorDto.  # noqa: E501
+        :type: str
+        """
+
+        self._search_terms = search_terms
 
     @property
     def created_at(self):

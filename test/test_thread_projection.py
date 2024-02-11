@@ -37,13 +37,9 @@ class TestThreadProjection(unittest.TestCase):
         # model = mailslurp_client.models.thread_projection.ThreadProjection()  # noqa: E501
         if include_optional :
             return ThreadProjection(
-                name = '0', 
-                id = '0', 
                 subject = '0', 
                 inbox_id = '0', 
                 user_id = '0', 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 to = [
                     '0'
                     ], 
@@ -53,19 +49,23 @@ class TestThreadProjection(unittest.TestCase):
                 cc = [
                     '0'
                     ], 
-                alias_id = '0'
+                alias_id = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                name = '0', 
+                id = '0'
             )
         else :
             return ThreadProjection(
-                id = '0',
                 inbox_id = '0',
                 user_id = '0',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 to = [
                     '0'
                     ],
                 alias_id = '0',
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                id = '0',
         )
 
     def testThreadProjection(self):

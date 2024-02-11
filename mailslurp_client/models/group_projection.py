@@ -34,35 +34,58 @@ class GroupProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'created_at': 'datetime',
         'name': 'str',
         'id': 'str',
-        'description': 'str',
-        'created_at': 'datetime'
+        'description': 'str'
     }
 
     attribute_map = {
+        'created_at': 'createdAt',
         'name': 'name',
         'id': 'id',
-        'description': 'description',
-        'created_at': 'createdAt'
+        'description': 'description'
     }
 
-    def __init__(self, name=None, id=None, description=None, created_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, name=None, id=None, description=None, local_vars_configuration=None):  # noqa: E501
         """GroupProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._created_at = None
         self._name = None
         self._id = None
         self._description = None
-        self._created_at = None
         self.discriminator = None
 
+        self.created_at = created_at
         self.name = name
         self.id = id
         self.description = description
-        self.created_at = created_at
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this GroupProjection.  # noqa: E501
+
+
+        :return: The created_at of this GroupProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this GroupProjection.
+
+
+        :param created_at: The created_at of this GroupProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def name(self):
@@ -130,29 +153,6 @@ class GroupProjection(object):
         """
 
         self._description = description
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this GroupProjection.  # noqa: E501
-
-
-        :return: The created_at of this GroupProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this GroupProjection.
-
-
-        :param created_at: The created_at of this GroupProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
 
     def to_dict(self):
         """Returns the model properties as a dict"""

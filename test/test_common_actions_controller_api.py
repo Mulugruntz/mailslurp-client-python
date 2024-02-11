@@ -57,6 +57,13 @@ class TestCommonActionsControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_send_email_query(self):
+        """Test case for send_email_query
+
+        Send an email using query parameters  # noqa: E501
+        """
+        pass
+
     def test_send_email_simple(self):
         """Test case for send_email_simple
 

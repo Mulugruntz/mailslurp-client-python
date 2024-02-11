@@ -35,28 +35,32 @@ class HTMLValidationResult(object):
     """
     openapi_types = {
         'is_valid': 'bool',
+        'infos': 'list[ValidationMessage]',
         'errors': 'list[ValidationMessage]',
         'warnings': 'list[ValidationMessage]'
     }
 
     attribute_map = {
         'is_valid': 'isValid',
+        'infos': 'infos',
         'errors': 'errors',
         'warnings': 'warnings'
     }
 
-    def __init__(self, is_valid=None, errors=None, warnings=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, is_valid=None, infos=None, errors=None, warnings=None, local_vars_configuration=None):  # noqa: E501
         """HTMLValidationResult - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._is_valid = None
+        self._infos = None
         self._errors = None
         self._warnings = None
         self.discriminator = None
 
         self.is_valid = is_valid
+        self.infos = infos
         self.errors = errors
         self.warnings = warnings
 
@@ -84,6 +88,31 @@ class HTMLValidationResult(object):
             raise ValueError("Invalid value for `is_valid`, must not be `None`")  # noqa: E501
 
         self._is_valid = is_valid
+
+    @property
+    def infos(self):
+        """Gets the infos of this HTMLValidationResult.  # noqa: E501
+
+        Optional infos resulting from HTML validation  # noqa: E501
+
+        :return: The infos of this HTMLValidationResult.  # noqa: E501
+        :rtype: list[ValidationMessage]
+        """
+        return self._infos
+
+    @infos.setter
+    def infos(self, infos):
+        """Sets the infos of this HTMLValidationResult.
+
+        Optional infos resulting from HTML validation  # noqa: E501
+
+        :param infos: The infos of this HTMLValidationResult.  # noqa: E501
+        :type: list[ValidationMessage]
+        """
+        if self.local_vars_configuration.client_side_validation and infos is None:  # noqa: E501
+            raise ValueError("Invalid value for `infos`, must not be `None`")  # noqa: E501
+
+        self._infos = infos
 
     @property
     def errors(self):

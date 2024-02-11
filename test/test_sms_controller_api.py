@@ -43,6 +43,20 @@ class TestSmsControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_reply_for_sms_message(self):
+        """Test case for get_reply_for_sms_message
+
+        Get reply for an SMS message  # noqa: E501
+        """
+        pass
+
+    def test_get_sms_count(self):
+        """Test case for get_sms_count
+
+        Get SMS count  # noqa: E501
+        """
+        pass
+
     def test_get_sms_message(self):
         """Test case for get_sms_message
 
@@ -61,6 +75,13 @@ class TestSmsControllerApi(unittest.TestCase):
         """Test case for get_unread_sms_count
 
         Get unread SMS count  # noqa: E501
+        """
+        pass
+
+    def test_reply_to_sms_message(self):
+        """Test case for reply_to_sms_message
+
+        Send a reply to a received SMS message. Replies are sent from the receiving number.  # noqa: E501
         """
         pass
 

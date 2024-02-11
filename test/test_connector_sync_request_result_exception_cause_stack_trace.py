@@ -43,8 +43,8 @@ class TestConnectorSyncRequestResultExceptionCauseStackTrace(unittest.TestCase):
                 method_name = '0', 
                 file_name = '0', 
                 line_number = 56, 
-                native_method = True, 
-                class_name = '0'
+                class_name = '0', 
+                native_method = True
             )
         else :
             return ConnectorSyncRequestResultExceptionCauseStackTrace(

@@ -37,17 +37,19 @@ class AttachmentMetaData(object):
         'name': 'str',
         'content_type': 'str',
         'content_length': 'int',
-        'id': 'str'
+        'id': 'str',
+        'content_id': 'str'
     }
 
     attribute_map = {
         'name': 'name',
         'content_type': 'contentType',
         'content_length': 'contentLength',
-        'id': 'id'
+        'id': 'id',
+        'content_id': 'contentId'
     }
 
-    def __init__(self, name=None, content_type=None, content_length=None, id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, name=None, content_type=None, content_length=None, id=None, content_id=None, local_vars_configuration=None):  # noqa: E501
         """AttachmentMetaData - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -57,12 +59,14 @@ class AttachmentMetaData(object):
         self._content_type = None
         self._content_length = None
         self._id = None
+        self._content_id = None
         self.discriminator = None
 
         self.name = name
         self.content_type = content_type
         self.content_length = content_length
         self.id = id
+        self.content_id = content_id
 
     @property
     def name(self):
@@ -163,6 +167,29 @@ class AttachmentMetaData(object):
             raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
+
+    @property
+    def content_id(self):
+        """Gets the content_id of this AttachmentMetaData.  # noqa: E501
+
+        CID of attachment  # noqa: E501
+
+        :return: The content_id of this AttachmentMetaData.  # noqa: E501
+        :rtype: str
+        """
+        return self._content_id
+
+    @content_id.setter
+    def content_id(self, content_id):
+        """Sets the content_id of this AttachmentMetaData.
+
+        CID of attachment  # noqa: E501
+
+        :param content_id: The content_id of this AttachmentMetaData.  # noqa: E501
+        :type: str
+        """
+
+        self._content_id = content_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

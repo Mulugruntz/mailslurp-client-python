@@ -36,7 +36,6 @@ class WebhookResultDto(object):
     openapi_types = {
         'id': 'str',
         'user_id': 'str',
-        'inbox_id': 'str',
         'webhook_id': 'str',
         'webhook_url': 'str',
         'message_id': 'str',
@@ -49,13 +48,17 @@ class WebhookResultDto(object):
         'result_type': 'str',
         'created_at': 'datetime',
         'updated_at': 'datetime',
-        'seen': 'bool'
+        'seen': 'bool',
+        'inbox_id': 'str',
+        'email_id': 'str',
+        'attachment_id': 'str',
+        'phone_id': 'str',
+        'sms_id': 'str'
     }
 
     attribute_map = {
         'id': 'id',
         'user_id': 'userId',
-        'inbox_id': 'inboxId',
         'webhook_id': 'webhookId',
         'webhook_url': 'webhookUrl',
         'message_id': 'messageId',
@@ -68,10 +71,15 @@ class WebhookResultDto(object):
         'result_type': 'resultType',
         'created_at': 'createdAt',
         'updated_at': 'updatedAt',
-        'seen': 'seen'
+        'seen': 'seen',
+        'inbox_id': 'inboxId',
+        'email_id': 'emailId',
+        'attachment_id': 'attachmentId',
+        'phone_id': 'phoneId',
+        'sms_id': 'smsId'
     }
 
-    def __init__(self, id=None, user_id=None, inbox_id=None, webhook_id=None, webhook_url=None, message_id=None, redrive_id=None, http_method=None, webhook_event=None, response_status=None, response_time_millis=None, response_body_extract=None, result_type=None, created_at=None, updated_at=None, seen=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, webhook_id=None, webhook_url=None, message_id=None, redrive_id=None, http_method=None, webhook_event=None, response_status=None, response_time_millis=None, response_body_extract=None, result_type=None, created_at=None, updated_at=None, seen=None, inbox_id=None, email_id=None, attachment_id=None, phone_id=None, sms_id=None, local_vars_configuration=None):  # noqa: E501
         """WebhookResultDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -79,7 +87,6 @@ class WebhookResultDto(object):
 
         self._id = None
         self._user_id = None
-        self._inbox_id = None
         self._webhook_id = None
         self._webhook_url = None
         self._message_id = None
@@ -93,11 +100,15 @@ class WebhookResultDto(object):
         self._created_at = None
         self._updated_at = None
         self._seen = None
+        self._inbox_id = None
+        self._email_id = None
+        self._attachment_id = None
+        self._phone_id = None
+        self._sms_id = None
         self.discriminator = None
 
         self.id = id
         self.user_id = user_id
-        self.inbox_id = inbox_id
         self.webhook_id = webhook_id
         self.webhook_url = webhook_url
         self.message_id = message_id
@@ -111,6 +122,11 @@ class WebhookResultDto(object):
         self.created_at = created_at
         self.updated_at = updated_at
         self.seen = seen
+        self.inbox_id = inbox_id
+        self.email_id = email_id
+        self.attachment_id = attachment_id
+        self.phone_id = phone_id
+        self.sms_id = sms_id
 
     @property
     def id(self):
@@ -155,27 +171,6 @@ class WebhookResultDto(object):
             raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
-
-    @property
-    def inbox_id(self):
-        """Gets the inbox_id of this WebhookResultDto.  # noqa: E501
-
-
-        :return: The inbox_id of this WebhookResultDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._inbox_id
-
-    @inbox_id.setter
-    def inbox_id(self, inbox_id):
-        """Sets the inbox_id of this WebhookResultDto.
-
-
-        :param inbox_id: The inbox_id of this WebhookResultDto.  # noqa: E501
-        :type: str
-        """
-
-        self._inbox_id = inbox_id
 
     @property
     def webhook_id(self):
@@ -287,7 +282,7 @@ class WebhookResultDto(object):
         """
         if self.local_vars_configuration.client_side_validation and http_method is None:  # noqa: E501
             raise ValueError("Invalid value for `http_method`, must not be `None`")  # noqa: E501
-        allowed_values = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "TRACE"]  # noqa: E501
+        allowed_values = ["POST", "DELETE", "GET", "PUT", "PATCH", "HEAD", "OPTIONS", "TRACE"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and http_method not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `http_method` ({0}), must be one of {1}"  # noqa: E501
@@ -408,7 +403,7 @@ class WebhookResultDto(object):
         :param result_type: The result_type of this WebhookResultDto.  # noqa: E501
         :type: str
         """
-        allowed_values = [None,"BAD_RESPONSE", "EXCEPTION", "SUCCESS"]  # noqa: E501
+        allowed_values = [None,"BAD_RESPONSE", "EXCEPTION", "SUCCESS", "REDRIVEN"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and result_type not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `result_type` ({0}), must be one of {1}"  # noqa: E501
@@ -485,6 +480,111 @@ class WebhookResultDto(object):
             raise ValueError("Invalid value for `seen`, must not be `None`")  # noqa: E501
 
         self._seen = seen
+
+    @property
+    def inbox_id(self):
+        """Gets the inbox_id of this WebhookResultDto.  # noqa: E501
+
+
+        :return: The inbox_id of this WebhookResultDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._inbox_id
+
+    @inbox_id.setter
+    def inbox_id(self, inbox_id):
+        """Sets the inbox_id of this WebhookResultDto.
+
+
+        :param inbox_id: The inbox_id of this WebhookResultDto.  # noqa: E501
+        :type: str
+        """
+
+        self._inbox_id = inbox_id
+
+    @property
+    def email_id(self):
+        """Gets the email_id of this WebhookResultDto.  # noqa: E501
+
+
+        :return: The email_id of this WebhookResultDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._email_id
+
+    @email_id.setter
+    def email_id(self, email_id):
+        """Sets the email_id of this WebhookResultDto.
+
+
+        :param email_id: The email_id of this WebhookResultDto.  # noqa: E501
+        :type: str
+        """
+
+        self._email_id = email_id
+
+    @property
+    def attachment_id(self):
+        """Gets the attachment_id of this WebhookResultDto.  # noqa: E501
+
+
+        :return: The attachment_id of this WebhookResultDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._attachment_id
+
+    @attachment_id.setter
+    def attachment_id(self, attachment_id):
+        """Sets the attachment_id of this WebhookResultDto.
+
+
+        :param attachment_id: The attachment_id of this WebhookResultDto.  # noqa: E501
+        :type: str
+        """
+
+        self._attachment_id = attachment_id
+
+    @property
+    def phone_id(self):
+        """Gets the phone_id of this WebhookResultDto.  # noqa: E501
+
+
+        :return: The phone_id of this WebhookResultDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._phone_id
+
+    @phone_id.setter
+    def phone_id(self, phone_id):
+        """Sets the phone_id of this WebhookResultDto.
+
+
+        :param phone_id: The phone_id of this WebhookResultDto.  # noqa: E501
+        :type: str
+        """
+
+        self._phone_id = phone_id
+
+    @property
+    def sms_id(self):
+        """Gets the sms_id of this WebhookResultDto.  # noqa: E501
+
+
+        :return: The sms_id of this WebhookResultDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._sms_id
+
+    @sms_id.setter
+    def sms_id(self, sms_id):
+        """Sets the sms_id of this WebhookResultDto.
+
+
+        :param sms_id: The sms_id of this WebhookResultDto.  # noqa: E501
+        :type: str
+        """
+
+        self._sms_id = sms_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -34,74 +34,53 @@ class ConnectorProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'id': 'str',
         'inbox_id': 'str',
         'user_id': 'str',
-        'created_at': 'datetime',
+        'sync_enabled': 'bool',
         'connector_type': 'str',
         'sync_schedule_type': 'str',
         'sync_interval': 'int',
-        'sync_enabled': 'bool'
+        'created_at': 'datetime',
+        'id': 'str'
     }
 
     attribute_map = {
-        'id': 'id',
         'inbox_id': 'inboxId',
         'user_id': 'userId',
-        'created_at': 'createdAt',
+        'sync_enabled': 'syncEnabled',
         'connector_type': 'connectorType',
         'sync_schedule_type': 'syncScheduleType',
         'sync_interval': 'syncInterval',
-        'sync_enabled': 'syncEnabled'
+        'created_at': 'createdAt',
+        'id': 'id'
     }
 
-    def __init__(self, id=None, inbox_id=None, user_id=None, created_at=None, connector_type=None, sync_schedule_type=None, sync_interval=None, sync_enabled=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, inbox_id=None, user_id=None, sync_enabled=None, connector_type=None, sync_schedule_type=None, sync_interval=None, created_at=None, id=None, local_vars_configuration=None):  # noqa: E501
         """ConnectorProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._id = None
         self._inbox_id = None
         self._user_id = None
-        self._created_at = None
+        self._sync_enabled = None
         self._connector_type = None
         self._sync_schedule_type = None
         self._sync_interval = None
-        self._sync_enabled = None
+        self._created_at = None
+        self._id = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
         self.inbox_id = inbox_id
         self.user_id = user_id
-        self.created_at = created_at
+        self.sync_enabled = sync_enabled
         self.connector_type = connector_type
         self.sync_schedule_type = sync_schedule_type
         if sync_interval is not None:
             self.sync_interval = sync_interval
-        self.sync_enabled = sync_enabled
-
-    @property
-    def id(self):
-        """Gets the id of this ConnectorProjection.  # noqa: E501
-
-
-        :return: The id of this ConnectorProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        """Sets the id of this ConnectorProjection.
-
-
-        :param id: The id of this ConnectorProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._id = id
+        self.created_at = created_at
+        if id is not None:
+            self.id = id
 
     @property
     def inbox_id(self):
@@ -150,27 +129,27 @@ class ConnectorProjection(object):
         self._user_id = user_id
 
     @property
-    def created_at(self):
-        """Gets the created_at of this ConnectorProjection.  # noqa: E501
+    def sync_enabled(self):
+        """Gets the sync_enabled of this ConnectorProjection.  # noqa: E501
 
 
-        :return: The created_at of this ConnectorProjection.  # noqa: E501
-        :rtype: datetime
+        :return: The sync_enabled of this ConnectorProjection.  # noqa: E501
+        :rtype: bool
         """
-        return self._created_at
+        return self._sync_enabled
 
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this ConnectorProjection.
+    @sync_enabled.setter
+    def sync_enabled(self, sync_enabled):
+        """Sets the sync_enabled of this ConnectorProjection.
 
 
-        :param created_at: The created_at of this ConnectorProjection.  # noqa: E501
-        :type: datetime
+        :param sync_enabled: The sync_enabled of this ConnectorProjection.  # noqa: E501
+        :type: bool
         """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and sync_enabled is None:  # noqa: E501
+            raise ValueError("Invalid value for `sync_enabled`, must not be `None`")  # noqa: E501
 
-        self._created_at = created_at
+        self._sync_enabled = sync_enabled
 
     @property
     def connector_type(self):
@@ -252,27 +231,48 @@ class ConnectorProjection(object):
         self._sync_interval = sync_interval
 
     @property
-    def sync_enabled(self):
-        """Gets the sync_enabled of this ConnectorProjection.  # noqa: E501
+    def created_at(self):
+        """Gets the created_at of this ConnectorProjection.  # noqa: E501
 
 
-        :return: The sync_enabled of this ConnectorProjection.  # noqa: E501
-        :rtype: bool
+        :return: The created_at of this ConnectorProjection.  # noqa: E501
+        :rtype: datetime
         """
-        return self._sync_enabled
+        return self._created_at
 
-    @sync_enabled.setter
-    def sync_enabled(self, sync_enabled):
-        """Sets the sync_enabled of this ConnectorProjection.
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this ConnectorProjection.
 
 
-        :param sync_enabled: The sync_enabled of this ConnectorProjection.  # noqa: E501
-        :type: bool
+        :param created_at: The created_at of this ConnectorProjection.  # noqa: E501
+        :type: datetime
         """
-        if self.local_vars_configuration.client_side_validation and sync_enabled is None:  # noqa: E501
-            raise ValueError("Invalid value for `sync_enabled`, must not be `None`")  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
-        self._sync_enabled = sync_enabled
+        self._created_at = created_at
+
+    @property
+    def id(self):
+        """Gets the id of this ConnectorProjection.  # noqa: E501
+
+
+        :return: The id of this ConnectorProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        """Sets the id of this ConnectorProjection.
+
+
+        :param id: The id of this ConnectorProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._id = id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

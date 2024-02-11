@@ -37,7 +37,7 @@ class ConnectorSyncRequestResultException(object):
         'cause': 'ConnectorSyncRequestResultExceptionCause',
         'stack_trace': 'list[ConnectorSyncRequestResultExceptionCauseStackTrace]',
         'message': 'str',
-        'suppressed': 'list[ConnectorSyncRequestResultExceptionCauseSuppressed]',
+        'suppressed': 'list[ConnectorSyncRequestResultExceptionCause]',
         'localized_message': 'str'
     }
 
@@ -142,7 +142,7 @@ class ConnectorSyncRequestResultException(object):
 
 
         :return: The suppressed of this ConnectorSyncRequestResultException.  # noqa: E501
-        :rtype: list[ConnectorSyncRequestResultExceptionCauseSuppressed]
+        :rtype: list[ConnectorSyncRequestResultExceptionCause]
         """
         return self._suppressed
 
@@ -152,7 +152,7 @@ class ConnectorSyncRequestResultException(object):
 
 
         :param suppressed: The suppressed of this ConnectorSyncRequestResultException.  # noqa: E501
-        :type: list[ConnectorSyncRequestResultExceptionCauseSuppressed]
+        :type: list[ConnectorSyncRequestResultExceptionCause]
         """
 
         self._suppressed = suppressed

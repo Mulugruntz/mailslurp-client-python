@@ -34,31 +34,58 @@ class UploadAttachmentOptions(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'content_id': 'str',
         'content_type': 'str',
         'filename': 'str',
         'base64_contents': 'str'
     }
 
     attribute_map = {
+        'content_id': 'contentId',
         'content_type': 'contentType',
         'filename': 'filename',
         'base64_contents': 'base64Contents'
     }
 
-    def __init__(self, content_type=None, filename=None, base64_contents=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content_id=None, content_type=None, filename=None, base64_contents=None, local_vars_configuration=None):  # noqa: E501
         """UploadAttachmentOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._content_id = None
         self._content_type = None
         self._filename = None
         self._base64_contents = None
         self.discriminator = None
 
+        self.content_id = content_id
         self.content_type = content_type
         self.filename = filename
         self.base64_contents = base64_contents
+
+    @property
+    def content_id(self):
+        """Gets the content_id of this UploadAttachmentOptions.  # noqa: E501
+
+        Optional contentId for file.  # noqa: E501
+
+        :return: The content_id of this UploadAttachmentOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self._content_id
+
+    @content_id.setter
+    def content_id(self, content_id):
+        """Sets the content_id of this UploadAttachmentOptions.
+
+        Optional contentId for file.  # noqa: E501
+
+        :param content_id: The content_id of this UploadAttachmentOptions.  # noqa: E501
+        :type: str
+        """
+
+        self._content_id = content_id
 
     @property
     def content_type(self):

@@ -34,83 +34,39 @@ class MissedEmailProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'id': 'str',
-        '_from': 'str',
         'subject': 'str',
         'user_id': 'str',
-        'created_at': 'datetime'
+        'created_at': 'datetime',
+        'id': 'str',
+        '_from': 'str'
     }
 
     attribute_map = {
-        'id': 'id',
-        '_from': 'from',
         'subject': 'subject',
         'user_id': 'userId',
-        'created_at': 'createdAt'
+        'created_at': 'createdAt',
+        'id': 'id',
+        '_from': 'from'
     }
 
-    def __init__(self, id=None, _from=None, subject=None, user_id=None, created_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, subject=None, user_id=None, created_at=None, id=None, _from=None, local_vars_configuration=None):  # noqa: E501
         """MissedEmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._id = None
-        self.__from = None
         self._subject = None
         self._user_id = None
         self._created_at = None
+        self._id = None
+        self.__from = None
         self.discriminator = None
 
-        self.id = id
-        self._from = _from
         self.subject = subject
         self.user_id = user_id
         self.created_at = created_at
-
-    @property
-    def id(self):
-        """Gets the id of this MissedEmailProjection.  # noqa: E501
-
-
-        :return: The id of this MissedEmailProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        """Sets the id of this MissedEmailProjection.
-
-
-        :param id: The id of this MissedEmailProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
-            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
-
-        self._id = id
-
-    @property
-    def _from(self):
-        """Gets the _from of this MissedEmailProjection.  # noqa: E501
-
-
-        :return: The _from of this MissedEmailProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self.__from
-
-    @_from.setter
-    def _from(self, _from):
-        """Sets the _from of this MissedEmailProjection.
-
-
-        :param _from: The _from of this MissedEmailProjection.  # noqa: E501
-        :type: str
-        """
-
-        self.__from = _from
+        self.id = id
+        self._from = _from
 
     @property
     def subject(self):
@@ -176,6 +132,50 @@ class MissedEmailProjection(object):
             raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
+
+    @property
+    def id(self):
+        """Gets the id of this MissedEmailProjection.  # noqa: E501
+
+
+        :return: The id of this MissedEmailProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        """Sets the id of this MissedEmailProjection.
+
+
+        :param id: The id of this MissedEmailProjection.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
+
+        self._id = id
+
+    @property
+    def _from(self):
+        """Gets the _from of this MissedEmailProjection.  # noqa: E501
+
+
+        :return: The _from of this MissedEmailProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self.__from
+
+    @_from.setter
+    def _from(self, _from):
+        """Sets the _from of this MissedEmailProjection.
+
+
+        :param _from: The _from of this MissedEmailProjection.  # noqa: E501
+        :type: str
+        """
+
+        self.__from = _from
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -40,6 +40,11 @@ class TestValidationDto(unittest.TestCase):
                 email_id = '0', 
                 html = mailslurp_client.models.html_validation_result.HTMLValidationResult(
                     is_valid = True, 
+                    infos = [
+                        mailslurp_client.models.validation_message.ValidationMessage(
+                            line_number = 56, 
+                            message = '0', )
+                        ], 
                     errors = [
                         mailslurp_client.models.validation_message.ValidationMessage(
                             line_number = 56, 
@@ -56,6 +61,11 @@ class TestValidationDto(unittest.TestCase):
                 email_id = '0',
                 html = mailslurp_client.models.html_validation_result.HTMLValidationResult(
                     is_valid = True, 
+                    infos = [
+                        mailslurp_client.models.validation_message.ValidationMessage(
+                            line_number = 56, 
+                            message = '0', )
+                        ], 
                     errors = [
                         mailslurp_client.models.validation_message.ValidationMessage(
                             line_number = 56, 

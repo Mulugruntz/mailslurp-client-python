@@ -42,6 +42,7 @@ class AliasDto(object):
         'name': 'str',
         'use_threads': 'bool',
         'is_verified': 'bool',
+        'domain_id': 'str',
         'created_at': 'datetime',
         'updated_at': 'datetime'
     }
@@ -55,11 +56,12 @@ class AliasDto(object):
         'name': 'name',
         'use_threads': 'useThreads',
         'is_verified': 'isVerified',
+        'domain_id': 'domainId',
         'created_at': 'createdAt',
         'updated_at': 'updatedAt'
     }
 
-    def __init__(self, id=None, email_address=None, masked_email_address=None, user_id=None, inbox_id=None, name=None, use_threads=None, is_verified=None, created_at=None, updated_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, email_address=None, masked_email_address=None, user_id=None, inbox_id=None, name=None, use_threads=None, is_verified=None, domain_id=None, created_at=None, updated_at=None, local_vars_configuration=None):  # noqa: E501
         """AliasDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -73,6 +75,7 @@ class AliasDto(object):
         self._name = None
         self._use_threads = None
         self._is_verified = None
+        self._domain_id = None
         self._created_at = None
         self._updated_at = None
         self.discriminator = None
@@ -85,6 +88,7 @@ class AliasDto(object):
         self.name = name
         self.use_threads = use_threads
         self.is_verified = is_verified
+        self.domain_id = domain_id
         self.created_at = created_at
         self.updated_at = updated_at
 
@@ -275,6 +279,29 @@ class AliasDto(object):
             raise ValueError("Invalid value for `is_verified`, must not be `None`")  # noqa: E501
 
         self._is_verified = is_verified
+
+    @property
+    def domain_id(self):
+        """Gets the domain_id of this AliasDto.  # noqa: E501
+
+        Domain ID associated with the alias  # noqa: E501
+
+        :return: The domain_id of this AliasDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._domain_id
+
+    @domain_id.setter
+    def domain_id(self, domain_id):
+        """Sets the domain_id of this AliasDto.
+
+        Domain ID associated with the alias  # noqa: E501
+
+        :param domain_id: The domain_id of this AliasDto.  # noqa: E501
+        :type: str
+        """
+
+        self._domain_id = domain_id
 
     @property
     def created_at(self):

@@ -40,7 +40,8 @@ class CreateConnectorOptions(object):
         'inbox_id': 'str',
         'sync_enabled': 'bool',
         'sync_schedule_type': 'str',
-        'sync_interval': 'int'
+        'sync_interval': 'int',
+        'fetch_settings': 'CreateConnectorImapFetchOptions'
     }
 
     attribute_map = {
@@ -50,10 +51,11 @@ class CreateConnectorOptions(object):
         'inbox_id': 'inboxId',
         'sync_enabled': 'syncEnabled',
         'sync_schedule_type': 'syncScheduleType',
-        'sync_interval': 'syncInterval'
+        'sync_interval': 'syncInterval',
+        'fetch_settings': 'fetchSettings'
     }
 
-    def __init__(self, connector_type=None, connector_auth_type=None, imap_settings=None, inbox_id=None, sync_enabled=None, sync_schedule_type=None, sync_interval=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, connector_type=None, connector_auth_type=None, imap_settings=None, inbox_id=None, sync_enabled=None, sync_schedule_type=None, sync_interval=None, fetch_settings=None, local_vars_configuration=None):  # noqa: E501
         """CreateConnectorOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -66,6 +68,7 @@ class CreateConnectorOptions(object):
         self._sync_enabled = None
         self._sync_schedule_type = None
         self._sync_interval = None
+        self._fetch_settings = None
         self.discriminator = None
 
         self.connector_type = connector_type
@@ -78,6 +81,8 @@ class CreateConnectorOptions(object):
         self.sync_schedule_type = sync_schedule_type
         if sync_interval is not None:
             self.sync_interval = sync_interval
+        if fetch_settings is not None:
+            self.fetch_settings = fetch_settings
 
     @property
     def connector_type(self):
@@ -251,6 +256,27 @@ class CreateConnectorOptions(object):
         """
 
         self._sync_interval = sync_interval
+
+    @property
+    def fetch_settings(self):
+        """Gets the fetch_settings of this CreateConnectorOptions.  # noqa: E501
+
+
+        :return: The fetch_settings of this CreateConnectorOptions.  # noqa: E501
+        :rtype: CreateConnectorImapFetchOptions
+        """
+        return self._fetch_settings
+
+    @fetch_settings.setter
+    def fetch_settings(self, fetch_settings):
+        """Sets the fetch_settings of this CreateConnectorOptions.
+
+
+        :param fetch_settings: The fetch_settings of this CreateConnectorOptions.  # noqa: E501
+        :type: CreateConnectorImapFetchOptions
+        """
+
+        self._fetch_settings = fetch_settings
 
     def to_dict(self):
         """Returns the model properties as a dict"""

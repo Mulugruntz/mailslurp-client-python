@@ -40,7 +40,9 @@ class AttachmentEntity(object):
         'user_id': 'str',
         'content_type': 'str',
         'content_length': 'int',
+        'content_id': 'str',
         'name': 'str',
+        'inbox_id': 'str',
         'created_at': 'datetime',
         'updated_at': 'datetime'
     }
@@ -52,12 +54,14 @@ class AttachmentEntity(object):
         'user_id': 'userId',
         'content_type': 'contentType',
         'content_length': 'contentLength',
+        'content_id': 'contentId',
         'name': 'name',
+        'inbox_id': 'inboxId',
         'created_at': 'createdAt',
         'updated_at': 'updatedAt'
     }
 
-    def __init__(self, id=None, attachment_id=None, bucket=None, user_id=None, content_type=None, content_length=None, name=None, created_at=None, updated_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, attachment_id=None, bucket=None, user_id=None, content_type=None, content_length=None, content_id=None, name=None, inbox_id=None, created_at=None, updated_at=None, local_vars_configuration=None):  # noqa: E501
         """AttachmentEntity - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -69,7 +73,9 @@ class AttachmentEntity(object):
         self._user_id = None
         self._content_type = None
         self._content_length = None
+        self._content_id = None
         self._name = None
+        self._inbox_id = None
         self._created_at = None
         self._updated_at = None
         self.discriminator = None
@@ -84,8 +90,12 @@ class AttachmentEntity(object):
             self.content_type = content_type
         if content_length is not None:
             self.content_length = content_length
+        if content_id is not None:
+            self.content_id = content_id
         if name is not None:
             self.name = name
+        if inbox_id is not None:
+            self.inbox_id = inbox_id
         self.created_at = created_at
         self.updated_at = updated_at
 
@@ -220,6 +230,27 @@ class AttachmentEntity(object):
         self._content_length = content_length
 
     @property
+    def content_id(self):
+        """Gets the content_id of this AttachmentEntity.  # noqa: E501
+
+
+        :return: The content_id of this AttachmentEntity.  # noqa: E501
+        :rtype: str
+        """
+        return self._content_id
+
+    @content_id.setter
+    def content_id(self, content_id):
+        """Sets the content_id of this AttachmentEntity.
+
+
+        :param content_id: The content_id of this AttachmentEntity.  # noqa: E501
+        :type: str
+        """
+
+        self._content_id = content_id
+
+    @property
     def name(self):
         """Gets the name of this AttachmentEntity.  # noqa: E501
 
@@ -239,6 +270,27 @@ class AttachmentEntity(object):
         """
 
         self._name = name
+
+    @property
+    def inbox_id(self):
+        """Gets the inbox_id of this AttachmentEntity.  # noqa: E501
+
+
+        :return: The inbox_id of this AttachmentEntity.  # noqa: E501
+        :rtype: str
+        """
+        return self._inbox_id
+
+    @inbox_id.setter
+    def inbox_id(self, inbox_id):
+        """Sets the inbox_id of this AttachmentEntity.
+
+
+        :param inbox_id: The inbox_id of this AttachmentEntity.  # noqa: E501
+        :type: str
+        """
+
+        self._inbox_id = inbox_id
 
     @property
     def created_at(self):

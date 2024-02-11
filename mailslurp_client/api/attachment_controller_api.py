@@ -714,6 +714,7 @@ class AttachmentControllerApi(object):
         :param str file_name_filter: Optional file name and content type search filter
         :param datetime since: Filter by created at after the given timestamp
         :param datetime before: Filter by created at before the given timestamp
+        :param str inbox_id: Optional inboxId to filter attachments by
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -744,6 +745,7 @@ class AttachmentControllerApi(object):
         :param str file_name_filter: Optional file name and content type search filter
         :param datetime since: Filter by created at after the given timestamp
         :param datetime before: Filter by created at before the given timestamp
+        :param str inbox_id: Optional inboxId to filter attachments by
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -766,7 +768,8 @@ class AttachmentControllerApi(object):
             'sort',
             'file_name_filter',
             'since',
-            'before'
+            'before',
+            'inbox_id'
         ]
         all_params.extend(
             [
@@ -803,6 +806,8 @@ class AttachmentControllerApi(object):
             query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
             query_params.append(('before', local_var_params['before']))  # noqa: E501
+        if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
+            query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
 
         header_params = {}
 
@@ -949,18 +954,20 @@ class AttachmentControllerApi(object):
             _request_timeout=local_var_params.get('_request_timeout'),
             collection_formats=collection_formats)
 
-    def upload_attachment_bytes(self, inline_object1, **kwargs):  # noqa: E501
+    def upload_attachment_bytes(self, **kwargs):  # noqa: E501
         """Upload an attachment for sending using file byte stream input octet stream. Returns an array whose first element is the ID of the uploaded attachment.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.upload_attachment_bytes(inline_object1, async_req=True)
+        >>> thread = api.upload_attachment_bytes(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param InlineObject1 inline_object1: (required)
-        :param str content_type: Optional contentType for file. For instance `application/pdf`
+        :param str content_type:
+        :param str content_type2: Optional contentType for file. For instance `application/pdf`
+        :param str content_id: Optional content ID (CID) to save upload with
         :param str filename: Optional filename to save upload with
+        :param str filename2:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -973,20 +980,22 @@ class AttachmentControllerApi(object):
                  returns the request thread.
         """
         kwargs['_return_http_data_only'] = True
-        return self.upload_attachment_bytes_with_http_info(inline_object1, **kwargs)  # noqa: E501
+        return self.upload_attachment_bytes_with_http_info(**kwargs)  # noqa: E501
 
-    def upload_attachment_bytes_with_http_info(self, inline_object1, **kwargs):  # noqa: E501
+    def upload_attachment_bytes_with_http_info(self, **kwargs):  # noqa: E501
         """Upload an attachment for sending using file byte stream input octet stream. Returns an array whose first element is the ID of the uploaded attachment.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
-        >>> thread = api.upload_attachment_bytes_with_http_info(inline_object1, async_req=True)
+        >>> thread = api.upload_attachment_bytes_with_http_info(async_req=True)
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param InlineObject1 inline_object1: (required)
-        :param str content_type: Optional contentType for file. For instance `application/pdf`
+        :param str content_type:
+        :param str content_type2: Optional contentType for file. For instance `application/pdf`
+        :param str content_id: Optional content ID (CID) to save upload with
         :param str filename: Optional filename to save upload with
+        :param str filename2:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1004,9 +1013,11 @@ class AttachmentControllerApi(object):
         local_var_params = locals()
 
         all_params = [
-            'inline_object1',
             'content_type',
-            'filename'
+            'content_type2',
+            'content_id',
+            'filename',
+            'filename2'
         ]
         all_params.extend(
             [
@@ -1025,36 +1036,32 @@ class AttachmentControllerApi(object):
                 )
             local_var_params[key] = val
         del local_var_params['kwargs']
-        # verify the required parameter 'inline_object1' is set
-        if self.api_client.client_side_validation and ('inline_object1' not in local_var_params or  # noqa: E501
-                                                        local_var_params['inline_object1'] is None):  # noqa: E501
-            raise ApiValueError("Missing the required parameter `inline_object1` when calling `upload_attachment_bytes`")  # noqa: E501
 
         collection_formats = {}
 
         path_params = {}
 
         query_params = []
+        if 'content_type2' in local_var_params and local_var_params['content_type2'] is not None:  # noqa: E501
+            query_params.append(('contentType', local_var_params['content_type2']))  # noqa: E501
+        if 'content_id' in local_var_params and local_var_params['content_id'] is not None:  # noqa: E501
+            query_params.append(('contentId', local_var_params['content_id']))  # noqa: E501
         if 'filename' in local_var_params and local_var_params['filename'] is not None:  # noqa: E501
             query_params.append(('filename', local_var_params['filename']))  # noqa: E501
 
         header_params = {}
         if 'content_type' in local_var_params:
             header_params['contentType'] = local_var_params['content_type']  # noqa: E501
+        if 'filename2' in local_var_params:
+            header_params['filename'] = local_var_params['filename2']  # noqa: E501
 
         form_params = []
         local_var_files = {}
 
         body_params = None
-        if 'inline_object1' in local_var_params:
-            body_params = local_var_params['inline_object1']
         # HTTP header `Accept`
         header_params['Accept'] = self.api_client.select_header_accept(
             ['application/json'])  # noqa: E501
-
-        # HTTP header `Content-Type`
-        header_params['Content-Type'] = self.api_client.select_header_content_type(  # noqa: E501
-            ['application/octet-stream'])  # noqa: E501
 
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
@@ -1084,6 +1091,7 @@ class AttachmentControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str content_id: Optional content ID of attachment
         :param str content_type: Optional content type of attachment
         :param str filename: Optional name of file
         :param str x_filename: Optional content type header of attachment
@@ -1111,6 +1119,7 @@ class AttachmentControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str content_id: Optional content ID of attachment
         :param str content_type: Optional content type of attachment
         :param str filename: Optional name of file
         :param str x_filename: Optional content type header of attachment
@@ -1132,6 +1141,7 @@ class AttachmentControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'content_id',
             'content_type',
             'filename',
             'x_filename',
@@ -1160,6 +1170,8 @@ class AttachmentControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'content_id' in local_var_params and local_var_params['content_id'] is not None:  # noqa: E501
+            query_params.append(('contentId', local_var_params['content_id']))  # noqa: E501
         if 'content_type' in local_var_params and local_var_params['content_type'] is not None:  # noqa: E501
             query_params.append(('contentType', local_var_params['content_type']))  # noqa: E501
         if 'filename' in local_var_params and local_var_params['filename'] is not None:  # noqa: E501

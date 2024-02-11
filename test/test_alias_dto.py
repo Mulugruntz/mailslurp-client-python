@@ -45,6 +45,7 @@ class TestAliasDto(unittest.TestCase):
                 name = '0', 
                 use_threads = True, 
                 is_verified = True, 
+                domain_id = '0', 
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )

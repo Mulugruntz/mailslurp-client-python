@@ -34,62 +34,39 @@ class PhoneNumberProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'id': 'str',
         'user_id': 'str',
-        'created_at': 'datetime',
         'phone_number': 'str',
-        'phone_country': 'str'
+        'phone_country': 'str',
+        'created_at': 'datetime',
+        'id': 'str'
     }
 
     attribute_map = {
-        'id': 'id',
         'user_id': 'userId',
-        'created_at': 'createdAt',
         'phone_number': 'phoneNumber',
-        'phone_country': 'phoneCountry'
+        'phone_country': 'phoneCountry',
+        'created_at': 'createdAt',
+        'id': 'id'
     }
 
-    def __init__(self, id=None, user_id=None, created_at=None, phone_number=None, phone_country=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, user_id=None, phone_number=None, phone_country=None, created_at=None, id=None, local_vars_configuration=None):  # noqa: E501
         """PhoneNumberProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._id = None
         self._user_id = None
-        self._created_at = None
         self._phone_number = None
         self._phone_country = None
+        self._created_at = None
+        self._id = None
         self.discriminator = None
 
-        self.id = id
         self.user_id = user_id
-        self.created_at = created_at
         self.phone_number = phone_number
         self.phone_country = phone_country
-
-    @property
-    def id(self):
-        """Gets the id of this PhoneNumberProjection.  # noqa: E501
-
-
-        :return: The id of this PhoneNumberProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        """Sets the id of this PhoneNumberProjection.
-
-
-        :param id: The id of this PhoneNumberProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
-            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
-
-        self._id = id
+        self.created_at = created_at
+        self.id = id
 
     @property
     def user_id(self):
@@ -113,29 +90,6 @@ class PhoneNumberProjection(object):
             raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this PhoneNumberProjection.  # noqa: E501
-
-
-        :return: The created_at of this PhoneNumberProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this PhoneNumberProjection.
-
-
-        :param created_at: The created_at of this PhoneNumberProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
 
     @property
     def phone_number(self):
@@ -188,6 +142,52 @@ class PhoneNumberProjection(object):
             )
 
         self._phone_country = phone_country
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this PhoneNumberProjection.  # noqa: E501
+
+
+        :return: The created_at of this PhoneNumberProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this PhoneNumberProjection.
+
+
+        :param created_at: The created_at of this PhoneNumberProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
+
+    @property
+    def id(self):
+        """Gets the id of this PhoneNumberProjection.  # noqa: E501
+
+
+        :return: The id of this PhoneNumberProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        """Sets the id of this PhoneNumberProjection.
+
+
+        :param id: The id of this PhoneNumberProjection.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
+
+        self._id = id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

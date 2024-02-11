@@ -39,7 +39,8 @@ class TestValidateEmailAddressListOptions(unittest.TestCase):
             return ValidateEmailAddressListOptions(
                 email_address_list = [
                     '0'
-                    ]
+                    ], 
+                ignore_old_results = True
             )
         else :
             return ValidateEmailAddressListOptions(

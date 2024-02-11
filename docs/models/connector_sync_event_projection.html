@@ -70,110 +70,45 @@ class ConnectorSyncEventProjection(object):
                             and the value is json key in definition.
     &#34;&#34;&#34;
     openapi_types = {
-        &#39;message&#39;: &#39;str&#39;,
-        &#39;id&#39;: &#39;str&#39;,
-        &#39;created_at&#39;: &#39;datetime&#39;,
         &#39;connector_id&#39;: &#39;str&#39;,
         &#39;sync_count&#39;: &#39;int&#39;,
-        &#39;sync_status&#39;: &#39;str&#39;
+        &#39;sync_status&#39;: &#39;str&#39;,
+        &#39;created_at&#39;: &#39;datetime&#39;,
+        &#39;message&#39;: &#39;str&#39;,
+        &#39;id&#39;: &#39;str&#39;
     }
 
     attribute_map = {
-        &#39;message&#39;: &#39;message&#39;,
-        &#39;id&#39;: &#39;id&#39;,
-        &#39;created_at&#39;: &#39;createdAt&#39;,
         &#39;connector_id&#39;: &#39;connectorId&#39;,
         &#39;sync_count&#39;: &#39;syncCount&#39;,
-        &#39;sync_status&#39;: &#39;syncStatus&#39;
+        &#39;sync_status&#39;: &#39;syncStatus&#39;,
+        &#39;created_at&#39;: &#39;createdAt&#39;,
+        &#39;message&#39;: &#39;message&#39;,
+        &#39;id&#39;: &#39;id&#39;
     }
 
-    def __init__(self, message=None, id=None, created_at=None, connector_id=None, sync_count=None, sync_status=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, connector_id=None, sync_count=None, sync_status=None, created_at=None, message=None, id=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;ConnectorSyncEventProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._message = None
-        self._id = None
-        self._created_at = None
         self._connector_id = None
         self._sync_count = None
         self._sync_status = None
+        self._created_at = None
+        self._message = None
+        self._id = None
         self.discriminator = None
 
+        self.connector_id = connector_id
+        self.sync_count = sync_count
+        self.sync_status = sync_status
+        self.created_at = created_at
         if message is not None:
             self.message = message
         if id is not None:
             self.id = id
-        self.created_at = created_at
-        self.connector_id = connector_id
-        self.sync_count = sync_count
-        self.sync_status = sync_status
-
-    @property
-    def message(self):
-        &#34;&#34;&#34;Gets the message of this ConnectorSyncEventProjection.  # noqa: E501
-
-
-        :return: The message of this ConnectorSyncEventProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._message
-
-    @message.setter
-    def message(self, message):
-        &#34;&#34;&#34;Sets the message of this ConnectorSyncEventProjection.
-
-
-        :param message: The message of this ConnectorSyncEventProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-
-        self._message = message
-
-    @property
-    def id(self):
-        &#34;&#34;&#34;Gets the id of this ConnectorSyncEventProjection.  # noqa: E501
-
-
-        :return: The id of this ConnectorSyncEventProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        &#34;&#34;&#34;Sets the id of this ConnectorSyncEventProjection.
-
-
-        :param id: The id of this ConnectorSyncEventProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-
-        self._id = id
-
-    @property
-    def created_at(self):
-        &#34;&#34;&#34;Gets the created_at of this ConnectorSyncEventProjection.  # noqa: E501
-
-
-        :return: The created_at of this ConnectorSyncEventProjection.  # noqa: E501
-        :rtype: datetime
-        &#34;&#34;&#34;
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        &#34;&#34;&#34;Sets the created_at of this ConnectorSyncEventProjection.
-
-
-        :param created_at: The created_at of this ConnectorSyncEventProjection.  # noqa: E501
-        :type: datetime
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
-
-        self._created_at = created_at
 
     @property
     def connector_id(self):
@@ -249,6 +184,71 @@ class ConnectorSyncEventProjection(object):
             )
 
         self._sync_status = sync_status
+
+    @property
+    def created_at(self):
+        &#34;&#34;&#34;Gets the created_at of this ConnectorSyncEventProjection.  # noqa: E501
+
+
+        :return: The created_at of this ConnectorSyncEventProjection.  # noqa: E501
+        :rtype: datetime
+        &#34;&#34;&#34;
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        &#34;&#34;&#34;Sets the created_at of this ConnectorSyncEventProjection.
+
+
+        :param created_at: The created_at of this ConnectorSyncEventProjection.  # noqa: E501
+        :type: datetime
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
+
+        self._created_at = created_at
+
+    @property
+    def message(self):
+        &#34;&#34;&#34;Gets the message of this ConnectorSyncEventProjection.  # noqa: E501
+
+
+        :return: The message of this ConnectorSyncEventProjection.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._message
+
+    @message.setter
+    def message(self, message):
+        &#34;&#34;&#34;Sets the message of this ConnectorSyncEventProjection.
+
+
+        :param message: The message of this ConnectorSyncEventProjection.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+
+        self._message = message
+
+    @property
+    def id(self):
+        &#34;&#34;&#34;Gets the id of this ConnectorSyncEventProjection.  # noqa: E501
+
+
+        :return: The id of this ConnectorSyncEventProjection.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        &#34;&#34;&#34;Sets the id of this ConnectorSyncEventProjection.
+
+
+        :param id: The id of this ConnectorSyncEventProjection.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+
+        self._id = id
 
     def to_dict(self):
         &#34;&#34;&#34;Returns the model properties as a dict&#34;&#34;&#34;
@@ -308,7 +308,7 @@ class ConnectorSyncEventProjection(object):
 <dl>
 <dt id="mailslurp_client.models.connector_sync_event_projection.ConnectorSyncEventProjection"><code class="flex name class">
 <span>class <span class="ident">ConnectorSyncEventProjection</span></span>
-<span>(</span><span>message=None, id=None, created_at=None, connector_id=None, sync_count=None, sync_status=None, local_vars_configuration=None)</span>
+<span>(</span><span>connector_id=None, sync_count=None, sync_status=None, created_at=None, message=None, id=None, local_vars_configuration=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>NOTE: This class is auto generated by OpenAPI Generator.
@@ -334,110 +334,45 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
                             and the value is json key in definition.
     &#34;&#34;&#34;
     openapi_types = {
-        &#39;message&#39;: &#39;str&#39;,
-        &#39;id&#39;: &#39;str&#39;,
-        &#39;created_at&#39;: &#39;datetime&#39;,
         &#39;connector_id&#39;: &#39;str&#39;,
         &#39;sync_count&#39;: &#39;int&#39;,
-        &#39;sync_status&#39;: &#39;str&#39;
+        &#39;sync_status&#39;: &#39;str&#39;,
+        &#39;created_at&#39;: &#39;datetime&#39;,
+        &#39;message&#39;: &#39;str&#39;,
+        &#39;id&#39;: &#39;str&#39;
     }
 
     attribute_map = {
-        &#39;message&#39;: &#39;message&#39;,
-        &#39;id&#39;: &#39;id&#39;,
-        &#39;created_at&#39;: &#39;createdAt&#39;,
         &#39;connector_id&#39;: &#39;connectorId&#39;,
         &#39;sync_count&#39;: &#39;syncCount&#39;,
-        &#39;sync_status&#39;: &#39;syncStatus&#39;
+        &#39;sync_status&#39;: &#39;syncStatus&#39;,
+        &#39;created_at&#39;: &#39;createdAt&#39;,
+        &#39;message&#39;: &#39;message&#39;,
+        &#39;id&#39;: &#39;id&#39;
     }
 
-    def __init__(self, message=None, id=None, created_at=None, connector_id=None, sync_count=None, sync_status=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, connector_id=None, sync_count=None, sync_status=None, created_at=None, message=None, id=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;ConnectorSyncEventProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._message = None
-        self._id = None
-        self._created_at = None
         self._connector_id = None
         self._sync_count = None
         self._sync_status = None
+        self._created_at = None
+        self._message = None
+        self._id = None
         self.discriminator = None
 
+        self.connector_id = connector_id
+        self.sync_count = sync_count
+        self.sync_status = sync_status
+        self.created_at = created_at
         if message is not None:
             self.message = message
         if id is not None:
             self.id = id
-        self.created_at = created_at
-        self.connector_id = connector_id
-        self.sync_count = sync_count
-        self.sync_status = sync_status
-
-    @property
-    def message(self):
-        &#34;&#34;&#34;Gets the message of this ConnectorSyncEventProjection.  # noqa: E501
-
-
-        :return: The message of this ConnectorSyncEventProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._message
-
-    @message.setter
-    def message(self, message):
-        &#34;&#34;&#34;Sets the message of this ConnectorSyncEventProjection.
-
-
-        :param message: The message of this ConnectorSyncEventProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-
-        self._message = message
-
-    @property
-    def id(self):
-        &#34;&#34;&#34;Gets the id of this ConnectorSyncEventProjection.  # noqa: E501
-
-
-        :return: The id of this ConnectorSyncEventProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        &#34;&#34;&#34;Sets the id of this ConnectorSyncEventProjection.
-
-
-        :param id: The id of this ConnectorSyncEventProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-
-        self._id = id
-
-    @property
-    def created_at(self):
-        &#34;&#34;&#34;Gets the created_at of this ConnectorSyncEventProjection.  # noqa: E501
-
-
-        :return: The created_at of this ConnectorSyncEventProjection.  # noqa: E501
-        :rtype: datetime
-        &#34;&#34;&#34;
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        &#34;&#34;&#34;Sets the created_at of this ConnectorSyncEventProjection.
-
-
-        :param created_at: The created_at of this ConnectorSyncEventProjection.  # noqa: E501
-        :type: datetime
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
-
-        self._created_at = created_at
 
     @property
     def connector_id(self):
@@ -513,6 +448,71 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             )
 
         self._sync_status = sync_status
+
+    @property
+    def created_at(self):
+        &#34;&#34;&#34;Gets the created_at of this ConnectorSyncEventProjection.  # noqa: E501
+
+
+        :return: The created_at of this ConnectorSyncEventProjection.  # noqa: E501
+        :rtype: datetime
+        &#34;&#34;&#34;
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        &#34;&#34;&#34;Sets the created_at of this ConnectorSyncEventProjection.
+
+
+        :param created_at: The created_at of this ConnectorSyncEventProjection.  # noqa: E501
+        :type: datetime
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
+
+        self._created_at = created_at
+
+    @property
+    def message(self):
+        &#34;&#34;&#34;Gets the message of this ConnectorSyncEventProjection.  # noqa: E501
+
+
+        :return: The message of this ConnectorSyncEventProjection.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._message
+
+    @message.setter
+    def message(self, message):
+        &#34;&#34;&#34;Sets the message of this ConnectorSyncEventProjection.
+
+
+        :param message: The message of this ConnectorSyncEventProjection.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+
+        self._message = message
+
+    @property
+    def id(self):
+        &#34;&#34;&#34;Gets the id of this ConnectorSyncEventProjection.  # noqa: E501
+
+
+        :return: The id of this ConnectorSyncEventProjection.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        &#34;&#34;&#34;Sets the id of this ConnectorSyncEventProjection.
+
+
+        :param id: The id of this ConnectorSyncEventProjection.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+
+        self._id = id
 
     def to_dict(self):
         &#34;&#34;&#34;Returns the model properties as a dict&#34;&#34;&#34;

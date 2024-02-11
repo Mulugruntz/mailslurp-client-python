@@ -36,6 +36,13 @@ class TestConnectorControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_delete_all_connector(self):
+        """Test case for delete_all_connector
+
+        Delete all inbox connectors  # noqa: E501
+        """
+        pass
+
     def test_delete_connector(self):
         """Test case for delete_connector
 

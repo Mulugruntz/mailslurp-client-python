@@ -57,31 +57,32 @@ class TestPageInboxReplierDto(unittest.TestCase):
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
-                    offset = 56, 
-                    sort = mailslurp_client.models.sort.Sort(
-                        empty = True, 
-                        sorted = True, 
-                        unsorted = True, ), 
                     page_number = 56, 
                     page_size = 56, 
                     paged = True, 
-                    unpaged = True, ), 
-                total = 56, 
-                total_elements = 56, 
+                    unpaged = True, 
+                    offset = 56, 
+                    sort = mailslurp_client.models.sort_object.SortObject(
+                        sorted = True, 
+                        unsorted = True, 
+                        empty = True, ), ), 
                 total_pages = 56, 
+                total_elements = 56, 
                 last = True, 
-                size = 56, 
-                number = 56, 
-                sort = mailslurp_client.models.sort.Sort(
-                    empty = True, 
-                    sorted = True, 
-                    unsorted = True, ), 
                 number_of_elements = 56, 
                 first = True, 
+                size = 56, 
+                number = 56, 
+                sort = mailslurp_client.models.sort_object.SortObject(
+                    sorted = True, 
+                    unsorted = True, 
+                    empty = True, ), 
                 empty = True
             )
         else :
             return PageInboxReplierDto(
+                total_pages = 56,
+                total_elements = 56,
         )
 
     def testPageInboxReplierDto(self):

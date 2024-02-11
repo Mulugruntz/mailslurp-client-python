@@ -34,97 +34,53 @@ class AliasProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'name': 'str',
-        'id': 'str',
         'inbox_id': 'str',
         'user_id': 'str',
         'email_address': 'str',
+        'use_threads': 'bool',
         'created_at': 'datetime',
         'updated_at': 'datetime',
-        'use_threads': 'bool'
+        'name': 'str',
+        'id': 'str'
     }
 
     attribute_map = {
-        'name': 'name',
-        'id': 'id',
         'inbox_id': 'inboxId',
         'user_id': 'userId',
         'email_address': 'emailAddress',
+        'use_threads': 'useThreads',
         'created_at': 'createdAt',
         'updated_at': 'updatedAt',
-        'use_threads': 'useThreads'
+        'name': 'name',
+        'id': 'id'
     }
 
-    def __init__(self, name=None, id=None, inbox_id=None, user_id=None, email_address=None, created_at=None, updated_at=None, use_threads=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, inbox_id=None, user_id=None, email_address=None, use_threads=None, created_at=None, updated_at=None, name=None, id=None, local_vars_configuration=None):  # noqa: E501
         """AliasProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._name = None
-        self._id = None
         self._inbox_id = None
         self._user_id = None
         self._email_address = None
+        self._use_threads = None
         self._created_at = None
         self._updated_at = None
-        self._use_threads = None
+        self._name = None
+        self._id = None
         self.discriminator = None
 
-        if name is not None:
-            self.name = name
-        self.id = id
         self.inbox_id = inbox_id
         self.user_id = user_id
         self.email_address = email_address
-        self.created_at = created_at
-        self.updated_at = updated_at
         if use_threads is not None:
             self.use_threads = use_threads
-
-    @property
-    def name(self):
-        """Gets the name of this AliasProjection.  # noqa: E501
-
-
-        :return: The name of this AliasProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._name
-
-    @name.setter
-    def name(self, name):
-        """Sets the name of this AliasProjection.
-
-
-        :param name: The name of this AliasProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._name = name
-
-    @property
-    def id(self):
-        """Gets the id of this AliasProjection.  # noqa: E501
-
-
-        :return: The id of this AliasProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        """Sets the id of this AliasProjection.
-
-
-        :param id: The id of this AliasProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
-            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
-
-        self._id = id
+        self.created_at = created_at
+        self.updated_at = updated_at
+        if name is not None:
+            self.name = name
+        self.id = id
 
     @property
     def inbox_id(self):
@@ -196,6 +152,27 @@ class AliasProjection(object):
         self._email_address = email_address
 
     @property
+    def use_threads(self):
+        """Gets the use_threads of this AliasProjection.  # noqa: E501
+
+
+        :return: The use_threads of this AliasProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._use_threads
+
+    @use_threads.setter
+    def use_threads(self, use_threads):
+        """Sets the use_threads of this AliasProjection.
+
+
+        :param use_threads: The use_threads of this AliasProjection.  # noqa: E501
+        :type: bool
+        """
+
+        self._use_threads = use_threads
+
+    @property
     def created_at(self):
         """Gets the created_at of this AliasProjection.  # noqa: E501
 
@@ -242,25 +219,48 @@ class AliasProjection(object):
         self._updated_at = updated_at
 
     @property
-    def use_threads(self):
-        """Gets the use_threads of this AliasProjection.  # noqa: E501
+    def name(self):
+        """Gets the name of this AliasProjection.  # noqa: E501
 
 
-        :return: The use_threads of this AliasProjection.  # noqa: E501
-        :rtype: bool
+        :return: The name of this AliasProjection.  # noqa: E501
+        :rtype: str
         """
-        return self._use_threads
+        return self._name
 
-    @use_threads.setter
-    def use_threads(self, use_threads):
-        """Sets the use_threads of this AliasProjection.
+    @name.setter
+    def name(self, name):
+        """Sets the name of this AliasProjection.
 
 
-        :param use_threads: The use_threads of this AliasProjection.  # noqa: E501
-        :type: bool
+        :param name: The name of this AliasProjection.  # noqa: E501
+        :type: str
         """
 
-        self._use_threads = use_threads
+        self._name = name
+
+    @property
+    def id(self):
+        """Gets the id of this AliasProjection.  # noqa: E501
+
+
+        :return: The id of this AliasProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        """Sets the id of this AliasProjection.
+
+
+        :param id: The id of this AliasProjection.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
+
+        self._id = id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

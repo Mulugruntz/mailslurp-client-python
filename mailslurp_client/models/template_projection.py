@@ -34,85 +34,62 @@ class TemplateProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'name': 'str',
-        'id': 'str',
+        'variables': 'list[str]',
         'created_at': 'datetime',
         'updated_at': 'datetime',
-        'variables': 'list[str]'
+        'name': 'str',
+        'id': 'str'
     }
 
     attribute_map = {
-        'name': 'name',
-        'id': 'id',
+        'variables': 'variables',
         'created_at': 'createdAt',
         'updated_at': 'updatedAt',
-        'variables': 'variables'
+        'name': 'name',
+        'id': 'id'
     }
 
-    def __init__(self, name=None, id=None, created_at=None, updated_at=None, variables=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, variables=None, created_at=None, updated_at=None, name=None, id=None, local_vars_configuration=None):  # noqa: E501
         """TemplateProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._name = None
-        self._id = None
+        self._variables = None
         self._created_at = None
         self._updated_at = None
-        self._variables = None
+        self._name = None
+        self._id = None
         self.discriminator = None
 
-        self.name = name
-        self.id = id
+        self.variables = variables
         self.created_at = created_at
         self.updated_at = updated_at
-        self.variables = variables
+        self.name = name
+        self.id = id
 
     @property
-    def name(self):
-        """Gets the name of this TemplateProjection.  # noqa: E501
+    def variables(self):
+        """Gets the variables of this TemplateProjection.  # noqa: E501
 
 
-        :return: The name of this TemplateProjection.  # noqa: E501
-        :rtype: str
+        :return: The variables of this TemplateProjection.  # noqa: E501
+        :rtype: list[str]
         """
-        return self._name
+        return self._variables
 
-    @name.setter
-    def name(self, name):
-        """Sets the name of this TemplateProjection.
+    @variables.setter
+    def variables(self, variables):
+        """Sets the variables of this TemplateProjection.
 
 
-        :param name: The name of this TemplateProjection.  # noqa: E501
-        :type: str
+        :param variables: The variables of this TemplateProjection.  # noqa: E501
+        :type: list[str]
         """
-        if self.local_vars_configuration.client_side_validation and name is None:  # noqa: E501
-            raise ValueError("Invalid value for `name`, must not be `None`")  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and variables is None:  # noqa: E501
+            raise ValueError("Invalid value for `variables`, must not be `None`")  # noqa: E501
 
-        self._name = name
-
-    @property
-    def id(self):
-        """Gets the id of this TemplateProjection.  # noqa: E501
-
-
-        :return: The id of this TemplateProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        """Sets the id of this TemplateProjection.
-
-
-        :param id: The id of this TemplateProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
-            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
-
-        self._id = id
+        self._variables = variables
 
     @property
     def created_at(self):
@@ -161,27 +138,50 @@ class TemplateProjection(object):
         self._updated_at = updated_at
 
     @property
-    def variables(self):
-        """Gets the variables of this TemplateProjection.  # noqa: E501
+    def name(self):
+        """Gets the name of this TemplateProjection.  # noqa: E501
 
 
-        :return: The variables of this TemplateProjection.  # noqa: E501
-        :rtype: list[str]
+        :return: The name of this TemplateProjection.  # noqa: E501
+        :rtype: str
         """
-        return self._variables
+        return self._name
 
-    @variables.setter
-    def variables(self, variables):
-        """Sets the variables of this TemplateProjection.
+    @name.setter
+    def name(self, name):
+        """Sets the name of this TemplateProjection.
 
 
-        :param variables: The variables of this TemplateProjection.  # noqa: E501
-        :type: list[str]
+        :param name: The name of this TemplateProjection.  # noqa: E501
+        :type: str
         """
-        if self.local_vars_configuration.client_side_validation and variables is None:  # noqa: E501
-            raise ValueError("Invalid value for `variables`, must not be `None`")  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and name is None:  # noqa: E501
+            raise ValueError("Invalid value for `name`, must not be `None`")  # noqa: E501
 
-        self._variables = variables
+        self._name = name
+
+    @property
+    def id(self):
+        """Gets the id of this TemplateProjection.  # noqa: E501
+
+
+        :return: The id of this TemplateProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        """Sets the id of this TemplateProjection.
+
+
+        :param id: The id of this TemplateProjection.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
+
+        self._id = id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

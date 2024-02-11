@@ -51,6 +51,7 @@ class Email(object):
         'subject': 'str',
         'body': 'str',
         'body_excerpt': 'str',
+        'text_excerpt': 'str',
         'body_md5_hash': 'str',
         'is_html': 'bool',
         'charset': 'str',
@@ -59,6 +60,9 @@ class Email(object):
         'updated_at': 'datetime',
         'read': 'bool',
         'team_access': 'bool',
+        'is_x_amp_html': 'bool',
+        'body_part_content_types': 'list[str]',
+        'xamp_html': 'bool',
         'html': 'bool'
     }
 
@@ -80,6 +84,7 @@ class Email(object):
         'subject': 'subject',
         'body': 'body',
         'body_excerpt': 'bodyExcerpt',
+        'text_excerpt': 'textExcerpt',
         'body_md5_hash': 'bodyMD5Hash',
         'is_html': 'isHTML',
         'charset': 'charset',
@@ -88,10 +93,13 @@ class Email(object):
         'updated_at': 'updatedAt',
         'read': 'read',
         'team_access': 'teamAccess',
+        'is_x_amp_html': 'isXAmpHtml',
+        'body_part_content_types': 'bodyPartContentTypes',
+        'xamp_html': 'xampHtml',
         'html': 'html'
     }
 
-    def __init__(self, id=None, user_id=None, inbox_id=None, domain_id=None, to=None, _from=None, sender=None, recipients=None, reply_to=None, cc=None, bcc=None, headers=None, headers_map=None, attachments=None, subject=None, body=None, body_excerpt=None, body_md5_hash=None, is_html=None, charset=None, analysis=None, created_at=None, updated_at=None, read=None, team_access=None, html=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, inbox_id=None, domain_id=None, to=None, _from=None, sender=None, recipients=None, reply_to=None, cc=None, bcc=None, headers=None, headers_map=None, attachments=None, subject=None, body=None, body_excerpt=None, text_excerpt=None, body_md5_hash=None, is_html=None, charset=None, analysis=None, created_at=None, updated_at=None, read=None, team_access=None, is_x_amp_html=None, body_part_content_types=None, xamp_html=None, html=None, local_vars_configuration=None):  # noqa: E501
         """Email - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -114,6 +122,7 @@ class Email(object):
         self._subject = None
         self._body = None
         self._body_excerpt = None
+        self._text_excerpt = None
         self._body_md5_hash = None
         self._is_html = None
         self._charset = None
@@ -122,6 +131,9 @@ class Email(object):
         self._updated_at = None
         self._read = None
         self._team_access = None
+        self._is_x_amp_html = None
+        self._body_part_content_types = None
+        self._xamp_html = None
         self._html = None
         self.discriminator = None
 
@@ -142,6 +154,7 @@ class Email(object):
         self.subject = subject
         self.body = body
         self.body_excerpt = body_excerpt
+        self.text_excerpt = text_excerpt
         self.body_md5_hash = body_md5_hash
         self.is_html = is_html
         self.charset = charset
@@ -150,6 +163,10 @@ class Email(object):
         self.updated_at = updated_at
         self.read = read
         self.team_access = team_access
+        self.is_x_amp_html = is_x_amp_html
+        self.body_part_content_types = body_part_content_types
+        if xamp_html is not None:
+            self.xamp_html = xamp_html
         if html is not None:
             self.html = html
 
@@ -529,7 +546,7 @@ class Email(object):
     def body_excerpt(self):
         """Gets the body_excerpt of this Email.  # noqa: E501
 
-        An excerpt of the body of the email message for quick preview .  # noqa: E501
+        An excerpt of the body of the email message for quick preview. Takes HTML content part if exists falls back to TEXT content part if not  # noqa: E501
 
         :return: The body_excerpt of this Email.  # noqa: E501
         :rtype: str
@@ -540,13 +557,36 @@ class Email(object):
     def body_excerpt(self, body_excerpt):
         """Sets the body_excerpt of this Email.
 
-        An excerpt of the body of the email message for quick preview .  # noqa: E501
+        An excerpt of the body of the email message for quick preview. Takes HTML content part if exists falls back to TEXT content part if not  # noqa: E501
 
         :param body_excerpt: The body_excerpt of this Email.  # noqa: E501
         :type: str
         """
 
         self._body_excerpt = body_excerpt
+
+    @property
+    def text_excerpt(self):
+        """Gets the text_excerpt of this Email.  # noqa: E501
+
+        An excerpt of the body of the email message for quick preview. Takes TEXT content part if exists  # noqa: E501
+
+        :return: The text_excerpt of this Email.  # noqa: E501
+        :rtype: str
+        """
+        return self._text_excerpt
+
+    @text_excerpt.setter
+    def text_excerpt(self, text_excerpt):
+        """Sets the text_excerpt of this Email.
+
+        An excerpt of the body of the email message for quick preview. Takes TEXT content part if exists  # noqa: E501
+
+        :param text_excerpt: The text_excerpt of this Email.  # noqa: E501
+        :type: str
+        """
+
+        self._text_excerpt = text_excerpt
 
     @property
     def body_md5_hash(self):
@@ -737,6 +777,73 @@ class Email(object):
             raise ValueError("Invalid value for `team_access`, must not be `None`")  # noqa: E501
 
         self._team_access = team_access
+
+    @property
+    def is_x_amp_html(self):
+        """Gets the is_x_amp_html of this Email.  # noqa: E501
+
+        Is the email body content type x-amp-html Amp4Email?  # noqa: E501
+
+        :return: The is_x_amp_html of this Email.  # noqa: E501
+        :rtype: bool
+        """
+        return self._is_x_amp_html
+
+    @is_x_amp_html.setter
+    def is_x_amp_html(self, is_x_amp_html):
+        """Sets the is_x_amp_html of this Email.
+
+        Is the email body content type x-amp-html Amp4Email?  # noqa: E501
+
+        :param is_x_amp_html: The is_x_amp_html of this Email.  # noqa: E501
+        :type: bool
+        """
+
+        self._is_x_amp_html = is_x_amp_html
+
+    @property
+    def body_part_content_types(self):
+        """Gets the body_part_content_types of this Email.  # noqa: E501
+
+        A list of detected multipart mime message body part content types such as text/plain and text/html. Can be used with email bodyPart endpoints to fetch individual body parts.  # noqa: E501
+
+        :return: The body_part_content_types of this Email.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._body_part_content_types
+
+    @body_part_content_types.setter
+    def body_part_content_types(self, body_part_content_types):
+        """Sets the body_part_content_types of this Email.
+
+        A list of detected multipart mime message body part content types such as text/plain and text/html. Can be used with email bodyPart endpoints to fetch individual body parts.  # noqa: E501
+
+        :param body_part_content_types: The body_part_content_types of this Email.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._body_part_content_types = body_part_content_types
+
+    @property
+    def xamp_html(self):
+        """Gets the xamp_html of this Email.  # noqa: E501
+
+
+        :return: The xamp_html of this Email.  # noqa: E501
+        :rtype: bool
+        """
+        return self._xamp_html
+
+    @xamp_html.setter
+    def xamp_html(self, xamp_html):
+        """Sets the xamp_html of this Email.
+
+
+        :param xamp_html: The xamp_html of this Email.  # noqa: E501
+        :type: bool
+        """
+
+        self._xamp_html = xamp_html
 
     @property
     def html(self):

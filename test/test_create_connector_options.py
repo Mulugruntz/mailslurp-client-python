@@ -48,7 +48,10 @@ class TestCreateConnectorOptions(unittest.TestCase):
                 inbox_id = '0', 
                 sync_enabled = True, 
                 sync_schedule_type = 'INTERVAL', 
-                sync_interval = 56
+                sync_interval = 56, 
+                fetch_settings = mailslurp_client.models.create_connector_imap_fetch_options.CreateConnectorImapFetchOptions(
+                    select_folder = '0', 
+                    search_terms = '0', )
             )
         else :
             return CreateConnectorOptions(

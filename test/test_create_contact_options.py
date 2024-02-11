@@ -48,7 +48,8 @@ class TestCreateContactOptions(unittest.TestCase):
                     ], 
                 meta_data = mailslurp_client.models.meta_data.metaData(), 
                 opt_out = True, 
-                group_id = '0'
+                group_id = '0', 
+                verify_email_addresses = True
             )
         else :
             return CreateContactOptions(

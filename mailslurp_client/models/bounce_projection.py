@@ -34,65 +34,44 @@ class BounceProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'id': 'str',
         'subject': 'str',
         'sender': 'str',
-        'created_at': 'datetime',
         'bounce_type': 'str',
-        'bounce_mta': 'str'
+        'bounce_mta': 'str',
+        'created_at': 'datetime',
+        'id': 'str'
     }
 
     attribute_map = {
-        'id': 'id',
         'subject': 'subject',
         'sender': 'sender',
-        'created_at': 'createdAt',
         'bounce_type': 'bounceType',
-        'bounce_mta': 'bounceMta'
+        'bounce_mta': 'bounceMta',
+        'created_at': 'createdAt',
+        'id': 'id'
     }
 
-    def __init__(self, id=None, subject=None, sender=None, created_at=None, bounce_type=None, bounce_mta=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, subject=None, sender=None, bounce_type=None, bounce_mta=None, created_at=None, id=None, local_vars_configuration=None):  # noqa: E501
         """BounceProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._id = None
         self._subject = None
         self._sender = None
-        self._created_at = None
         self._bounce_type = None
         self._bounce_mta = None
+        self._created_at = None
+        self._id = None
         self.discriminator = None
 
-        if id is not None:
-            self.id = id
         self.subject = subject
         self.sender = sender
-        self.created_at = created_at
         self.bounce_type = bounce_type
         self.bounce_mta = bounce_mta
-
-    @property
-    def id(self):
-        """Gets the id of this BounceProjection.  # noqa: E501
-
-
-        :return: The id of this BounceProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        """Sets the id of this BounceProjection.
-
-
-        :param id: The id of this BounceProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._id = id
+        self.created_at = created_at
+        if id is not None:
+            self.id = id
 
     @property
     def subject(self):
@@ -139,29 +118,6 @@ class BounceProjection(object):
         self._sender = sender
 
     @property
-    def created_at(self):
-        """Gets the created_at of this BounceProjection.  # noqa: E501
-
-
-        :return: The created_at of this BounceProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this BounceProjection.
-
-
-        :param created_at: The created_at of this BounceProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
-
-    @property
     def bounce_type(self):
         """Gets the bounce_type of this BounceProjection.  # noqa: E501
 
@@ -202,6 +158,50 @@ class BounceProjection(object):
         """
 
         self._bounce_mta = bounce_mta
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this BounceProjection.  # noqa: E501
+
+
+        :return: The created_at of this BounceProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this BounceProjection.
+
+
+        :param created_at: The created_at of this BounceProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
+
+    @property
+    def id(self):
+        """Gets the id of this BounceProjection.  # noqa: E501
+
+
+        :return: The id of this BounceProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        """Sets the id of this BounceProjection.
+
+
+        :param id: The id of this BounceProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._id = id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

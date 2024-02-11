@@ -36,6 +36,27 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_can_send(self):
+        """Test case for can_send
+
+        Check if email can be sent and options are valid.  # noqa: E501
+        """
+        pass
+
+    def test_check_email_body_feature_support(self):
+        """Test case for check_email_body_feature_support
+
+        Show which mail clients support the HTML and CSS features used in an email body.  # noqa: E501
+        """
+        pass
+
+    def test_check_email_client_support(self):
+        """Test case for check_email_client_support
+
+        Show which email programs and devices support the features used in an email body.  # noqa: E501
+        """
+        pass
+
     def test_delete_all_emails(self):
         """Test case for delete_all_emails
 
@@ -113,6 +134,13 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_email_content_part(self):
+        """Test case for get_email_content_part
+
+        Get email content part by content type  # noqa: E501
+        """
+        pass
+
     def test_get_email_count(self):
         """Test case for get_email_count
 
@@ -159,6 +187,13 @@ class TestEmailControllerApi(unittest.TestCase):
         """Test case for get_email_text_lines
 
         Parse and return text from an email, stripping HTML and decoding encoded characters  # noqa: E501
+        """
+        pass
+
+    def test_get_emails_offset_paginated(self):
+        """Test case for get_emails_offset_paginated
+
+        Get all emails in all inboxes in paginated form. Email API list all.  # noqa: E501
         """
         pass
 
@@ -228,6 +263,13 @@ class TestEmailControllerApi(unittest.TestCase):
         """Test case for reply_to_email
 
         Reply to an email  # noqa: E501
+        """
+        pass
+
+    def test_search_emails(self):
+        """Test case for search_emails
+
+        Get all emails by search criteria. Return in paginated form.  # noqa: E501
         """
         pass
 

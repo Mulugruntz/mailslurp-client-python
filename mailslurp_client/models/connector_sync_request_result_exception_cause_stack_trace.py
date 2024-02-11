@@ -40,8 +40,8 @@ class ConnectorSyncRequestResultExceptionCauseStackTrace(object):
         'method_name': 'str',
         'file_name': 'str',
         'line_number': 'int',
-        'native_method': 'bool',
-        'class_name': 'str'
+        'class_name': 'str',
+        'native_method': 'bool'
     }
 
     attribute_map = {
@@ -51,11 +51,11 @@ class ConnectorSyncRequestResultExceptionCauseStackTrace(object):
         'method_name': 'methodName',
         'file_name': 'fileName',
         'line_number': 'lineNumber',
-        'native_method': 'nativeMethod',
-        'class_name': 'className'
+        'class_name': 'className',
+        'native_method': 'nativeMethod'
     }
 
-    def __init__(self, class_loader_name=None, module_name=None, module_version=None, method_name=None, file_name=None, line_number=None, native_method=None, class_name=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, class_loader_name=None, module_name=None, module_version=None, method_name=None, file_name=None, line_number=None, class_name=None, native_method=None, local_vars_configuration=None):  # noqa: E501
         """ConnectorSyncRequestResultExceptionCauseStackTrace - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -67,8 +67,8 @@ class ConnectorSyncRequestResultExceptionCauseStackTrace(object):
         self._method_name = None
         self._file_name = None
         self._line_number = None
-        self._native_method = None
         self._class_name = None
+        self._native_method = None
         self.discriminator = None
 
         if class_loader_name is not None:
@@ -83,10 +83,10 @@ class ConnectorSyncRequestResultExceptionCauseStackTrace(object):
             self.file_name = file_name
         if line_number is not None:
             self.line_number = line_number
-        if native_method is not None:
-            self.native_method = native_method
         if class_name is not None:
             self.class_name = class_name
+        if native_method is not None:
+            self.native_method = native_method
 
     @property
     def class_loader_name(self):
@@ -215,27 +215,6 @@ class ConnectorSyncRequestResultExceptionCauseStackTrace(object):
         self._line_number = line_number
 
     @property
-    def native_method(self):
-        """Gets the native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
-
-
-        :return: The native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
-        :rtype: bool
-        """
-        return self._native_method
-
-    @native_method.setter
-    def native_method(self, native_method):
-        """Sets the native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.
-
-
-        :param native_method: The native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
-        :type: bool
-        """
-
-        self._native_method = native_method
-
-    @property
     def class_name(self):
         """Gets the class_name of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
 
@@ -255,6 +234,27 @@ class ConnectorSyncRequestResultExceptionCauseStackTrace(object):
         """
 
         self._class_name = class_name
+
+    @property
+    def native_method(self):
+        """Gets the native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
+
+
+        :return: The native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
+        :rtype: bool
+        """
+        return self._native_method
+
+    @native_method.setter
+    def native_method(self, native_method):
+        """Sets the native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.
+
+
+        :param native_method: The native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
+        :type: bool
+        """
+
+        self._native_method = native_method
 
     def to_dict(self):
         """Returns the model properties as a dict"""

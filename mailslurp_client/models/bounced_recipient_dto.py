@@ -40,6 +40,7 @@ class BouncedRecipientDto(object):
         'recipient': 'str',
         'diagnostic_code': 'str',
         'action': 'str',
+        'bounce_type': 'str',
         'status': 'str',
         'created_at': 'datetime'
     }
@@ -51,11 +52,12 @@ class BouncedRecipientDto(object):
         'recipient': 'recipient',
         'diagnostic_code': 'diagnosticCode',
         'action': 'action',
+        'bounce_type': 'bounceType',
         'status': 'status',
         'created_at': 'createdAt'
     }
 
-    def __init__(self, id=None, user_id=None, sent_email_id=None, recipient=None, diagnostic_code=None, action=None, status=None, created_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, sent_email_id=None, recipient=None, diagnostic_code=None, action=None, bounce_type=None, status=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """BouncedRecipientDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -67,6 +69,7 @@ class BouncedRecipientDto(object):
         self._recipient = None
         self._diagnostic_code = None
         self._action = None
+        self._bounce_type = None
         self._status = None
         self._created_at = None
         self.discriminator = None
@@ -77,6 +80,7 @@ class BouncedRecipientDto(object):
         self.recipient = recipient
         self.diagnostic_code = diagnostic_code
         self.action = action
+        self.bounce_type = bounce_type
         self.status = status
         self.created_at = created_at
 
@@ -209,6 +213,27 @@ class BouncedRecipientDto(object):
         """
 
         self._action = action
+
+    @property
+    def bounce_type(self):
+        """Gets the bounce_type of this BouncedRecipientDto.  # noqa: E501
+
+
+        :return: The bounce_type of this BouncedRecipientDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._bounce_type
+
+    @bounce_type.setter
+    def bounce_type(self, bounce_type):
+        """Sets the bounce_type of this BouncedRecipientDto.
+
+
+        :param bounce_type: The bounce_type of this BouncedRecipientDto.  # noqa: E501
+        :type: str
+        """
+
+        self._bounce_type = bounce_type
 
     @property
     def status(self):

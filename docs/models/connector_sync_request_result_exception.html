@@ -73,7 +73,7 @@ class ConnectorSyncRequestResultException(object):
         &#39;cause&#39;: &#39;ConnectorSyncRequestResultExceptionCause&#39;,
         &#39;stack_trace&#39;: &#39;list[ConnectorSyncRequestResultExceptionCauseStackTrace]&#39;,
         &#39;message&#39;: &#39;str&#39;,
-        &#39;suppressed&#39;: &#39;list[ConnectorSyncRequestResultExceptionCauseSuppressed]&#39;,
+        &#39;suppressed&#39;: &#39;list[ConnectorSyncRequestResultExceptionCause]&#39;,
         &#39;localized_message&#39;: &#39;str&#39;
     }
 
@@ -178,7 +178,7 @@ class ConnectorSyncRequestResultException(object):
 
 
         :return: The suppressed of this ConnectorSyncRequestResultException.  # noqa: E501
-        :rtype: list[ConnectorSyncRequestResultExceptionCauseSuppressed]
+        :rtype: list[ConnectorSyncRequestResultExceptionCause]
         &#34;&#34;&#34;
         return self._suppressed
 
@@ -188,7 +188,7 @@ class ConnectorSyncRequestResultException(object):
 
 
         :param suppressed: The suppressed of this ConnectorSyncRequestResultException.  # noqa: E501
-        :type: list[ConnectorSyncRequestResultExceptionCauseSuppressed]
+        :type: list[ConnectorSyncRequestResultExceptionCause]
         &#34;&#34;&#34;
 
         self._suppressed = suppressed
@@ -301,7 +301,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;cause&#39;: &#39;ConnectorSyncRequestResultExceptionCause&#39;,
         &#39;stack_trace&#39;: &#39;list[ConnectorSyncRequestResultExceptionCauseStackTrace]&#39;,
         &#39;message&#39;: &#39;str&#39;,
-        &#39;suppressed&#39;: &#39;list[ConnectorSyncRequestResultExceptionCauseSuppressed]&#39;,
+        &#39;suppressed&#39;: &#39;list[ConnectorSyncRequestResultExceptionCause]&#39;,
         &#39;localized_message&#39;: &#39;str&#39;
     }
 
@@ -406,7 +406,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
 
 
         :return: The suppressed of this ConnectorSyncRequestResultException.  # noqa: E501
-        :rtype: list[ConnectorSyncRequestResultExceptionCauseSuppressed]
+        :rtype: list[ConnectorSyncRequestResultExceptionCause]
         &#34;&#34;&#34;
         return self._suppressed
 
@@ -416,7 +416,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
 
 
         :param suppressed: The suppressed of this ConnectorSyncRequestResultException.  # noqa: E501
-        :type: list[ConnectorSyncRequestResultExceptionCauseSuppressed]
+        :type: list[ConnectorSyncRequestResultExceptionCause]
         &#34;&#34;&#34;
 
         self._suppressed = suppressed
@@ -595,7 +595,7 @@ def stack_trace(self):
 # noqa: E501</p>
 <p>:return: The suppressed of this ConnectorSyncRequestResultException.
 # noqa: E501
-:rtype: list[ConnectorSyncRequestResultExceptionCauseSuppressed]</p></div>
+:rtype: list[ConnectorSyncRequestResultExceptionCause]</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
@@ -606,7 +606,7 @@ def suppressed(self):
 
 
     :return: The suppressed of this ConnectorSyncRequestResultException.  # noqa: E501
-    :rtype: list[ConnectorSyncRequestResultExceptionCauseSuppressed]
+    :rtype: list[ConnectorSyncRequestResultExceptionCause]
     &#34;&#34;&#34;
     return self._suppressed</code></pre>
 </details>

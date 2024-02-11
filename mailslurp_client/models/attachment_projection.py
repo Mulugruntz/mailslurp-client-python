@@ -34,91 +34,51 @@ class AttachmentProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'name': 'str',
-        'content_length': 'int',
         'user_id': 'str',
+        'content_id': 'str',
+        'attachment_id': 'str',
         'created_at': 'datetime',
         'updated_at': 'datetime',
-        'attachment_id': 'str',
+        'name': 'str',
+        'content_length': 'int',
         'content_type': 'str'
     }
 
     attribute_map = {
-        'name': 'name',
-        'content_length': 'contentLength',
         'user_id': 'userId',
+        'content_id': 'contentId',
+        'attachment_id': 'attachmentId',
         'created_at': 'createdAt',
         'updated_at': 'updatedAt',
-        'attachment_id': 'attachmentId',
+        'name': 'name',
+        'content_length': 'contentLength',
         'content_type': 'contentType'
     }
 
-    def __init__(self, name=None, content_length=None, user_id=None, created_at=None, updated_at=None, attachment_id=None, content_type=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, user_id=None, content_id=None, attachment_id=None, created_at=None, updated_at=None, name=None, content_length=None, content_type=None, local_vars_configuration=None):  # noqa: E501
         """AttachmentProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._name = None
-        self._content_length = None
         self._user_id = None
+        self._content_id = None
+        self._attachment_id = None
         self._created_at = None
         self._updated_at = None
-        self._attachment_id = None
+        self._name = None
+        self._content_length = None
         self._content_type = None
         self.discriminator = None
 
-        self.name = name
-        self.content_length = content_length
         self.user_id = user_id
+        self.content_id = content_id
+        self.attachment_id = attachment_id
         self.created_at = created_at
         self.updated_at = updated_at
-        self.attachment_id = attachment_id
+        self.name = name
+        self.content_length = content_length
         self.content_type = content_type
-
-    @property
-    def name(self):
-        """Gets the name of this AttachmentProjection.  # noqa: E501
-
-
-        :return: The name of this AttachmentProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._name
-
-    @name.setter
-    def name(self, name):
-        """Sets the name of this AttachmentProjection.
-
-
-        :param name: The name of this AttachmentProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._name = name
-
-    @property
-    def content_length(self):
-        """Gets the content_length of this AttachmentProjection.  # noqa: E501
-
-        Content length of attachment in bytes  # noqa: E501
-
-        :return: The content_length of this AttachmentProjection.  # noqa: E501
-        :rtype: int
-        """
-        return self._content_length
-
-    @content_length.setter
-    def content_length(self, content_length):
-        """Sets the content_length of this AttachmentProjection.
-
-        Content length of attachment in bytes  # noqa: E501
-
-        :param content_length: The content_length of this AttachmentProjection.  # noqa: E501
-        :type: int
-        """
-
-        self._content_length = content_length
 
     @property
     def user_id(self):
@@ -142,6 +102,54 @@ class AttachmentProjection(object):
             raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
 
         self._user_id = user_id
+
+    @property
+    def content_id(self):
+        """Gets the content_id of this AttachmentProjection.  # noqa: E501
+
+        Content ID of attachment.  # noqa: E501
+
+        :return: The content_id of this AttachmentProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._content_id
+
+    @content_id.setter
+    def content_id(self, content_id):
+        """Sets the content_id of this AttachmentProjection.
+
+        Content ID of attachment.  # noqa: E501
+
+        :param content_id: The content_id of this AttachmentProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._content_id = content_id
+
+    @property
+    def attachment_id(self):
+        """Gets the attachment_id of this AttachmentProjection.  # noqa: E501
+
+        Attachment ID  # noqa: E501
+
+        :return: The attachment_id of this AttachmentProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._attachment_id
+
+    @attachment_id.setter
+    def attachment_id(self, attachment_id):
+        """Sets the attachment_id of this AttachmentProjection.
+
+        Attachment ID  # noqa: E501
+
+        :param attachment_id: The attachment_id of this AttachmentProjection.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and attachment_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `attachment_id`, must not be `None`")  # noqa: E501
+
+        self._attachment_id = attachment_id
 
     @property
     def created_at(self):
@@ -190,29 +198,48 @@ class AttachmentProjection(object):
         self._updated_at = updated_at
 
     @property
-    def attachment_id(self):
-        """Gets the attachment_id of this AttachmentProjection.  # noqa: E501
+    def name(self):
+        """Gets the name of this AttachmentProjection.  # noqa: E501
 
-        Attachment ID  # noqa: E501
 
-        :return: The attachment_id of this AttachmentProjection.  # noqa: E501
+        :return: The name of this AttachmentProjection.  # noqa: E501
         :rtype: str
         """
-        return self._attachment_id
+        return self._name
 
-    @attachment_id.setter
-    def attachment_id(self, attachment_id):
-        """Sets the attachment_id of this AttachmentProjection.
+    @name.setter
+    def name(self, name):
+        """Sets the name of this AttachmentProjection.
 
-        Attachment ID  # noqa: E501
 
-        :param attachment_id: The attachment_id of this AttachmentProjection.  # noqa: E501
+        :param name: The name of this AttachmentProjection.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and attachment_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `attachment_id`, must not be `None`")  # noqa: E501
 
-        self._attachment_id = attachment_id
+        self._name = name
+
+    @property
+    def content_length(self):
+        """Gets the content_length of this AttachmentProjection.  # noqa: E501
+
+        Content length of attachment in bytes  # noqa: E501
+
+        :return: The content_length of this AttachmentProjection.  # noqa: E501
+        :rtype: int
+        """
+        return self._content_length
+
+    @content_length.setter
+    def content_length(self, content_length):
+        """Sets the content_length of this AttachmentProjection.
+
+        Content length of attachment in bytes  # noqa: E501
+
+        :param content_length: The content_length of this AttachmentProjection.  # noqa: E501
+        :type: int
+        """
+
+        self._content_length = content_length
 
     @property
     def content_type(self):

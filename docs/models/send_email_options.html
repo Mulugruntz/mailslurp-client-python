@@ -78,6 +78,7 @@ class SendEmailOptions(object):
         &#39;bcc&#39;: &#39;list[str]&#39;,
         &#39;subject&#39;: &#39;str&#39;,
         &#39;reply_to&#39;: &#39;str&#39;,
+        &#39;custom_headers&#39;: &#39;dict(str, str)&#39;,
         &#39;body&#39;: &#39;str&#39;,
         &#39;html&#39;: &#39;bool&#39;,
         &#39;is_html&#39;: &#39;bool&#39;,
@@ -89,7 +90,10 @@ class SendEmailOptions(object):
         &#39;use_inbox_name&#39;: &#39;bool&#39;,
         &#39;add_tracking_pixel&#39;: &#39;bool&#39;,
         &#39;filter_bounced_recipients&#39;: &#39;bool&#39;,
-        &#39;validate_email_addresses&#39;: &#39;str&#39;
+        &#39;validate_email_addresses&#39;: &#39;str&#39;,
+        &#39;ignore_empty_recipients&#39;: &#39;bool&#39;,
+        &#39;is_x_amp_html&#39;: &#39;bool&#39;,
+        &#39;body_parts&#39;: &#39;list[SendEmailBodyPart]&#39;
     }
 
     attribute_map = {
@@ -101,6 +105,7 @@ class SendEmailOptions(object):
         &#39;bcc&#39;: &#39;bcc&#39;,
         &#39;subject&#39;: &#39;subject&#39;,
         &#39;reply_to&#39;: &#39;replyTo&#39;,
+        &#39;custom_headers&#39;: &#39;customHeaders&#39;,
         &#39;body&#39;: &#39;body&#39;,
         &#39;html&#39;: &#39;html&#39;,
         &#39;is_html&#39;: &#39;isHTML&#39;,
@@ -112,10 +117,13 @@ class SendEmailOptions(object):
         &#39;use_inbox_name&#39;: &#39;useInboxName&#39;,
         &#39;add_tracking_pixel&#39;: &#39;addTrackingPixel&#39;,
         &#39;filter_bounced_recipients&#39;: &#39;filterBouncedRecipients&#39;,
-        &#39;validate_email_addresses&#39;: &#39;validateEmailAddresses&#39;
+        &#39;validate_email_addresses&#39;: &#39;validateEmailAddresses&#39;,
+        &#39;ignore_empty_recipients&#39;: &#39;ignoreEmptyRecipients&#39;,
+        &#39;is_x_amp_html&#39;: &#39;isXAmpHtml&#39;,
+        &#39;body_parts&#39;: &#39;bodyParts&#39;
     }
 
-    def __init__(self, to_contacts=None, to_group=None, to=None, _from=None, cc=None, bcc=None, subject=None, reply_to=None, body=None, html=None, is_html=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, add_tracking_pixel=None, filter_bounced_recipients=None, validate_email_addresses=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, to_contacts=None, to_group=None, to=None, _from=None, cc=None, bcc=None, subject=None, reply_to=None, custom_headers=None, body=None, html=None, is_html=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, add_tracking_pixel=None, filter_bounced_recipients=None, validate_email_addresses=None, ignore_empty_recipients=None, is_x_amp_html=None, body_parts=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;SendEmailOptions - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -129,6 +137,7 @@ class SendEmailOptions(object):
         self._bcc = None
         self._subject = None
         self._reply_to = None
+        self._custom_headers = None
         self._body = None
         self._html = None
         self._is_html = None
@@ -141,6 +150,9 @@ class SendEmailOptions(object):
         self._add_tracking_pixel = None
         self._filter_bounced_recipients = None
         self._validate_email_addresses = None
+        self._ignore_empty_recipients = None
+        self._is_x_amp_html = None
+        self._body_parts = None
         self.discriminator = None
 
         self.to_contacts = to_contacts
@@ -151,6 +163,7 @@ class SendEmailOptions(object):
         self.bcc = bcc
         self.subject = subject
         self.reply_to = reply_to
+        self.custom_headers = custom_headers
         self.body = body
         self.html = html
         self.is_html = is_html
@@ -163,6 +176,9 @@ class SendEmailOptions(object):
         self.add_tracking_pixel = add_tracking_pixel
         self.filter_bounced_recipients = filter_bounced_recipients
         self.validate_email_addresses = validate_email_addresses
+        self.ignore_empty_recipients = ignore_empty_recipients
+        self.is_x_amp_html = is_x_amp_html
+        self.body_parts = body_parts
 
     @property
     def to_contacts(self):
@@ -347,6 +363,29 @@ class SendEmailOptions(object):
         &#34;&#34;&#34;
 
         self._reply_to = reply_to
+
+    @property
+    def custom_headers(self):
+        &#34;&#34;&#34;Gets the custom_headers of this SendEmailOptions.  # noqa: E501
+
+        Optional custom headers  # noqa: E501
+
+        :return: The custom_headers of this SendEmailOptions.  # noqa: E501
+        :rtype: dict(str, str)
+        &#34;&#34;&#34;
+        return self._custom_headers
+
+    @custom_headers.setter
+    def custom_headers(self, custom_headers):
+        &#34;&#34;&#34;Sets the custom_headers of this SendEmailOptions.
+
+        Optional custom headers  # noqa: E501
+
+        :param custom_headers: The custom_headers of this SendEmailOptions.  # noqa: E501
+        :type: dict(str, str)
+        &#34;&#34;&#34;
+
+        self._custom_headers = custom_headers
 
     @property
     def body(self):
@@ -635,6 +674,75 @@ class SendEmailOptions(object):
             )
 
         self._validate_email_addresses = validate_email_addresses
+
+    @property
+    def ignore_empty_recipients(self):
+        &#34;&#34;&#34;Gets the ignore_empty_recipients of this SendEmailOptions.  # noqa: E501
+
+        Ignore empty recipients after validation removes all recipients as invalid and fail silently  # noqa: E501
+
+        :return: The ignore_empty_recipients of this SendEmailOptions.  # noqa: E501
+        :rtype: bool
+        &#34;&#34;&#34;
+        return self._ignore_empty_recipients
+
+    @ignore_empty_recipients.setter
+    def ignore_empty_recipients(self, ignore_empty_recipients):
+        &#34;&#34;&#34;Sets the ignore_empty_recipients of this SendEmailOptions.
+
+        Ignore empty recipients after validation removes all recipients as invalid and fail silently  # noqa: E501
+
+        :param ignore_empty_recipients: The ignore_empty_recipients of this SendEmailOptions.  # noqa: E501
+        :type: bool
+        &#34;&#34;&#34;
+
+        self._ignore_empty_recipients = ignore_empty_recipients
+
+    @property
+    def is_x_amp_html(self):
+        &#34;&#34;&#34;Gets the is_x_amp_html of this SendEmailOptions.  # noqa: E501
+
+        Is content AMP4EMAIL compatible. If set will send as x-amp-html part.  # noqa: E501
+
+        :return: The is_x_amp_html of this SendEmailOptions.  # noqa: E501
+        :rtype: bool
+        &#34;&#34;&#34;
+        return self._is_x_amp_html
+
+    @is_x_amp_html.setter
+    def is_x_amp_html(self, is_x_amp_html):
+        &#34;&#34;&#34;Sets the is_x_amp_html of this SendEmailOptions.
+
+        Is content AMP4EMAIL compatible. If set will send as x-amp-html part.  # noqa: E501
+
+        :param is_x_amp_html: The is_x_amp_html of this SendEmailOptions.  # noqa: E501
+        :type: bool
+        &#34;&#34;&#34;
+
+        self._is_x_amp_html = is_x_amp_html
+
+    @property
+    def body_parts(self):
+        &#34;&#34;&#34;Gets the body_parts of this SendEmailOptions.  # noqa: E501
+
+        Email body content parts for multipart mime message. Will override body.  # noqa: E501
+
+        :return: The body_parts of this SendEmailOptions.  # noqa: E501
+        :rtype: list[SendEmailBodyPart]
+        &#34;&#34;&#34;
+        return self._body_parts
+
+    @body_parts.setter
+    def body_parts(self, body_parts):
+        &#34;&#34;&#34;Sets the body_parts of this SendEmailOptions.
+
+        Email body content parts for multipart mime message. Will override body.  # noqa: E501
+
+        :param body_parts: The body_parts of this SendEmailOptions.  # noqa: E501
+        :type: list[SendEmailBodyPart]
+        &#34;&#34;&#34;
+
+        self._body_parts = body_parts
 
     def to_dict(self):
         &#34;&#34;&#34;Returns the model properties as a dict&#34;&#34;&#34;
@@ -694,7 +802,7 @@ class SendEmailOptions(object):
 <dl>
 <dt id="mailslurp_client.models.send_email_options.SendEmailOptions"><code class="flex name class">
 <span>class <span class="ident">SendEmailOptions</span></span>
-<span>(</span><span>to_contacts=None, to_group=None, to=None, cc=None, bcc=None, subject=None, reply_to=None, body=None, html=None, is_html=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, add_tracking_pixel=None, filter_bounced_recipients=None, validate_email_addresses=None, local_vars_configuration=None)</span>
+<span>(</span><span>to_contacts=None, to_group=None, to=None, cc=None, bcc=None, subject=None, reply_to=None, custom_headers=None, body=None, html=None, is_html=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, add_tracking_pixel=None, filter_bounced_recipients=None, validate_email_addresses=None, ignore_empty_recipients=None, is_x_amp_html=None, body_parts=None, local_vars_configuration=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>NOTE: This class is auto generated by OpenAPI Generator.
@@ -728,6 +836,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;bcc&#39;: &#39;list[str]&#39;,
         &#39;subject&#39;: &#39;str&#39;,
         &#39;reply_to&#39;: &#39;str&#39;,
+        &#39;custom_headers&#39;: &#39;dict(str, str)&#39;,
         &#39;body&#39;: &#39;str&#39;,
         &#39;html&#39;: &#39;bool&#39;,
         &#39;is_html&#39;: &#39;bool&#39;,
@@ -739,7 +848,10 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;use_inbox_name&#39;: &#39;bool&#39;,
         &#39;add_tracking_pixel&#39;: &#39;bool&#39;,
         &#39;filter_bounced_recipients&#39;: &#39;bool&#39;,
-        &#39;validate_email_addresses&#39;: &#39;str&#39;
+        &#39;validate_email_addresses&#39;: &#39;str&#39;,
+        &#39;ignore_empty_recipients&#39;: &#39;bool&#39;,
+        &#39;is_x_amp_html&#39;: &#39;bool&#39;,
+        &#39;body_parts&#39;: &#39;list[SendEmailBodyPart]&#39;
     }
 
     attribute_map = {
@@ -751,6 +863,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;bcc&#39;: &#39;bcc&#39;,
         &#39;subject&#39;: &#39;subject&#39;,
         &#39;reply_to&#39;: &#39;replyTo&#39;,
+        &#39;custom_headers&#39;: &#39;customHeaders&#39;,
         &#39;body&#39;: &#39;body&#39;,
         &#39;html&#39;: &#39;html&#39;,
         &#39;is_html&#39;: &#39;isHTML&#39;,
@@ -762,10 +875,13 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;use_inbox_name&#39;: &#39;useInboxName&#39;,
         &#39;add_tracking_pixel&#39;: &#39;addTrackingPixel&#39;,
         &#39;filter_bounced_recipients&#39;: &#39;filterBouncedRecipients&#39;,
-        &#39;validate_email_addresses&#39;: &#39;validateEmailAddresses&#39;
+        &#39;validate_email_addresses&#39;: &#39;validateEmailAddresses&#39;,
+        &#39;ignore_empty_recipients&#39;: &#39;ignoreEmptyRecipients&#39;,
+        &#39;is_x_amp_html&#39;: &#39;isXAmpHtml&#39;,
+        &#39;body_parts&#39;: &#39;bodyParts&#39;
     }
 
-    def __init__(self, to_contacts=None, to_group=None, to=None, _from=None, cc=None, bcc=None, subject=None, reply_to=None, body=None, html=None, is_html=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, add_tracking_pixel=None, filter_bounced_recipients=None, validate_email_addresses=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, to_contacts=None, to_group=None, to=None, _from=None, cc=None, bcc=None, subject=None, reply_to=None, custom_headers=None, body=None, html=None, is_html=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, add_tracking_pixel=None, filter_bounced_recipients=None, validate_email_addresses=None, ignore_empty_recipients=None, is_x_amp_html=None, body_parts=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;SendEmailOptions - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -779,6 +895,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._bcc = None
         self._subject = None
         self._reply_to = None
+        self._custom_headers = None
         self._body = None
         self._html = None
         self._is_html = None
@@ -791,6 +908,9 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._add_tracking_pixel = None
         self._filter_bounced_recipients = None
         self._validate_email_addresses = None
+        self._ignore_empty_recipients = None
+        self._is_x_amp_html = None
+        self._body_parts = None
         self.discriminator = None
 
         self.to_contacts = to_contacts
@@ -801,6 +921,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self.bcc = bcc
         self.subject = subject
         self.reply_to = reply_to
+        self.custom_headers = custom_headers
         self.body = body
         self.html = html
         self.is_html = is_html
@@ -813,6 +934,9 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self.add_tracking_pixel = add_tracking_pixel
         self.filter_bounced_recipients = filter_bounced_recipients
         self.validate_email_addresses = validate_email_addresses
+        self.ignore_empty_recipients = ignore_empty_recipients
+        self.is_x_amp_html = is_x_amp_html
+        self.body_parts = body_parts
 
     @property
     def to_contacts(self):
@@ -997,6 +1121,29 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#34;&#34;&#34;
 
         self._reply_to = reply_to
+
+    @property
+    def custom_headers(self):
+        &#34;&#34;&#34;Gets the custom_headers of this SendEmailOptions.  # noqa: E501
+
+        Optional custom headers  # noqa: E501
+
+        :return: The custom_headers of this SendEmailOptions.  # noqa: E501
+        :rtype: dict(str, str)
+        &#34;&#34;&#34;
+        return self._custom_headers
+
+    @custom_headers.setter
+    def custom_headers(self, custom_headers):
+        &#34;&#34;&#34;Sets the custom_headers of this SendEmailOptions.
+
+        Optional custom headers  # noqa: E501
+
+        :param custom_headers: The custom_headers of this SendEmailOptions.  # noqa: E501
+        :type: dict(str, str)
+        &#34;&#34;&#34;
+
+        self._custom_headers = custom_headers
 
     @property
     def body(self):
@@ -1285,6 +1432,75 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             )
 
         self._validate_email_addresses = validate_email_addresses
+
+    @property
+    def ignore_empty_recipients(self):
+        &#34;&#34;&#34;Gets the ignore_empty_recipients of this SendEmailOptions.  # noqa: E501
+
+        Ignore empty recipients after validation removes all recipients as invalid and fail silently  # noqa: E501
+
+        :return: The ignore_empty_recipients of this SendEmailOptions.  # noqa: E501
+        :rtype: bool
+        &#34;&#34;&#34;
+        return self._ignore_empty_recipients
+
+    @ignore_empty_recipients.setter
+    def ignore_empty_recipients(self, ignore_empty_recipients):
+        &#34;&#34;&#34;Sets the ignore_empty_recipients of this SendEmailOptions.
+
+        Ignore empty recipients after validation removes all recipients as invalid and fail silently  # noqa: E501
+
+        :param ignore_empty_recipients: The ignore_empty_recipients of this SendEmailOptions.  # noqa: E501
+        :type: bool
+        &#34;&#34;&#34;
+
+        self._ignore_empty_recipients = ignore_empty_recipients
+
+    @property
+    def is_x_amp_html(self):
+        &#34;&#34;&#34;Gets the is_x_amp_html of this SendEmailOptions.  # noqa: E501
+
+        Is content AMP4EMAIL compatible. If set will send as x-amp-html part.  # noqa: E501
+
+        :return: The is_x_amp_html of this SendEmailOptions.  # noqa: E501
+        :rtype: bool
+        &#34;&#34;&#34;
+        return self._is_x_amp_html
+
+    @is_x_amp_html.setter
+    def is_x_amp_html(self, is_x_amp_html):
+        &#34;&#34;&#34;Sets the is_x_amp_html of this SendEmailOptions.
+
+        Is content AMP4EMAIL compatible. If set will send as x-amp-html part.  # noqa: E501
+
+        :param is_x_amp_html: The is_x_amp_html of this SendEmailOptions.  # noqa: E501
+        :type: bool
+        &#34;&#34;&#34;
+
+        self._is_x_amp_html = is_x_amp_html
+
+    @property
+    def body_parts(self):
+        &#34;&#34;&#34;Gets the body_parts of this SendEmailOptions.  # noqa: E501
+
+        Email body content parts for multipart mime message. Will override body.  # noqa: E501
+
+        :return: The body_parts of this SendEmailOptions.  # noqa: E501
+        :rtype: list[SendEmailBodyPart]
+        &#34;&#34;&#34;
+        return self._body_parts
+
+    @body_parts.setter
+    def body_parts(self, body_parts):
+        &#34;&#34;&#34;Sets the body_parts of this SendEmailOptions.
+
+        Email body content parts for multipart mime message. Will override body.  # noqa: E501
+
+        :param body_parts: The body_parts of this SendEmailOptions.  # noqa: E501
+        :type: list[SendEmailBodyPart]
+        &#34;&#34;&#34;
+
+        self._body_parts = body_parts
 
     def to_dict(self):
         &#34;&#34;&#34;Returns the model properties as a dict&#34;&#34;&#34;
@@ -1445,6 +1661,31 @@ def body(self):
     return self._body</code></pre>
 </details>
 </dd>
+<dt id="mailslurp_client.models.send_email_options.SendEmailOptions.body_parts"><code class="name">var <span class="ident">body_parts</span></code></dt>
+<dd>
+<div class="desc"><p>Gets the body_parts of this SendEmailOptions.
+# noqa: E501</p>
+<p>Email body content parts for multipart mime message. Will override body.
+# noqa: E501</p>
+<p>:return: The body_parts of this SendEmailOptions.
+# noqa: E501
+:rtype: list[SendEmailBodyPart]</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def body_parts(self):
+    &#34;&#34;&#34;Gets the body_parts of this SendEmailOptions.  # noqa: E501
+
+    Email body content parts for multipart mime message. Will override body.  # noqa: E501
+
+    :return: The body_parts of this SendEmailOptions.  # noqa: E501
+    :rtype: list[SendEmailBodyPart]
+    &#34;&#34;&#34;
+    return self._body_parts</code></pre>
+</details>
+</dd>
 <dt id="mailslurp_client.models.send_email_options.SendEmailOptions.cc"><code class="name">var <span class="ident">cc</span></code></dt>
 <dd>
 <div class="desc"><p>Gets the cc of this SendEmailOptions.
@@ -1493,6 +1734,31 @@ def charset(self):
     :rtype: str
     &#34;&#34;&#34;
     return self._charset</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.models.send_email_options.SendEmailOptions.custom_headers"><code class="name">var <span class="ident">custom_headers</span></code></dt>
+<dd>
+<div class="desc"><p>Gets the custom_headers of this SendEmailOptions.
+# noqa: E501</p>
+<p>Optional custom headers
+# noqa: E501</p>
+<p>:return: The custom_headers of this SendEmailOptions.
+# noqa: E501
+:rtype: dict(str, str)</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def custom_headers(self):
+    &#34;&#34;&#34;Gets the custom_headers of this SendEmailOptions.  # noqa: E501
+
+    Optional custom headers  # noqa: E501
+
+    :return: The custom_headers of this SendEmailOptions.  # noqa: E501
+    :rtype: dict(str, str)
+    &#34;&#34;&#34;
+    return self._custom_headers</code></pre>
 </details>
 </dd>
 <dt id="mailslurp_client.models.send_email_options.SendEmailOptions.filter_bounced_recipients"><code class="name">var <span class="ident">filter_bounced_recipients</span></code></dt>
@@ -1545,6 +1811,31 @@ def html(self):
     return self._html</code></pre>
 </details>
 </dd>
+<dt id="mailslurp_client.models.send_email_options.SendEmailOptions.ignore_empty_recipients"><code class="name">var <span class="ident">ignore_empty_recipients</span></code></dt>
+<dd>
+<div class="desc"><p>Gets the ignore_empty_recipients of this SendEmailOptions.
+# noqa: E501</p>
+<p>Ignore empty recipients after validation removes all recipients as invalid and fail silently
+# noqa: E501</p>
+<p>:return: The ignore_empty_recipients of this SendEmailOptions.
+# noqa: E501
+:rtype: bool</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def ignore_empty_recipients(self):
+    &#34;&#34;&#34;Gets the ignore_empty_recipients of this SendEmailOptions.  # noqa: E501
+
+    Ignore empty recipients after validation removes all recipients as invalid and fail silently  # noqa: E501
+
+    :return: The ignore_empty_recipients of this SendEmailOptions.  # noqa: E501
+    :rtype: bool
+    &#34;&#34;&#34;
+    return self._ignore_empty_recipients</code></pre>
+</details>
+</dd>
 <dt id="mailslurp_client.models.send_email_options.SendEmailOptions.is_html"><code class="name">var <span class="ident">is_html</span></code></dt>
 <dd>
 <div class="desc"><p>Gets the is_html of this SendEmailOptions.
@@ -1568,6 +1859,31 @@ def is_html(self):
     :rtype: bool
     &#34;&#34;&#34;
     return self._is_html</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.models.send_email_options.SendEmailOptions.is_x_amp_html"><code class="name">var <span class="ident">is_x_amp_html</span></code></dt>
+<dd>
+<div class="desc"><p>Gets the is_x_amp_html of this SendEmailOptions.
+# noqa: E501</p>
+<p>Is content AMP4EMAIL compatible. If set will send as x-amp-html part.
+# noqa: E501</p>
+<p>:return: The is_x_amp_html of this SendEmailOptions.
+# noqa: E501
+:rtype: bool</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def is_x_amp_html(self):
+    &#34;&#34;&#34;Gets the is_x_amp_html of this SendEmailOptions.  # noqa: E501
+
+    Is content AMP4EMAIL compatible. If set will send as x-amp-html part.  # noqa: E501
+
+    :return: The is_x_amp_html of this SendEmailOptions.  # noqa: E501
+    :rtype: bool
+    &#34;&#34;&#34;
+    return self._is_x_amp_html</code></pre>
 </details>
 </dd>
 <dt id="mailslurp_client.models.send_email_options.SendEmailOptions.reply_to"><code class="name">var <span class="ident">reply_to</span></code></dt>
@@ -1897,11 +2213,15 @@ def validate_email_addresses(self):
 <li><code><a title="mailslurp_client.models.send_email_options.SendEmailOptions.attribute_map" href="#mailslurp_client.models.send_email_options.SendEmailOptions.attribute_map">attribute_map</a></code></li>
 <li><code><a title="mailslurp_client.models.send_email_options.SendEmailOptions.bcc" href="#mailslurp_client.models.send_email_options.SendEmailOptions.bcc">bcc</a></code></li>
 <li><code><a title="mailslurp_client.models.send_email_options.SendEmailOptions.body" href="#mailslurp_client.models.send_email_options.SendEmailOptions.body">body</a></code></li>
+<li><code><a title="mailslurp_client.models.send_email_options.SendEmailOptions.body_parts" href="#mailslurp_client.models.send_email_options.SendEmailOptions.body_parts">body_parts</a></code></li>
 <li><code><a title="mailslurp_client.models.send_email_options.SendEmailOptions.cc" href="#mailslurp_client.models.send_email_options.SendEmailOptions.cc">cc</a></code></li>
 <li><code><a title="mailslurp_client.models.send_email_options.SendEmailOptions.charset" href="#mailslurp_client.models.send_email_options.SendEmailOptions.charset">charset</a></code></li>
+<li><code><a title="mailslurp_client.models.send_email_options.SendEmailOptions.custom_headers" href="#mailslurp_client.models.send_email_options.SendEmailOptions.custom_headers">custom_headers</a></code></li>
 <li><code><a title="mailslurp_client.models.send_email_options.SendEmailOptions.filter_bounced_recipients" href="#mailslurp_client.models.send_email_options.SendEmailOptions.filter_bounced_recipients">filter_bounced_recipients</a></code></li>
 <li><code><a title="mailslurp_client.models.send_email_options.SendEmailOptions.html" href="#mailslurp_client.models.send_email_options.SendEmailOptions.html">html</a></code></li>
+<li><code><a title="mailslurp_client.models.send_email_options.SendEmailOptions.ignore_empty_recipients" href="#mailslurp_client.models.send_email_options.SendEmailOptions.ignore_empty_recipients">ignore_empty_recipients</a></code></li>
 <li><code><a title="mailslurp_client.models.send_email_options.SendEmailOptions.is_html" href="#mailslurp_client.models.send_email_options.SendEmailOptions.is_html">is_html</a></code></li>
+<li><code><a title="mailslurp_client.models.send_email_options.SendEmailOptions.is_x_amp_html" href="#mailslurp_client.models.send_email_options.SendEmailOptions.is_x_amp_html">is_x_amp_html</a></code></li>
 <li><code><a title="mailslurp_client.models.send_email_options.SendEmailOptions.openapi_types" href="#mailslurp_client.models.send_email_options.SendEmailOptions.openapi_types">openapi_types</a></code></li>
 <li><code><a title="mailslurp_client.models.send_email_options.SendEmailOptions.reply_to" href="#mailslurp_client.models.send_email_options.SendEmailOptions.reply_to">reply_to</a></code></li>
 <li><code><a title="mailslurp_client.models.send_email_options.SendEmailOptions.send_strategy" href="#mailslurp_client.models.send_email_options.SendEmailOptions.send_strategy">send_strategy</a></code></li>

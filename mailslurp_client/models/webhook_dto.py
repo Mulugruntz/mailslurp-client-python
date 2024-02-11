@@ -327,7 +327,7 @@ class WebhookDto(object):
         """
         if self.local_vars_configuration.client_side_validation and method is None:  # noqa: E501
             raise ValueError("Invalid value for `method`, must not be `None`")  # noqa: E501
-        allowed_values = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "TRACE"]  # noqa: E501
+        allowed_values = ["POST", "DELETE", "GET", "PUT", "PATCH", "HEAD", "OPTIONS", "TRACE"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and method not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `method` ({0}), must be one of {1}"  # noqa: E501

@@ -34,23 +34,27 @@ class ValidateEmailAddressListOptions(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'email_address_list': 'list[str]'
+        'email_address_list': 'list[str]',
+        'ignore_old_results': 'bool'
     }
 
     attribute_map = {
-        'email_address_list': 'emailAddressList'
+        'email_address_list': 'emailAddressList',
+        'ignore_old_results': 'ignoreOldResults'
     }
 
-    def __init__(self, email_address_list=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, email_address_list=None, ignore_old_results=None, local_vars_configuration=None):  # noqa: E501
         """ValidateEmailAddressListOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._email_address_list = None
+        self._ignore_old_results = None
         self.discriminator = None
 
         self.email_address_list = email_address_list
+        self.ignore_old_results = ignore_old_results
 
     @property
     def email_address_list(self):
@@ -74,6 +78,27 @@ class ValidateEmailAddressListOptions(object):
             raise ValueError("Invalid value for `email_address_list`, must not be `None`")  # noqa: E501
 
         self._email_address_list = email_address_list
+
+    @property
+    def ignore_old_results(self):
+        """Gets the ignore_old_results of this ValidateEmailAddressListOptions.  # noqa: E501
+
+
+        :return: The ignore_old_results of this ValidateEmailAddressListOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._ignore_old_results
+
+    @ignore_old_results.setter
+    def ignore_old_results(self, ignore_old_results):
+        """Sets the ignore_old_results of this ValidateEmailAddressListOptions.
+
+
+        :param ignore_old_results: The ignore_old_results of this ValidateEmailAddressListOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._ignore_old_results = ignore_old_results
 
     def to_dict(self):
         """Returns the model properties as a dict"""

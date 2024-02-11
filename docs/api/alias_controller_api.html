@@ -701,6 +701,7 @@ class AliasControllerApi(object):
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str search: Optional search term
         :param int page: Optional page index in alias list pagination
         :param int size: Optional page size in alias list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
@@ -730,6 +731,7 @@ class AliasControllerApi(object):
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str search: Optional search term
         :param int page: Optional page index in alias list pagination
         :param int size: Optional page size in alias list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
@@ -745,6 +747,253 @@ class AliasControllerApi(object):
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
         :return: tuple(PageAlias, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;search&#39;,
+            &#39;page&#39;,
+            &#39;size&#39;,
+            &#39;sort&#39;,
+            &#39;since&#39;,
+            &#39;before&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_aliases&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;search&#39; in local_var_params and local_var_params[&#39;search&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;search&#39;, local_var_params[&#39;search&#39;]))  # noqa: E501
+        if &#39;page&#39; in local_var_params and local_var_params[&#39;page&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;page&#39;, local_var_params[&#39;page&#39;]))  # noqa: E501
+        if &#39;size&#39; in local_var_params and local_var_params[&#39;size&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;size&#39;, local_var_params[&#39;size&#39;]))  # noqa: E501
+        if &#39;sort&#39; in local_var_params and local_var_params[&#39;sort&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;sort&#39;, local_var_params[&#39;sort&#39;]))  # noqa: E501
+        if &#39;since&#39; in local_var_params and local_var_params[&#39;since&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;since&#39;, local_var_params[&#39;since&#39;]))  # noqa: E501
+        if &#39;before&#39; in local_var_params and local_var_params[&#39;before&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;before&#39;, local_var_params[&#39;before&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/aliases&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;PageAlias&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def get_thread(self, thread_id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get a thread  # noqa: E501
+
+        Return a thread associated with an alias  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_thread(thread_id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str thread_id: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: ThreadProjection
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_thread_with_http_info(thread_id, **kwargs)  # noqa: E501
+
+    def get_thread_with_http_info(self, thread_id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get a thread  # noqa: E501
+
+        Return a thread associated with an alias  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_thread_with_http_info(thread_id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str thread_id: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(ThreadProjection, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;thread_id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_thread&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;thread_id&#39; is set
+        if self.api_client.client_side_validation and (&#39;thread_id&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;thread_id&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `thread_id` when calling `get_thread`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if &#39;thread_id&#39; in local_var_params:
+            path_params[&#39;threadId&#39;] = local_var_params[&#39;thread_id&#39;]  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/aliases/threads/{threadId}&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;ThreadProjection&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def get_threads_paginated(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get all threads  # noqa: E501
+
+        Returns threads created for all aliases in paginated form  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_threads_paginated(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param int page: Optional page index in thread list pagination
+        :param int size: Optional page size in thread list pagination
+        :param str sort: Optional createdAt sort direction ASC or DESC
+        :param datetime since: Optional filter by sent after given date time
+        :param datetime before: Optional filter by sent before given date time
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: PageThreadProjection
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_threads_paginated_with_http_info(**kwargs)  # noqa: E501
+
+    def get_threads_paginated_with_http_info(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get all threads  # noqa: E501
+
+        Returns threads created for all aliases in paginated form  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_threads_paginated_with_http_info(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param int page: Optional page index in thread list pagination
+        :param int size: Optional page size in thread list pagination
+        :param str sort: Optional createdAt sort direction ASC or DESC
+        :param datetime since: Optional filter by sent after given date time
+        :param datetime before: Optional filter by sent before given date time
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(PageThreadProjection, status_code(int), headers(HTTPHeaderDict))
                  If the method is called asynchronously,
                  returns the request thread.
         &#34;&#34;&#34;
@@ -771,7 +1020,7 @@ class AliasControllerApi(object):
             if key not in all_params:
                 raise ApiTypeError(
                     &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
-                    &#34; to method get_aliases&#34; % key
+                    &#34; to method get_threads_paginated&#34; % key
                 )
             local_var_params[key] = val
         del local_var_params[&#39;kwargs&#39;]
@@ -806,14 +1055,14 @@ class AliasControllerApi(object):
         auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
 
         return self.api_client.call_api(
-            &#39;/aliases&#39;, &#39;GET&#39;,
+            &#39;/aliases/threads&#39;, &#39;GET&#39;,
             path_params,
             query_params,
             header_params,
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type=&#39;PageAlias&#39;,  # noqa: E501
+            response_type=&#39;PageThreadProjection&#39;,  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get(&#39;async_req&#39;),
             _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
@@ -1871,6 +2120,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str search: Optional search term
         :param int page: Optional page index in alias list pagination
         :param int size: Optional page size in alias list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
@@ -1900,6 +2150,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str search: Optional search term
         :param int page: Optional page index in alias list pagination
         :param int size: Optional page size in alias list pagination
         :param str sort: Optional createdAt sort direction ASC or DESC
@@ -1915,6 +2166,253 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
         :return: tuple(PageAlias, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;search&#39;,
+            &#39;page&#39;,
+            &#39;size&#39;,
+            &#39;sort&#39;,
+            &#39;since&#39;,
+            &#39;before&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_aliases&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;search&#39; in local_var_params and local_var_params[&#39;search&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;search&#39;, local_var_params[&#39;search&#39;]))  # noqa: E501
+        if &#39;page&#39; in local_var_params and local_var_params[&#39;page&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;page&#39;, local_var_params[&#39;page&#39;]))  # noqa: E501
+        if &#39;size&#39; in local_var_params and local_var_params[&#39;size&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;size&#39;, local_var_params[&#39;size&#39;]))  # noqa: E501
+        if &#39;sort&#39; in local_var_params and local_var_params[&#39;sort&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;sort&#39;, local_var_params[&#39;sort&#39;]))  # noqa: E501
+        if &#39;since&#39; in local_var_params and local_var_params[&#39;since&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;since&#39;, local_var_params[&#39;since&#39;]))  # noqa: E501
+        if &#39;before&#39; in local_var_params and local_var_params[&#39;before&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;before&#39;, local_var_params[&#39;before&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/aliases&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;PageAlias&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def get_thread(self, thread_id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get a thread  # noqa: E501
+
+        Return a thread associated with an alias  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_thread(thread_id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str thread_id: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: ThreadProjection
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_thread_with_http_info(thread_id, **kwargs)  # noqa: E501
+
+    def get_thread_with_http_info(self, thread_id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get a thread  # noqa: E501
+
+        Return a thread associated with an alias  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_thread_with_http_info(thread_id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str thread_id: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(ThreadProjection, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;thread_id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_thread&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;thread_id&#39; is set
+        if self.api_client.client_side_validation and (&#39;thread_id&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;thread_id&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `thread_id` when calling `get_thread`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if &#39;thread_id&#39; in local_var_params:
+            path_params[&#39;threadId&#39;] = local_var_params[&#39;thread_id&#39;]  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/aliases/threads/{threadId}&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;ThreadProjection&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def get_threads_paginated(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get all threads  # noqa: E501
+
+        Returns threads created for all aliases in paginated form  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_threads_paginated(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param int page: Optional page index in thread list pagination
+        :param int size: Optional page size in thread list pagination
+        :param str sort: Optional createdAt sort direction ASC or DESC
+        :param datetime since: Optional filter by sent after given date time
+        :param datetime before: Optional filter by sent before given date time
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: PageThreadProjection
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_threads_paginated_with_http_info(**kwargs)  # noqa: E501
+
+    def get_threads_paginated_with_http_info(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get all threads  # noqa: E501
+
+        Returns threads created for all aliases in paginated form  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_threads_paginated_with_http_info(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param int page: Optional page index in thread list pagination
+        :param int size: Optional page size in thread list pagination
+        :param str sort: Optional createdAt sort direction ASC or DESC
+        :param datetime since: Optional filter by sent after given date time
+        :param datetime before: Optional filter by sent before given date time
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(PageThreadProjection, status_code(int), headers(HTTPHeaderDict))
                  If the method is called asynchronously,
                  returns the request thread.
         &#34;&#34;&#34;
@@ -1941,7 +2439,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             if key not in all_params:
                 raise ApiTypeError(
                     &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
-                    &#34; to method get_aliases&#34; % key
+                    &#34; to method get_threads_paginated&#34; % key
                 )
             local_var_params[key] = val
         del local_var_params[&#39;kwargs&#39;]
@@ -1976,14 +2474,14 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
 
         return self.api_client.call_api(
-            &#39;/aliases&#39;, &#39;GET&#39;,
+            &#39;/aliases/threads&#39;, &#39;GET&#39;,
             path_params,
             query_params,
             header_params,
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type=&#39;PageAlias&#39;,  # noqa: E501
+            response_type=&#39;PageThreadProjection&#39;,  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get(&#39;async_req&#39;),
             _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
@@ -3339,6 +3837,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 &gt;&gt;&gt; result = thread.get()
 </code></pre>
 <p>:param async_req bool: execute request asynchronously
+:param str search: Optional search term
 :param int page: Optional page index in alias list pagination
 :param int size: Optional page size in alias list pagination
 :param str sort: Optional createdAt sort direction ASC or DESC
@@ -3368,6 +3867,7 @@ returns the request thread.</p></div>
     &gt;&gt;&gt; result = thread.get()
 
     :param async_req bool: execute request asynchronously
+    :param str search: Optional search term
     :param int page: Optional page index in alias list pagination
     :param int size: Optional page size in alias list pagination
     :param str sort: Optional createdAt sort direction ASC or DESC
@@ -3402,6 +3902,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 &gt;&gt;&gt; result = thread.get()
 </code></pre>
 <p>:param async_req bool: execute request asynchronously
+:param str search: Optional search term
 :param int page: Optional page index in alias list pagination
 :param int size: Optional page size in alias list pagination
 :param str sort: Optional createdAt sort direction ASC or DESC
@@ -3433,6 +3934,7 @@ returns the request thread.</p></div>
     &gt;&gt;&gt; result = thread.get()
 
     :param async_req bool: execute request asynchronously
+    :param str search: Optional search term
     :param int page: Optional page index in alias list pagination
     :param int size: Optional page size in alias list pagination
     :param str sort: Optional createdAt sort direction ASC or DESC
@@ -3448,6 +3950,385 @@ returns the request thread.</p></div>
                              timeout. It can also be a pair (tuple) of
                              (connection, read) timeouts.
     :return: tuple(PageAlias, status_code(int), headers(HTTPHeaderDict))
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;search&#39;,
+        &#39;page&#39;,
+        &#39;size&#39;,
+        &#39;sort&#39;,
+        &#39;since&#39;,
+        &#39;before&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method get_aliases&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+
+    collection_formats = {}
+
+    path_params = {}
+
+    query_params = []
+    if &#39;search&#39; in local_var_params and local_var_params[&#39;search&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;search&#39;, local_var_params[&#39;search&#39;]))  # noqa: E501
+    if &#39;page&#39; in local_var_params and local_var_params[&#39;page&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;page&#39;, local_var_params[&#39;page&#39;]))  # noqa: E501
+    if &#39;size&#39; in local_var_params and local_var_params[&#39;size&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;size&#39;, local_var_params[&#39;size&#39;]))  # noqa: E501
+    if &#39;sort&#39; in local_var_params and local_var_params[&#39;sort&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;sort&#39;, local_var_params[&#39;sort&#39;]))  # noqa: E501
+    if &#39;since&#39; in local_var_params and local_var_params[&#39;since&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;since&#39;, local_var_params[&#39;since&#39;]))  # noqa: E501
+    if &#39;before&#39; in local_var_params and local_var_params[&#39;before&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;before&#39;, local_var_params[&#39;before&#39;]))  # noqa: E501
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    # HTTP header `Accept`
+    header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+        [&#39;*/*&#39;])  # noqa: E501
+
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/aliases&#39;, &#39;GET&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=&#39;PageAlias&#39;,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.alias_controller_api.AliasControllerApi.get_thread"><code class="name flex">
+<span>def <span class="ident">get_thread</span></span>(<span>self, thread_id, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get a thread
+# noqa: E501</p>
+<p>Return a thread associated with an alias
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_thread(thread_id, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str thread_id: (required)
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: ThreadProjection
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_thread(self, thread_id, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Get a thread  # noqa: E501
+
+    Return a thread associated with an alias  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_thread(thread_id, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str thread_id: (required)
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: ThreadProjection
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.get_thread_with_http_info(thread_id, **kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.alias_controller_api.AliasControllerApi.get_thread_with_http_info"><code class="name flex">
+<span>def <span class="ident">get_thread_with_http_info</span></span>(<span>self, thread_id, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get a thread
+# noqa: E501</p>
+<p>Return a thread associated with an alias
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_thread_with_http_info(thread_id, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str thread_id: (required)
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: tuple(ThreadProjection, status_code(int), headers(HTTPHeaderDict))
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_thread_with_http_info(self, thread_id, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Get a thread  # noqa: E501
+
+    Return a thread associated with an alias  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_thread_with_http_info(thread_id, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str thread_id: (required)
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: tuple(ThreadProjection, status_code(int), headers(HTTPHeaderDict))
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;thread_id&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method get_thread&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+    # verify the required parameter &#39;thread_id&#39; is set
+    if self.api_client.client_side_validation and (&#39;thread_id&#39; not in local_var_params or  # noqa: E501
+                                                    local_var_params[&#39;thread_id&#39;] is None):  # noqa: E501
+        raise ApiValueError(&#34;Missing the required parameter `thread_id` when calling `get_thread`&#34;)  # noqa: E501
+
+    collection_formats = {}
+
+    path_params = {}
+    if &#39;thread_id&#39; in local_var_params:
+        path_params[&#39;threadId&#39;] = local_var_params[&#39;thread_id&#39;]  # noqa: E501
+
+    query_params = []
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    # HTTP header `Accept`
+    header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+        [&#39;*/*&#39;])  # noqa: E501
+
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/aliases/threads/{threadId}&#39;, &#39;GET&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=&#39;ThreadProjection&#39;,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.alias_controller_api.AliasControllerApi.get_threads_paginated"><code class="name flex">
+<span>def <span class="ident">get_threads_paginated</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get all threads
+# noqa: E501</p>
+<p>Returns threads created for all aliases in paginated form
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_threads_paginated(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param int page: Optional page index in thread list pagination
+:param int size: Optional page size in thread list pagination
+:param str sort: Optional createdAt sort direction ASC or DESC
+:param datetime since: Optional filter by sent after given date time
+:param datetime before: Optional filter by sent before given date time
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: PageThreadProjection
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_threads_paginated(self, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Get all threads  # noqa: E501
+
+    Returns threads created for all aliases in paginated form  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_threads_paginated(async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param int page: Optional page index in thread list pagination
+    :param int size: Optional page size in thread list pagination
+    :param str sort: Optional createdAt sort direction ASC or DESC
+    :param datetime since: Optional filter by sent after given date time
+    :param datetime before: Optional filter by sent before given date time
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: PageThreadProjection
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.get_threads_paginated_with_http_info(**kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.alias_controller_api.AliasControllerApi.get_threads_paginated_with_http_info"><code class="name flex">
+<span>def <span class="ident">get_threads_paginated_with_http_info</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get all threads
+# noqa: E501</p>
+<p>Returns threads created for all aliases in paginated form
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_threads_paginated_with_http_info(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param int page: Optional page index in thread list pagination
+:param int size: Optional page size in thread list pagination
+:param str sort: Optional createdAt sort direction ASC or DESC
+:param datetime since: Optional filter by sent after given date time
+:param datetime before: Optional filter by sent before given date time
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: tuple(PageThreadProjection, status_code(int), headers(HTTPHeaderDict))
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_threads_paginated_with_http_info(self, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Get all threads  # noqa: E501
+
+    Returns threads created for all aliases in paginated form  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_threads_paginated_with_http_info(async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param int page: Optional page index in thread list pagination
+    :param int size: Optional page size in thread list pagination
+    :param str sort: Optional createdAt sort direction ASC or DESC
+    :param datetime since: Optional filter by sent after given date time
+    :param datetime before: Optional filter by sent before given date time
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: tuple(PageThreadProjection, status_code(int), headers(HTTPHeaderDict))
              If the method is called asynchronously,
              returns the request thread.
     &#34;&#34;&#34;
@@ -3474,7 +4355,7 @@ returns the request thread.</p></div>
         if key not in all_params:
             raise ApiTypeError(
                 &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
-                &#34; to method get_aliases&#34; % key
+                &#34; to method get_threads_paginated&#34; % key
             )
         local_var_params[key] = val
     del local_var_params[&#39;kwargs&#39;]
@@ -3509,14 +4390,14 @@ returns the request thread.</p></div>
     auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
 
     return self.api_client.call_api(
-        &#39;/aliases&#39;, &#39;GET&#39;,
+        &#39;/aliases/threads&#39;, &#39;GET&#39;,
         path_params,
         query_params,
         header_params,
         body=body_params,
         post_params=form_params,
         files=local_var_files,
-        response_type=&#39;PageAlias&#39;,  # noqa: E501
+        response_type=&#39;PageThreadProjection&#39;,  # noqa: E501
         auth_settings=auth_settings,
         async_req=local_var_params.get(&#39;async_req&#39;),
         _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
@@ -4136,6 +5017,10 @@ returns the request thread.</p></div>
 <li><code><a title="mailslurp_client.api.alias_controller_api.AliasControllerApi.get_alias_with_http_info" href="#mailslurp_client.api.alias_controller_api.AliasControllerApi.get_alias_with_http_info">get_alias_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.alias_controller_api.AliasControllerApi.get_aliases" href="#mailslurp_client.api.alias_controller_api.AliasControllerApi.get_aliases">get_aliases</a></code></li>
 <li><code><a title="mailslurp_client.api.alias_controller_api.AliasControllerApi.get_aliases_with_http_info" href="#mailslurp_client.api.alias_controller_api.AliasControllerApi.get_aliases_with_http_info">get_aliases_with_http_info</a></code></li>
+<li><code><a title="mailslurp_client.api.alias_controller_api.AliasControllerApi.get_thread" href="#mailslurp_client.api.alias_controller_api.AliasControllerApi.get_thread">get_thread</a></code></li>
+<li><code><a title="mailslurp_client.api.alias_controller_api.AliasControllerApi.get_thread_with_http_info" href="#mailslurp_client.api.alias_controller_api.AliasControllerApi.get_thread_with_http_info">get_thread_with_http_info</a></code></li>
+<li><code><a title="mailslurp_client.api.alias_controller_api.AliasControllerApi.get_threads_paginated" href="#mailslurp_client.api.alias_controller_api.AliasControllerApi.get_threads_paginated">get_threads_paginated</a></code></li>
+<li><code><a title="mailslurp_client.api.alias_controller_api.AliasControllerApi.get_threads_paginated_with_http_info" href="#mailslurp_client.api.alias_controller_api.AliasControllerApi.get_threads_paginated_with_http_info">get_threads_paginated_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.alias_controller_api.AliasControllerApi.reply_to_alias_email" href="#mailslurp_client.api.alias_controller_api.AliasControllerApi.reply_to_alias_email">reply_to_alias_email</a></code></li>
 <li><code><a title="mailslurp_client.api.alias_controller_api.AliasControllerApi.reply_to_alias_email_with_http_info" href="#mailslurp_client.api.alias_controller_api.AliasControllerApi.reply_to_alias_email_with_http_info">reply_to_alias_email_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.alias_controller_api.AliasControllerApi.send_alias_email" href="#mailslurp_client.api.alias_controller_api.AliasControllerApi.send_alias_email">send_alias_email</a></code></li>

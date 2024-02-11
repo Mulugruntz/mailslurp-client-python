@@ -42,6 +42,7 @@ class SendEmailOptions(object):
         'bcc': 'list[str]',
         'subject': 'str',
         'reply_to': 'str',
+        'custom_headers': 'dict(str, str)',
         'body': 'str',
         'html': 'bool',
         'is_html': 'bool',
@@ -53,7 +54,10 @@ class SendEmailOptions(object):
         'use_inbox_name': 'bool',
         'add_tracking_pixel': 'bool',
         'filter_bounced_recipients': 'bool',
-        'validate_email_addresses': 'str'
+        'validate_email_addresses': 'str',
+        'ignore_empty_recipients': 'bool',
+        'is_x_amp_html': 'bool',
+        'body_parts': 'list[SendEmailBodyPart]'
     }
 
     attribute_map = {
@@ -65,6 +69,7 @@ class SendEmailOptions(object):
         'bcc': 'bcc',
         'subject': 'subject',
         'reply_to': 'replyTo',
+        'custom_headers': 'customHeaders',
         'body': 'body',
         'html': 'html',
         'is_html': 'isHTML',
@@ -76,10 +81,13 @@ class SendEmailOptions(object):
         'use_inbox_name': 'useInboxName',
         'add_tracking_pixel': 'addTrackingPixel',
         'filter_bounced_recipients': 'filterBouncedRecipients',
-        'validate_email_addresses': 'validateEmailAddresses'
+        'validate_email_addresses': 'validateEmailAddresses',
+        'ignore_empty_recipients': 'ignoreEmptyRecipients',
+        'is_x_amp_html': 'isXAmpHtml',
+        'body_parts': 'bodyParts'
     }
 
-    def __init__(self, to_contacts=None, to_group=None, to=None, _from=None, cc=None, bcc=None, subject=None, reply_to=None, body=None, html=None, is_html=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, add_tracking_pixel=None, filter_bounced_recipients=None, validate_email_addresses=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, to_contacts=None, to_group=None, to=None, _from=None, cc=None, bcc=None, subject=None, reply_to=None, custom_headers=None, body=None, html=None, is_html=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, add_tracking_pixel=None, filter_bounced_recipients=None, validate_email_addresses=None, ignore_empty_recipients=None, is_x_amp_html=None, body_parts=None, local_vars_configuration=None):  # noqa: E501
         """SendEmailOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -93,6 +101,7 @@ class SendEmailOptions(object):
         self._bcc = None
         self._subject = None
         self._reply_to = None
+        self._custom_headers = None
         self._body = None
         self._html = None
         self._is_html = None
@@ -105,6 +114,9 @@ class SendEmailOptions(object):
         self._add_tracking_pixel = None
         self._filter_bounced_recipients = None
         self._validate_email_addresses = None
+        self._ignore_empty_recipients = None
+        self._is_x_amp_html = None
+        self._body_parts = None
         self.discriminator = None
 
         self.to_contacts = to_contacts
@@ -115,6 +127,7 @@ class SendEmailOptions(object):
         self.bcc = bcc
         self.subject = subject
         self.reply_to = reply_to
+        self.custom_headers = custom_headers
         self.body = body
         self.html = html
         self.is_html = is_html
@@ -127,6 +140,9 @@ class SendEmailOptions(object):
         self.add_tracking_pixel = add_tracking_pixel
         self.filter_bounced_recipients = filter_bounced_recipients
         self.validate_email_addresses = validate_email_addresses
+        self.ignore_empty_recipients = ignore_empty_recipients
+        self.is_x_amp_html = is_x_amp_html
+        self.body_parts = body_parts
 
     @property
     def to_contacts(self):
@@ -311,6 +327,29 @@ class SendEmailOptions(object):
         """
 
         self._reply_to = reply_to
+
+    @property
+    def custom_headers(self):
+        """Gets the custom_headers of this SendEmailOptions.  # noqa: E501
+
+        Optional custom headers  # noqa: E501
+
+        :return: The custom_headers of this SendEmailOptions.  # noqa: E501
+        :rtype: dict(str, str)
+        """
+        return self._custom_headers
+
+    @custom_headers.setter
+    def custom_headers(self, custom_headers):
+        """Sets the custom_headers of this SendEmailOptions.
+
+        Optional custom headers  # noqa: E501
+
+        :param custom_headers: The custom_headers of this SendEmailOptions.  # noqa: E501
+        :type: dict(str, str)
+        """
+
+        self._custom_headers = custom_headers
 
     @property
     def body(self):
@@ -599,6 +638,75 @@ class SendEmailOptions(object):
             )
 
         self._validate_email_addresses = validate_email_addresses
+
+    @property
+    def ignore_empty_recipients(self):
+        """Gets the ignore_empty_recipients of this SendEmailOptions.  # noqa: E501
+
+        Ignore empty recipients after validation removes all recipients as invalid and fail silently  # noqa: E501
+
+        :return: The ignore_empty_recipients of this SendEmailOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._ignore_empty_recipients
+
+    @ignore_empty_recipients.setter
+    def ignore_empty_recipients(self, ignore_empty_recipients):
+        """Sets the ignore_empty_recipients of this SendEmailOptions.
+
+        Ignore empty recipients after validation removes all recipients as invalid and fail silently  # noqa: E501
+
+        :param ignore_empty_recipients: The ignore_empty_recipients of this SendEmailOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._ignore_empty_recipients = ignore_empty_recipients
+
+    @property
+    def is_x_amp_html(self):
+        """Gets the is_x_amp_html of this SendEmailOptions.  # noqa: E501
+
+        Is content AMP4EMAIL compatible. If set will send as x-amp-html part.  # noqa: E501
+
+        :return: The is_x_amp_html of this SendEmailOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._is_x_amp_html
+
+    @is_x_amp_html.setter
+    def is_x_amp_html(self, is_x_amp_html):
+        """Sets the is_x_amp_html of this SendEmailOptions.
+
+        Is content AMP4EMAIL compatible. If set will send as x-amp-html part.  # noqa: E501
+
+        :param is_x_amp_html: The is_x_amp_html of this SendEmailOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._is_x_amp_html = is_x_amp_html
+
+    @property
+    def body_parts(self):
+        """Gets the body_parts of this SendEmailOptions.  # noqa: E501
+
+        Email body content parts for multipart mime message. Will override body.  # noqa: E501
+
+        :return: The body_parts of this SendEmailOptions.  # noqa: E501
+        :rtype: list[SendEmailBodyPart]
+        """
+        return self._body_parts
+
+    @body_parts.setter
+    def body_parts(self, body_parts):
+        """Sets the body_parts of this SendEmailOptions.
+
+        Email body content parts for multipart mime message. Will override body.  # noqa: E501
+
+        :param body_parts: The body_parts of this SendEmailOptions.  # noqa: E501
+        :type: list[SendEmailBodyPart]
+        """
+
+        self._body_parts = body_parts
 
     def to_dict(self):
         """Returns the model properties as a dict"""

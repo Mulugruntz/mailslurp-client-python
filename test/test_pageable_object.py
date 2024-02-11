@@ -37,15 +37,15 @@ class TestPageableObject(unittest.TestCase):
         # model = mailslurp_client.models.pageable_object.PageableObject()  # noqa: E501
         if include_optional :
             return PageableObject(
-                offset = 56, 
-                sort = mailslurp_client.models.sort.Sort(
-                    empty = True, 
-                    sorted = True, 
-                    unsorted = True, ), 
                 page_number = 56, 
                 page_size = 56, 
                 paged = True, 
-                unpaged = True
+                unpaged = True, 
+                offset = 56, 
+                sort = mailslurp_client.models.sort_object.SortObject(
+                    sorted = True, 
+                    unsorted = True, 
+                    empty = True, )
             )
         else :
             return PageableObject(

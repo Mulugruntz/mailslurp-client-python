@@ -52,7 +52,8 @@ class TestCreateInboxDto(unittest.TestCase):
                 allow_team_access = True, 
                 inbox_type = 'HTTP_INBOX', 
                 virtual_inbox = True, 
-                use_short_address = True
+                use_short_address = True, 
+                prefix = '0'
             )
         else :
             return CreateInboxDto(

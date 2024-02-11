@@ -61,6 +61,7 @@ class CommonActionsControllerApi(object):
         :param bool use_short_address:
         :param str domain_name:
         :param str domain_id:
+        :param str prefix:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -99,6 +100,7 @@ class CommonActionsControllerApi(object):
         :param bool use_short_address:
         :param str domain_name:
         :param str domain_id:
+        :param str prefix:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -129,7 +131,8 @@ class CommonActionsControllerApi(object):
             'virtual_inbox',
             'use_short_address',
             'domain_name',
-            'domain_id'
+            'domain_id',
+            'prefix'
         ]
         all_params.extend(
             [
@@ -183,6 +186,8 @@ class CommonActionsControllerApi(object):
             query_params.append(('domainName', local_var_params['domain_name']))  # noqa: E501
         if 'domain_id' in local_var_params and local_var_params['domain_id'] is not None:  # noqa: E501
             query_params.append(('domainId', local_var_params['domain_id']))  # noqa: E501
+        if 'prefix' in local_var_params and local_var_params['prefix'] is not None:  # noqa: E501
+            query_params.append(('prefix', local_var_params['prefix']))  # noqa: E501
 
         header_params = {}
 
@@ -237,6 +242,7 @@ class CommonActionsControllerApi(object):
         :param bool use_short_address:
         :param str domain_name:
         :param str domain_id:
+        :param str prefix:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -275,6 +281,7 @@ class CommonActionsControllerApi(object):
         :param bool use_short_address:
         :param str domain_name:
         :param str domain_id:
+        :param str prefix:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -305,7 +312,8 @@ class CommonActionsControllerApi(object):
             'virtual_inbox',
             'use_short_address',
             'domain_name',
-            'domain_id'
+            'domain_id',
+            'prefix'
         ]
         all_params.extend(
             [
@@ -359,6 +367,8 @@ class CommonActionsControllerApi(object):
             query_params.append(('domainName', local_var_params['domain_name']))  # noqa: E501
         if 'domain_id' in local_var_params and local_var_params['domain_id'] is not None:  # noqa: E501
             query_params.append(('domainId', local_var_params['domain_id']))  # noqa: E501
+        if 'prefix' in local_var_params and local_var_params['prefix'] is not None:  # noqa: E501
+            query_params.append(('prefix', local_var_params['prefix']))  # noqa: E501
 
         header_params = {}
 
@@ -595,6 +605,131 @@ class CommonActionsControllerApi(object):
 
         return self.api_client.call_api(
             '/emptyInbox', 'DELETE',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats)
+
+    def send_email_query(self, to, **kwargs):  # noqa: E501
+        """Send an email using query parameters  # noqa: E501
+
+        If no senderId or inboxId provided a random email address will be used to send from. Ensure your parameters are URL encoded.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.send_email_query(to, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str to: Email address to send to (required)
+        :param str sender_id: ID of inbox to send from. If null an inbox will be created for sending
+        :param str body: Body of the email message. Supports HTML
+        :param str subject: Subject line of the email
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+        kwargs['_return_http_data_only'] = True
+        return self.send_email_query_with_http_info(to, **kwargs)  # noqa: E501
+
+    def send_email_query_with_http_info(self, to, **kwargs):  # noqa: E501
+        """Send an email using query parameters  # noqa: E501
+
+        If no senderId or inboxId provided a random email address will be used to send from. Ensure your parameters are URL encoded.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        >>> thread = api.send_email_query_with_http_info(to, async_req=True)
+        >>> result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str to: Email address to send to (required)
+        :param str sender_id: ID of inbox to send from. If null an inbox will be created for sending
+        :param str body: Body of the email message. Supports HTML
+        :param str subject: Subject line of the email
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        """
+
+        local_var_params = locals()
+
+        all_params = [
+            'to',
+            'sender_id',
+            'body',
+            'subject'
+        ]
+        all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout'
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method send_email_query" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+        # verify the required parameter 'to' is set
+        if self.api_client.client_side_validation and ('to' not in local_var_params or  # noqa: E501
+                                                        local_var_params['to'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `to` when calling `send_email_query`")  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if 'sender_id' in local_var_params and local_var_params['sender_id'] is not None:  # noqa: E501
+            query_params.append(('senderId', local_var_params['sender_id']))  # noqa: E501
+        if 'to' in local_var_params and local_var_params['to'] is not None:  # noqa: E501
+            query_params.append(('to', local_var_params['to']))  # noqa: E501
+        if 'body' in local_var_params and local_var_params['body'] is not None:  # noqa: E501
+            query_params.append(('body', local_var_params['body']))  # noqa: E501
+        if 'subject' in local_var_params and local_var_params['subject'] is not None:  # noqa: E501
+            query_params.append(('subject', local_var_params['subject']))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # Authentication setting
+        auth_settings = ['API_KEY']  # noqa: E501
+
+        return self.api_client.call_api(
+            '/sendEmailQuery', 'POST',
             path_params,
             query_params,
             header_params,

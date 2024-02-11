@@ -53,6 +53,9 @@ class TestSendEmailOptions(unittest.TestCase):
                     ], 
                 subject = '0', 
                 reply_to = '0', 
+                custom_headers = {
+                    'key' : '0'
+                    }, 
                 body = '0', 
                 html = True, 
                 is_html = True, 
@@ -68,7 +71,14 @@ class TestSendEmailOptions(unittest.TestCase):
                 use_inbox_name = True, 
                 add_tracking_pixel = True, 
                 filter_bounced_recipients = True, 
-                validate_email_addresses = 'VALIDATE_FILTER_REMOVE_INVALID'
+                validate_email_addresses = 'VALIDATE_FILTER_REMOVE_INVALID', 
+                ignore_empty_recipients = True, 
+                is_x_amp_html = True, 
+                body_parts = [
+                    mailslurp_client.models.send_email_body_part.SendEmailBodyPart(
+                        content_type = '0', 
+                        content_body = '0', )
+                    ]
             )
         else :
             return SendEmailOptions(

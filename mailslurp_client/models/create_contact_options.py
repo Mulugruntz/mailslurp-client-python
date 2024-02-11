@@ -41,7 +41,8 @@ class CreateContactOptions(object):
         'tags': 'list[str]',
         'meta_data': 'object',
         'opt_out': 'bool',
-        'group_id': 'str'
+        'group_id': 'str',
+        'verify_email_addresses': 'bool'
     }
 
     attribute_map = {
@@ -52,10 +53,11 @@ class CreateContactOptions(object):
         'tags': 'tags',
         'meta_data': 'metaData',
         'opt_out': 'optOut',
-        'group_id': 'groupId'
+        'group_id': 'groupId',
+        'verify_email_addresses': 'verifyEmailAddresses'
     }
 
-    def __init__(self, first_name=None, last_name=None, company=None, email_addresses=None, tags=None, meta_data=None, opt_out=None, group_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, first_name=None, last_name=None, company=None, email_addresses=None, tags=None, meta_data=None, opt_out=None, group_id=None, verify_email_addresses=None, local_vars_configuration=None):  # noqa: E501
         """CreateContactOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -69,6 +71,7 @@ class CreateContactOptions(object):
         self._meta_data = None
         self._opt_out = None
         self._group_id = None
+        self._verify_email_addresses = None
         self.discriminator = None
 
         self.first_name = first_name
@@ -79,6 +82,7 @@ class CreateContactOptions(object):
         self.meta_data = meta_data
         self.opt_out = opt_out
         self.group_id = group_id
+        self.verify_email_addresses = verify_email_addresses
 
     @property
     def first_name(self):
@@ -255,6 +259,29 @@ class CreateContactOptions(object):
         """
 
         self._group_id = group_id
+
+    @property
+    def verify_email_addresses(self):
+        """Gets the verify_email_addresses of this CreateContactOptions.  # noqa: E501
+
+        Whether to validate contact email address exists  # noqa: E501
+
+        :return: The verify_email_addresses of this CreateContactOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._verify_email_addresses
+
+    @verify_email_addresses.setter
+    def verify_email_addresses(self, verify_email_addresses):
+        """Sets the verify_email_addresses of this CreateContactOptions.
+
+        Whether to validate contact email address exists  # noqa: E501
+
+        :param verify_email_addresses: The verify_email_addresses of this CreateContactOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._verify_email_addresses = verify_email_addresses
 
     def to_dict(self):
         """Returns the model properties as a dict"""

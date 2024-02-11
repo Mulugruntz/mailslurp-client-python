@@ -202,7 +202,7 @@ class UserInfoDto(object):
         :param subscription_type: The subscription_type of this UserInfoDto.  # noqa: E501
         :type: str
         &#34;&#34;&#34;
-        allowed_values = [&#34;PRO_MONTHLY&#34;, &#34;STARTER&#34;, &#34;TEAM&#34;, &#34;ENTERPRISE&#34;]  # noqa: E501
+        allowed_values = [&#34;PRO_MONTHLY&#34;, &#34;STARTER&#34;, &#34;PRO&#34;, &#34;TEAM&#34;, &#34;ENTERPRISE&#34;]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and subscription_type not in allowed_values:  # noqa: E501
             raise ValueError(
                 &#34;Invalid value for `subscription_type` ({0}), must be one of {1}&#34;  # noqa: E501
@@ -479,7 +479,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param subscription_type: The subscription_type of this UserInfoDto.  # noqa: E501
         :type: str
         &#34;&#34;&#34;
-        allowed_values = [&#34;PRO_MONTHLY&#34;, &#34;STARTER&#34;, &#34;TEAM&#34;, &#34;ENTERPRISE&#34;]  # noqa: E501
+        allowed_values = [&#34;PRO_MONTHLY&#34;, &#34;STARTER&#34;, &#34;PRO&#34;, &#34;TEAM&#34;, &#34;ENTERPRISE&#34;]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and subscription_type not in allowed_values:  # noqa: E501
             raise ValueError(
                 &#34;Invalid value for `subscription_type` ({0}), must be one of {1}&#34;  # noqa: E501

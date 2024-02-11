@@ -36,34 +36,32 @@ class PageSentEmailProjection(object):
     openapi_types = {
         'content': 'list[SentEmailProjection]',
         'pageable': 'PageableObject',
-        'total': 'int',
+        'total_pages': 'int',
+        'total_elements': 'int',
+        'last': 'bool',
+        'number_of_elements': 'int',
+        'first': 'bool',
         'size': 'int',
         'number': 'int',
-        'number_of_elements': 'int',
-        'total_elements': 'int',
-        'total_pages': 'int',
-        'last': 'bool',
-        'sort': 'Sort',
-        'first': 'bool',
+        'sort': 'SortObject',
         'empty': 'bool'
     }
 
     attribute_map = {
         'content': 'content',
         'pageable': 'pageable',
-        'total': 'total',
+        'total_pages': 'totalPages',
+        'total_elements': 'totalElements',
+        'last': 'last',
+        'number_of_elements': 'numberOfElements',
+        'first': 'first',
         'size': 'size',
         'number': 'number',
-        'number_of_elements': 'numberOfElements',
-        'total_elements': 'totalElements',
-        'total_pages': 'totalPages',
-        'last': 'last',
         'sort': 'sort',
-        'first': 'first',
         'empty': 'empty'
     }
 
-    def __init__(self, content=None, pageable=None, total=None, size=None, number=None, number_of_elements=None, total_elements=None, total_pages=None, last=None, sort=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content=None, pageable=None, total_pages=None, total_elements=None, last=None, number_of_elements=None, first=None, size=None, number=None, sort=None, empty=None, local_vars_configuration=None):  # noqa: E501
         """PageSentEmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -71,34 +69,35 @@ class PageSentEmailProjection(object):
 
         self._content = None
         self._pageable = None
-        self._total = None
+        self._total_pages = None
+        self._total_elements = None
+        self._last = None
+        self._number_of_elements = None
+        self._first = None
         self._size = None
         self._number = None
-        self._number_of_elements = None
-        self._total_elements = None
-        self._total_pages = None
-        self._last = None
         self._sort = None
-        self._first = None
         self._empty = None
         self.discriminator = None
 
-        self.content = content
+        if content is not None:
+            self.content = content
         if pageable is not None:
             self.pageable = pageable
-        if total is not None:
-            self.total = total
-        self.size = size
-        self.number = number
-        self.number_of_elements = number_of_elements
-        self.total_elements = total_elements
         self.total_pages = total_pages
+        self.total_elements = total_elements
         if last is not None:
             self.last = last
-        if sort is not None:
-            self.sort = sort
+        if number_of_elements is not None:
+            self.number_of_elements = number_of_elements
         if first is not None:
             self.first = first
+        if size is not None:
+            self.size = size
+        if number is not None:
+            self.number = number
+        if sort is not None:
+            self.sort = sort
         if empty is not None:
             self.empty = empty
 
@@ -106,7 +105,6 @@ class PageSentEmailProjection(object):
     def content(self):
         """Gets the content of this PageSentEmailProjection.  # noqa: E501
 
-        Collection of items  # noqa: E501
 
         :return: The content of this PageSentEmailProjection.  # noqa: E501
         :rtype: list[SentEmailProjection]
@@ -117,13 +115,10 @@ class PageSentEmailProjection(object):
     def content(self, content):
         """Sets the content of this PageSentEmailProjection.
 
-        Collection of items  # noqa: E501
 
         :param content: The content of this PageSentEmailProjection.  # noqa: E501
         :type: list[SentEmailProjection]
         """
-        if self.local_vars_configuration.client_side_validation and content is None:  # noqa: E501
-            raise ValueError("Invalid value for `content`, must not be `None`")  # noqa: E501
 
         self._content = content
 
@@ -149,131 +144,9 @@ class PageSentEmailProjection(object):
         self._pageable = pageable
 
     @property
-    def total(self):
-        """Gets the total of this PageSentEmailProjection.  # noqa: E501
-
-
-        :return: The total of this PageSentEmailProjection.  # noqa: E501
-        :rtype: int
-        """
-        return self._total
-
-    @total.setter
-    def total(self, total):
-        """Sets the total of this PageSentEmailProjection.
-
-
-        :param total: The total of this PageSentEmailProjection.  # noqa: E501
-        :type: int
-        """
-
-        self._total = total
-
-    @property
-    def size(self):
-        """Gets the size of this PageSentEmailProjection.  # noqa: E501
-
-        Size of page requested  # noqa: E501
-
-        :return: The size of this PageSentEmailProjection.  # noqa: E501
-        :rtype: int
-        """
-        return self._size
-
-    @size.setter
-    def size(self, size):
-        """Sets the size of this PageSentEmailProjection.
-
-        Size of page requested  # noqa: E501
-
-        :param size: The size of this PageSentEmailProjection.  # noqa: E501
-        :type: int
-        """
-        if self.local_vars_configuration.client_side_validation and size is None:  # noqa: E501
-            raise ValueError("Invalid value for `size`, must not be `None`")  # noqa: E501
-
-        self._size = size
-
-    @property
-    def number(self):
-        """Gets the number of this PageSentEmailProjection.  # noqa: E501
-
-        Page number starting at 0  # noqa: E501
-
-        :return: The number of this PageSentEmailProjection.  # noqa: E501
-        :rtype: int
-        """
-        return self._number
-
-    @number.setter
-    def number(self, number):
-        """Sets the number of this PageSentEmailProjection.
-
-        Page number starting at 0  # noqa: E501
-
-        :param number: The number of this PageSentEmailProjection.  # noqa: E501
-        :type: int
-        """
-        if self.local_vars_configuration.client_side_validation and number is None:  # noqa: E501
-            raise ValueError("Invalid value for `number`, must not be `None`")  # noqa: E501
-
-        self._number = number
-
-    @property
-    def number_of_elements(self):
-        """Gets the number_of_elements of this PageSentEmailProjection.  # noqa: E501
-
-        Number of items returned  # noqa: E501
-
-        :return: The number_of_elements of this PageSentEmailProjection.  # noqa: E501
-        :rtype: int
-        """
-        return self._number_of_elements
-
-    @number_of_elements.setter
-    def number_of_elements(self, number_of_elements):
-        """Sets the number_of_elements of this PageSentEmailProjection.
-
-        Number of items returned  # noqa: E501
-
-        :param number_of_elements: The number_of_elements of this PageSentEmailProjection.  # noqa: E501
-        :type: int
-        """
-        if self.local_vars_configuration.client_side_validation and number_of_elements is None:  # noqa: E501
-            raise ValueError("Invalid value for `number_of_elements`, must not be `None`")  # noqa: E501
-
-        self._number_of_elements = number_of_elements
-
-    @property
-    def total_elements(self):
-        """Gets the total_elements of this PageSentEmailProjection.  # noqa: E501
-
-        Total number of items available for querying  # noqa: E501
-
-        :return: The total_elements of this PageSentEmailProjection.  # noqa: E501
-        :rtype: int
-        """
-        return self._total_elements
-
-    @total_elements.setter
-    def total_elements(self, total_elements):
-        """Sets the total_elements of this PageSentEmailProjection.
-
-        Total number of items available for querying  # noqa: E501
-
-        :param total_elements: The total_elements of this PageSentEmailProjection.  # noqa: E501
-        :type: int
-        """
-        if self.local_vars_configuration.client_side_validation and total_elements is None:  # noqa: E501
-            raise ValueError("Invalid value for `total_elements`, must not be `None`")  # noqa: E501
-
-        self._total_elements = total_elements
-
-    @property
     def total_pages(self):
         """Gets the total_pages of this PageSentEmailProjection.  # noqa: E501
 
-        Total number of pages available  # noqa: E501
 
         :return: The total_pages of this PageSentEmailProjection.  # noqa: E501
         :rtype: int
@@ -284,7 +157,6 @@ class PageSentEmailProjection(object):
     def total_pages(self, total_pages):
         """Sets the total_pages of this PageSentEmailProjection.
 
-        Total number of pages available  # noqa: E501
 
         :param total_pages: The total_pages of this PageSentEmailProjection.  # noqa: E501
         :type: int
@@ -293,6 +165,29 @@ class PageSentEmailProjection(object):
             raise ValueError("Invalid value for `total_pages`, must not be `None`")  # noqa: E501
 
         self._total_pages = total_pages
+
+    @property
+    def total_elements(self):
+        """Gets the total_elements of this PageSentEmailProjection.  # noqa: E501
+
+
+        :return: The total_elements of this PageSentEmailProjection.  # noqa: E501
+        :rtype: int
+        """
+        return self._total_elements
+
+    @total_elements.setter
+    def total_elements(self, total_elements):
+        """Sets the total_elements of this PageSentEmailProjection.
+
+
+        :param total_elements: The total_elements of this PageSentEmailProjection.  # noqa: E501
+        :type: int
+        """
+        if self.local_vars_configuration.client_side_validation and total_elements is None:  # noqa: E501
+            raise ValueError("Invalid value for `total_elements`, must not be `None`")  # noqa: E501
+
+        self._total_elements = total_elements
 
     @property
     def last(self):
@@ -316,25 +211,25 @@ class PageSentEmailProjection(object):
         self._last = last
 
     @property
-    def sort(self):
-        """Gets the sort of this PageSentEmailProjection.  # noqa: E501
+    def number_of_elements(self):
+        """Gets the number_of_elements of this PageSentEmailProjection.  # noqa: E501
 
 
-        :return: The sort of this PageSentEmailProjection.  # noqa: E501
-        :rtype: Sort
+        :return: The number_of_elements of this PageSentEmailProjection.  # noqa: E501
+        :rtype: int
         """
-        return self._sort
+        return self._number_of_elements
 
-    @sort.setter
-    def sort(self, sort):
-        """Sets the sort of this PageSentEmailProjection.
+    @number_of_elements.setter
+    def number_of_elements(self, number_of_elements):
+        """Sets the number_of_elements of this PageSentEmailProjection.
 
 
-        :param sort: The sort of this PageSentEmailProjection.  # noqa: E501
-        :type: Sort
+        :param number_of_elements: The number_of_elements of this PageSentEmailProjection.  # noqa: E501
+        :type: int
         """
 
-        self._sort = sort
+        self._number_of_elements = number_of_elements
 
     @property
     def first(self):
@@ -356,6 +251,69 @@ class PageSentEmailProjection(object):
         """
 
         self._first = first
+
+    @property
+    def size(self):
+        """Gets the size of this PageSentEmailProjection.  # noqa: E501
+
+
+        :return: The size of this PageSentEmailProjection.  # noqa: E501
+        :rtype: int
+        """
+        return self._size
+
+    @size.setter
+    def size(self, size):
+        """Sets the size of this PageSentEmailProjection.
+
+
+        :param size: The size of this PageSentEmailProjection.  # noqa: E501
+        :type: int
+        """
+
+        self._size = size
+
+    @property
+    def number(self):
+        """Gets the number of this PageSentEmailProjection.  # noqa: E501
+
+
+        :return: The number of this PageSentEmailProjection.  # noqa: E501
+        :rtype: int
+        """
+        return self._number
+
+    @number.setter
+    def number(self, number):
+        """Sets the number of this PageSentEmailProjection.
+
+
+        :param number: The number of this PageSentEmailProjection.  # noqa: E501
+        :type: int
+        """
+
+        self._number = number
+
+    @property
+    def sort(self):
+        """Gets the sort of this PageSentEmailProjection.  # noqa: E501
+
+
+        :return: The sort of this PageSentEmailProjection.  # noqa: E501
+        :rtype: SortObject
+        """
+        return self._sort
+
+    @sort.setter
+    def sort(self, sort):
+        """Sets the sort of this PageSentEmailProjection.
+
+
+        :param sort: The sort of this PageSentEmailProjection.  # noqa: E501
+        :type: SortObject
+        """
+
+        self._sort = sort
 
     @property
     def empty(self):

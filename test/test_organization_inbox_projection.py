@@ -49,7 +49,8 @@ class TestOrganizationInboxProjection(unittest.TestCase):
                 team_access = True, 
                 inbox_type = 'HTTP_INBOX', 
                 read_only = True, 
-                virtual_inbox = True
+                virtual_inbox = True, 
+                functions_as = 'ALIAS'
             )
         else :
             return OrganizationInboxProjection(

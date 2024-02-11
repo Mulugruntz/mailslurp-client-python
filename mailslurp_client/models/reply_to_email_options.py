@@ -38,6 +38,7 @@ class ReplyToEmailOptions(object):
         'is_html': 'bool',
         '_from': 'str',
         'reply_to': 'str',
+        'custom_headers': 'dict(str, str)',
         'charset': 'str',
         'attachments': 'list[str]',
         'template_variables': 'dict(str, object)',
@@ -52,6 +53,7 @@ class ReplyToEmailOptions(object):
         'is_html': 'isHTML',
         '_from': 'from',
         'reply_to': 'replyTo',
+        'custom_headers': 'customHeaders',
         'charset': 'charset',
         'attachments': 'attachments',
         'template_variables': 'templateVariables',
@@ -61,7 +63,7 @@ class ReplyToEmailOptions(object):
         'html': 'html'
     }
 
-    def __init__(self, body=None, is_html=None, _from=None, reply_to=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, html=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, body=None, is_html=None, _from=None, reply_to=None, custom_headers=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, html=None, local_vars_configuration=None):  # noqa: E501
         """ReplyToEmailOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -71,6 +73,7 @@ class ReplyToEmailOptions(object):
         self._is_html = None
         self.__from = None
         self._reply_to = None
+        self._custom_headers = None
         self._charset = None
         self._attachments = None
         self._template_variables = None
@@ -84,6 +87,7 @@ class ReplyToEmailOptions(object):
         self.is_html = is_html
         self._from = _from
         self.reply_to = reply_to
+        self.custom_headers = custom_headers
         self.charset = charset
         self.attachments = attachments
         self.template_variables = template_variables
@@ -188,6 +192,29 @@ class ReplyToEmailOptions(object):
         """
 
         self._reply_to = reply_to
+
+    @property
+    def custom_headers(self):
+        """Gets the custom_headers of this ReplyToEmailOptions.  # noqa: E501
+
+        Optional custom headers  # noqa: E501
+
+        :return: The custom_headers of this ReplyToEmailOptions.  # noqa: E501
+        :rtype: dict(str, str)
+        """
+        return self._custom_headers
+
+    @custom_headers.setter
+    def custom_headers(self, custom_headers):
+        """Sets the custom_headers of this ReplyToEmailOptions.
+
+        Optional custom headers  # noqa: E501
+
+        :param custom_headers: The custom_headers of this ReplyToEmailOptions.  # noqa: E501
+        :type: dict(str, str)
+        """
+
+        self._custom_headers = custom_headers
 
     @property
     def charset(self):

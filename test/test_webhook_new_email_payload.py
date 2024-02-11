@@ -61,7 +61,8 @@ class TestWebhookNewEmailPayload(unittest.TestCase):
                         name = '0', 
                         content_type = '0', 
                         content_length = 56, 
-                        id = '0', )
+                        id = '0', 
+                        content_id = '0', )
                     ]
             )
         else :
@@ -87,7 +88,8 @@ class TestWebhookNewEmailPayload(unittest.TestCase):
                         name = '0', 
                         content_type = '0', 
                         content_length = 56, 
-                        id = '0', )
+                        id = '0', 
+                        content_id = '0', )
                     ],
         )
 

@@ -29,6 +29,20 @@ class TestEmailVerificationControllerApi(unittest.TestCase):
     def tearDown(self):
         pass
 
+    def test_delete_all_validation_requests(self):
+        """Test case for delete_all_validation_requests
+
+        Delete all validation requests  # noqa: E501
+        """
+        pass
+
+    def test_delete_validation_request(self):
+        """Test case for delete_validation_request
+
+        Delete a validation record  # noqa: E501
+        """
+        pass
+
     def test_get_validation_requests(self):
         """Test case for get_validation_requests
 

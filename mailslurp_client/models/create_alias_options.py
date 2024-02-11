@@ -37,17 +37,21 @@ class CreateAliasOptions(object):
         'email_address': 'str',
         'inbox_id': 'str',
         'name': 'str',
-        'use_threads': 'bool'
+        'use_threads': 'bool',
+        'domain_id': 'str',
+        'verify_email_address': 'bool'
     }
 
     attribute_map = {
         'email_address': 'emailAddress',
         'inbox_id': 'inboxId',
         'name': 'name',
-        'use_threads': 'useThreads'
+        'use_threads': 'useThreads',
+        'domain_id': 'domainId',
+        'verify_email_address': 'verifyEmailAddress'
     }
 
-    def __init__(self, email_address=None, inbox_id=None, name=None, use_threads=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, email_address=None, inbox_id=None, name=None, use_threads=None, domain_id=None, verify_email_address=None, local_vars_configuration=None):  # noqa: E501
         """CreateAliasOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -57,12 +61,16 @@ class CreateAliasOptions(object):
         self._inbox_id = None
         self._name = None
         self._use_threads = None
+        self._domain_id = None
+        self._verify_email_address = None
         self.discriminator = None
 
         self.email_address = email_address
         self.inbox_id = inbox_id
         self.name = name
         self.use_threads = use_threads
+        self.domain_id = domain_id
+        self.verify_email_address = verify_email_address
 
     @property
     def email_address(self):
@@ -159,6 +167,52 @@ class CreateAliasOptions(object):
             raise ValueError("Invalid value for `use_threads`, must not be `None`")  # noqa: E501
 
         self._use_threads = use_threads
+
+    @property
+    def domain_id(self):
+        """Gets the domain_id of this CreateAliasOptions.  # noqa: E501
+
+        Custom domain ID to use when generating alias email addresses  # noqa: E501
+
+        :return: The domain_id of this CreateAliasOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self._domain_id
+
+    @domain_id.setter
+    def domain_id(self, domain_id):
+        """Sets the domain_id of this CreateAliasOptions.
+
+        Custom domain ID to use when generating alias email addresses  # noqa: E501
+
+        :param domain_id: The domain_id of this CreateAliasOptions.  # noqa: E501
+        :type: str
+        """
+
+        self._domain_id = domain_id
+
+    @property
+    def verify_email_address(self):
+        """Gets the verify_email_address of this CreateAliasOptions.  # noqa: E501
+
+        Whether to verify the masked email address exists before sending an email to it  # noqa: E501
+
+        :return: The verify_email_address of this CreateAliasOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._verify_email_address
+
+    @verify_email_address.setter
+    def verify_email_address(self, verify_email_address):
+        """Sets the verify_email_address of this CreateAliasOptions.
+
+        Whether to verify the masked email address exists before sending an email to it  # noqa: E501
+
+        :param verify_email_address: The verify_email_address of this CreateAliasOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._verify_email_address = verify_email_address
 
     def to_dict(self):
         """Returns the model properties as a dict"""

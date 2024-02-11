@@ -49,7 +49,8 @@ class TestInboxPreview(unittest.TestCase):
                 team_access = True, 
                 inbox_type = 'HTTP_INBOX', 
                 virtual_inbox = True, 
-                expires_at = '0'
+                expires_at = '0', 
+                functions_as = 'ALIAS'
             )
         else :
             return InboxPreview(

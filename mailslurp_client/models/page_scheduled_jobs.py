@@ -36,34 +36,32 @@ class PageScheduledJobs(object):
     openapi_types = {
         'content': 'list[ScheduledJob]',
         'pageable': 'PageableObject',
-        'total': 'int',
-        'total_elements': 'int',
         'total_pages': 'int',
+        'total_elements': 'int',
         'last': 'bool',
-        'size': 'int',
-        'number': 'int',
-        'sort': 'Sort',
         'number_of_elements': 'int',
         'first': 'bool',
+        'size': 'int',
+        'number': 'int',
+        'sort': 'SortObject',
         'empty': 'bool'
     }
 
     attribute_map = {
         'content': 'content',
         'pageable': 'pageable',
-        'total': 'total',
-        'total_elements': 'totalElements',
         'total_pages': 'totalPages',
+        'total_elements': 'totalElements',
         'last': 'last',
+        'number_of_elements': 'numberOfElements',
+        'first': 'first',
         'size': 'size',
         'number': 'number',
         'sort': 'sort',
-        'number_of_elements': 'numberOfElements',
-        'first': 'first',
         'empty': 'empty'
     }
 
-    def __init__(self, content=None, pageable=None, total=None, total_elements=None, total_pages=None, last=None, size=None, number=None, sort=None, number_of_elements=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content=None, pageable=None, total_pages=None, total_elements=None, last=None, number_of_elements=None, first=None, size=None, number=None, sort=None, empty=None, local_vars_configuration=None):  # noqa: E501
         """PageScheduledJobs - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -71,15 +69,14 @@ class PageScheduledJobs(object):
 
         self._content = None
         self._pageable = None
-        self._total = None
-        self._total_elements = None
         self._total_pages = None
+        self._total_elements = None
         self._last = None
+        self._number_of_elements = None
+        self._first = None
         self._size = None
         self._number = None
         self._sort = None
-        self._number_of_elements = None
-        self._first = None
         self._empty = None
         self.discriminator = None
 
@@ -87,24 +84,20 @@ class PageScheduledJobs(object):
             self.content = content
         if pageable is not None:
             self.pageable = pageable
-        if total is not None:
-            self.total = total
-        if total_elements is not None:
-            self.total_elements = total_elements
-        if total_pages is not None:
-            self.total_pages = total_pages
+        self.total_pages = total_pages
+        self.total_elements = total_elements
         if last is not None:
             self.last = last
+        if number_of_elements is not None:
+            self.number_of_elements = number_of_elements
+        if first is not None:
+            self.first = first
         if size is not None:
             self.size = size
         if number is not None:
             self.number = number
         if sort is not None:
             self.sort = sort
-        if number_of_elements is not None:
-            self.number_of_elements = number_of_elements
-        if first is not None:
-            self.first = first
         if empty is not None:
             self.empty = empty
 
@@ -151,25 +144,27 @@ class PageScheduledJobs(object):
         self._pageable = pageable
 
     @property
-    def total(self):
-        """Gets the total of this PageScheduledJobs.  # noqa: E501
+    def total_pages(self):
+        """Gets the total_pages of this PageScheduledJobs.  # noqa: E501
 
 
-        :return: The total of this PageScheduledJobs.  # noqa: E501
+        :return: The total_pages of this PageScheduledJobs.  # noqa: E501
         :rtype: int
         """
-        return self._total
+        return self._total_pages
 
-    @total.setter
-    def total(self, total):
-        """Sets the total of this PageScheduledJobs.
+    @total_pages.setter
+    def total_pages(self, total_pages):
+        """Sets the total_pages of this PageScheduledJobs.
 
 
-        :param total: The total of this PageScheduledJobs.  # noqa: E501
+        :param total_pages: The total_pages of this PageScheduledJobs.  # noqa: E501
         :type: int
         """
+        if self.local_vars_configuration.client_side_validation and total_pages is None:  # noqa: E501
+            raise ValueError("Invalid value for `total_pages`, must not be `None`")  # noqa: E501
 
-        self._total = total
+        self._total_pages = total_pages
 
     @property
     def total_elements(self):
@@ -189,29 +184,10 @@ class PageScheduledJobs(object):
         :param total_elements: The total_elements of this PageScheduledJobs.  # noqa: E501
         :type: int
         """
+        if self.local_vars_configuration.client_side_validation and total_elements is None:  # noqa: E501
+            raise ValueError("Invalid value for `total_elements`, must not be `None`")  # noqa: E501
 
         self._total_elements = total_elements
-
-    @property
-    def total_pages(self):
-        """Gets the total_pages of this PageScheduledJobs.  # noqa: E501
-
-
-        :return: The total_pages of this PageScheduledJobs.  # noqa: E501
-        :rtype: int
-        """
-        return self._total_pages
-
-    @total_pages.setter
-    def total_pages(self, total_pages):
-        """Sets the total_pages of this PageScheduledJobs.
-
-
-        :param total_pages: The total_pages of this PageScheduledJobs.  # noqa: E501
-        :type: int
-        """
-
-        self._total_pages = total_pages
 
     @property
     def last(self):
@@ -233,6 +209,48 @@ class PageScheduledJobs(object):
         """
 
         self._last = last
+
+    @property
+    def number_of_elements(self):
+        """Gets the number_of_elements of this PageScheduledJobs.  # noqa: E501
+
+
+        :return: The number_of_elements of this PageScheduledJobs.  # noqa: E501
+        :rtype: int
+        """
+        return self._number_of_elements
+
+    @number_of_elements.setter
+    def number_of_elements(self, number_of_elements):
+        """Sets the number_of_elements of this PageScheduledJobs.
+
+
+        :param number_of_elements: The number_of_elements of this PageScheduledJobs.  # noqa: E501
+        :type: int
+        """
+
+        self._number_of_elements = number_of_elements
+
+    @property
+    def first(self):
+        """Gets the first of this PageScheduledJobs.  # noqa: E501
+
+
+        :return: The first of this PageScheduledJobs.  # noqa: E501
+        :rtype: bool
+        """
+        return self._first
+
+    @first.setter
+    def first(self, first):
+        """Sets the first of this PageScheduledJobs.
+
+
+        :param first: The first of this PageScheduledJobs.  # noqa: E501
+        :type: bool
+        """
+
+        self._first = first
 
     @property
     def size(self):
@@ -282,7 +300,7 @@ class PageScheduledJobs(object):
 
 
         :return: The sort of this PageScheduledJobs.  # noqa: E501
-        :rtype: Sort
+        :rtype: SortObject
         """
         return self._sort
 
@@ -292,52 +310,10 @@ class PageScheduledJobs(object):
 
 
         :param sort: The sort of this PageScheduledJobs.  # noqa: E501
-        :type: Sort
+        :type: SortObject
         """
 
         self._sort = sort
-
-    @property
-    def number_of_elements(self):
-        """Gets the number_of_elements of this PageScheduledJobs.  # noqa: E501
-
-
-        :return: The number_of_elements of this PageScheduledJobs.  # noqa: E501
-        :rtype: int
-        """
-        return self._number_of_elements
-
-    @number_of_elements.setter
-    def number_of_elements(self, number_of_elements):
-        """Sets the number_of_elements of this PageScheduledJobs.
-
-
-        :param number_of_elements: The number_of_elements of this PageScheduledJobs.  # noqa: E501
-        :type: int
-        """
-
-        self._number_of_elements = number_of_elements
-
-    @property
-    def first(self):
-        """Gets the first of this PageScheduledJobs.  # noqa: E501
-
-
-        :return: The first of this PageScheduledJobs.  # noqa: E501
-        :rtype: bool
-        """
-        return self._first
-
-    @first.setter
-    def first(self, first):
-        """Sets the first of this PageScheduledJobs.
-
-
-        :param first: The first of this PageScheduledJobs.  # noqa: E501
-        :type: bool
-        """
-
-        self._first = first
 
     @property
     def empty(self):

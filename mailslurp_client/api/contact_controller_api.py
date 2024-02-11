@@ -275,6 +275,7 @@ class ContactControllerApi(object):
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param datetime since: Filter by created at after the given timestamp
         :param datetime before: Filter by created at before the given timestamp
+        :param str search: Search terms
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -303,6 +304,7 @@ class ContactControllerApi(object):
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param datetime since: Filter by created at after the given timestamp
         :param datetime before: Filter by created at before the given timestamp
+        :param str search: Search terms
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -324,7 +326,8 @@ class ContactControllerApi(object):
             'size',
             'sort',
             'since',
-            'before'
+            'before',
+            'search'
         ]
         all_params.extend(
             [
@@ -359,6 +362,8 @@ class ContactControllerApi(object):
             query_params.append(('since', local_var_params['since']))  # noqa: E501
         if 'before' in local_var_params and local_var_params['before'] is not None:  # noqa: E501
             query_params.append(('before', local_var_params['before']))  # noqa: E501
+        if 'search' in local_var_params and local_var_params['search'] is not None:  # noqa: E501
+            query_params.append(('search', local_var_params['search']))  # noqa: E501
 
         header_params = {}
 
@@ -518,7 +523,7 @@ class ContactControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: list[str]
+        :return: None
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -544,7 +549,7 @@ class ContactControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: tuple(list[str], status_code(int), headers(HTTPHeaderDict))
+        :return: None
                  If the method is called asynchronously,
                  returns the request thread.
         """
@@ -590,10 +595,6 @@ class ContactControllerApi(object):
         local_var_files = {}
 
         body_params = None
-        # HTTP header `Accept`
-        header_params['Accept'] = self.api_client.select_header_accept(
-            ['*/*'])  # noqa: E501
-
         # Authentication setting
         auth_settings = ['API_KEY']  # noqa: E501
 
@@ -605,7 +606,7 @@ class ContactControllerApi(object):
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type='list[str]',  # noqa: E501
+            response_type=None,  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get('async_req'),
             _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501

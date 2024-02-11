@@ -40,7 +40,9 @@ class TestCreateAliasOptions(unittest.TestCase):
                 email_address = '0', 
                 inbox_id = '0', 
                 name = '0', 
-                use_threads = True
+                use_threads = True, 
+                domain_id = '0', 
+                verify_email_address = True
             )
         else :
             return CreateAliasOptions(

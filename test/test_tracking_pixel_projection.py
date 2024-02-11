@@ -37,22 +37,22 @@ class TestTrackingPixelProjection(unittest.TestCase):
         # model = mailslurp_client.models.tracking_pixel_projection.TrackingPixelProjection()  # noqa: E501
         if include_optional :
             return TrackingPixelProjection(
-                name = '0', 
-                id = '0', 
                 inbox_id = '0', 
                 user_id = '0', 
                 sent_email_id = '0', 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 recipient = '0', 
                 seen = True, 
-                seen_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                seen_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                name = '0', 
+                id = '0'
             )
         else :
             return TrackingPixelProjection(
-                id = '0',
                 user_id = '0',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 seen = True,
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                id = '0',
         )
 
     def testTrackingPixelProjection(self):

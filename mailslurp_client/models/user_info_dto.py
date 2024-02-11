@@ -166,7 +166,7 @@ class UserInfoDto(object):
         :param subscription_type: The subscription_type of this UserInfoDto.  # noqa: E501
         :type: str
         """
-        allowed_values = ["PRO_MONTHLY", "STARTER", "TEAM", "ENTERPRISE"]  # noqa: E501
+        allowed_values = ["PRO_MONTHLY", "STARTER", "PRO", "TEAM", "ENTERPRISE"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and subscription_type not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `subscription_type` ({0}), must be one of {1}"  # noqa: E501

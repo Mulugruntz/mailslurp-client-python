@@ -71,6 +71,20 @@ class TestAliasControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_thread(self):
+        """Test case for get_thread
+
+        Get a thread  # noqa: E501
+        """
+        pass
+
+    def test_get_threads_paginated(self):
+        """Test case for get_threads_paginated
+
+        Get all threads  # noqa: E501
+        """
+        pass
+
     def test_reply_to_alias_email(self):
         """Test case for reply_to_alias_email
 

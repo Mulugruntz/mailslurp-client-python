@@ -211,6 +211,7 @@ class InboxControllerApi(object):
         :param bool use_short_address: Use a shorter email address under 31 characters
         :param str domain_id: ID of custom domain to use for email address.
         :param str domain_name: FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the `emailAddress` option instead to specify the full custom inbox.
+        :param str prefix: Prefix to add before the email address for easier labelling or identification.
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -249,6 +250,7 @@ class InboxControllerApi(object):
         :param bool use_short_address: Use a shorter email address under 31 characters
         :param str domain_id: ID of custom domain to use for email address.
         :param str domain_name: FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the `emailAddress` option instead to specify the full custom inbox.
+        :param str prefix: Prefix to add before the email address for easier labelling or identification.
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -279,7 +281,8 @@ class InboxControllerApi(object):
             &#39;virtual_inbox&#39;,
             &#39;use_short_address&#39;,
             &#39;domain_id&#39;,
-            &#39;domain_name&#39;
+            &#39;domain_name&#39;,
+            &#39;prefix&#39;
         ]
         all_params.extend(
             [
@@ -333,6 +336,8 @@ class InboxControllerApi(object):
             query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
         if &#39;domain_name&#39; in local_var_params and local_var_params[&#39;domain_name&#39;] is not None:  # noqa: E501
             query_params.append((&#39;domainName&#39;, local_var_params[&#39;domain_name&#39;]))  # noqa: E501
+        if &#39;prefix&#39; in local_var_params and local_var_params[&#39;prefix&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;prefix&#39;, local_var_params[&#39;prefix&#39;]))  # noqa: E501
 
         header_params = {}
 
@@ -922,6 +927,336 @@ class InboxControllerApi(object):
             _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
             collection_formats=collection_formats)
 
+    def delete_all_inboxes_by_description(self, description, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete inboxes by description  # noqa: E501
+
+        Permanently delete all inboxes by description  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_all_inboxes_by_description(description, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str description: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.delete_all_inboxes_by_description_with_http_info(description, **kwargs)  # noqa: E501
+
+    def delete_all_inboxes_by_description_with_http_info(self, description, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete inboxes by description  # noqa: E501
+
+        Permanently delete all inboxes by description  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_all_inboxes_by_description_with_http_info(description, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str description: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;description&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method delete_all_inboxes_by_description&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;description&#39; is set
+        if self.api_client.client_side_validation and (&#39;description&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;description&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `description` when calling `delete_all_inboxes_by_description`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;description&#39; in local_var_params and local_var_params[&#39;description&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;description&#39;, local_var_params[&#39;description&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/inboxes/by-description&#39;, &#39;DELETE&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def delete_all_inboxes_by_name(self, name, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete inboxes by name  # noqa: E501
+
+        Permanently delete all inboxes by name  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_all_inboxes_by_name(name, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str name: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.delete_all_inboxes_by_name_with_http_info(name, **kwargs)  # noqa: E501
+
+    def delete_all_inboxes_by_name_with_http_info(self, name, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete inboxes by name  # noqa: E501
+
+        Permanently delete all inboxes by name  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_all_inboxes_by_name_with_http_info(name, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str name: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;name&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method delete_all_inboxes_by_name&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;name&#39; is set
+        if self.api_client.client_side_validation and (&#39;name&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;name&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `name` when calling `delete_all_inboxes_by_name`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;name&#39; in local_var_params and local_var_params[&#39;name&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;name&#39;, local_var_params[&#39;name&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/inboxes/by-name&#39;, &#39;DELETE&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def delete_all_inboxes_by_tag(self, tag, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete inboxes by tag  # noqa: E501
+
+        Permanently delete all inboxes by tag  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_all_inboxes_by_tag(tag, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str tag: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.delete_all_inboxes_by_tag_with_http_info(tag, **kwargs)  # noqa: E501
+
+    def delete_all_inboxes_by_tag_with_http_info(self, tag, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete inboxes by tag  # noqa: E501
+
+        Permanently delete all inboxes by tag  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_all_inboxes_by_tag_with_http_info(tag, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str tag: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;tag&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method delete_all_inboxes_by_tag&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;tag&#39; is set
+        if self.api_client.client_side_validation and (&#39;tag&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;tag&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `tag` when calling `delete_all_inboxes_by_tag`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;tag&#39; in local_var_params and local_var_params[&#39;tag&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;tag&#39;, local_var_params[&#39;tag&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/inboxes/by-tag&#39;, &#39;DELETE&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
     def delete_inbox(self, inbox_id, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Delete inbox  # noqa: E501
 
@@ -1281,6 +1616,7 @@ class InboxControllerApi(object):
         :param datetime since: Optional filter by created after given date time
         :param datetime before: Optional filter by created before given date time
         :param str inbox_type: Optional filter by inbox type
+        :param str inbox_function: Optional filter by inbox function
         :param str domain_id: Optional domain ID filter
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -1316,6 +1652,7 @@ class InboxControllerApi(object):
         :param datetime since: Optional filter by created after given date time
         :param datetime before: Optional filter by created before given date time
         :param str inbox_type: Optional filter by inbox type
+        :param str inbox_function: Optional filter by inbox function
         :param str domain_id: Optional domain ID filter
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -1344,6 +1681,7 @@ class InboxControllerApi(object):
             &#39;since&#39;,
             &#39;before&#39;,
             &#39;inbox_type&#39;,
+            &#39;inbox_function&#39;,
             &#39;domain_id&#39;
         ]
         all_params.extend(
@@ -1389,6 +1727,8 @@ class InboxControllerApi(object):
             query_params.append((&#39;before&#39;, local_var_params[&#39;before&#39;]))  # noqa: E501
         if &#39;inbox_type&#39; in local_var_params and local_var_params[&#39;inbox_type&#39;] is not None:  # noqa: E501
             query_params.append((&#39;inboxType&#39;, local_var_params[&#39;inbox_type&#39;]))  # noqa: E501
+        if &#39;inbox_function&#39; in local_var_params and local_var_params[&#39;inbox_function&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxFunction&#39;, local_var_params[&#39;inbox_function&#39;]))  # noqa: E501
         if &#39;domain_id&#39; in local_var_params and local_var_params[&#39;domain_id&#39;] is not None:  # noqa: E501
             query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
 
@@ -1407,6 +1747,171 @@ class InboxControllerApi(object):
 
         return self.api_client.call_api(
             &#39;/inboxes/paginated&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;PageInboxProjection&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def get_all_inboxes_offset_paginated(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;List All Inboxes Offset Paginated  # noqa: E501
+
+        List inboxes in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_all_inboxes_offset_paginated(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param int page: Optional page index in list pagination
+        :param int size: Optional page size in list pagination
+        :param str sort: Optional createdAt sort direction ASC or DESC
+        :param bool favourite: Optionally filter results for favourites only
+        :param str search: Optionally filter by search words partial matching ID, tags, name, and email address
+        :param str tag: Optionally filter by tags. Will return inboxes that include given tags
+        :param bool team_access: DEPRECATED. Optionally filter by team access.
+        :param datetime since: Optional filter by created after given date time
+        :param datetime before: Optional filter by created before given date time
+        :param str inbox_type: Optional filter by inbox type
+        :param str inbox_function: Optional filter by inbox function
+        :param str domain_id: Optional domain ID filter
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: PageInboxProjection
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_all_inboxes_offset_paginated_with_http_info(**kwargs)  # noqa: E501
+
+    def get_all_inboxes_offset_paginated_with_http_info(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;List All Inboxes Offset Paginated  # noqa: E501
+
+        List inboxes in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_all_inboxes_offset_paginated_with_http_info(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param int page: Optional page index in list pagination
+        :param int size: Optional page size in list pagination
+        :param str sort: Optional createdAt sort direction ASC or DESC
+        :param bool favourite: Optionally filter results for favourites only
+        :param str search: Optionally filter by search words partial matching ID, tags, name, and email address
+        :param str tag: Optionally filter by tags. Will return inboxes that include given tags
+        :param bool team_access: DEPRECATED. Optionally filter by team access.
+        :param datetime since: Optional filter by created after given date time
+        :param datetime before: Optional filter by created before given date time
+        :param str inbox_type: Optional filter by inbox type
+        :param str inbox_function: Optional filter by inbox function
+        :param str domain_id: Optional domain ID filter
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(PageInboxProjection, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;page&#39;,
+            &#39;size&#39;,
+            &#39;sort&#39;,
+            &#39;favourite&#39;,
+            &#39;search&#39;,
+            &#39;tag&#39;,
+            &#39;team_access&#39;,
+            &#39;since&#39;,
+            &#39;before&#39;,
+            &#39;inbox_type&#39;,
+            &#39;inbox_function&#39;,
+            &#39;domain_id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_all_inboxes_offset_paginated&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;page&#39; in local_var_params and local_var_params[&#39;page&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;page&#39;, local_var_params[&#39;page&#39;]))  # noqa: E501
+        if &#39;size&#39; in local_var_params and local_var_params[&#39;size&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;size&#39;, local_var_params[&#39;size&#39;]))  # noqa: E501
+        if &#39;sort&#39; in local_var_params and local_var_params[&#39;sort&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;sort&#39;, local_var_params[&#39;sort&#39;]))  # noqa: E501
+        if &#39;favourite&#39; in local_var_params and local_var_params[&#39;favourite&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;favourite&#39;, local_var_params[&#39;favourite&#39;]))  # noqa: E501
+        if &#39;search&#39; in local_var_params and local_var_params[&#39;search&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;search&#39;, local_var_params[&#39;search&#39;]))  # noqa: E501
+        if &#39;tag&#39; in local_var_params and local_var_params[&#39;tag&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;tag&#39;, local_var_params[&#39;tag&#39;]))  # noqa: E501
+        if &#39;team_access&#39; in local_var_params and local_var_params[&#39;team_access&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;teamAccess&#39;, local_var_params[&#39;team_access&#39;]))  # noqa: E501
+        if &#39;since&#39; in local_var_params and local_var_params[&#39;since&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;since&#39;, local_var_params[&#39;since&#39;]))  # noqa: E501
+        if &#39;before&#39; in local_var_params and local_var_params[&#39;before&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;before&#39;, local_var_params[&#39;before&#39;]))  # noqa: E501
+        if &#39;inbox_type&#39; in local_var_params and local_var_params[&#39;inbox_type&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxType&#39;, local_var_params[&#39;inbox_type&#39;]))  # noqa: E501
+        if &#39;inbox_function&#39; in local_var_params and local_var_params[&#39;inbox_function&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxFunction&#39;, local_var_params[&#39;inbox_function&#39;]))  # noqa: E501
+        if &#39;domain_id&#39; in local_var_params and local_var_params[&#39;domain_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/inboxes/offset-paginated&#39;, &#39;GET&#39;,
             path_params,
             query_params,
             header_params,
@@ -3937,6 +4442,124 @@ class InboxControllerApi(object):
             post_params=form_params,
             files=local_var_files,
             response_type=&#39;PageTrackingPixelProjection&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def search_inboxes(self, search_inboxes_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Search all inboxes and return matching inboxes  # noqa: E501
+
+        Search inboxes and return in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.search_inboxes(search_inboxes_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param SearchInboxesOptions search_inboxes_options: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: PageInboxProjection
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.search_inboxes_with_http_info(search_inboxes_options, **kwargs)  # noqa: E501
+
+    def search_inboxes_with_http_info(self, search_inboxes_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Search all inboxes and return matching inboxes  # noqa: E501
+
+        Search inboxes and return in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.search_inboxes_with_http_info(search_inboxes_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param SearchInboxesOptions search_inboxes_options: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(PageInboxProjection, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;search_inboxes_options&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method search_inboxes&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;search_inboxes_options&#39; is set
+        if self.api_client.client_side_validation and (&#39;search_inboxes_options&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;search_inboxes_options&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `search_inboxes_options` when calling `search_inboxes`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if &#39;search_inboxes_options&#39; in local_var_params:
+            body_params = local_var_params[&#39;search_inboxes_options&#39;]
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # HTTP header `Content-Type`
+        header_params[&#39;Content-Type&#39;] = self.api_client.select_header_content_type(  # noqa: E501
+            [&#39;application/json&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/inboxes/search&#39;, &#39;POST&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;PageInboxProjection&#39;,  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get(&#39;async_req&#39;),
             _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
@@ -5131,6 +5754,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param bool use_short_address: Use a shorter email address under 31 characters
         :param str domain_id: ID of custom domain to use for email address.
         :param str domain_name: FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the `emailAddress` option instead to specify the full custom inbox.
+        :param str prefix: Prefix to add before the email address for easier labelling or identification.
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -5169,6 +5793,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param bool use_short_address: Use a shorter email address under 31 characters
         :param str domain_id: ID of custom domain to use for email address.
         :param str domain_name: FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the `emailAddress` option instead to specify the full custom inbox.
+        :param str prefix: Prefix to add before the email address for easier labelling or identification.
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -5199,7 +5824,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             &#39;virtual_inbox&#39;,
             &#39;use_short_address&#39;,
             &#39;domain_id&#39;,
-            &#39;domain_name&#39;
+            &#39;domain_name&#39;,
+            &#39;prefix&#39;
         ]
         all_params.extend(
             [
@@ -5253,6 +5879,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
         if &#39;domain_name&#39; in local_var_params and local_var_params[&#39;domain_name&#39;] is not None:  # noqa: E501
             query_params.append((&#39;domainName&#39;, local_var_params[&#39;domain_name&#39;]))  # noqa: E501
+        if &#39;prefix&#39; in local_var_params and local_var_params[&#39;prefix&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;prefix&#39;, local_var_params[&#39;prefix&#39;]))  # noqa: E501
 
         header_params = {}
 
@@ -5842,6 +6470,336 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
             collection_formats=collection_formats)
 
+    def delete_all_inboxes_by_description(self, description, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete inboxes by description  # noqa: E501
+
+        Permanently delete all inboxes by description  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_all_inboxes_by_description(description, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str description: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.delete_all_inboxes_by_description_with_http_info(description, **kwargs)  # noqa: E501
+
+    def delete_all_inboxes_by_description_with_http_info(self, description, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete inboxes by description  # noqa: E501
+
+        Permanently delete all inboxes by description  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_all_inboxes_by_description_with_http_info(description, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str description: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;description&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method delete_all_inboxes_by_description&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;description&#39; is set
+        if self.api_client.client_side_validation and (&#39;description&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;description&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `description` when calling `delete_all_inboxes_by_description`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;description&#39; in local_var_params and local_var_params[&#39;description&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;description&#39;, local_var_params[&#39;description&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/inboxes/by-description&#39;, &#39;DELETE&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def delete_all_inboxes_by_name(self, name, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete inboxes by name  # noqa: E501
+
+        Permanently delete all inboxes by name  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_all_inboxes_by_name(name, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str name: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.delete_all_inboxes_by_name_with_http_info(name, **kwargs)  # noqa: E501
+
+    def delete_all_inboxes_by_name_with_http_info(self, name, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete inboxes by name  # noqa: E501
+
+        Permanently delete all inboxes by name  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_all_inboxes_by_name_with_http_info(name, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str name: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;name&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method delete_all_inboxes_by_name&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;name&#39; is set
+        if self.api_client.client_side_validation and (&#39;name&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;name&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `name` when calling `delete_all_inboxes_by_name`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;name&#39; in local_var_params and local_var_params[&#39;name&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;name&#39;, local_var_params[&#39;name&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/inboxes/by-name&#39;, &#39;DELETE&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def delete_all_inboxes_by_tag(self, tag, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete inboxes by tag  # noqa: E501
+
+        Permanently delete all inboxes by tag  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_all_inboxes_by_tag(tag, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str tag: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.delete_all_inboxes_by_tag_with_http_info(tag, **kwargs)  # noqa: E501
+
+    def delete_all_inboxes_by_tag_with_http_info(self, tag, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete inboxes by tag  # noqa: E501
+
+        Permanently delete all inboxes by tag  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_all_inboxes_by_tag_with_http_info(tag, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str tag: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;tag&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method delete_all_inboxes_by_tag&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;tag&#39; is set
+        if self.api_client.client_side_validation and (&#39;tag&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;tag&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `tag` when calling `delete_all_inboxes_by_tag`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;tag&#39; in local_var_params and local_var_params[&#39;tag&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;tag&#39;, local_var_params[&#39;tag&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/inboxes/by-tag&#39;, &#39;DELETE&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
     def delete_inbox(self, inbox_id, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Delete inbox  # noqa: E501
 
@@ -6201,6 +7159,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param datetime since: Optional filter by created after given date time
         :param datetime before: Optional filter by created before given date time
         :param str inbox_type: Optional filter by inbox type
+        :param str inbox_function: Optional filter by inbox function
         :param str domain_id: Optional domain ID filter
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -6236,6 +7195,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param datetime since: Optional filter by created after given date time
         :param datetime before: Optional filter by created before given date time
         :param str inbox_type: Optional filter by inbox type
+        :param str inbox_function: Optional filter by inbox function
         :param str domain_id: Optional domain ID filter
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -6264,6 +7224,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             &#39;since&#39;,
             &#39;before&#39;,
             &#39;inbox_type&#39;,
+            &#39;inbox_function&#39;,
             &#39;domain_id&#39;
         ]
         all_params.extend(
@@ -6309,6 +7270,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             query_params.append((&#39;before&#39;, local_var_params[&#39;before&#39;]))  # noqa: E501
         if &#39;inbox_type&#39; in local_var_params and local_var_params[&#39;inbox_type&#39;] is not None:  # noqa: E501
             query_params.append((&#39;inboxType&#39;, local_var_params[&#39;inbox_type&#39;]))  # noqa: E501
+        if &#39;inbox_function&#39; in local_var_params and local_var_params[&#39;inbox_function&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxFunction&#39;, local_var_params[&#39;inbox_function&#39;]))  # noqa: E501
         if &#39;domain_id&#39; in local_var_params and local_var_params[&#39;domain_id&#39;] is not None:  # noqa: E501
             query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
 
@@ -6327,6 +7290,171 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
 
         return self.api_client.call_api(
             &#39;/inboxes/paginated&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;PageInboxProjection&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def get_all_inboxes_offset_paginated(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;List All Inboxes Offset Paginated  # noqa: E501
+
+        List inboxes in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_all_inboxes_offset_paginated(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param int page: Optional page index in list pagination
+        :param int size: Optional page size in list pagination
+        :param str sort: Optional createdAt sort direction ASC or DESC
+        :param bool favourite: Optionally filter results for favourites only
+        :param str search: Optionally filter by search words partial matching ID, tags, name, and email address
+        :param str tag: Optionally filter by tags. Will return inboxes that include given tags
+        :param bool team_access: DEPRECATED. Optionally filter by team access.
+        :param datetime since: Optional filter by created after given date time
+        :param datetime before: Optional filter by created before given date time
+        :param str inbox_type: Optional filter by inbox type
+        :param str inbox_function: Optional filter by inbox function
+        :param str domain_id: Optional domain ID filter
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: PageInboxProjection
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_all_inboxes_offset_paginated_with_http_info(**kwargs)  # noqa: E501
+
+    def get_all_inboxes_offset_paginated_with_http_info(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;List All Inboxes Offset Paginated  # noqa: E501
+
+        List inboxes in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_all_inboxes_offset_paginated_with_http_info(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param int page: Optional page index in list pagination
+        :param int size: Optional page size in list pagination
+        :param str sort: Optional createdAt sort direction ASC or DESC
+        :param bool favourite: Optionally filter results for favourites only
+        :param str search: Optionally filter by search words partial matching ID, tags, name, and email address
+        :param str tag: Optionally filter by tags. Will return inboxes that include given tags
+        :param bool team_access: DEPRECATED. Optionally filter by team access.
+        :param datetime since: Optional filter by created after given date time
+        :param datetime before: Optional filter by created before given date time
+        :param str inbox_type: Optional filter by inbox type
+        :param str inbox_function: Optional filter by inbox function
+        :param str domain_id: Optional domain ID filter
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(PageInboxProjection, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;page&#39;,
+            &#39;size&#39;,
+            &#39;sort&#39;,
+            &#39;favourite&#39;,
+            &#39;search&#39;,
+            &#39;tag&#39;,
+            &#39;team_access&#39;,
+            &#39;since&#39;,
+            &#39;before&#39;,
+            &#39;inbox_type&#39;,
+            &#39;inbox_function&#39;,
+            &#39;domain_id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_all_inboxes_offset_paginated&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;page&#39; in local_var_params and local_var_params[&#39;page&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;page&#39;, local_var_params[&#39;page&#39;]))  # noqa: E501
+        if &#39;size&#39; in local_var_params and local_var_params[&#39;size&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;size&#39;, local_var_params[&#39;size&#39;]))  # noqa: E501
+        if &#39;sort&#39; in local_var_params and local_var_params[&#39;sort&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;sort&#39;, local_var_params[&#39;sort&#39;]))  # noqa: E501
+        if &#39;favourite&#39; in local_var_params and local_var_params[&#39;favourite&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;favourite&#39;, local_var_params[&#39;favourite&#39;]))  # noqa: E501
+        if &#39;search&#39; in local_var_params and local_var_params[&#39;search&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;search&#39;, local_var_params[&#39;search&#39;]))  # noqa: E501
+        if &#39;tag&#39; in local_var_params and local_var_params[&#39;tag&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;tag&#39;, local_var_params[&#39;tag&#39;]))  # noqa: E501
+        if &#39;team_access&#39; in local_var_params and local_var_params[&#39;team_access&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;teamAccess&#39;, local_var_params[&#39;team_access&#39;]))  # noqa: E501
+        if &#39;since&#39; in local_var_params and local_var_params[&#39;since&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;since&#39;, local_var_params[&#39;since&#39;]))  # noqa: E501
+        if &#39;before&#39; in local_var_params and local_var_params[&#39;before&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;before&#39;, local_var_params[&#39;before&#39;]))  # noqa: E501
+        if &#39;inbox_type&#39; in local_var_params and local_var_params[&#39;inbox_type&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxType&#39;, local_var_params[&#39;inbox_type&#39;]))  # noqa: E501
+        if &#39;inbox_function&#39; in local_var_params and local_var_params[&#39;inbox_function&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxFunction&#39;, local_var_params[&#39;inbox_function&#39;]))  # noqa: E501
+        if &#39;domain_id&#39; in local_var_params and local_var_params[&#39;domain_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/inboxes/offset-paginated&#39;, &#39;GET&#39;,
             path_params,
             query_params,
             header_params,
@@ -8857,6 +9985,124 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             post_params=form_params,
             files=local_var_files,
             response_type=&#39;PageTrackingPixelProjection&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def search_inboxes(self, search_inboxes_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Search all inboxes and return matching inboxes  # noqa: E501
+
+        Search inboxes and return in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.search_inboxes(search_inboxes_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param SearchInboxesOptions search_inboxes_options: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: PageInboxProjection
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.search_inboxes_with_http_info(search_inboxes_options, **kwargs)  # noqa: E501
+
+    def search_inboxes_with_http_info(self, search_inboxes_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Search all inboxes and return matching inboxes  # noqa: E501
+
+        Search inboxes and return in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.search_inboxes_with_http_info(search_inboxes_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param SearchInboxesOptions search_inboxes_options: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(PageInboxProjection, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;search_inboxes_options&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method search_inboxes&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;search_inboxes_options&#39; is set
+        if self.api_client.client_side_validation and (&#39;search_inboxes_options&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;search_inboxes_options&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `search_inboxes_options` when calling `search_inboxes`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if &#39;search_inboxes_options&#39; in local_var_params:
+            body_params = local_var_params[&#39;search_inboxes_options&#39;]
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # HTTP header `Content-Type`
+        header_params[&#39;Content-Type&#39;] = self.api_client.select_header_content_type(  # noqa: E501
+            [&#39;application/json&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/inboxes/search&#39;, &#39;POST&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;PageInboxProjection&#39;,  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get(&#39;async_req&#39;),
             _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
@@ -10085,6 +11331,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param bool use_short_address: Use a shorter email address under 31 characters
 :param str domain_id: ID of custom domain to use for email address.
 :param str domain_name: FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the <code>emailAddress</code> option instead to specify the full custom inbox.
+:param str prefix: Prefix to add before the email address for easier labelling or identification.
 :param _preload_content: if False, the urllib3.HTTPResponse object will
 be returned without reading/decoding response
 data. Default is True.
@@ -10123,6 +11370,7 @@ returns the request thread.</p></div>
     :param bool use_short_address: Use a shorter email address under 31 characters
     :param str domain_id: ID of custom domain to use for email address.
     :param str domain_name: FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the `emailAddress` option instead to specify the full custom inbox.
+    :param str prefix: Prefix to add before the email address for easier labelling or identification.
     :param _preload_content: if False, the urllib3.HTTPResponse object will
                              be returned without reading/decoding response
                              data. Default is True.
@@ -10516,6 +11764,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param bool use_short_address: Use a shorter email address under 31 characters
 :param str domain_id: ID of custom domain to use for email address.
 :param str domain_name: FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the <code>emailAddress</code> option instead to specify the full custom inbox.
+:param str prefix: Prefix to add before the email address for easier labelling or identification.
 :param _return_http_data_only: response data without head status code
 and headers
 :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -10556,6 +11805,7 @@ returns the request thread.</p></div>
     :param bool use_short_address: Use a shorter email address under 31 characters
     :param str domain_id: ID of custom domain to use for email address.
     :param str domain_name: FQDN domain name for the domain you have verified. Will be appended with a randomly assigned recipient name. Use the `emailAddress` option instead to specify the full custom inbox.
+    :param str prefix: Prefix to add before the email address for easier labelling or identification.
     :param _return_http_data_only: response data without head status code
                                    and headers
     :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -10586,7 +11836,8 @@ returns the request thread.</p></div>
         &#39;virtual_inbox&#39;,
         &#39;use_short_address&#39;,
         &#39;domain_id&#39;,
-        &#39;domain_name&#39;
+        &#39;domain_name&#39;,
+        &#39;prefix&#39;
     ]
     all_params.extend(
         [
@@ -10640,6 +11891,8 @@ returns the request thread.</p></div>
         query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
     if &#39;domain_name&#39; in local_var_params and local_var_params[&#39;domain_name&#39;] is not None:  # noqa: E501
         query_params.append((&#39;domainName&#39;, local_var_params[&#39;domain_name&#39;]))  # noqa: E501
+    if &#39;prefix&#39; in local_var_params and local_var_params[&#39;prefix&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;prefix&#39;, local_var_params[&#39;prefix&#39;]))  # noqa: E501
 
     header_params = {}
 
@@ -11074,6 +12327,522 @@ returns the request thread.</p></div>
     &#34;&#34;&#34;
     kwargs[&#39;_return_http_data_only&#39;] = True
     return self.delete_all_inboxes_with_http_info(**kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_description"><code class="name flex">
+<span>def <span class="ident">delete_all_inboxes_by_description</span></span>(<span>self, description, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Delete inboxes by description
+# noqa: E501</p>
+<p>Permanently delete all inboxes by description
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.delete_all_inboxes_by_description(description, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str description: (required)
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: None
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def delete_all_inboxes_by_description(self, description, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Delete inboxes by description  # noqa: E501
+
+    Permanently delete all inboxes by description  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.delete_all_inboxes_by_description(description, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str description: (required)
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: None
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.delete_all_inboxes_by_description_with_http_info(description, **kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_description_with_http_info"><code class="name flex">
+<span>def <span class="ident">delete_all_inboxes_by_description_with_http_info</span></span>(<span>self, description, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Delete inboxes by description
+# noqa: E501</p>
+<p>Permanently delete all inboxes by description
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.delete_all_inboxes_by_description_with_http_info(description, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str description: (required)
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: None
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def delete_all_inboxes_by_description_with_http_info(self, description, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Delete inboxes by description  # noqa: E501
+
+    Permanently delete all inboxes by description  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.delete_all_inboxes_by_description_with_http_info(description, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str description: (required)
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: None
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;description&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method delete_all_inboxes_by_description&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+    # verify the required parameter &#39;description&#39; is set
+    if self.api_client.client_side_validation and (&#39;description&#39; not in local_var_params or  # noqa: E501
+                                                    local_var_params[&#39;description&#39;] is None):  # noqa: E501
+        raise ApiValueError(&#34;Missing the required parameter `description` when calling `delete_all_inboxes_by_description`&#34;)  # noqa: E501
+
+    collection_formats = {}
+
+    path_params = {}
+
+    query_params = []
+    if &#39;description&#39; in local_var_params and local_var_params[&#39;description&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;description&#39;, local_var_params[&#39;description&#39;]))  # noqa: E501
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/inboxes/by-description&#39;, &#39;DELETE&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=None,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_name"><code class="name flex">
+<span>def <span class="ident">delete_all_inboxes_by_name</span></span>(<span>self, name, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Delete inboxes by name
+# noqa: E501</p>
+<p>Permanently delete all inboxes by name
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.delete_all_inboxes_by_name(name, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str name: (required)
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: None
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def delete_all_inboxes_by_name(self, name, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Delete inboxes by name  # noqa: E501
+
+    Permanently delete all inboxes by name  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.delete_all_inboxes_by_name(name, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str name: (required)
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: None
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.delete_all_inboxes_by_name_with_http_info(name, **kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_name_with_http_info"><code class="name flex">
+<span>def <span class="ident">delete_all_inboxes_by_name_with_http_info</span></span>(<span>self, name, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Delete inboxes by name
+# noqa: E501</p>
+<p>Permanently delete all inboxes by name
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.delete_all_inboxes_by_name_with_http_info(name, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str name: (required)
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: None
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def delete_all_inboxes_by_name_with_http_info(self, name, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Delete inboxes by name  # noqa: E501
+
+    Permanently delete all inboxes by name  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.delete_all_inboxes_by_name_with_http_info(name, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str name: (required)
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: None
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;name&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method delete_all_inboxes_by_name&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+    # verify the required parameter &#39;name&#39; is set
+    if self.api_client.client_side_validation and (&#39;name&#39; not in local_var_params or  # noqa: E501
+                                                    local_var_params[&#39;name&#39;] is None):  # noqa: E501
+        raise ApiValueError(&#34;Missing the required parameter `name` when calling `delete_all_inboxes_by_name`&#34;)  # noqa: E501
+
+    collection_formats = {}
+
+    path_params = {}
+
+    query_params = []
+    if &#39;name&#39; in local_var_params and local_var_params[&#39;name&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;name&#39;, local_var_params[&#39;name&#39;]))  # noqa: E501
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/inboxes/by-name&#39;, &#39;DELETE&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=None,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_tag"><code class="name flex">
+<span>def <span class="ident">delete_all_inboxes_by_tag</span></span>(<span>self, tag, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Delete inboxes by tag
+# noqa: E501</p>
+<p>Permanently delete all inboxes by tag
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.delete_all_inboxes_by_tag(tag, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str tag: (required)
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: None
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def delete_all_inboxes_by_tag(self, tag, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Delete inboxes by tag  # noqa: E501
+
+    Permanently delete all inboxes by tag  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.delete_all_inboxes_by_tag(tag, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str tag: (required)
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: None
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.delete_all_inboxes_by_tag_with_http_info(tag, **kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_tag_with_http_info"><code class="name flex">
+<span>def <span class="ident">delete_all_inboxes_by_tag_with_http_info</span></span>(<span>self, tag, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Delete inboxes by tag
+# noqa: E501</p>
+<p>Permanently delete all inboxes by tag
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.delete_all_inboxes_by_tag_with_http_info(tag, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str tag: (required)
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: None
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def delete_all_inboxes_by_tag_with_http_info(self, tag, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Delete inboxes by tag  # noqa: E501
+
+    Permanently delete all inboxes by tag  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.delete_all_inboxes_by_tag_with_http_info(tag, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str tag: (required)
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: None
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;tag&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method delete_all_inboxes_by_tag&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+    # verify the required parameter &#39;tag&#39; is set
+    if self.api_client.client_side_validation and (&#39;tag&#39; not in local_var_params or  # noqa: E501
+                                                    local_var_params[&#39;tag&#39;] is None):  # noqa: E501
+        raise ApiValueError(&#34;Missing the required parameter `tag` when calling `delete_all_inboxes_by_tag`&#34;)  # noqa: E501
+
+    collection_formats = {}
+
+    path_params = {}
+
+    query_params = []
+    if &#39;tag&#39; in local_var_params and local_var_params[&#39;tag&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;tag&#39;, local_var_params[&#39;tag&#39;]))  # noqa: E501
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/inboxes/by-tag&#39;, &#39;DELETE&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=None,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
 </details>
 </dd>
 <dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_with_http_info"><code class="name flex">
@@ -11735,6 +13504,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param datetime since: Optional filter by created after given date time
 :param datetime before: Optional filter by created before given date time
 :param str inbox_type: Optional filter by inbox type
+:param str inbox_function: Optional filter by inbox function
 :param str domain_id: Optional domain ID filter
 :param _preload_content: if False, the urllib3.HTTPResponse object will
 be returned without reading/decoding response
@@ -11770,6 +13540,7 @@ returns the request thread.</p></div>
     :param datetime since: Optional filter by created after given date time
     :param datetime before: Optional filter by created before given date time
     :param str inbox_type: Optional filter by inbox type
+    :param str inbox_function: Optional filter by inbox function
     :param str domain_id: Optional domain ID filter
     :param _preload_content: if False, the urllib3.HTTPResponse object will
                              be returned without reading/decoding response
@@ -11784,6 +13555,255 @@ returns the request thread.</p></div>
     &#34;&#34;&#34;
     kwargs[&#39;_return_http_data_only&#39;] = True
     return self.get_all_inboxes_with_http_info(**kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_all_inboxes_offset_paginated"><code class="name flex">
+<span>def <span class="ident">get_all_inboxes_offset_paginated</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>List All Inboxes Offset Paginated
+# noqa: E501</p>
+<p>List inboxes in paginated form. The results are available on the <code>content</code> property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative <code>getInboxes</code> method returns a full list of inboxes but is limited to 100 results.
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_all_inboxes_offset_paginated(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param int page: Optional page index in list pagination
+:param int size: Optional page size in list pagination
+:param str sort: Optional createdAt sort direction ASC or DESC
+:param bool favourite: Optionally filter results for favourites only
+:param str search: Optionally filter by search words partial matching ID, tags, name, and email address
+:param str tag: Optionally filter by tags. Will return inboxes that include given tags
+:param bool team_access: DEPRECATED. Optionally filter by team access.
+:param datetime since: Optional filter by created after given date time
+:param datetime before: Optional filter by created before given date time
+:param str inbox_type: Optional filter by inbox type
+:param str inbox_function: Optional filter by inbox function
+:param str domain_id: Optional domain ID filter
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: PageInboxProjection
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_all_inboxes_offset_paginated(self, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;List All Inboxes Offset Paginated  # noqa: E501
+
+    List inboxes in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_all_inboxes_offset_paginated(async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param int page: Optional page index in list pagination
+    :param int size: Optional page size in list pagination
+    :param str sort: Optional createdAt sort direction ASC or DESC
+    :param bool favourite: Optionally filter results for favourites only
+    :param str search: Optionally filter by search words partial matching ID, tags, name, and email address
+    :param str tag: Optionally filter by tags. Will return inboxes that include given tags
+    :param bool team_access: DEPRECATED. Optionally filter by team access.
+    :param datetime since: Optional filter by created after given date time
+    :param datetime before: Optional filter by created before given date time
+    :param str inbox_type: Optional filter by inbox type
+    :param str inbox_function: Optional filter by inbox function
+    :param str domain_id: Optional domain ID filter
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: PageInboxProjection
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.get_all_inboxes_offset_paginated_with_http_info(**kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_all_inboxes_offset_paginated_with_http_info"><code class="name flex">
+<span>def <span class="ident">get_all_inboxes_offset_paginated_with_http_info</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>List All Inboxes Offset Paginated
+# noqa: E501</p>
+<p>List inboxes in paginated form. The results are available on the <code>content</code> property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative <code>getInboxes</code> method returns a full list of inboxes but is limited to 100 results.
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_all_inboxes_offset_paginated_with_http_info(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param int page: Optional page index in list pagination
+:param int size: Optional page size in list pagination
+:param str sort: Optional createdAt sort direction ASC or DESC
+:param bool favourite: Optionally filter results for favourites only
+:param str search: Optionally filter by search words partial matching ID, tags, name, and email address
+:param str tag: Optionally filter by tags. Will return inboxes that include given tags
+:param bool team_access: DEPRECATED. Optionally filter by team access.
+:param datetime since: Optional filter by created after given date time
+:param datetime before: Optional filter by created before given date time
+:param str inbox_type: Optional filter by inbox type
+:param str inbox_function: Optional filter by inbox function
+:param str domain_id: Optional domain ID filter
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: tuple(PageInboxProjection, status_code(int), headers(HTTPHeaderDict))
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_all_inboxes_offset_paginated_with_http_info(self, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;List All Inboxes Offset Paginated  # noqa: E501
+
+    List inboxes in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_all_inboxes_offset_paginated_with_http_info(async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param int page: Optional page index in list pagination
+    :param int size: Optional page size in list pagination
+    :param str sort: Optional createdAt sort direction ASC or DESC
+    :param bool favourite: Optionally filter results for favourites only
+    :param str search: Optionally filter by search words partial matching ID, tags, name, and email address
+    :param str tag: Optionally filter by tags. Will return inboxes that include given tags
+    :param bool team_access: DEPRECATED. Optionally filter by team access.
+    :param datetime since: Optional filter by created after given date time
+    :param datetime before: Optional filter by created before given date time
+    :param str inbox_type: Optional filter by inbox type
+    :param str inbox_function: Optional filter by inbox function
+    :param str domain_id: Optional domain ID filter
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: tuple(PageInboxProjection, status_code(int), headers(HTTPHeaderDict))
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;page&#39;,
+        &#39;size&#39;,
+        &#39;sort&#39;,
+        &#39;favourite&#39;,
+        &#39;search&#39;,
+        &#39;tag&#39;,
+        &#39;team_access&#39;,
+        &#39;since&#39;,
+        &#39;before&#39;,
+        &#39;inbox_type&#39;,
+        &#39;inbox_function&#39;,
+        &#39;domain_id&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method get_all_inboxes_offset_paginated&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+
+    collection_formats = {}
+
+    path_params = {}
+
+    query_params = []
+    if &#39;page&#39; in local_var_params and local_var_params[&#39;page&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;page&#39;, local_var_params[&#39;page&#39;]))  # noqa: E501
+    if &#39;size&#39; in local_var_params and local_var_params[&#39;size&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;size&#39;, local_var_params[&#39;size&#39;]))  # noqa: E501
+    if &#39;sort&#39; in local_var_params and local_var_params[&#39;sort&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;sort&#39;, local_var_params[&#39;sort&#39;]))  # noqa: E501
+    if &#39;favourite&#39; in local_var_params and local_var_params[&#39;favourite&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;favourite&#39;, local_var_params[&#39;favourite&#39;]))  # noqa: E501
+    if &#39;search&#39; in local_var_params and local_var_params[&#39;search&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;search&#39;, local_var_params[&#39;search&#39;]))  # noqa: E501
+    if &#39;tag&#39; in local_var_params and local_var_params[&#39;tag&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;tag&#39;, local_var_params[&#39;tag&#39;]))  # noqa: E501
+    if &#39;team_access&#39; in local_var_params and local_var_params[&#39;team_access&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;teamAccess&#39;, local_var_params[&#39;team_access&#39;]))  # noqa: E501
+    if &#39;since&#39; in local_var_params and local_var_params[&#39;since&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;since&#39;, local_var_params[&#39;since&#39;]))  # noqa: E501
+    if &#39;before&#39; in local_var_params and local_var_params[&#39;before&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;before&#39;, local_var_params[&#39;before&#39;]))  # noqa: E501
+    if &#39;inbox_type&#39; in local_var_params and local_var_params[&#39;inbox_type&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;inboxType&#39;, local_var_params[&#39;inbox_type&#39;]))  # noqa: E501
+    if &#39;inbox_function&#39; in local_var_params and local_var_params[&#39;inbox_function&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;inboxFunction&#39;, local_var_params[&#39;inbox_function&#39;]))  # noqa: E501
+    if &#39;domain_id&#39; in local_var_params and local_var_params[&#39;domain_id&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    # HTTP header `Accept`
+    header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+        [&#39;*/*&#39;])  # noqa: E501
+
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/inboxes/offset-paginated&#39;, &#39;GET&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=&#39;PageInboxProjection&#39;,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
 </details>
 </dd>
 <dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_all_inboxes_with_http_info"><code class="name flex">
@@ -11810,6 +13830,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param datetime since: Optional filter by created after given date time
 :param datetime before: Optional filter by created before given date time
 :param str inbox_type: Optional filter by inbox type
+:param str inbox_function: Optional filter by inbox function
 :param str domain_id: Optional domain ID filter
 :param _return_http_data_only: response data without head status code
 and headers
@@ -11847,6 +13868,7 @@ returns the request thread.</p></div>
     :param datetime since: Optional filter by created after given date time
     :param datetime before: Optional filter by created before given date time
     :param str inbox_type: Optional filter by inbox type
+    :param str inbox_function: Optional filter by inbox function
     :param str domain_id: Optional domain ID filter
     :param _return_http_data_only: response data without head status code
                                    and headers
@@ -11875,6 +13897,7 @@ returns the request thread.</p></div>
         &#39;since&#39;,
         &#39;before&#39;,
         &#39;inbox_type&#39;,
+        &#39;inbox_function&#39;,
         &#39;domain_id&#39;
     ]
     all_params.extend(
@@ -11920,6 +13943,8 @@ returns the request thread.</p></div>
         query_params.append((&#39;before&#39;, local_var_params[&#39;before&#39;]))  # noqa: E501
     if &#39;inbox_type&#39; in local_var_params and local_var_params[&#39;inbox_type&#39;] is not None:  # noqa: E501
         query_params.append((&#39;inboxType&#39;, local_var_params[&#39;inbox_type&#39;]))  # noqa: E501
+    if &#39;inbox_function&#39; in local_var_params and local_var_params[&#39;inbox_function&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;inboxFunction&#39;, local_var_params[&#39;inbox_function&#39;]))  # noqa: E501
     if &#39;domain_id&#39; in local_var_params and local_var_params[&#39;domain_id&#39;] is not None:  # noqa: E501
         query_params.append((&#39;domainId&#39;, local_var_params[&#39;domain_id&#39;]))  # noqa: E501
 
@@ -15814,6 +17839,186 @@ returns the request thread.</p></div>
         collection_formats=collection_formats)</code></pre>
 </details>
 </dd>
+<dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.search_inboxes"><code class="name flex">
+<span>def <span class="ident">search_inboxes</span></span>(<span>self, search_inboxes_options, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Search all inboxes and return matching inboxes
+# noqa: E501</p>
+<p>Search inboxes and return in paginated form. The results are available on the <code>content</code> property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative <code>getInboxes</code> method returns a full list of inboxes but is limited to 100 results.
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.search_inboxes(search_inboxes_options, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param SearchInboxesOptions search_inboxes_options: (required)
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: PageInboxProjection
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def search_inboxes(self, search_inboxes_options, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Search all inboxes and return matching inboxes  # noqa: E501
+
+    Search inboxes and return in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.search_inboxes(search_inboxes_options, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param SearchInboxesOptions search_inboxes_options: (required)
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: PageInboxProjection
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.search_inboxes_with_http_info(search_inboxes_options, **kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.search_inboxes_with_http_info"><code class="name flex">
+<span>def <span class="ident">search_inboxes_with_http_info</span></span>(<span>self, search_inboxes_options, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Search all inboxes and return matching inboxes
+# noqa: E501</p>
+<p>Search inboxes and return in paginated form. The results are available on the <code>content</code> property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative <code>getInboxes</code> method returns a full list of inboxes but is limited to 100 results.
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.search_inboxes_with_http_info(search_inboxes_options, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param SearchInboxesOptions search_inboxes_options: (required)
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: tuple(PageInboxProjection, status_code(int), headers(HTTPHeaderDict))
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def search_inboxes_with_http_info(self, search_inboxes_options, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Search all inboxes and return matching inboxes  # noqa: E501
+
+    Search inboxes and return in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.search_inboxes_with_http_info(search_inboxes_options, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param SearchInboxesOptions search_inboxes_options: (required)
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: tuple(PageInboxProjection, status_code(int), headers(HTTPHeaderDict))
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;search_inboxes_options&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method search_inboxes&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+    # verify the required parameter &#39;search_inboxes_options&#39; is set
+    if self.api_client.client_side_validation and (&#39;search_inboxes_options&#39; not in local_var_params or  # noqa: E501
+                                                    local_var_params[&#39;search_inboxes_options&#39;] is None):  # noqa: E501
+        raise ApiValueError(&#34;Missing the required parameter `search_inboxes_options` when calling `search_inboxes`&#34;)  # noqa: E501
+
+    collection_formats = {}
+
+    path_params = {}
+
+    query_params = []
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    if &#39;search_inboxes_options&#39; in local_var_params:
+        body_params = local_var_params[&#39;search_inboxes_options&#39;]
+    # HTTP header `Accept`
+    header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+        [&#39;*/*&#39;])  # noqa: E501
+
+    # HTTP header `Content-Type`
+    header_params[&#39;Content-Type&#39;] = self.api_client.select_header_content_type(  # noqa: E501
+        [&#39;application/json&#39;])  # noqa: E501
+
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/inboxes/search&#39;, &#39;POST&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=&#39;PageInboxProjection&#39;,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
+</details>
+</dd>
 <dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.send_email"><code class="name flex">
 <span>def <span class="ident">send_email</span></span>(<span>self, inbox_id, send_email_options, **kwargs)</span>
 </code></dt>
@@ -17383,6 +19588,12 @@ returns the request thread.</p></div>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inbox_emails" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inbox_emails">delete_all_inbox_emails</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inbox_emails_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inbox_emails_with_http_info">delete_all_inbox_emails_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes">delete_all_inboxes</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_description" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_description">delete_all_inboxes_by_description</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_description_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_description_with_http_info">delete_all_inboxes_by_description_with_http_info</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_name" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_name">delete_all_inboxes_by_name</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_name_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_name_with_http_info">delete_all_inboxes_by_name_with_http_info</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_tag" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_tag">delete_all_inboxes_by_tag</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_tag_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_by_tag_with_http_info">delete_all_inboxes_by_tag_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_all_inboxes_with_http_info">delete_all_inboxes_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_inbox" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_inbox">delete_inbox</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_inbox_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.delete_inbox_with_http_info">delete_inbox_with_http_info</a></code></li>
@@ -17391,6 +19602,8 @@ returns the request thread.</p></div>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.flush_expired" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.flush_expired">flush_expired</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.flush_expired_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.flush_expired_with_http_info">flush_expired_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_all_inboxes" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_all_inboxes">get_all_inboxes</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_all_inboxes_offset_paginated" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_all_inboxes_offset_paginated">get_all_inboxes_offset_paginated</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_all_inboxes_offset_paginated_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_all_inboxes_offset_paginated_with_http_info">get_all_inboxes_offset_paginated_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_all_inboxes_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_all_inboxes_with_http_info">get_all_inboxes_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_all_scheduled_jobs" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_all_scheduled_jobs">get_all_scheduled_jobs</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_all_scheduled_jobs_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_all_scheduled_jobs_with_http_info">get_all_scheduled_jobs_with_http_info</a></code></li>
@@ -17432,6 +19645,8 @@ returns the request thread.</p></div>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.list_inbox_rulesets_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.list_inbox_rulesets_with_http_info">list_inbox_rulesets_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.list_inbox_tracking_pixels" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.list_inbox_tracking_pixels">list_inbox_tracking_pixels</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.list_inbox_tracking_pixels_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.list_inbox_tracking_pixels_with_http_info">list_inbox_tracking_pixels_with_http_info</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.search_inboxes" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.search_inboxes">search_inboxes</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.search_inboxes_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.search_inboxes_with_http_info">search_inboxes_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.send_email" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.send_email">send_email</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.send_email_and_confirm" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.send_email_and_confirm">send_email_and_confirm</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.send_email_and_confirm_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.send_email_and_confirm_with_http_info">send_email_and_confirm_with_http_info</a></code></li>

@@ -78,6 +78,27 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_delete_all_inboxes_by_description(self):
+        """Test case for delete_all_inboxes_by_description
+
+        Delete inboxes by description  # noqa: E501
+        """
+        pass
+
+    def test_delete_all_inboxes_by_name(self):
+        """Test case for delete_all_inboxes_by_name
+
+        Delete inboxes by name  # noqa: E501
+        """
+        pass
+
+    def test_delete_all_inboxes_by_tag(self):
+        """Test case for delete_all_inboxes_by_tag
+
+        Delete inboxes by tag  # noqa: E501
+        """
+        pass
+
     def test_delete_inbox(self):
         """Test case for delete_inbox
 
@@ -103,6 +124,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """Test case for get_all_inboxes
 
         List All Inboxes Paginated  # noqa: E501
+        """
+        pass
+
+    def test_get_all_inboxes_offset_paginated(self):
+        """Test case for get_all_inboxes_offset_paginated
+
+        List All Inboxes Offset Paginated  # noqa: E501
         """
         pass
 
@@ -241,6 +269,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """Test case for list_inbox_tracking_pixels
 
         List inbox tracking pixels  # noqa: E501
+        """
+        pass
+
+    def test_search_inboxes(self):
+        """Test case for search_inboxes
+
+        Search all inboxes and return matching inboxes  # noqa: E501
         """
         pass
 

@@ -311,6 +311,7 @@ class ContactControllerApi(object):
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param datetime since: Filter by created at after the given timestamp
         :param datetime before: Filter by created at before the given timestamp
+        :param str search: Search terms
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -339,6 +340,7 @@ class ContactControllerApi(object):
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param datetime since: Filter by created at after the given timestamp
         :param datetime before: Filter by created at before the given timestamp
+        :param str search: Search terms
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -360,7 +362,8 @@ class ContactControllerApi(object):
             &#39;size&#39;,
             &#39;sort&#39;,
             &#39;since&#39;,
-            &#39;before&#39;
+            &#39;before&#39;,
+            &#39;search&#39;
         ]
         all_params.extend(
             [
@@ -395,6 +398,8 @@ class ContactControllerApi(object):
             query_params.append((&#39;since&#39;, local_var_params[&#39;since&#39;]))  # noqa: E501
         if &#39;before&#39; in local_var_params and local_var_params[&#39;before&#39;] is not None:  # noqa: E501
             query_params.append((&#39;before&#39;, local_var_params[&#39;before&#39;]))  # noqa: E501
+        if &#39;search&#39; in local_var_params and local_var_params[&#39;search&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;search&#39;, local_var_params[&#39;search&#39;]))  # noqa: E501
 
         header_params = {}
 
@@ -554,7 +559,7 @@ class ContactControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: list[str]
+        :return: None
                  If the method is called asynchronously,
                  returns the request thread.
         &#34;&#34;&#34;
@@ -580,7 +585,7 @@ class ContactControllerApi(object):
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: tuple(list[str], status_code(int), headers(HTTPHeaderDict))
+        :return: None
                  If the method is called asynchronously,
                  returns the request thread.
         &#34;&#34;&#34;
@@ -626,10 +631,6 @@ class ContactControllerApi(object):
         local_var_files = {}
 
         body_params = None
-        # HTTP header `Accept`
-        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
-            [&#39;*/*&#39;])  # noqa: E501
-
         # Authentication setting
         auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
 
@@ -641,7 +642,7 @@ class ContactControllerApi(object):
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type=&#39;list[str]&#39;,  # noqa: E501
+            response_type=None,  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get(&#39;async_req&#39;),
             _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
@@ -1024,6 +1025,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param datetime since: Filter by created at after the given timestamp
         :param datetime before: Filter by created at before the given timestamp
+        :param str search: Search terms
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -1052,6 +1054,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param datetime since: Filter by created at after the given timestamp
         :param datetime before: Filter by created at before the given timestamp
+        :param str search: Search terms
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1073,7 +1076,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             &#39;size&#39;,
             &#39;sort&#39;,
             &#39;since&#39;,
-            &#39;before&#39;
+            &#39;before&#39;,
+            &#39;search&#39;
         ]
         all_params.extend(
             [
@@ -1108,6 +1112,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             query_params.append((&#39;since&#39;, local_var_params[&#39;since&#39;]))  # noqa: E501
         if &#39;before&#39; in local_var_params and local_var_params[&#39;before&#39;] is not None:  # noqa: E501
             query_params.append((&#39;before&#39;, local_var_params[&#39;before&#39;]))  # noqa: E501
+        if &#39;search&#39; in local_var_params and local_var_params[&#39;search&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;search&#39;, local_var_params[&#39;search&#39;]))  # noqa: E501
 
         header_params = {}
 
@@ -1267,7 +1273,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: list[str]
+        :return: None
                  If the method is called asynchronously,
                  returns the request thread.
         &#34;&#34;&#34;
@@ -1293,7 +1299,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
                                  (connection, read) timeouts.
-        :return: tuple(list[str], status_code(int), headers(HTTPHeaderDict))
+        :return: None
                  If the method is called asynchronously,
                  returns the request thread.
         &#34;&#34;&#34;
@@ -1339,10 +1345,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         local_var_files = {}
 
         body_params = None
-        # HTTP header `Accept`
-        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
-            [&#39;*/*&#39;])  # noqa: E501
-
         # Authentication setting
         auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
 
@@ -1354,7 +1356,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             body=body_params,
             post_params=form_params,
             files=local_var_files,
-            response_type=&#39;list[str]&#39;,  # noqa: E501
+            response_type=None,  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get(&#39;async_req&#39;),
             _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
@@ -1824,6 +1826,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param str sort: Optional createdAt sort direction ASC or DESC
 :param datetime since: Filter by created at after the given timestamp
 :param datetime before: Filter by created at before the given timestamp
+:param str search: Search terms
 :param _preload_content: if False, the urllib3.HTTPResponse object will
 be returned without reading/decoding response
 data. Default is True.
@@ -1852,6 +1855,7 @@ returns the request thread.</p></div>
     :param str sort: Optional createdAt sort direction ASC or DESC
     :param datetime since: Filter by created at after the given timestamp
     :param datetime before: Filter by created at before the given timestamp
+    :param str search: Search terms
     :param _preload_content: if False, the urllib3.HTTPResponse object will
                              be returned without reading/decoding response
                              data. Default is True.
@@ -1884,6 +1888,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param str sort: Optional createdAt sort direction ASC or DESC
 :param datetime since: Filter by created at after the given timestamp
 :param datetime before: Filter by created at before the given timestamp
+:param str search: Search terms
 :param _return_http_data_only: response data without head status code
 and headers
 :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1914,6 +1919,7 @@ returns the request thread.</p></div>
     :param str sort: Optional createdAt sort direction ASC or DESC
     :param datetime since: Filter by created at after the given timestamp
     :param datetime before: Filter by created at before the given timestamp
+    :param str search: Search terms
     :param _return_http_data_only: response data without head status code
                                    and headers
     :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -1935,7 +1941,8 @@ returns the request thread.</p></div>
         &#39;size&#39;,
         &#39;sort&#39;,
         &#39;since&#39;,
-        &#39;before&#39;
+        &#39;before&#39;,
+        &#39;search&#39;
     ]
     all_params.extend(
         [
@@ -1970,6 +1977,8 @@ returns the request thread.</p></div>
         query_params.append((&#39;since&#39;, local_var_params[&#39;since&#39;]))  # noqa: E501
     if &#39;before&#39; in local_var_params and local_var_params[&#39;before&#39;] is not None:  # noqa: E501
         query_params.append((&#39;before&#39;, local_var_params[&#39;before&#39;]))  # noqa: E501
+    if &#39;search&#39; in local_var_params and local_var_params[&#39;search&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;search&#39;, local_var_params[&#39;search&#39;]))  # noqa: E501
 
     header_params = {}
 
@@ -2073,7 +2082,7 @@ data. Default is True.
 number provided, it will be total request
 timeout. It can also be a pair (tuple) of
 (connection, read) timeouts.
-:return: list[str]
+:return: None
 If the method is called asynchronously,
 returns the request thread.</p></div>
 <details class="source">
@@ -2097,7 +2106,7 @@ returns the request thread.</p></div>
                              number provided, it will be total request
                              timeout. It can also be a pair (tuple) of
                              (connection, read) timeouts.
-    :return: list[str]
+    :return: None
              If the method is called asynchronously,
              returns the request thread.
     &#34;&#34;&#34;
@@ -2127,7 +2136,7 @@ data. Default is True.
 number provided, it will be total request
 timeout. It can also be a pair (tuple) of
 (connection, read) timeouts.
-:return: tuple(list[str], status_code(int), headers(HTTPHeaderDict))
+:return: None
 If the method is called asynchronously,
 returns the request thread.</p></div>
 <details class="source">
@@ -2153,7 +2162,7 @@ returns the request thread.</p></div>
                              number provided, it will be total request
                              timeout. It can also be a pair (tuple) of
                              (connection, read) timeouts.
-    :return: tuple(list[str], status_code(int), headers(HTTPHeaderDict))
+    :return: None
              If the method is called asynchronously,
              returns the request thread.
     &#34;&#34;&#34;
@@ -2199,10 +2208,6 @@ returns the request thread.</p></div>
     local_var_files = {}
 
     body_params = None
-    # HTTP header `Accept`
-    header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
-        [&#39;*/*&#39;])  # noqa: E501
-
     # Authentication setting
     auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
 
@@ -2214,7 +2219,7 @@ returns the request thread.</p></div>
         body=body_params,
         post_params=form_params,
         files=local_var_files,
-        response_type=&#39;list[str]&#39;,  # noqa: E501
+        response_type=None,  # noqa: E501
         auth_settings=auth_settings,
         async_req=local_var_params.get(&#39;async_req&#39;),
         _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501

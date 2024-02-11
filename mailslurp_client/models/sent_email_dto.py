@@ -58,6 +58,7 @@ class SentEmailDto(object):
         'virtual_send': 'bool',
         'template_id': 'str',
         'template_variables': 'dict(str, object)',
+        'headers': 'dict(str, str)',
         'html': 'bool'
     }
 
@@ -86,10 +87,11 @@ class SentEmailDto(object):
         'virtual_send': 'virtualSend',
         'template_id': 'templateId',
         'template_variables': 'templateVariables',
+        'headers': 'headers',
         'html': 'html'
     }
 
-    def __init__(self, id=None, user_id=None, inbox_id=None, domain_id=None, to=None, _from=None, reply_to=None, cc=None, bcc=None, attachments=None, subject=None, body_md5_hash=None, body=None, to_contacts=None, to_group=None, charset=None, is_html=None, sent_at=None, pixel_ids=None, message_id=None, message_ids=None, virtual_send=None, template_id=None, template_variables=None, html=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, inbox_id=None, domain_id=None, to=None, _from=None, reply_to=None, cc=None, bcc=None, attachments=None, subject=None, body_md5_hash=None, body=None, to_contacts=None, to_group=None, charset=None, is_html=None, sent_at=None, pixel_ids=None, message_id=None, message_ids=None, virtual_send=None, template_id=None, template_variables=None, headers=None, html=None, local_vars_configuration=None):  # noqa: E501
         """SentEmailDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -119,6 +121,7 @@ class SentEmailDto(object):
         self._virtual_send = None
         self._template_id = None
         self._template_variables = None
+        self._headers = None
         self._html = None
         self.discriminator = None
 
@@ -146,6 +149,7 @@ class SentEmailDto(object):
         self.virtual_send = virtual_send
         self.template_id = template_id
         self.template_variables = template_variables
+        self.headers = headers
         if html is not None:
             self.html = html
 
@@ -678,6 +682,27 @@ class SentEmailDto(object):
         """
 
         self._template_variables = template_variables
+
+    @property
+    def headers(self):
+        """Gets the headers of this SentEmailDto.  # noqa: E501
+
+
+        :return: The headers of this SentEmailDto.  # noqa: E501
+        :rtype: dict(str, str)
+        """
+        return self._headers
+
+    @headers.setter
+    def headers(self, headers):
+        """Sets the headers of this SentEmailDto.
+
+
+        :param headers: The headers of this SentEmailDto.  # noqa: E501
+        :type: dict(str, str)
+        """
+
+        self._headers = headers
 
     @property
     def html(self):

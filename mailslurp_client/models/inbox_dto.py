@@ -46,7 +46,8 @@ class InboxDto(object):
         'tags': 'list[str]',
         'inbox_type': 'str',
         'read_only': 'bool',
-        'virtual_inbox': 'bool'
+        'virtual_inbox': 'bool',
+        'functions_as': 'str'
     }
 
     attribute_map = {
@@ -62,10 +63,11 @@ class InboxDto(object):
         'tags': 'tags',
         'inbox_type': 'inboxType',
         'read_only': 'readOnly',
-        'virtual_inbox': 'virtualInbox'
+        'virtual_inbox': 'virtualInbox',
+        'functions_as': 'functionsAs'
     }
 
-    def __init__(self, id=None, user_id=None, created_at=None, name=None, domain_id=None, description=None, email_address=None, expires_at=None, favourite=None, tags=None, inbox_type=None, read_only=None, virtual_inbox=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, created_at=None, name=None, domain_id=None, description=None, email_address=None, expires_at=None, favourite=None, tags=None, inbox_type=None, read_only=None, virtual_inbox=None, functions_as=None, local_vars_configuration=None):  # noqa: E501
         """InboxDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -84,6 +86,7 @@ class InboxDto(object):
         self._inbox_type = None
         self._read_only = None
         self._virtual_inbox = None
+        self._functions_as = None
         self.discriminator = None
 
         self.id = id
@@ -99,6 +102,7 @@ class InboxDto(object):
         self.inbox_type = inbox_type
         self.read_only = read_only
         self.virtual_inbox = virtual_inbox
+        self.functions_as = functions_as
 
     @property
     def id(self):
@@ -416,6 +420,35 @@ class InboxDto(object):
             raise ValueError("Invalid value for `virtual_inbox`, must not be `None`")  # noqa: E501
 
         self._virtual_inbox = virtual_inbox
+
+    @property
+    def functions_as(self):
+        """Gets the functions_as of this InboxDto.  # noqa: E501
+
+        Inbox function if used as a primitive for another system.  # noqa: E501
+
+        :return: The functions_as of this InboxDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._functions_as
+
+    @functions_as.setter
+    def functions_as(self, functions_as):
+        """Sets the functions_as of this InboxDto.
+
+        Inbox function if used as a primitive for another system.  # noqa: E501
+
+        :param functions_as: The functions_as of this InboxDto.  # noqa: E501
+        :type: str
+        """
+        allowed_values = [None,"ALIAS", "THREAD", "CATCH_ALL", "CONNECTOR"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and functions_as not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `functions_as` ({0}), must be one of {1}"  # noqa: E501
+                .format(functions_as, allowed_values)
+            )
+
+        self._functions_as = functions_as
 
     def to_dict(self):
         """Returns the model properties as a dict"""

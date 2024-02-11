@@ -77,6 +77,9 @@ class TestSentEmailDto(unittest.TestCase):
                 template_variables = {
                     'key' : None
                     }, 
+                headers = {
+                    'key' : '0'
+                    }, 
                 html = True
             )
         else :

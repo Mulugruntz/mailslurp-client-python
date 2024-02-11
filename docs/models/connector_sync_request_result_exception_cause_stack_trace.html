@@ -76,8 +76,8 @@ class ConnectorSyncRequestResultExceptionCauseStackTrace(object):
         &#39;method_name&#39;: &#39;str&#39;,
         &#39;file_name&#39;: &#39;str&#39;,
         &#39;line_number&#39;: &#39;int&#39;,
-        &#39;native_method&#39;: &#39;bool&#39;,
-        &#39;class_name&#39;: &#39;str&#39;
+        &#39;class_name&#39;: &#39;str&#39;,
+        &#39;native_method&#39;: &#39;bool&#39;
     }
 
     attribute_map = {
@@ -87,11 +87,11 @@ class ConnectorSyncRequestResultExceptionCauseStackTrace(object):
         &#39;method_name&#39;: &#39;methodName&#39;,
         &#39;file_name&#39;: &#39;fileName&#39;,
         &#39;line_number&#39;: &#39;lineNumber&#39;,
-        &#39;native_method&#39;: &#39;nativeMethod&#39;,
-        &#39;class_name&#39;: &#39;className&#39;
+        &#39;class_name&#39;: &#39;className&#39;,
+        &#39;native_method&#39;: &#39;nativeMethod&#39;
     }
 
-    def __init__(self, class_loader_name=None, module_name=None, module_version=None, method_name=None, file_name=None, line_number=None, native_method=None, class_name=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, class_loader_name=None, module_name=None, module_version=None, method_name=None, file_name=None, line_number=None, class_name=None, native_method=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;ConnectorSyncRequestResultExceptionCauseStackTrace - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -103,8 +103,8 @@ class ConnectorSyncRequestResultExceptionCauseStackTrace(object):
         self._method_name = None
         self._file_name = None
         self._line_number = None
-        self._native_method = None
         self._class_name = None
+        self._native_method = None
         self.discriminator = None
 
         if class_loader_name is not None:
@@ -119,10 +119,10 @@ class ConnectorSyncRequestResultExceptionCauseStackTrace(object):
             self.file_name = file_name
         if line_number is not None:
             self.line_number = line_number
-        if native_method is not None:
-            self.native_method = native_method
         if class_name is not None:
             self.class_name = class_name
+        if native_method is not None:
+            self.native_method = native_method
 
     @property
     def class_loader_name(self):
@@ -251,27 +251,6 @@ class ConnectorSyncRequestResultExceptionCauseStackTrace(object):
         self._line_number = line_number
 
     @property
-    def native_method(self):
-        &#34;&#34;&#34;Gets the native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
-
-
-        :return: The native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
-        :rtype: bool
-        &#34;&#34;&#34;
-        return self._native_method
-
-    @native_method.setter
-    def native_method(self, native_method):
-        &#34;&#34;&#34;Sets the native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.
-
-
-        :param native_method: The native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
-        :type: bool
-        &#34;&#34;&#34;
-
-        self._native_method = native_method
-
-    @property
     def class_name(self):
         &#34;&#34;&#34;Gets the class_name of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
 
@@ -291,6 +270,27 @@ class ConnectorSyncRequestResultExceptionCauseStackTrace(object):
         &#34;&#34;&#34;
 
         self._class_name = class_name
+
+    @property
+    def native_method(self):
+        &#34;&#34;&#34;Gets the native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
+
+
+        :return: The native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
+        :rtype: bool
+        &#34;&#34;&#34;
+        return self._native_method
+
+    @native_method.setter
+    def native_method(self, native_method):
+        &#34;&#34;&#34;Sets the native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.
+
+
+        :param native_method: The native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
+        :type: bool
+        &#34;&#34;&#34;
+
+        self._native_method = native_method
 
     def to_dict(self):
         &#34;&#34;&#34;Returns the model properties as a dict&#34;&#34;&#34;
@@ -350,7 +350,7 @@ class ConnectorSyncRequestResultExceptionCauseStackTrace(object):
 <dl>
 <dt id="mailslurp_client.models.connector_sync_request_result_exception_cause_stack_trace.ConnectorSyncRequestResultExceptionCauseStackTrace"><code class="flex name class">
 <span>class <span class="ident">ConnectorSyncRequestResultExceptionCauseStackTrace</span></span>
-<span>(</span><span>class_loader_name=None, module_name=None, module_version=None, method_name=None, file_name=None, line_number=None, native_method=None, class_name=None, local_vars_configuration=None)</span>
+<span>(</span><span>class_loader_name=None, module_name=None, module_version=None, method_name=None, file_name=None, line_number=None, class_name=None, native_method=None, local_vars_configuration=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>NOTE: This class is auto generated by OpenAPI Generator.
@@ -382,8 +382,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;method_name&#39;: &#39;str&#39;,
         &#39;file_name&#39;: &#39;str&#39;,
         &#39;line_number&#39;: &#39;int&#39;,
-        &#39;native_method&#39;: &#39;bool&#39;,
-        &#39;class_name&#39;: &#39;str&#39;
+        &#39;class_name&#39;: &#39;str&#39;,
+        &#39;native_method&#39;: &#39;bool&#39;
     }
 
     attribute_map = {
@@ -393,11 +393,11 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;method_name&#39;: &#39;methodName&#39;,
         &#39;file_name&#39;: &#39;fileName&#39;,
         &#39;line_number&#39;: &#39;lineNumber&#39;,
-        &#39;native_method&#39;: &#39;nativeMethod&#39;,
-        &#39;class_name&#39;: &#39;className&#39;
+        &#39;class_name&#39;: &#39;className&#39;,
+        &#39;native_method&#39;: &#39;nativeMethod&#39;
     }
 
-    def __init__(self, class_loader_name=None, module_name=None, module_version=None, method_name=None, file_name=None, line_number=None, native_method=None, class_name=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, class_loader_name=None, module_name=None, module_version=None, method_name=None, file_name=None, line_number=None, class_name=None, native_method=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;ConnectorSyncRequestResultExceptionCauseStackTrace - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -409,8 +409,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._method_name = None
         self._file_name = None
         self._line_number = None
-        self._native_method = None
         self._class_name = None
+        self._native_method = None
         self.discriminator = None
 
         if class_loader_name is not None:
@@ -425,10 +425,10 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             self.file_name = file_name
         if line_number is not None:
             self.line_number = line_number
-        if native_method is not None:
-            self.native_method = native_method
         if class_name is not None:
             self.class_name = class_name
+        if native_method is not None:
+            self.native_method = native_method
 
     @property
     def class_loader_name(self):
@@ -557,27 +557,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._line_number = line_number
 
     @property
-    def native_method(self):
-        &#34;&#34;&#34;Gets the native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
-
-
-        :return: The native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
-        :rtype: bool
-        &#34;&#34;&#34;
-        return self._native_method
-
-    @native_method.setter
-    def native_method(self, native_method):
-        &#34;&#34;&#34;Sets the native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.
-
-
-        :param native_method: The native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
-        :type: bool
-        &#34;&#34;&#34;
-
-        self._native_method = native_method
-
-    @property
     def class_name(self):
         &#34;&#34;&#34;Gets the class_name of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
 
@@ -597,6 +576,27 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#34;&#34;&#34;
 
         self._class_name = class_name
+
+    @property
+    def native_method(self):
+        &#34;&#34;&#34;Gets the native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
+
+
+        :return: The native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
+        :rtype: bool
+        &#34;&#34;&#34;
+        return self._native_method
+
+    @native_method.setter
+    def native_method(self, native_method):
+        &#34;&#34;&#34;Sets the native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.
+
+
+        :param native_method: The native_method of this ConnectorSyncRequestResultExceptionCauseStackTrace.  # noqa: E501
+        :type: bool
+        &#34;&#34;&#34;
+
+        self._native_method = native_method
 
     def to_dict(self):
         &#34;&#34;&#34;Returns the model properties as a dict&#34;&#34;&#34;

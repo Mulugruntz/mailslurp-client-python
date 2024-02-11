@@ -34,99 +34,55 @@ class WebhookProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'name': 'str',
-        'id': 'str',
         'url': 'str',
         'inbox_id': 'str',
         'event_name': 'str',
+        'phone_number_id': 'str',
         'created_at': 'datetime',
         'updated_at': 'datetime',
-        'phone_number_id': 'str'
+        'name': 'str',
+        'id': 'str'
     }
 
     attribute_map = {
-        'name': 'name',
-        'id': 'id',
         'url': 'url',
         'inbox_id': 'inboxId',
         'event_name': 'eventName',
+        'phone_number_id': 'phoneNumberId',
         'created_at': 'createdAt',
         'updated_at': 'updatedAt',
-        'phone_number_id': 'phoneNumberId'
+        'name': 'name',
+        'id': 'id'
     }
 
-    def __init__(self, name=None, id=None, url=None, inbox_id=None, event_name=None, created_at=None, updated_at=None, phone_number_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, url=None, inbox_id=None, event_name=None, phone_number_id=None, created_at=None, updated_at=None, name=None, id=None, local_vars_configuration=None):  # noqa: E501
         """WebhookProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._name = None
-        self._id = None
         self._url = None
         self._inbox_id = None
         self._event_name = None
+        self._phone_number_id = None
         self._created_at = None
         self._updated_at = None
-        self._phone_number_id = None
+        self._name = None
+        self._id = None
         self.discriminator = None
 
-        if name is not None:
-            self.name = name
-        self.id = id
         self.url = url
         if inbox_id is not None:
             self.inbox_id = inbox_id
         if event_name is not None:
             self.event_name = event_name
-        self.created_at = created_at
-        self.updated_at = updated_at
         if phone_number_id is not None:
             self.phone_number_id = phone_number_id
-
-    @property
-    def name(self):
-        """Gets the name of this WebhookProjection.  # noqa: E501
-
-
-        :return: The name of this WebhookProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._name
-
-    @name.setter
-    def name(self, name):
-        """Sets the name of this WebhookProjection.
-
-
-        :param name: The name of this WebhookProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._name = name
-
-    @property
-    def id(self):
-        """Gets the id of this WebhookProjection.  # noqa: E501
-
-
-        :return: The id of this WebhookProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        """Sets the id of this WebhookProjection.
-
-
-        :param id: The id of this WebhookProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
-            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
-
-        self._id = id
+        self.created_at = created_at
+        self.updated_at = updated_at
+        if name is not None:
+            self.name = name
+        self.id = id
 
     @property
     def url(self):
@@ -200,6 +156,27 @@ class WebhookProjection(object):
         self._event_name = event_name
 
     @property
+    def phone_number_id(self):
+        """Gets the phone_number_id of this WebhookProjection.  # noqa: E501
+
+
+        :return: The phone_number_id of this WebhookProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._phone_number_id
+
+    @phone_number_id.setter
+    def phone_number_id(self, phone_number_id):
+        """Sets the phone_number_id of this WebhookProjection.
+
+
+        :param phone_number_id: The phone_number_id of this WebhookProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._phone_number_id = phone_number_id
+
+    @property
     def created_at(self):
         """Gets the created_at of this WebhookProjection.  # noqa: E501
 
@@ -246,25 +223,48 @@ class WebhookProjection(object):
         self._updated_at = updated_at
 
     @property
-    def phone_number_id(self):
-        """Gets the phone_number_id of this WebhookProjection.  # noqa: E501
+    def name(self):
+        """Gets the name of this WebhookProjection.  # noqa: E501
 
 
-        :return: The phone_number_id of this WebhookProjection.  # noqa: E501
+        :return: The name of this WebhookProjection.  # noqa: E501
         :rtype: str
         """
-        return self._phone_number_id
+        return self._name
 
-    @phone_number_id.setter
-    def phone_number_id(self, phone_number_id):
-        """Sets the phone_number_id of this WebhookProjection.
+    @name.setter
+    def name(self, name):
+        """Sets the name of this WebhookProjection.
 
 
-        :param phone_number_id: The phone_number_id of this WebhookProjection.  # noqa: E501
+        :param name: The name of this WebhookProjection.  # noqa: E501
         :type: str
         """
 
-        self._phone_number_id = phone_number_id
+        self._name = name
+
+    @property
+    def id(self):
+        """Gets the id of this WebhookProjection.  # noqa: E501
+
+
+        :return: The id of this WebhookProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        """Sets the id of this WebhookProjection.
+
+
+        :param id: The id of this WebhookProjection.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and id is None:  # noqa: E501
+            raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
+
+        self._id = id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

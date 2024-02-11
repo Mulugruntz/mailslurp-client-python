@@ -37,17 +37,18 @@ class TestBounceRecipientProjection(unittest.TestCase):
         # model = mailslurp_client.models.bounce_recipient_projection.BounceRecipientProjection()  # noqa: E501
         if include_optional :
             return BounceRecipientProjection(
-                id = '0', 
-                status = '0', 
                 sent_email_id = '0', 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 recipient = '0', 
-                action = '0'
+                bounce_type = '0', 
+                action = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                id = '0', 
+                status = '0'
             )
         else :
             return BounceRecipientProjection(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 recipient = '0',
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 
     def testBounceRecipientProjection(self):

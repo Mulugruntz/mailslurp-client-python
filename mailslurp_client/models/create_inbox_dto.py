@@ -47,7 +47,8 @@ class CreateInboxDto(object):
         'allow_team_access': 'bool',
         'inbox_type': 'str',
         'virtual_inbox': 'bool',
-        'use_short_address': 'bool'
+        'use_short_address': 'bool',
+        'prefix': 'str'
     }
 
     attribute_map = {
@@ -64,10 +65,11 @@ class CreateInboxDto(object):
         'allow_team_access': 'allowTeamAccess',
         'inbox_type': 'inboxType',
         'virtual_inbox': 'virtualInbox',
-        'use_short_address': 'useShortAddress'
+        'use_short_address': 'useShortAddress',
+        'prefix': 'prefix'
     }
 
-    def __init__(self, email_address=None, domain_name=None, domain_id=None, name=None, description=None, use_domain_pool=None, tags=None, expires_at=None, favourite=None, expires_in=None, allow_team_access=None, inbox_type=None, virtual_inbox=None, use_short_address=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, email_address=None, domain_name=None, domain_id=None, name=None, description=None, use_domain_pool=None, tags=None, expires_at=None, favourite=None, expires_in=None, allow_team_access=None, inbox_type=None, virtual_inbox=None, use_short_address=None, prefix=None, local_vars_configuration=None):  # noqa: E501
         """CreateInboxDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -87,6 +89,7 @@ class CreateInboxDto(object):
         self._inbox_type = None
         self._virtual_inbox = None
         self._use_short_address = None
+        self._prefix = None
         self.discriminator = None
 
         self.email_address = email_address
@@ -103,6 +106,7 @@ class CreateInboxDto(object):
         self.inbox_type = inbox_type
         self.virtual_inbox = virtual_inbox
         self.use_short_address = use_short_address
+        self.prefix = prefix
 
     @property
     def email_address(self):
@@ -431,6 +435,29 @@ class CreateInboxDto(object):
         """
 
         self._use_short_address = use_short_address
+
+    @property
+    def prefix(self):
+        """Gets the prefix of this CreateInboxDto.  # noqa: E501
+
+        Prefix to add before the email address for easier labelling or identification.  # noqa: E501
+
+        :return: The prefix of this CreateInboxDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._prefix
+
+    @prefix.setter
+    def prefix(self, prefix):
+        """Sets the prefix of this CreateInboxDto.
+
+        Prefix to add before the email address for easier labelling or identification.  # noqa: E501
+
+        :param prefix: The prefix of this CreateInboxDto.  # noqa: E501
+        :type: str
+        """
+
+        self._prefix = prefix
 
     def to_dict(self):
         """Returns the model properties as a dict"""

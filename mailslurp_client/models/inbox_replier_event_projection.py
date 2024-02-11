@@ -34,128 +34,59 @@ class InboxReplierEventProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'message': 'str',
-        'id': 'str',
-        'status': 'str',
         'recipients': 'list[str]',
         'email_id': 'str',
         'inbox_id': 'str',
         'user_id': 'str',
-        'created_at': 'datetime',
         'sent_id': 'str',
-        'replier_id': 'str'
+        'replier_id': 'str',
+        'created_at': 'datetime',
+        'message': 'str',
+        'id': 'str',
+        'status': 'str'
     }
 
     attribute_map = {
-        'message': 'message',
-        'id': 'id',
-        'status': 'status',
         'recipients': 'recipients',
         'email_id': 'emailId',
         'inbox_id': 'inboxId',
         'user_id': 'userId',
-        'created_at': 'createdAt',
         'sent_id': 'sentId',
-        'replier_id': 'replierId'
+        'replier_id': 'replierId',
+        'created_at': 'createdAt',
+        'message': 'message',
+        'id': 'id',
+        'status': 'status'
     }
 
-    def __init__(self, message=None, id=None, status=None, recipients=None, email_id=None, inbox_id=None, user_id=None, created_at=None, sent_id=None, replier_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, recipients=None, email_id=None, inbox_id=None, user_id=None, sent_id=None, replier_id=None, created_at=None, message=None, id=None, status=None, local_vars_configuration=None):  # noqa: E501
         """InboxReplierEventProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._message = None
-        self._id = None
-        self._status = None
         self._recipients = None
         self._email_id = None
         self._inbox_id = None
         self._user_id = None
-        self._created_at = None
         self._sent_id = None
         self._replier_id = None
+        self._created_at = None
+        self._message = None
+        self._id = None
+        self._status = None
         self.discriminator = None
 
-        self.message = message
-        self.id = id
-        self.status = status
         self.recipients = recipients
         self.email_id = email_id
         self.inbox_id = inbox_id
         self.user_id = user_id
-        self.created_at = created_at
         self.sent_id = sent_id
         self.replier_id = replier_id
-
-    @property
-    def message(self):
-        """Gets the message of this InboxReplierEventProjection.  # noqa: E501
-
-
-        :return: The message of this InboxReplierEventProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._message
-
-    @message.setter
-    def message(self, message):
-        """Sets the message of this InboxReplierEventProjection.
-
-
-        :param message: The message of this InboxReplierEventProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._message = message
-
-    @property
-    def id(self):
-        """Gets the id of this InboxReplierEventProjection.  # noqa: E501
-
-
-        :return: The id of this InboxReplierEventProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._id
-
-    @id.setter
-    def id(self, id):
-        """Sets the id of this InboxReplierEventProjection.
-
-
-        :param id: The id of this InboxReplierEventProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._id = id
-
-    @property
-    def status(self):
-        """Gets the status of this InboxReplierEventProjection.  # noqa: E501
-
-
-        :return: The status of this InboxReplierEventProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._status
-
-    @status.setter
-    def status(self, status):
-        """Sets the status of this InboxReplierEventProjection.
-
-
-        :param status: The status of this InboxReplierEventProjection.  # noqa: E501
-        :type: str
-        """
-        allowed_values = [None,"SUCCESS", "FAILURE"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and status not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `status` ({0}), must be one of {1}"  # noqa: E501
-                .format(status, allowed_values)
-            )
-
-        self._status = status
+        self.created_at = created_at
+        self.message = message
+        self.id = id
+        self.status = status
 
     @property
     def recipients(self):
@@ -242,29 +173,6 @@ class InboxReplierEventProjection(object):
         self._user_id = user_id
 
     @property
-    def created_at(self):
-        """Gets the created_at of this InboxReplierEventProjection.  # noqa: E501
-
-
-        :return: The created_at of this InboxReplierEventProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this InboxReplierEventProjection.
-
-
-        :param created_at: The created_at of this InboxReplierEventProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
-
-    @property
     def sent_id(self):
         """Gets the sent_id of this InboxReplierEventProjection.  # noqa: E501
 
@@ -305,6 +213,98 @@ class InboxReplierEventProjection(object):
         """
 
         self._replier_id = replier_id
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this InboxReplierEventProjection.  # noqa: E501
+
+
+        :return: The created_at of this InboxReplierEventProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this InboxReplierEventProjection.
+
+
+        :param created_at: The created_at of this InboxReplierEventProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
+
+    @property
+    def message(self):
+        """Gets the message of this InboxReplierEventProjection.  # noqa: E501
+
+
+        :return: The message of this InboxReplierEventProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._message
+
+    @message.setter
+    def message(self, message):
+        """Sets the message of this InboxReplierEventProjection.
+
+
+        :param message: The message of this InboxReplierEventProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._message = message
+
+    @property
+    def id(self):
+        """Gets the id of this InboxReplierEventProjection.  # noqa: E501
+
+
+        :return: The id of this InboxReplierEventProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        """Sets the id of this InboxReplierEventProjection.
+
+
+        :param id: The id of this InboxReplierEventProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._id = id
+
+    @property
+    def status(self):
+        """Gets the status of this InboxReplierEventProjection.  # noqa: E501
+
+
+        :return: The status of this InboxReplierEventProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._status
+
+    @status.setter
+    def status(self, status):
+        """Sets the status of this InboxReplierEventProjection.
+
+
+        :param status: The status of this InboxReplierEventProjection.  # noqa: E501
+        :type: str
+        """
+        allowed_values = [None,"SUCCESS", "FAILURE"]  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and status not in allowed_values:  # noqa: E501
+            raise ValueError(
+                "Invalid value for `status` ({0}), must be one of {1}"  # noqa: E501
+                .format(status, allowed_values)
+            )
+
+        self._status = status
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -89,6 +89,7 @@ class TestEmail(unittest.TestCase):
                 subject = '0', 
                 body = '0', 
                 body_excerpt = '0', 
+                text_excerpt = '0', 
                 body_md5_hash = '0', 
                 is_html = True, 
                 charset = '0', 
@@ -102,6 +103,11 @@ class TestEmail(unittest.TestCase):
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 read = True, 
                 team_access = True, 
+                is_x_amp_html = True, 
+                body_part_content_types = [
+                    '0'
+                    ], 
+                xamp_html = True, 
                 html = True
             )
         else :

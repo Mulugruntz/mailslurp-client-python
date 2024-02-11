@@ -37,6 +37,7 @@ class TestUploadAttachmentOptions(unittest.TestCase):
         # model = mailslurp_client.models.upload_attachment_options.UploadAttachmentOptions()  # noqa: E501
         if include_optional :
             return UploadAttachmentOptions(
+                content_id = '0', 
                 content_type = '0', 
                 filename = '0', 
                 base64_contents = '0'

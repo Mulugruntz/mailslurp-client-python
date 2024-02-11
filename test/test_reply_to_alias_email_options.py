@@ -48,6 +48,9 @@ class TestReplyToAliasEmailOptions(unittest.TestCase):
                     }, 
                 template = '0', 
                 send_strategy = 'SINGLE_MESSAGE', 
+                custom_headers = {
+                    'key' : '0'
+                    }, 
                 use_inbox_name = True, 
                 html = True
             )

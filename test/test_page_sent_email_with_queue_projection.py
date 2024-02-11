@@ -51,49 +51,32 @@ class TestPageSentEmailWithQueueProjection(unittest.TestCase):
                         updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
-                    offset = 56, 
-                    sort = mailslurp_client.models.sort.Sort(
-                        empty = True, 
-                        sorted = True, 
-                        unsorted = True, ), 
                     page_number = 56, 
                     page_size = 56, 
                     paged = True, 
-                    unpaged = True, ), 
-                total = 56, 
+                    unpaged = True, 
+                    offset = 56, 
+                    sort = mailslurp_client.models.sort_object.SortObject(
+                        sorted = True, 
+                        unsorted = True, 
+                        empty = True, ), ), 
+                total_pages = 56, 
+                total_elements = 56, 
+                last = True, 
+                number_of_elements = 56, 
+                first = True, 
                 size = 56, 
                 number = 56, 
-                number_of_elements = 56, 
-                total_elements = 56, 
-                total_pages = 56, 
-                last = True, 
-                sort = mailslurp_client.models.sort.Sort(
-                    empty = True, 
+                sort = mailslurp_client.models.sort_object.SortObject(
                     sorted = True, 
-                    unsorted = True, ), 
-                first = True, 
+                    unsorted = True, 
+                    empty = True, ), 
                 empty = True
             )
         else :
             return PageSentEmailWithQueueProjection(
-                content = [
-                    mailslurp_client.models.send_with_queue_result.SendWithQueueResult(
-                        id = '0', 
-                        user_id = '0', 
-                        subject = '0', 
-                        inbox_id = '0', 
-                        header_id = '0', 
-                        delivered = True, 
-                        exception_name = '0', 
-                        message = '0', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
-                    ],
-                size = 56,
-                number = 56,
-                number_of_elements = 56,
-                total_elements = 56,
                 total_pages = 56,
+                total_elements = 56,
         )
 
     def testPageSentEmailWithQueueProjection(self):

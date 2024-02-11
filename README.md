@@ -48,216 +48,196 @@ Once installed you can import `mailslurp_client` and create a [configuration](ht
 import mailslurp_client
 
 configuration = mailslurp_client.Configuration()
-configuration.api_key['x-api-key'] = "your-api-key-here"
+configuration.api_key["x-api-key"] = YOUR_API_KEY
 ```
 
 Then you can create API controller instances using the configuration:
 
 ```python
 with mailslurp_client.ApiClient(configuration) as api_client:
-
-    # create an inbox using the inbox controller
     api_instance = mailslurp_client.InboxControllerApi(api_client)
+    
 ```
 
 See the [controllers overview](https://python.mailslurp.com/api/index.html) for all API methods.
 
-## Common usage
+## Email usage examples
 
 MailSlurp can be used to create email addresses than can send and receive real emails, SMS, and attachments in Python. 
 
 ### Create an email address
-
-Use `with` statements to create controllers for each endpoint of the MailSlurp API.
+Create an inbox using the inbox controller:
 
 ```python
-def create_inbox_example():
-    with mailslurp_client.ApiClient(configuration) as api_client:
+inbox_controller = mailslurp_client.InboxControllerApi(api_client)
+inbox = inbox_controller.create_inbox_with_defaults()
+self.assertTrue("@mailslurp" in inbox.email_address)
+```
 
-        # create an inbox using the inbox controller
-        api_instance = mailslurp_client.InboxControllerApi(api_client)
-        inbox = api_instance.create_inbox()
+You can pass options using the `CreateInboxOptions` class:
 
-        # check the id and email_address of the inbox
-        assert len(inbox.id) > 0
-        assert "mailslurp.com" in inbox.email_address
+```python
+options = mailslurp_client.CreateInboxDto()
+options.name = "Test inbox"
+options.inbox_type = "SMTP_INBOX"
+inbox = inbox_controller.create_inbox_with_options(options)
+self.assertTrue("@mailslurp" in inbox.email_address)
 ```
 
 See the [inbox controller](https://python.mailslurp.com/api/inbox_controller_api.html) for more methods.
 
-#### Inbox types
+### Access inbox using SMTP
 
-Inboxes can be either `SMTP` or `HTTP` type. Set the inbox type using the `inboxType` property. SMTP inboxes are handled by a custom mailserver and support a wide range of clients while HTTP inboxes use Amazon SES and don't support some older clients like Outlook. SMTP inboxes are recommended for public facing email addresses while HTTP inboxes are best for application testing. Please see the guide on [types of inboxes](https://www.mailslurp.com/guides/smtp-vs-http-email-inboxes/) for more information.
+```python
+smtp_access = inbox_controller.get_imap_smtp_access(inbox_id=inbox.id)
+self.assertIsNotNone(smtp_access.secure_smtp_server_host)
+```
+
+### Send with SMTP client
+
+```python
+# configure smtp client using access details
+from smtplib import SMTP
+
+with SMTP(
+    host=smtp_access.secure_smtp_server_host,
+    port=smtp_access.secure_smtp_server_port,
+) as smtp:
+    msg = "Subject: Test subject\r\n\r\nThis is the body"
+    smtp.login(
+        user=smtp_access.secure_smtp_username,
+        password=smtp_access.secure_smtp_password,
+    )
+    smtp.sendmail(
+        from_addr=inbox.email_address,
+        to_addrs=[inbox.email_address],
+        msg=msg,
+    )
+    smtp.quit()
+```
 
 ### List inboxes
 
 List inboxes using the [inbox controller](https://python.mailslurp.com/api/inbox_controller_api.html):
 
 ```python
-def test_can_list_inboxes(self):
-    # use the with keyword to create an api client
-    with mailslurp_client.ApiClient(configuration) as api_client:
-        # create an inbox using the inbox controller
-        inbox_controller = mailslurp_client.InboxControllerApi(api_client)
-        inboxes = inbox_controller.get_all_inboxes(page=0)
+inboxes = inbox_controller.get_all_inboxes(page=0)
 
-        # pagination properties
-        assert inboxes.total_pages > 0
-        assert inboxes.total_elements > 0
+# pagination properties
+self.assertTrue(inboxes.total_pages > 0)
+self.assertTrue(inboxes.total_elements > 0)
 
-        # view contents
-        assert len(inboxes.content[0].id) > 0
+# view contents
+self.assertIsNotNone(inboxes.content[0].email_address)
+```
+
+### Get an inbox
+
+```python
+inbox = inbox_controller.get_inbox(inbox_id=inbox.id)
+self.assertTrue("@mailslurp" in inbox.email_address)
+
+# get by email address
+inbox_by_email = inbox_controller.get_inbox_by_email_address(
+    inbox.email_address
+)
+self.assertTrue(inbox_by_email.exists)
+
+# get by name
+inbox_by_name = inbox_controller.get_inbox_by_name(inbox.name)
+self.assertTrue(inbox_by_name.exists)
+```
+
+### Delete an inbox
+
+```python
+inbox_controller.delete_inbox(inbox_id=inbox.id)
+```
+
+### Upload attachments
+To send attachments first upload the attachments as base64 encoded strings and use the returned attachment IDs when sending.
+
+```python
+import base64
+
+attachment_controller = mailslurp_client.AttachmentControllerApi(api_client)
+options = mailslurp_client.UploadAttachmentOptions(
+    filename="test.txt",
+    content_type="text/plain",
+    base64_contents=base64.b64encode("Hello world".encode("utf-8")).decode(
+        "utf-8"
+    ),
+)
+attachment_ids = attachment_controller.upload_attachment(options)
+self.assertTrue(len(attachment_ids) == 1)
 ```
 
 ### Send emails
 Send emails with the [inbox controller](https://python.mailslurp.com/api/inbox_controller_api.html):
 
 ```python
-def send_email_example():
-    with mailslurp_client.ApiClient(configuration) as api_client:
-        # first create an inbox
-        api_instance = mailslurp_client.InboxControllerApi(api_client)
-        inbox = api_instance.create_inbox()
-
-        # send email from the inbox
-        send_email_options = mailslurp_client.SendEmailOptions()
-        send_email_options.to = [inbox.email_address]
-        send_email_options.subject = "Hello"
-        send_email_options.body = "Your message"
-        send_email_options.is_html = True
-        api_instance.send_email(inbox.id, send_email_options=send_email_options)
-```
-
-### Send email using SMTP
-To use SMTP clients first create an SMTP type inbox and use the inbox controller `get_imap_smtp_access` method on the [inbox controller](https://python.mailslurp.com/api/inbox_controller_api.html) to obtain the username, password, port and host.
-
-```python
-import os
-import mailslurp_client
-from smtplib import SMTP
-from mailslurp_client import CreateInboxDto
-
-api_key = os.environ.get('API_KEY')
-assert api_key is not None
-
-# create a mailslurp configuration
-configuration = mailslurp_client.Configuration()
-configuration.api_key['x-api-key'] = api_key
-
-
-class Test_MailSlurp_SDK:
-    # Can send email with SMTP
-    def test_can_send_with_smtp(self):
-        with mailslurp_client.ApiClient(configuration) as api_client:
-            # create an SMTP inbox
-            inbox_controller = mailslurp_client.InboxControllerApi(api_client)
-            inbox1 = inbox_controller.create_inbox_with_options(CreateInboxDto(inbox_type="SMTP_INBOX"))
-            inbox2 = inbox_controller.create_inbox()
-            assert "@mailslurp.mx" in inbox1.email_address
-
-            # get smtp imap access
-            smtp_access = inbox_controller.get_imap_smtp_access(inbox_id=inbox1.id)
-            msg = "Subject: Test subject\r\n\r\nThis is the body"
-
-            # configure smtp client using access details
-            with SMTP(host=smtp_access.smtp_server_host, port=smtp_access.smtp_server_port) as smtp:
-                smtp.login(user=smtp_access.smtp_username, password=smtp_access.smtp_password)
-                smtp.sendmail(from_addr=inbox1.email_address, to_addrs=[inbox2.email_address], msg=msg)
-                smtp.quit()
-
-            # test that email is sent
-            wait_for_controller = mailslurp_client.WaitForControllerApi(api_client)
-            email = wait_for_controller.wait_for_latest_email(inbox_id=inbox2.id)
-            assert "Test subject" in email.subject
-```
-
-### Use attachments
-
-To send attachments first use the [attachment controller](https://python.mailslurp.com/api/attachment_controller_api.html) to upload a file or byte stream. Then use the attachment ID returned with subsequent send calls.
-
-```python
-@staticmethod
-def upload_attachment():
-    with mailslurp_client.ApiClient(configuration) as api_client:
-        import base64
-
-        file_bytes = "Your file's bytes".encode("utf-8")
-        encoded_contents = base64.b64encode(file_bytes)
-        attachment_controller = mailslurp_client.AttachmentControllerApi(api_client)
-
-        upload_options = mailslurp_client.UploadAttachmentOptions(
-            content_type="text/plain",
-            filename="test.txt",
-            base64_contents=str(encoded_contents, 'utf-8')
-        )
-        print("upload_options = {}".format(upload_options))
-        return attachment_controller.upload_attachment(upload_options)
+send_options = mailslurp_client.SendEmailOptions(
+    to=[recipient.email_address],
+    subject="Hello",
+    body="Here is your email body",
+    attachments=attachment_ids,
+)
+sent = inbox_controller.send_email_and_confirm(
+    inbox_id=inbox.id, send_email_options=send_options
+)
+self.assertTrue(sent.sent_at is not None)
 ```
 
 ### Receive emails and extract content
 Use the [wait for controller](https://python.mailslurp.com/api/wait_for_controller_api.html) to wait for an expected email count to be satisfied and then return those emails.
 
+
 ```python
-def receive_email_and_extract_content_example():
-    with mailslurp_client.ApiClient(configuration) as api_client:
-        # create two inboxes for testing
-        inbox_controller = mailslurp_client.InboxControllerApi(api_client)
-        inbox_1 = inbox_controller.create_inbox()
-        inbox_2 = inbox_controller.create_inbox()
+wait_for_controller = mailslurp_client.WaitForControllerApi(api_client)
+email = wait_for_controller.wait_for_latest_email(
+    inbox_id=inbox.id, timeout=60_000, unread_only=True
+)
+self.assertTrue("Hello" in email.subject)
+```
 
-        # send email from inbox 1 to inbox 2
-        send_email_options = mailslurp_client.SendEmailOptions()
-        send_email_options.to = [inbox_2.email_address]
-        send_email_options.subject = "Hello inbox 2"
-        send_email_options.body = "Your code is: 123"
-        send_email_options.attachments = self.upload_attachment() # see previous section
+### Email content matching
 
-        inbox_controller.send_email(inbox_1.id, send_email_options=send_email_options)
-
-        # receive email for inbox 2
-        waitfor_controller = mailslurp_client.WaitForControllerApi(api_client)
-        email = waitfor_controller.wait_for_latest_email(inbox_id=inbox_2.id, timeout=30000, unread_only=True)
-
-        assert email.subject == "Hello inbox 2"
-
-        # extract content from body
-        import re
-        pattern = re.compile('Your code is: ([0-9]{3})')
-        matches = pattern.match(email.body)
-        code = matches.group(1)
-
-        assert code == "123"
+```python
+matching_emails = wait_for_controller.wait_for_matching_emails(
+    inbox_id=inbox.id,
+    timeout=60_000,
+    unread_only=False,
+    match_options=mailslurp_client.MatchOptions(
+        conditions=[
+            mailslurp_client.ConditionOption(
+                condition="HAS_ATTACHMENTS", value="TRUE"
+            )
+        ],
+        matches=[
+            mailslurp_client.MatchOption(
+                field="SUBJECT", should="CONTAIN", value="Hello"
+            )
+        ],
+    ),
+    count=1,
+)
+self.assertTrue(len(matching_emails) > 0)
 ```
 
 ### Download attachments
 
 ```python
+attachment_content = attachment_controller.download_attachment_as_base64_encoded(email.attachments[0])
+attachment_metadata = attachment_controller.get_attachment_info(email.attachments[0])
+self.assertEqual(attachment_metadata.content_type, "text/plain")
+```
 
-def receive_email_and_extract_content_example():
-    with mailslurp_client.ApiClient(configuration) as api_client:
-        # wait for email to be received by inbox 2
-        email = wait_controller.wait_for_latest_email(inbox_id=inbox_2.id, timeout=30000, unread_only=True)
+### Fetch email by ID
 
-        # assert that the message was received
-        assert email.inbox_id == inbox_2.id
-        assert email.subject == "Hello"
-        
-        # attachment ids pressent
-        assert len(email.attachments) == 1
-
-        # download attachment content
-        email_controller = mailslurp_client.EmailControllerApi(api_client)
-        downloaded_bytes = email_controller.download_attachment(email.attachments[0], email.id)
-        assert len(downloaded_bytes) > 0
-
-        # alternatively download as base64 string with more meta data
-        email_controller = mailslurp_client.EmailControllerApi(api_client)
-        downloaded_attachment = email_controller.download_attachment_base64(email.attachments[0], email.id)
-        assert downloaded_attachment.content_type == "text/plain"
-        base64_contents = downloaded_attachment.base64_file_contents
-        import base64
-        attachment_bytes = base64.b64decode(base64_contents)
-        assert len(attachment_bytes) > 0
+```python
+email_controller = mailslurp_client.EmailControllerApi(api_client)
+email = email_controller.get_email(email_id=email_id)
+self.assertTrue("Hello" in email.subject)
 ```
 
 ### Verify email address

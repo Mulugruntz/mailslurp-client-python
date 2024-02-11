@@ -41,6 +41,7 @@ class ReplyToAliasEmailOptions(object):
         'template_variables': 'dict(str, object)',
         'template': 'str',
         'send_strategy': 'str',
+        'custom_headers': 'dict(str, str)',
         'use_inbox_name': 'bool',
         'html': 'bool'
     }
@@ -53,11 +54,12 @@ class ReplyToAliasEmailOptions(object):
         'template_variables': 'templateVariables',
         'template': 'template',
         'send_strategy': 'sendStrategy',
+        'custom_headers': 'customHeaders',
         'use_inbox_name': 'useInboxName',
         'html': 'html'
     }
 
-    def __init__(self, body=None, is_html=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, use_inbox_name=None, html=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, body=None, is_html=None, charset=None, attachments=None, template_variables=None, template=None, send_strategy=None, custom_headers=None, use_inbox_name=None, html=None, local_vars_configuration=None):  # noqa: E501
         """ReplyToAliasEmailOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -70,6 +72,7 @@ class ReplyToAliasEmailOptions(object):
         self._template_variables = None
         self._template = None
         self._send_strategy = None
+        self._custom_headers = None
         self._use_inbox_name = None
         self._html = None
         self.discriminator = None
@@ -81,6 +84,7 @@ class ReplyToAliasEmailOptions(object):
         self.template_variables = template_variables
         self.template = template
         self.send_strategy = send_strategy
+        self.custom_headers = custom_headers
         self.use_inbox_name = use_inbox_name
         if html is not None:
             self.html = html
@@ -255,6 +259,29 @@ class ReplyToAliasEmailOptions(object):
             )
 
         self._send_strategy = send_strategy
+
+    @property
+    def custom_headers(self):
+        """Gets the custom_headers of this ReplyToAliasEmailOptions.  # noqa: E501
+
+        Optional custom headers  # noqa: E501
+
+        :return: The custom_headers of this ReplyToAliasEmailOptions.  # noqa: E501
+        :rtype: dict(str, str)
+        """
+        return self._custom_headers
+
+    @custom_headers.setter
+    def custom_headers(self, custom_headers):
+        """Sets the custom_headers of this ReplyToAliasEmailOptions.
+
+        Optional custom headers  # noqa: E501
+
+        :param custom_headers: The custom_headers of this ReplyToAliasEmailOptions.  # noqa: E501
+        :type: dict(str, str)
+        """
+
+        self._custom_headers = custom_headers
 
     @property
     def use_inbox_name(self):

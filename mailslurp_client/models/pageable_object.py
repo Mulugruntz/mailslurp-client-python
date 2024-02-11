@@ -34,41 +34,37 @@ class PageableObject(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'offset': 'int',
-        'sort': 'Sort',
         'page_number': 'int',
         'page_size': 'int',
         'paged': 'bool',
-        'unpaged': 'bool'
+        'unpaged': 'bool',
+        'offset': 'int',
+        'sort': 'SortObject'
     }
 
     attribute_map = {
-        'offset': 'offset',
-        'sort': 'sort',
         'page_number': 'pageNumber',
         'page_size': 'pageSize',
         'paged': 'paged',
-        'unpaged': 'unpaged'
+        'unpaged': 'unpaged',
+        'offset': 'offset',
+        'sort': 'sort'
     }
 
-    def __init__(self, offset=None, sort=None, page_number=None, page_size=None, paged=None, unpaged=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, page_number=None, page_size=None, paged=None, unpaged=None, offset=None, sort=None, local_vars_configuration=None):  # noqa: E501
         """PageableObject - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._offset = None
-        self._sort = None
         self._page_number = None
         self._page_size = None
         self._paged = None
         self._unpaged = None
+        self._offset = None
+        self._sort = None
         self.discriminator = None
 
-        if offset is not None:
-            self.offset = offset
-        if sort is not None:
-            self.sort = sort
         if page_number is not None:
             self.page_number = page_number
         if page_size is not None:
@@ -77,48 +73,10 @@ class PageableObject(object):
             self.paged = paged
         if unpaged is not None:
             self.unpaged = unpaged
-
-    @property
-    def offset(self):
-        """Gets the offset of this PageableObject.  # noqa: E501
-
-
-        :return: The offset of this PageableObject.  # noqa: E501
-        :rtype: int
-        """
-        return self._offset
-
-    @offset.setter
-    def offset(self, offset):
-        """Sets the offset of this PageableObject.
-
-
-        :param offset: The offset of this PageableObject.  # noqa: E501
-        :type: int
-        """
-
-        self._offset = offset
-
-    @property
-    def sort(self):
-        """Gets the sort of this PageableObject.  # noqa: E501
-
-
-        :return: The sort of this PageableObject.  # noqa: E501
-        :rtype: Sort
-        """
-        return self._sort
-
-    @sort.setter
-    def sort(self, sort):
-        """Sets the sort of this PageableObject.
-
-
-        :param sort: The sort of this PageableObject.  # noqa: E501
-        :type: Sort
-        """
-
-        self._sort = sort
+        if offset is not None:
+            self.offset = offset
+        if sort is not None:
+            self.sort = sort
 
     @property
     def page_number(self):
@@ -203,6 +161,48 @@ class PageableObject(object):
         """
 
         self._unpaged = unpaged
+
+    @property
+    def offset(self):
+        """Gets the offset of this PageableObject.  # noqa: E501
+
+
+        :return: The offset of this PageableObject.  # noqa: E501
+        :rtype: int
+        """
+        return self._offset
+
+    @offset.setter
+    def offset(self, offset):
+        """Sets the offset of this PageableObject.
+
+
+        :param offset: The offset of this PageableObject.  # noqa: E501
+        :type: int
+        """
+
+        self._offset = offset
+
+    @property
+    def sort(self):
+        """Gets the sort of this PageableObject.  # noqa: E501
+
+
+        :return: The sort of this PageableObject.  # noqa: E501
+        :rtype: SortObject
+        """
+        return self._sort
+
+    @sort.setter
+    def sort(self, sort):
+        """Sets the sort of this PageableObject.
+
+
+        :param sort: The sort of this PageableObject.  # noqa: E501
+        :type: SortObject
+        """
+
+        self._sort = sort
 
     def to_dict(self):
         """Returns the model properties as a dict"""

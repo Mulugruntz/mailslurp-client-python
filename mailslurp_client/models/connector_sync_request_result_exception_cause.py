@@ -36,18 +36,16 @@ class ConnectorSyncRequestResultExceptionCause(object):
     openapi_types = {
         'stack_trace': 'list[ConnectorSyncRequestResultExceptionCauseStackTrace]',
         'message': 'str',
-        'suppressed': 'list[ConnectorSyncRequestResultExceptionCauseSuppressed]',
         'localized_message': 'str'
     }
 
     attribute_map = {
         'stack_trace': 'stackTrace',
         'message': 'message',
-        'suppressed': 'suppressed',
         'localized_message': 'localizedMessage'
     }
 
-    def __init__(self, stack_trace=None, message=None, suppressed=None, localized_message=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, stack_trace=None, message=None, localized_message=None, local_vars_configuration=None):  # noqa: E501
         """ConnectorSyncRequestResultExceptionCause - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -55,7 +53,6 @@ class ConnectorSyncRequestResultExceptionCause(object):
 
         self._stack_trace = None
         self._message = None
-        self._suppressed = None
         self._localized_message = None
         self.discriminator = None
 
@@ -63,8 +60,6 @@ class ConnectorSyncRequestResultExceptionCause(object):
             self.stack_trace = stack_trace
         if message is not None:
             self.message = message
-        if suppressed is not None:
-            self.suppressed = suppressed
         if localized_message is not None:
             self.localized_message = localized_message
 
@@ -109,27 +104,6 @@ class ConnectorSyncRequestResultExceptionCause(object):
         """
 
         self._message = message
-
-    @property
-    def suppressed(self):
-        """Gets the suppressed of this ConnectorSyncRequestResultExceptionCause.  # noqa: E501
-
-
-        :return: The suppressed of this ConnectorSyncRequestResultExceptionCause.  # noqa: E501
-        :rtype: list[ConnectorSyncRequestResultExceptionCauseSuppressed]
-        """
-        return self._suppressed
-
-    @suppressed.setter
-    def suppressed(self, suppressed):
-        """Sets the suppressed of this ConnectorSyncRequestResultExceptionCause.
-
-
-        :param suppressed: The suppressed of this ConnectorSyncRequestResultExceptionCause.  # noqa: E501
-        :type: list[ConnectorSyncRequestResultExceptionCauseSuppressed]
-        """
-
-        self._suppressed = suppressed
 
     @property
     def localized_message(self):

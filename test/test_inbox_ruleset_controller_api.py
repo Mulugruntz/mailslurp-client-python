@@ -71,6 +71,20 @@ class TestInboxRulesetControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_test_inbox_ruleset_receiving(self):
+        """Test case for test_inbox_ruleset_receiving
+
+        Test receiving with inbox rulesets  # noqa: E501
+        """
+        pass
+
+    def test_test_inbox_ruleset_sending(self):
+        """Test case for test_inbox_ruleset_sending
+
+        Test sending with inbox rulesets  # noqa: E501
+        """
+        pass
+
     def test_test_inbox_rulesets_for_inbox(self):
         """Test case for test_inbox_rulesets_for_inbox
 

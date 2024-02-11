@@ -37,23 +37,23 @@ class TestSmsProjection(unittest.TestCase):
         # model = mailslurp_client.models.sms_projection.SmsProjection()  # noqa: E501
         if include_optional :
             return SmsProjection(
-                id = '0', 
-                body = '0', 
                 user_id = '0', 
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 phone_number = '0', 
                 from_number = '0', 
-                read = True
+                read = True, 
+                body = '0', 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                id = '0'
             )
         else :
             return SmsProjection(
-                id = '0',
-                body = '0',
                 user_id = '0',
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 phone_number = '0',
                 from_number = '0',
                 read = True,
+                body = '0',
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                id = '0',
         )
 
     def testSmsProjection(self):

@@ -41,6 +41,9 @@ class TestReplyToEmailOptions(unittest.TestCase):
                 is_html = True, 
                 _from = '0', 
                 reply_to = '0', 
+                custom_headers = {
+                    'key' : '0'
+                    }, 
                 charset = '0', 
                 attachments = [
                     '0'

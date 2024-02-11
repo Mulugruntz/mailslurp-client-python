@@ -38,7 +38,7 @@ class TestWebhookTestRequest(unittest.TestCase):
         if include_optional :
             return WebhookTestRequest(
                 url = '0', 
-                method = 'GET', 
+                method = 'POST', 
                 headers = {
                     'key' : '0'
                     }, 
@@ -47,7 +47,7 @@ class TestWebhookTestRequest(unittest.TestCase):
         else :
             return WebhookTestRequest(
                 url = '0',
-                method = 'GET',
+                method = 'POST',
                 headers = {
                     'key' : '0'
                     },

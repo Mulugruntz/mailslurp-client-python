@@ -43,7 +43,7 @@ class TestWebhookTestResult(unittest.TestCase):
                     message = '0', ), 
                 request = mailslurp_client.models.webhook_test_request.WebhookTestRequest(
                     url = '0', 
-                    method = 'GET', 
+                    method = 'POST', 
                     headers = {
                         'key' : '0'
                         }, 
@@ -56,7 +56,7 @@ class TestWebhookTestResult(unittest.TestCase):
                     message = '0', ),
                 request = mailslurp_client.models.webhook_test_request.WebhookTestRequest(
                     url = '0', 
-                    method = 'GET', 
+                    method = 'POST', 
                     headers = {
                         'key' : '0'
                         }, 
