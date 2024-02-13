@@ -4,6 +4,10 @@
 
 MailSlurp is an email API service that lets you create real email addresses in code. You can then send and receive emails and attachments in Python applications and tests.
 
+## Video tutorial
+
+[![Python email tutorial](https://www.mailslurp.com/video-thumbnails/python-tutorial.jpeg)](https://youtu.be/tcLJ3xX-H88)
+
 ## Quick links
 
 - [API documentation](https://docs.mailslurp.com/api/)

@@ -34,65 +34,67 @@ class BounceProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'subject': 'str',
+        'created_at': 'datetime',
         'sender': 'str',
         'bounce_type': 'str',
         'bounce_mta': 'str',
-        'created_at': 'datetime',
+        'subject': 'str',
         'id': 'str'
     }
 
     attribute_map = {
-        'subject': 'subject',
+        'created_at': 'createdAt',
         'sender': 'sender',
         'bounce_type': 'bounceType',
         'bounce_mta': 'bounceMta',
-        'created_at': 'createdAt',
+        'subject': 'subject',
         'id': 'id'
     }
 
-    def __init__(self, subject=None, sender=None, bounce_type=None, bounce_mta=None, created_at=None, id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, sender=None, bounce_type=None, bounce_mta=None, subject=None, id=None, local_vars_configuration=None):  # noqa: E501
         """BounceProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._subject = None
+        self._created_at = None
         self._sender = None
         self._bounce_type = None
         self._bounce_mta = None
-        self._created_at = None
+        self._subject = None
         self._id = None
         self.discriminator = None
 
-        self.subject = subject
+        self.created_at = created_at
         self.sender = sender
         self.bounce_type = bounce_type
         self.bounce_mta = bounce_mta
-        self.created_at = created_at
+        self.subject = subject
         if id is not None:
             self.id = id
 
     @property
-    def subject(self):
-        """Gets the subject of this BounceProjection.  # noqa: E501
+    def created_at(self):
+        """Gets the created_at of this BounceProjection.  # noqa: E501
 
 
-        :return: The subject of this BounceProjection.  # noqa: E501
-        :rtype: str
+        :return: The created_at of this BounceProjection.  # noqa: E501
+        :rtype: datetime
         """
-        return self._subject
+        return self._created_at
 
-    @subject.setter
-    def subject(self, subject):
-        """Sets the subject of this BounceProjection.
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this BounceProjection.
 
 
-        :param subject: The subject of this BounceProjection.  # noqa: E501
-        :type: str
+        :param created_at: The created_at of this BounceProjection.  # noqa: E501
+        :type: datetime
         """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
-        self._subject = subject
+        self._created_at = created_at
 
     @property
     def sender(self):
@@ -160,27 +162,25 @@ class BounceProjection(object):
         self._bounce_mta = bounce_mta
 
     @property
-    def created_at(self):
-        """Gets the created_at of this BounceProjection.  # noqa: E501
+    def subject(self):
+        """Gets the subject of this BounceProjection.  # noqa: E501
 
 
-        :return: The created_at of this BounceProjection.  # noqa: E501
-        :rtype: datetime
+        :return: The subject of this BounceProjection.  # noqa: E501
+        :rtype: str
         """
-        return self._created_at
+        return self._subject
 
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this BounceProjection.
+    @subject.setter
+    def subject(self, subject):
+        """Sets the subject of this BounceProjection.
 
 
-        :param created_at: The created_at of this BounceProjection.  # noqa: E501
-        :type: datetime
+        :param subject: The subject of this BounceProjection.  # noqa: E501
+        :type: str
         """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
-        self._created_at = created_at
+        self._subject = subject
 
     @property
     def id(self):

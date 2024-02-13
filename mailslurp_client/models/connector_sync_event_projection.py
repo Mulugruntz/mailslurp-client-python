@@ -34,45 +34,68 @@ class ConnectorSyncEventProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'created_at': 'datetime',
         'connector_id': 'str',
         'sync_count': 'int',
         'sync_status': 'str',
-        'created_at': 'datetime',
         'message': 'str',
         'id': 'str'
     }
 
     attribute_map = {
+        'created_at': 'createdAt',
         'connector_id': 'connectorId',
         'sync_count': 'syncCount',
         'sync_status': 'syncStatus',
-        'created_at': 'createdAt',
         'message': 'message',
         'id': 'id'
     }
 
-    def __init__(self, connector_id=None, sync_count=None, sync_status=None, created_at=None, message=None, id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, connector_id=None, sync_count=None, sync_status=None, message=None, id=None, local_vars_configuration=None):  # noqa: E501
         """ConnectorSyncEventProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._created_at = None
         self._connector_id = None
         self._sync_count = None
         self._sync_status = None
-        self._created_at = None
         self._message = None
         self._id = None
         self.discriminator = None
 
+        self.created_at = created_at
         self.connector_id = connector_id
         self.sync_count = sync_count
         self.sync_status = sync_status
-        self.created_at = created_at
         if message is not None:
             self.message = message
         if id is not None:
             self.id = id
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this ConnectorSyncEventProjection.  # noqa: E501
+
+
+        :return: The created_at of this ConnectorSyncEventProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this ConnectorSyncEventProjection.
+
+
+        :param created_at: The created_at of this ConnectorSyncEventProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def connector_id(self):
@@ -148,29 +171,6 @@ class ConnectorSyncEventProjection(object):
             )
 
         self._sync_status = sync_status
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this ConnectorSyncEventProjection.  # noqa: E501
-
-
-        :return: The created_at of this ConnectorSyncEventProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this ConnectorSyncEventProjection.
-
-
-        :param created_at: The created_at of this ConnectorSyncEventProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
 
     @property
     def message(self):

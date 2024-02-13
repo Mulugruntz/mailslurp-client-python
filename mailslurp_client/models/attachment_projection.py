@@ -34,51 +34,97 @@ class AttachmentProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'created_at': 'datetime',
+        'updated_at': 'datetime',
         'user_id': 'str',
         'content_id': 'str',
         'attachment_id': 'str',
-        'created_at': 'datetime',
-        'updated_at': 'datetime',
         'name': 'str',
         'content_length': 'int',
         'content_type': 'str'
     }
 
     attribute_map = {
+        'created_at': 'createdAt',
+        'updated_at': 'updatedAt',
         'user_id': 'userId',
         'content_id': 'contentId',
         'attachment_id': 'attachmentId',
-        'created_at': 'createdAt',
-        'updated_at': 'updatedAt',
         'name': 'name',
         'content_length': 'contentLength',
         'content_type': 'contentType'
     }
 
-    def __init__(self, user_id=None, content_id=None, attachment_id=None, created_at=None, updated_at=None, name=None, content_length=None, content_type=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, updated_at=None, user_id=None, content_id=None, attachment_id=None, name=None, content_length=None, content_type=None, local_vars_configuration=None):  # noqa: E501
         """AttachmentProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._created_at = None
+        self._updated_at = None
         self._user_id = None
         self._content_id = None
         self._attachment_id = None
-        self._created_at = None
-        self._updated_at = None
         self._name = None
         self._content_length = None
         self._content_type = None
         self.discriminator = None
 
+        self.created_at = created_at
+        self.updated_at = updated_at
         self.user_id = user_id
         self.content_id = content_id
         self.attachment_id = attachment_id
-        self.created_at = created_at
-        self.updated_at = updated_at
         self.name = name
         self.content_length = content_length
         self.content_type = content_type
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this AttachmentProjection.  # noqa: E501
+
+
+        :return: The created_at of this AttachmentProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this AttachmentProjection.
+
+
+        :param created_at: The created_at of this AttachmentProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
+
+    @property
+    def updated_at(self):
+        """Gets the updated_at of this AttachmentProjection.  # noqa: E501
+
+
+        :return: The updated_at of this AttachmentProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._updated_at
+
+    @updated_at.setter
+    def updated_at(self, updated_at):
+        """Sets the updated_at of this AttachmentProjection.
+
+
+        :param updated_at: The updated_at of this AttachmentProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
+
+        self._updated_at = updated_at
 
     @property
     def user_id(self):
@@ -150,52 +196,6 @@ class AttachmentProjection(object):
             raise ValueError("Invalid value for `attachment_id`, must not be `None`")  # noqa: E501
 
         self._attachment_id = attachment_id
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this AttachmentProjection.  # noqa: E501
-
-
-        :return: The created_at of this AttachmentProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this AttachmentProjection.
-
-
-        :param created_at: The created_at of this AttachmentProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
-
-    @property
-    def updated_at(self):
-        """Gets the updated_at of this AttachmentProjection.  # noqa: E501
-
-
-        :return: The updated_at of this AttachmentProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._updated_at
-
-    @updated_at.setter
-    def updated_at(self, updated_at):
-        """Sets the updated_at of this AttachmentProjection.
-
-
-        :param updated_at: The updated_at of this AttachmentProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and updated_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `updated_at`, must not be `None`")  # noqa: E501
-
-        self._updated_at = updated_at
 
     @property
     def name(self):

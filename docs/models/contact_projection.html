@@ -70,55 +70,78 @@ class ContactProjection(object):
                             and the value is json key in definition.
     &#34;&#34;&#34;
     openapi_types = {
+        &#39;created_at&#39;: &#39;datetime&#39;,
         &#39;email_address&#39;: &#39;str&#39;,
         &#39;email_addresses&#39;: &#39;list[str]&#39;,
         &#39;first_name&#39;: &#39;str&#39;,
         &#39;last_name&#39;: &#39;str&#39;,
         &#39;company&#39;: &#39;str&#39;,
         &#39;opt_out&#39;: &#39;bool&#39;,
-        &#39;created_at&#39;: &#39;datetime&#39;,
         &#39;id&#39;: &#39;str&#39;,
         &#39;group_id&#39;: &#39;str&#39;
     }
 
     attribute_map = {
+        &#39;created_at&#39;: &#39;createdAt&#39;,
         &#39;email_address&#39;: &#39;emailAddress&#39;,
         &#39;email_addresses&#39;: &#39;emailAddresses&#39;,
         &#39;first_name&#39;: &#39;firstName&#39;,
         &#39;last_name&#39;: &#39;lastName&#39;,
         &#39;company&#39;: &#39;company&#39;,
         &#39;opt_out&#39;: &#39;optOut&#39;,
-        &#39;created_at&#39;: &#39;createdAt&#39;,
         &#39;id&#39;: &#39;id&#39;,
         &#39;group_id&#39;: &#39;groupId&#39;
     }
 
-    def __init__(self, email_address=None, email_addresses=None, first_name=None, last_name=None, company=None, opt_out=None, created_at=None, id=None, group_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, email_address=None, email_addresses=None, first_name=None, last_name=None, company=None, opt_out=None, id=None, group_id=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;ContactProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._created_at = None
         self._email_address = None
         self._email_addresses = None
         self._first_name = None
         self._last_name = None
         self._company = None
         self._opt_out = None
-        self._created_at = None
         self._id = None
         self._group_id = None
         self.discriminator = None
 
+        self.created_at = created_at
         self.email_address = email_address
         self.email_addresses = email_addresses
         self.first_name = first_name
         self.last_name = last_name
         self.company = company
         self.opt_out = opt_out
-        self.created_at = created_at
         self.id = id
         self.group_id = group_id
+
+    @property
+    def created_at(self):
+        &#34;&#34;&#34;Gets the created_at of this ContactProjection.  # noqa: E501
+
+
+        :return: The created_at of this ContactProjection.  # noqa: E501
+        :rtype: datetime
+        &#34;&#34;&#34;
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        &#34;&#34;&#34;Sets the created_at of this ContactProjection.
+
+
+        :param created_at: The created_at of this ContactProjection.  # noqa: E501
+        :type: datetime
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def email_address(self):
@@ -245,29 +268,6 @@ class ContactProjection(object):
         &#34;&#34;&#34;
 
         self._opt_out = opt_out
-
-    @property
-    def created_at(self):
-        &#34;&#34;&#34;Gets the created_at of this ContactProjection.  # noqa: E501
-
-
-        :return: The created_at of this ContactProjection.  # noqa: E501
-        :rtype: datetime
-        &#34;&#34;&#34;
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        &#34;&#34;&#34;Sets the created_at of this ContactProjection.
-
-
-        :param created_at: The created_at of this ContactProjection.  # noqa: E501
-        :type: datetime
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
-
-        self._created_at = created_at
 
     @property
     def id(self):
@@ -371,7 +371,7 @@ class ContactProjection(object):
 <dl>
 <dt id="mailslurp_client.models.contact_projection.ContactProjection"><code class="flex name class">
 <span>class <span class="ident">ContactProjection</span></span>
-<span>(</span><span>email_address=None, email_addresses=None, first_name=None, last_name=None, company=None, opt_out=None, created_at=None, id=None, group_id=None, local_vars_configuration=None)</span>
+<span>(</span><span>created_at=None, email_address=None, email_addresses=None, first_name=None, last_name=None, company=None, opt_out=None, id=None, group_id=None, local_vars_configuration=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>NOTE: This class is auto generated by OpenAPI Generator.
@@ -397,55 +397,78 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
                             and the value is json key in definition.
     &#34;&#34;&#34;
     openapi_types = {
+        &#39;created_at&#39;: &#39;datetime&#39;,
         &#39;email_address&#39;: &#39;str&#39;,
         &#39;email_addresses&#39;: &#39;list[str]&#39;,
         &#39;first_name&#39;: &#39;str&#39;,
         &#39;last_name&#39;: &#39;str&#39;,
         &#39;company&#39;: &#39;str&#39;,
         &#39;opt_out&#39;: &#39;bool&#39;,
-        &#39;created_at&#39;: &#39;datetime&#39;,
         &#39;id&#39;: &#39;str&#39;,
         &#39;group_id&#39;: &#39;str&#39;
     }
 
     attribute_map = {
+        &#39;created_at&#39;: &#39;createdAt&#39;,
         &#39;email_address&#39;: &#39;emailAddress&#39;,
         &#39;email_addresses&#39;: &#39;emailAddresses&#39;,
         &#39;first_name&#39;: &#39;firstName&#39;,
         &#39;last_name&#39;: &#39;lastName&#39;,
         &#39;company&#39;: &#39;company&#39;,
         &#39;opt_out&#39;: &#39;optOut&#39;,
-        &#39;created_at&#39;: &#39;createdAt&#39;,
         &#39;id&#39;: &#39;id&#39;,
         &#39;group_id&#39;: &#39;groupId&#39;
     }
 
-    def __init__(self, email_address=None, email_addresses=None, first_name=None, last_name=None, company=None, opt_out=None, created_at=None, id=None, group_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, email_address=None, email_addresses=None, first_name=None, last_name=None, company=None, opt_out=None, id=None, group_id=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;ContactProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._created_at = None
         self._email_address = None
         self._email_addresses = None
         self._first_name = None
         self._last_name = None
         self._company = None
         self._opt_out = None
-        self._created_at = None
         self._id = None
         self._group_id = None
         self.discriminator = None
 
+        self.created_at = created_at
         self.email_address = email_address
         self.email_addresses = email_addresses
         self.first_name = first_name
         self.last_name = last_name
         self.company = company
         self.opt_out = opt_out
-        self.created_at = created_at
         self.id = id
         self.group_id = group_id
+
+    @property
+    def created_at(self):
+        &#34;&#34;&#34;Gets the created_at of this ContactProjection.  # noqa: E501
+
+
+        :return: The created_at of this ContactProjection.  # noqa: E501
+        :rtype: datetime
+        &#34;&#34;&#34;
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        &#34;&#34;&#34;Sets the created_at of this ContactProjection.
+
+
+        :param created_at: The created_at of this ContactProjection.  # noqa: E501
+        :type: datetime
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def email_address(self):
@@ -572,29 +595,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#34;&#34;&#34;
 
         self._opt_out = opt_out
-
-    @property
-    def created_at(self):
-        &#34;&#34;&#34;Gets the created_at of this ContactProjection.  # noqa: E501
-
-
-        :return: The created_at of this ContactProjection.  # noqa: E501
-        :rtype: datetime
-        &#34;&#34;&#34;
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        &#34;&#34;&#34;Sets the created_at of this ContactProjection.
-
-
-        :param created_at: The created_at of this ContactProjection.  # noqa: E501
-        :type: datetime
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
-
-        self._created_at = created_at
 
     @property
     def id(self):

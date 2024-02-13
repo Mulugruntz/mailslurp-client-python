@@ -70,59 +70,82 @@ class InboxReplierEventProjection(object):
                             and the value is json key in definition.
     &#34;&#34;&#34;
     openapi_types = {
+        &#39;created_at&#39;: &#39;datetime&#39;,
         &#39;recipients&#39;: &#39;list[str]&#39;,
+        &#39;user_id&#39;: &#39;str&#39;,
         &#39;email_id&#39;: &#39;str&#39;,
         &#39;inbox_id&#39;: &#39;str&#39;,
-        &#39;user_id&#39;: &#39;str&#39;,
         &#39;sent_id&#39;: &#39;str&#39;,
         &#39;replier_id&#39;: &#39;str&#39;,
-        &#39;created_at&#39;: &#39;datetime&#39;,
         &#39;message&#39;: &#39;str&#39;,
         &#39;id&#39;: &#39;str&#39;,
         &#39;status&#39;: &#39;str&#39;
     }
 
     attribute_map = {
+        &#39;created_at&#39;: &#39;createdAt&#39;,
         &#39;recipients&#39;: &#39;recipients&#39;,
+        &#39;user_id&#39;: &#39;userId&#39;,
         &#39;email_id&#39;: &#39;emailId&#39;,
         &#39;inbox_id&#39;: &#39;inboxId&#39;,
-        &#39;user_id&#39;: &#39;userId&#39;,
         &#39;sent_id&#39;: &#39;sentId&#39;,
         &#39;replier_id&#39;: &#39;replierId&#39;,
-        &#39;created_at&#39;: &#39;createdAt&#39;,
         &#39;message&#39;: &#39;message&#39;,
         &#39;id&#39;: &#39;id&#39;,
         &#39;status&#39;: &#39;status&#39;
     }
 
-    def __init__(self, recipients=None, email_id=None, inbox_id=None, user_id=None, sent_id=None, replier_id=None, created_at=None, message=None, id=None, status=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, recipients=None, user_id=None, email_id=None, inbox_id=None, sent_id=None, replier_id=None, message=None, id=None, status=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;InboxReplierEventProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._created_at = None
         self._recipients = None
+        self._user_id = None
         self._email_id = None
         self._inbox_id = None
-        self._user_id = None
         self._sent_id = None
         self._replier_id = None
-        self._created_at = None
         self._message = None
         self._id = None
         self._status = None
         self.discriminator = None
 
+        self.created_at = created_at
         self.recipients = recipients
+        self.user_id = user_id
         self.email_id = email_id
         self.inbox_id = inbox_id
-        self.user_id = user_id
         self.sent_id = sent_id
         self.replier_id = replier_id
-        self.created_at = created_at
         self.message = message
         self.id = id
         self.status = status
+
+    @property
+    def created_at(self):
+        &#34;&#34;&#34;Gets the created_at of this InboxReplierEventProjection.  # noqa: E501
+
+
+        :return: The created_at of this InboxReplierEventProjection.  # noqa: E501
+        :rtype: datetime
+        &#34;&#34;&#34;
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        &#34;&#34;&#34;Sets the created_at of this InboxReplierEventProjection.
+
+
+        :param created_at: The created_at of this InboxReplierEventProjection.  # noqa: E501
+        :type: datetime
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def recipients(self):
@@ -144,6 +167,27 @@ class InboxReplierEventProjection(object):
         &#34;&#34;&#34;
 
         self._recipients = recipients
+
+    @property
+    def user_id(self):
+        &#34;&#34;&#34;Gets the user_id of this InboxReplierEventProjection.  # noqa: E501
+
+
+        :return: The user_id of this InboxReplierEventProjection.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._user_id
+
+    @user_id.setter
+    def user_id(self, user_id):
+        &#34;&#34;&#34;Sets the user_id of this InboxReplierEventProjection.
+
+
+        :param user_id: The user_id of this InboxReplierEventProjection.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+
+        self._user_id = user_id
 
     @property
     def email_id(self):
@@ -188,27 +232,6 @@ class InboxReplierEventProjection(object):
         self._inbox_id = inbox_id
 
     @property
-    def user_id(self):
-        &#34;&#34;&#34;Gets the user_id of this InboxReplierEventProjection.  # noqa: E501
-
-
-        :return: The user_id of this InboxReplierEventProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._user_id
-
-    @user_id.setter
-    def user_id(self, user_id):
-        &#34;&#34;&#34;Sets the user_id of this InboxReplierEventProjection.
-
-
-        :param user_id: The user_id of this InboxReplierEventProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-
-        self._user_id = user_id
-
-    @property
     def sent_id(self):
         &#34;&#34;&#34;Gets the sent_id of this InboxReplierEventProjection.  # noqa: E501
 
@@ -249,29 +272,6 @@ class InboxReplierEventProjection(object):
         &#34;&#34;&#34;
 
         self._replier_id = replier_id
-
-    @property
-    def created_at(self):
-        &#34;&#34;&#34;Gets the created_at of this InboxReplierEventProjection.  # noqa: E501
-
-
-        :return: The created_at of this InboxReplierEventProjection.  # noqa: E501
-        :rtype: datetime
-        &#34;&#34;&#34;
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        &#34;&#34;&#34;Sets the created_at of this InboxReplierEventProjection.
-
-
-        :param created_at: The created_at of this InboxReplierEventProjection.  # noqa: E501
-        :type: datetime
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
-
-        self._created_at = created_at
 
     @property
     def message(self):
@@ -400,7 +400,7 @@ class InboxReplierEventProjection(object):
 <dl>
 <dt id="mailslurp_client.models.inbox_replier_event_projection.InboxReplierEventProjection"><code class="flex name class">
 <span>class <span class="ident">InboxReplierEventProjection</span></span>
-<span>(</span><span>recipients=None, email_id=None, inbox_id=None, user_id=None, sent_id=None, replier_id=None, created_at=None, message=None, id=None, status=None, local_vars_configuration=None)</span>
+<span>(</span><span>created_at=None, recipients=None, user_id=None, email_id=None, inbox_id=None, sent_id=None, replier_id=None, message=None, id=None, status=None, local_vars_configuration=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>NOTE: This class is auto generated by OpenAPI Generator.
@@ -426,59 +426,82 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
                             and the value is json key in definition.
     &#34;&#34;&#34;
     openapi_types = {
+        &#39;created_at&#39;: &#39;datetime&#39;,
         &#39;recipients&#39;: &#39;list[str]&#39;,
+        &#39;user_id&#39;: &#39;str&#39;,
         &#39;email_id&#39;: &#39;str&#39;,
         &#39;inbox_id&#39;: &#39;str&#39;,
-        &#39;user_id&#39;: &#39;str&#39;,
         &#39;sent_id&#39;: &#39;str&#39;,
         &#39;replier_id&#39;: &#39;str&#39;,
-        &#39;created_at&#39;: &#39;datetime&#39;,
         &#39;message&#39;: &#39;str&#39;,
         &#39;id&#39;: &#39;str&#39;,
         &#39;status&#39;: &#39;str&#39;
     }
 
     attribute_map = {
+        &#39;created_at&#39;: &#39;createdAt&#39;,
         &#39;recipients&#39;: &#39;recipients&#39;,
+        &#39;user_id&#39;: &#39;userId&#39;,
         &#39;email_id&#39;: &#39;emailId&#39;,
         &#39;inbox_id&#39;: &#39;inboxId&#39;,
-        &#39;user_id&#39;: &#39;userId&#39;,
         &#39;sent_id&#39;: &#39;sentId&#39;,
         &#39;replier_id&#39;: &#39;replierId&#39;,
-        &#39;created_at&#39;: &#39;createdAt&#39;,
         &#39;message&#39;: &#39;message&#39;,
         &#39;id&#39;: &#39;id&#39;,
         &#39;status&#39;: &#39;status&#39;
     }
 
-    def __init__(self, recipients=None, email_id=None, inbox_id=None, user_id=None, sent_id=None, replier_id=None, created_at=None, message=None, id=None, status=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, recipients=None, user_id=None, email_id=None, inbox_id=None, sent_id=None, replier_id=None, message=None, id=None, status=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;InboxReplierEventProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._created_at = None
         self._recipients = None
+        self._user_id = None
         self._email_id = None
         self._inbox_id = None
-        self._user_id = None
         self._sent_id = None
         self._replier_id = None
-        self._created_at = None
         self._message = None
         self._id = None
         self._status = None
         self.discriminator = None
 
+        self.created_at = created_at
         self.recipients = recipients
+        self.user_id = user_id
         self.email_id = email_id
         self.inbox_id = inbox_id
-        self.user_id = user_id
         self.sent_id = sent_id
         self.replier_id = replier_id
-        self.created_at = created_at
         self.message = message
         self.id = id
         self.status = status
+
+    @property
+    def created_at(self):
+        &#34;&#34;&#34;Gets the created_at of this InboxReplierEventProjection.  # noqa: E501
+
+
+        :return: The created_at of this InboxReplierEventProjection.  # noqa: E501
+        :rtype: datetime
+        &#34;&#34;&#34;
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        &#34;&#34;&#34;Sets the created_at of this InboxReplierEventProjection.
+
+
+        :param created_at: The created_at of this InboxReplierEventProjection.  # noqa: E501
+        :type: datetime
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def recipients(self):
@@ -500,6 +523,27 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#34;&#34;&#34;
 
         self._recipients = recipients
+
+    @property
+    def user_id(self):
+        &#34;&#34;&#34;Gets the user_id of this InboxReplierEventProjection.  # noqa: E501
+
+
+        :return: The user_id of this InboxReplierEventProjection.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._user_id
+
+    @user_id.setter
+    def user_id(self, user_id):
+        &#34;&#34;&#34;Sets the user_id of this InboxReplierEventProjection.
+
+
+        :param user_id: The user_id of this InboxReplierEventProjection.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+
+        self._user_id = user_id
 
     @property
     def email_id(self):
@@ -544,27 +588,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._inbox_id = inbox_id
 
     @property
-    def user_id(self):
-        &#34;&#34;&#34;Gets the user_id of this InboxReplierEventProjection.  # noqa: E501
-
-
-        :return: The user_id of this InboxReplierEventProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._user_id
-
-    @user_id.setter
-    def user_id(self, user_id):
-        &#34;&#34;&#34;Sets the user_id of this InboxReplierEventProjection.
-
-
-        :param user_id: The user_id of this InboxReplierEventProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-
-        self._user_id = user_id
-
-    @property
     def sent_id(self):
         &#34;&#34;&#34;Gets the sent_id of this InboxReplierEventProjection.  # noqa: E501
 
@@ -605,29 +628,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#34;&#34;&#34;
 
         self._replier_id = replier_id
-
-    @property
-    def created_at(self):
-        &#34;&#34;&#34;Gets the created_at of this InboxReplierEventProjection.  # noqa: E501
-
-
-        :return: The created_at of this InboxReplierEventProjection.  # noqa: E501
-        :rtype: datetime
-        &#34;&#34;&#34;
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        &#34;&#34;&#34;Sets the created_at of this InboxReplierEventProjection.
-
-
-        :param created_at: The created_at of this InboxReplierEventProjection.  # noqa: E501
-        :type: datetime
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
-
-        self._created_at = created_at
 
     @property
     def message(self):

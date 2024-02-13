@@ -39,9 +39,10 @@ class TestPageThreadProjection(unittest.TestCase):
             return PageThreadProjection(
                 content = [
                     mailslurp_client.models.thread_projection.ThreadProjection(
-                        subject = '0', 
-                        inbox_id = '0', 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         user_id = '0', 
+                        inbox_id = '0', 
                         to = [
                             '0'
                             ], 
@@ -52,8 +53,7 @@ class TestPageThreadProjection(unittest.TestCase):
                             '0'
                             ], 
                         alias_id = '0', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        subject = '0', 
                         name = '0', 
                         id = '0', )
                     ], 

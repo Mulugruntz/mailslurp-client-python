@@ -39,11 +39,11 @@ class TestPageEmailProjection(unittest.TestCase):
             return PageEmailProjection(
                 content = [
                     mailslurp_client.models.email_projection.EmailProjection(
-                        subject = '0', 
-                        inbox_id = '0', 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         attachments = [
                             '0'
                             ], 
+                        inbox_id = '0', 
                         to = [
                             '0'
                             ], 
@@ -59,7 +59,7 @@ class TestPageEmailProjection(unittest.TestCase):
                         team_access = True, 
                         body_md5_hash = '0', 
                         text_excerpt = '0', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        subject = '0', 
                         id = '0', 
                         from = '0', )
                     ], 
