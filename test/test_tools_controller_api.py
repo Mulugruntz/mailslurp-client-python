@@ -36,6 +36,13 @@ class TestToolsControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_create_new_fake_email_address(self):
+        """Test case for create_new_fake_email_address
+
+        Create a new email address using the fake email domains  # noqa: E501
+        """
+        pass
+
     def test_generate_bimi_record(self):
         """Test case for generate_bimi_record
 
@@ -61,6 +68,18 @@ class TestToolsControllerApi(unittest.TestCase):
         """Test case for generate_tls_reporting_record
 
         Create a TLS reporting record policy  # noqa: E501
+        """
+        pass
+
+    def test_get_fake_email_by_id(self):
+        """Test case for get_fake_email_by_id
+
+        """
+        pass
+
+    def test_get_fake_emails_for_address(self):
+        """Test case for get_fake_emails_for_address
+
         """
         pass
 

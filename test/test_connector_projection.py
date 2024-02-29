@@ -37,23 +37,23 @@ class TestConnectorProjection(unittest.TestCase):
         # model = mailslurp_client.models.connector_projection.ConnectorProjection()  # noqa: E501
         if include_optional :
             return ConnectorProjection(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                user_id = '0', 
                 inbox_id = '0', 
+                user_id = '0', 
                 sync_enabled = True, 
                 connector_type = 'IMAP', 
                 sync_schedule_type = 'INTERVAL', 
                 sync_interval = 56, 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 id = '0'
             )
         else :
             return ConnectorProjection(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                user_id = '0',
                 inbox_id = '0',
+                user_id = '0',
                 sync_enabled = True,
                 connector_type = 'IMAP',
                 sync_schedule_type = 'INTERVAL',
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
 
     def testConnectorProjection(self):

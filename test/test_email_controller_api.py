@@ -43,6 +43,13 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_check_email_body(self):
+        """Test case for check_email_body
+
+        Detect broken links, spelling, and images in email content  # noqa: E501
+        """
+        pass
+
     def test_check_email_body_feature_support(self):
         """Test case for check_email_body_feature_support
 

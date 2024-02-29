@@ -48,7 +48,8 @@ class TestImapSmtpAccessDetails(unittest.TestCase):
                 imap_server_host = '0', 
                 imap_server_port = 56, 
                 imap_username = '0', 
-                imap_password = '0'
+                imap_password = '0', 
+                mail_from_domain = '0'
             )
         else :
             return ImapSmtpAccessDetails(

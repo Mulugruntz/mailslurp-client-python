@@ -45,7 +45,8 @@ class ImapSmtpAccessDetails(object):
         'imap_server_host': 'str',
         'imap_server_port': 'int',
         'imap_username': 'str',
-        'imap_password': 'str'
+        'imap_password': 'str',
+        'mail_from_domain': 'str'
     }
 
     attribute_map = {
@@ -60,10 +61,11 @@ class ImapSmtpAccessDetails(object):
         'imap_server_host': 'imapServerHost',
         'imap_server_port': 'imapServerPort',
         'imap_username': 'imapUsername',
-        'imap_password': 'imapPassword'
+        'imap_password': 'imapPassword',
+        'mail_from_domain': 'mailFromDomain'
     }
 
-    def __init__(self, secure_smtp_server_host=None, secure_smtp_server_port=None, secure_smtp_username=None, secure_smtp_password=None, smtp_server_host=None, smtp_server_port=None, smtp_username=None, smtp_password=None, imap_server_host=None, imap_server_port=None, imap_username=None, imap_password=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, secure_smtp_server_host=None, secure_smtp_server_port=None, secure_smtp_username=None, secure_smtp_password=None, smtp_server_host=None, smtp_server_port=None, smtp_username=None, smtp_password=None, imap_server_host=None, imap_server_port=None, imap_username=None, imap_password=None, mail_from_domain=None, local_vars_configuration=None):  # noqa: E501
         """ImapSmtpAccessDetails - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -81,6 +83,7 @@ class ImapSmtpAccessDetails(object):
         self._imap_server_port = None
         self._imap_username = None
         self._imap_password = None
+        self._mail_from_domain = None
         self.discriminator = None
 
         self.secure_smtp_server_host = secure_smtp_server_host
@@ -95,6 +98,7 @@ class ImapSmtpAccessDetails(object):
         self.imap_server_port = imap_server_port
         self.imap_username = imap_username
         self.imap_password = imap_password
+        self.mail_from_domain = mail_from_domain
 
     @property
     def secure_smtp_server_host(self):
@@ -395,6 +399,29 @@ class ImapSmtpAccessDetails(object):
             raise ValueError("Invalid value for `imap_password`, must not be `None`")  # noqa: E501
 
         self._imap_password = imap_password
+
+    @property
+    def mail_from_domain(self):
+        """Gets the mail_from_domain of this ImapSmtpAccessDetails.  # noqa: E501
+
+        Mail from domain or SMTP HELO value  # noqa: E501
+
+        :return: The mail_from_domain of this ImapSmtpAccessDetails.  # noqa: E501
+        :rtype: str
+        """
+        return self._mail_from_domain
+
+    @mail_from_domain.setter
+    def mail_from_domain(self, mail_from_domain):
+        """Sets the mail_from_domain of this ImapSmtpAccessDetails.
+
+        Mail from domain or SMTP HELO value  # noqa: E501
+
+        :param mail_from_domain: The mail_from_domain of this ImapSmtpAccessDetails.  # noqa: E501
+        :type: str
+        """
+
+        self._mail_from_domain = mail_from_domain
 
     def to_dict(self):
         """Returns the model properties as a dict"""

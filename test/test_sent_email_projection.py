@@ -37,15 +37,14 @@ class TestSentEmailProjection(unittest.TestCase):
         # model = mailslurp_client.models.sent_email_projection.SentEmailProjection()  # noqa: E501
         if include_optional :
             return SentEmailProjection(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 id = '0', 
-                subject = '0', 
                 _from = '0', 
+                subject = '0', 
+                inbox_id = '0', 
+                user_id = '0', 
                 attachments = [
                     '0'
                     ], 
-                user_id = '0', 
-                inbox_id = '0', 
                 to = [
                     '0'
                     ], 
@@ -55,18 +54,18 @@ class TestSentEmailProjection(unittest.TestCase):
                 cc = [
                     '0'
                     ], 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 body_md5_hash = '0', 
                 virtual_send = True
             )
         else :
             return SentEmailProjection(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 id = '0',
+                inbox_id = '0',
+                user_id = '0',
                 attachments = [
                     '0'
                     ],
-                user_id = '0',
-                inbox_id = '0',
                 to = [
                     '0'
                     ],
@@ -76,6 +75,7 @@ class TestSentEmailProjection(unittest.TestCase):
                 cc = [
                     '0'
                     ],
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 virtual_send = True,
         )
 

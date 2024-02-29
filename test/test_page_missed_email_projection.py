@@ -39,8 +39,8 @@ class TestPageMissedEmailProjection(unittest.TestCase):
             return PageMissedEmailProjection(
                 content = [
                     mailslurp_client.models.missed_email_projection.MissedEmailProjection(
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         user_id = '0', 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         subject = '0', 
                         id = '0', 
                         from = '0', )

@@ -34,95 +34,51 @@ class InboxForwarderEventProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'created_at': 'datetime',
-        'user_id': 'str',
         'email_id': 'str',
         'inbox_id': 'str',
+        'user_id': 'str',
         'forwarder_id': 'str',
+        'created_at': 'datetime',
         'message': 'str',
         'id': 'str',
         'status': 'str'
     }
 
     attribute_map = {
-        'created_at': 'createdAt',
-        'user_id': 'userId',
         'email_id': 'emailId',
         'inbox_id': 'inboxId',
+        'user_id': 'userId',
         'forwarder_id': 'forwarderId',
+        'created_at': 'createdAt',
         'message': 'message',
         'id': 'id',
         'status': 'status'
     }
 
-    def __init__(self, created_at=None, user_id=None, email_id=None, inbox_id=None, forwarder_id=None, message=None, id=None, status=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, email_id=None, inbox_id=None, user_id=None, forwarder_id=None, created_at=None, message=None, id=None, status=None, local_vars_configuration=None):  # noqa: E501
         """InboxForwarderEventProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._created_at = None
-        self._user_id = None
         self._email_id = None
         self._inbox_id = None
+        self._user_id = None
         self._forwarder_id = None
+        self._created_at = None
         self._message = None
         self._id = None
         self._status = None
         self.discriminator = None
 
-        self.created_at = created_at
-        self.user_id = user_id
         self.email_id = email_id
         self.inbox_id = inbox_id
+        self.user_id = user_id
         self.forwarder_id = forwarder_id
+        self.created_at = created_at
         self.message = message
         self.id = id
         self.status = status
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this InboxForwarderEventProjection.  # noqa: E501
-
-
-        :return: The created_at of this InboxForwarderEventProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this InboxForwarderEventProjection.
-
-
-        :param created_at: The created_at of this InboxForwarderEventProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
-
-    @property
-    def user_id(self):
-        """Gets the user_id of this InboxForwarderEventProjection.  # noqa: E501
-
-
-        :return: The user_id of this InboxForwarderEventProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._user_id
-
-    @user_id.setter
-    def user_id(self, user_id):
-        """Sets the user_id of this InboxForwarderEventProjection.
-
-
-        :param user_id: The user_id of this InboxForwarderEventProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._user_id = user_id
 
     @property
     def email_id(self):
@@ -167,6 +123,27 @@ class InboxForwarderEventProjection(object):
         self._inbox_id = inbox_id
 
     @property
+    def user_id(self):
+        """Gets the user_id of this InboxForwarderEventProjection.  # noqa: E501
+
+
+        :return: The user_id of this InboxForwarderEventProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._user_id
+
+    @user_id.setter
+    def user_id(self, user_id):
+        """Sets the user_id of this InboxForwarderEventProjection.
+
+
+        :param user_id: The user_id of this InboxForwarderEventProjection.  # noqa: E501
+        :type: str
+        """
+
+        self._user_id = user_id
+
+    @property
     def forwarder_id(self):
         """Gets the forwarder_id of this InboxForwarderEventProjection.  # noqa: E501
 
@@ -186,6 +163,29 @@ class InboxForwarderEventProjection(object):
         """
 
         self._forwarder_id = forwarder_id
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this InboxForwarderEventProjection.  # noqa: E501
+
+
+        :return: The created_at of this InboxForwarderEventProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this InboxForwarderEventProjection.
+
+
+        :param created_at: The created_at of this InboxForwarderEventProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def message(self):

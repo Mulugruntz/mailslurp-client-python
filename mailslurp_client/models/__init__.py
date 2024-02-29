@@ -30,6 +30,7 @@ from mailslurp_client.models.bounced_recipient_dto import BouncedRecipientDto
 from mailslurp_client.models.bulk_send_email_options import BulkSendEmailOptions
 from mailslurp_client.models.can_send_email_results import CanSendEmailResults
 from mailslurp_client.models.check_email_body_feature_support_results import CheckEmailBodyFeatureSupportResults
+from mailslurp_client.models.check_email_body_results import CheckEmailBodyResults
 from mailslurp_client.models.check_email_client_support_options import CheckEmailClientSupportOptions
 from mailslurp_client.models.check_email_client_support_results import CheckEmailClientSupportResults
 from mailslurp_client.models.check_email_features_client_support_options import CheckEmailFeaturesClientSupportOptions
@@ -107,6 +108,9 @@ from mailslurp_client.models.expired_inbox_dto import ExpiredInboxDto
 from mailslurp_client.models.expired_inbox_record_projection import ExpiredInboxRecordProjection
 from mailslurp_client.models.export_link import ExportLink
 from mailslurp_client.models.export_options import ExportOptions
+from mailslurp_client.models.fake_email_dto import FakeEmailDto
+from mailslurp_client.models.fake_email_preview import FakeEmailPreview
+from mailslurp_client.models.fake_email_result import FakeEmailResult
 from mailslurp_client.models.filter_bounced_recipients_options import FilterBouncedRecipientsOptions
 from mailslurp_client.models.filter_bounced_recipients_result import FilterBouncedRecipientsResult
 from mailslurp_client.models.flush_expired_inboxes_result import FlushExpiredInboxesResult
@@ -125,6 +129,7 @@ from mailslurp_client.models.group_dto import GroupDto
 from mailslurp_client.models.group_projection import GroupProjection
 from mailslurp_client.models.html_validation_result import HTMLValidationResult
 from mailslurp_client.models.ip_address_result import IPAddressResult
+from mailslurp_client.models.image_issue import ImageIssue
 from mailslurp_client.models.imap_flag_operation_options import ImapFlagOperationOptions
 from mailslurp_client.models.imap_smtp_access_details import ImapSmtpAccessDetails
 from mailslurp_client.models.inbox_by_email_address_result import InboxByEmailAddressResult
@@ -146,6 +151,7 @@ from mailslurp_client.models.inbox_ruleset_test_options import InboxRulesetTestO
 from mailslurp_client.models.inbox_ruleset_test_result import InboxRulesetTestResult
 from mailslurp_client.models.inline_object import InlineObject
 from mailslurp_client.models.json_schema_dto import JSONSchemaDto
+from mailslurp_client.models.link_issue import LinkIssue
 from mailslurp_client.models.list_unsubscribe_recipient_projection import ListUnsubscribeRecipientProjection
 from mailslurp_client.models.lookup_bimi_domain_options import LookupBimiDomainOptions
 from mailslurp_client.models.lookup_bimi_domain_results import LookupBimiDomainResults
@@ -160,6 +166,7 @@ from mailslurp_client.models.match_options import MatchOptions
 from mailslurp_client.models.missed_email_dto import MissedEmailDto
 from mailslurp_client.models.missed_email_projection import MissedEmailProjection
 from mailslurp_client.models.name_server_record import NameServerRecord
+from mailslurp_client.models.new_fake_email_address_result import NewFakeEmailAddressResult
 from mailslurp_client.models.organization_inbox_projection import OrganizationInboxProjection
 from mailslurp_client.models.page_alias import PageAlias
 from mailslurp_client.models.page_attachment_entity import PageAttachmentEntity
@@ -224,6 +231,7 @@ from mailslurp_client.models.sms_preview import SmsPreview
 from mailslurp_client.models.sms_projection import SmsProjection
 from mailslurp_client.models.sms_reply_options import SmsReplyOptions
 from mailslurp_client.models.sort_object import SortObject
+from mailslurp_client.models.spelling_issue import SpellingIssue
 from mailslurp_client.models.template_dto import TemplateDto
 from mailslurp_client.models.template_preview import TemplatePreview
 from mailslurp_client.models.template_projection import TemplateProjection
