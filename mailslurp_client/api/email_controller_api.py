@@ -294,7 +294,7 @@ class EmailControllerApi(object):
     def check_email_body(self, email_id, **kwargs):  # noqa: E501
         """Detect broken links, spelling, and images in email content  # noqa: E501
 
-        Find dead links, broken images, and spelling mistakes in email body. Will call included links via HTTP so do not invoke if your links are sensitive or stateful.  # noqa: E501
+        Find dead links, broken images, and spelling mistakes in email body. Will call included links via HTTP so do not invoke if your links are sensitive or stateful. Any resource that returns a 4xx or 5xx response or is not reachable via HEAD or GET HTTP operations will be considered unhealthy.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.check_email_body(email_id, async_req=True)
@@ -319,7 +319,7 @@ class EmailControllerApi(object):
     def check_email_body_with_http_info(self, email_id, **kwargs):  # noqa: E501
         """Detect broken links, spelling, and images in email content  # noqa: E501
 
-        Find dead links, broken images, and spelling mistakes in email body. Will call included links via HTTP so do not invoke if your links are sensitive or stateful.  # noqa: E501
+        Find dead links, broken images, and spelling mistakes in email body. Will call included links via HTTP so do not invoke if your links are sensitive or stateful. Any resource that returns a 4xx or 5xx response or is not reachable via HEAD or GET HTTP operations will be considered unhealthy.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
         >>> thread = api.check_email_body_with_http_info(email_id, async_req=True)
