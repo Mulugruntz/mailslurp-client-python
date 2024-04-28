@@ -43,6 +43,13 @@ class TestMailServerControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_dns_lookups(self):
+        """Test case for get_dns_lookups
+
+        Lookup DNS records for multiple domains  # noqa: E501
+        """
+        pass
+
     def test_get_ip_address(self):
         """Test case for get_ip_address
 

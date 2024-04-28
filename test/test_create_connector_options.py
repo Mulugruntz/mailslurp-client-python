@@ -37,28 +37,15 @@ class TestCreateConnectorOptions(unittest.TestCase):
         # model = mailslurp_client.models.create_connector_options.CreateConnectorOptions()  # noqa: E501
         if include_optional :
             return CreateConnectorOptions(
-                connector_type = 'IMAP', 
-                connector_auth_type = 'PLAIN_TEXT', 
-                imap_settings = mailslurp_client.models.create_connector_imap_options.CreateConnectorImapOptions(
-                    host = '0', 
-                    port = 56, 
-                    username = '0', 
-                    password = '0', 
-                    use_ssl = True, ), 
-                inbox_id = '0', 
                 sync_enabled = True, 
                 sync_schedule_type = 'INTERVAL', 
                 sync_interval = 56, 
-                fetch_settings = mailslurp_client.models.create_connector_imap_fetch_options.CreateConnectorImapFetchOptions(
-                    select_folder = '0', 
-                    search_terms = '0', )
+                name = '0', 
+                email_address = '0', 
+                enabled = True
             )
         else :
             return CreateConnectorOptions(
-                connector_type = 'IMAP',
-                connector_auth_type = 'PLAIN_TEXT',
-                sync_enabled = True,
-                sync_schedule_type = 'INTERVAL',
         )
 
     def testCreateConnectorOptions(self):

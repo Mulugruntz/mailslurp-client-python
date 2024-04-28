@@ -50,6 +50,13 @@ class TestDomainControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_available_domains(self):
+        """Test case for get_available_domains
+
+        Get all usable domains  # noqa: E501
+        """
+        pass
+
     def test_get_domain(self):
         """Test case for get_domain
 
@@ -75,6 +82,13 @@ class TestDomainControllerApi(unittest.TestCase):
         """Test case for get_domains
 
         Get domains  # noqa: E501
+        """
+        pass
+
+    def test_get_mail_slurp_domains(self):
+        """Test case for get_mail_slurp_domains
+
+        Get MailSlurp domains  # noqa: E501
         """
         pass
 

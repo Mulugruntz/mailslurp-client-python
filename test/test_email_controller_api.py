@@ -190,6 +190,20 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_email_screenshot_as_base64(self):
+        """Test case for get_email_screenshot_as_base64
+
+        Take a screenshot of an email in a browser and return base64 encoded string  # noqa: E501
+        """
+        pass
+
+    def test_get_email_screenshot_as_binary(self):
+        """Test case for get_email_screenshot_as_binary
+
+        Take a screenshot of an email in a browser  # noqa: E501
+        """
+        pass
+
     def test_get_email_text_lines(self):
         """Test case for get_email_text_lines
 

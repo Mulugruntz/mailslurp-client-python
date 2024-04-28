@@ -35,89 +35,61 @@ class ConnectorDto(object):
     """
     openapi_types = {
         'id': 'str',
+        'name': 'str',
         'enabled': 'bool',
         'user_id': 'str',
-        'connector_type': 'str',
-        'connector_auth_type': 'str',
+        'inbox_id': 'str',
         'sync_enabled': 'bool',
         'sync_schedule_type': 'str',
         'sync_interval': 'int',
-        'imap_host': 'str',
-        'imap_port': 'int',
-        'imap_username': 'str',
-        'imap_password': 'str',
-        'imap_ssl': 'bool',
-        'select_folder': 'str',
-        'search_terms': 'str',
+        'has_imap_connection': 'bool',
+        'has_smtp_connection': 'bool',
         'created_at': 'datetime'
     }
 
     attribute_map = {
         'id': 'id',
+        'name': 'name',
         'enabled': 'enabled',
         'user_id': 'userId',
-        'connector_type': 'connectorType',
-        'connector_auth_type': 'connectorAuthType',
+        'inbox_id': 'inboxId',
         'sync_enabled': 'syncEnabled',
         'sync_schedule_type': 'syncScheduleType',
         'sync_interval': 'syncInterval',
-        'imap_host': 'imapHost',
-        'imap_port': 'imapPort',
-        'imap_username': 'imapUsername',
-        'imap_password': 'imapPassword',
-        'imap_ssl': 'imapSsl',
-        'select_folder': 'selectFolder',
-        'search_terms': 'searchTerms',
+        'has_imap_connection': 'hasImapConnection',
+        'has_smtp_connection': 'hasSmtpConnection',
         'created_at': 'createdAt'
     }
 
-    def __init__(self, id=None, enabled=None, user_id=None, connector_type=None, connector_auth_type=None, sync_enabled=None, sync_schedule_type=None, sync_interval=None, imap_host=None, imap_port=None, imap_username=None, imap_password=None, imap_ssl=None, select_folder=None, search_terms=None, created_at=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, name=None, enabled=None, user_id=None, inbox_id=None, sync_enabled=None, sync_schedule_type=None, sync_interval=None, has_imap_connection=None, has_smtp_connection=None, created_at=None, local_vars_configuration=None):  # noqa: E501
         """ConnectorDto - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._id = None
+        self._name = None
         self._enabled = None
         self._user_id = None
-        self._connector_type = None
-        self._connector_auth_type = None
+        self._inbox_id = None
         self._sync_enabled = None
         self._sync_schedule_type = None
         self._sync_interval = None
-        self._imap_host = None
-        self._imap_port = None
-        self._imap_username = None
-        self._imap_password = None
-        self._imap_ssl = None
-        self._select_folder = None
-        self._search_terms = None
+        self._has_imap_connection = None
+        self._has_smtp_connection = None
         self._created_at = None
         self.discriminator = None
 
         self.id = id
+        self.name = name
         self.enabled = enabled
         self.user_id = user_id
-        self.connector_type = connector_type
-        self.connector_auth_type = connector_auth_type
+        self.inbox_id = inbox_id
         self.sync_enabled = sync_enabled
         self.sync_schedule_type = sync_schedule_type
-        if sync_interval is not None:
-            self.sync_interval = sync_interval
-        if imap_host is not None:
-            self.imap_host = imap_host
-        if imap_port is not None:
-            self.imap_port = imap_port
-        if imap_username is not None:
-            self.imap_username = imap_username
-        if imap_password is not None:
-            self.imap_password = imap_password
-        if imap_ssl is not None:
-            self.imap_ssl = imap_ssl
-        if select_folder is not None:
-            self.select_folder = select_folder
-        if search_terms is not None:
-            self.search_terms = search_terms
+        self.sync_interval = sync_interval
+        self.has_imap_connection = has_imap_connection
+        self.has_smtp_connection = has_smtp_connection
         self.created_at = created_at
 
     @property
@@ -142,6 +114,27 @@ class ConnectorDto(object):
             raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
+
+    @property
+    def name(self):
+        """Gets the name of this ConnectorDto.  # noqa: E501
+
+
+        :return: The name of this ConnectorDto.  # noqa: E501
+        :rtype: str
+        """
+        return self._name
+
+    @name.setter
+    def name(self, name):
+        """Sets the name of this ConnectorDto.
+
+
+        :param name: The name of this ConnectorDto.  # noqa: E501
+        :type: str
+        """
+
+        self._name = name
 
     @property
     def enabled(self):
@@ -190,62 +183,27 @@ class ConnectorDto(object):
         self._user_id = user_id
 
     @property
-    def connector_type(self):
-        """Gets the connector_type of this ConnectorDto.  # noqa: E501
+    def inbox_id(self):
+        """Gets the inbox_id of this ConnectorDto.  # noqa: E501
 
 
-        :return: The connector_type of this ConnectorDto.  # noqa: E501
+        :return: The inbox_id of this ConnectorDto.  # noqa: E501
         :rtype: str
         """
-        return self._connector_type
+        return self._inbox_id
 
-    @connector_type.setter
-    def connector_type(self, connector_type):
-        """Sets the connector_type of this ConnectorDto.
+    @inbox_id.setter
+    def inbox_id(self, inbox_id):
+        """Sets the inbox_id of this ConnectorDto.
 
 
-        :param connector_type: The connector_type of this ConnectorDto.  # noqa: E501
+        :param inbox_id: The inbox_id of this ConnectorDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and connector_type is None:  # noqa: E501
-            raise ValueError("Invalid value for `connector_type`, must not be `None`")  # noqa: E501
-        allowed_values = ["IMAP"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and connector_type not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `connector_type` ({0}), must be one of {1}"  # noqa: E501
-                .format(connector_type, allowed_values)
-            )
+        if self.local_vars_configuration.client_side_validation and inbox_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
-        self._connector_type = connector_type
-
-    @property
-    def connector_auth_type(self):
-        """Gets the connector_auth_type of this ConnectorDto.  # noqa: E501
-
-
-        :return: The connector_auth_type of this ConnectorDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._connector_auth_type
-
-    @connector_auth_type.setter
-    def connector_auth_type(self, connector_auth_type):
-        """Sets the connector_auth_type of this ConnectorDto.
-
-
-        :param connector_auth_type: The connector_auth_type of this ConnectorDto.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and connector_auth_type is None:  # noqa: E501
-            raise ValueError("Invalid value for `connector_auth_type`, must not be `None`")  # noqa: E501
-        allowed_values = ["PLAIN_TEXT"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and connector_auth_type not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `connector_auth_type` ({0}), must be one of {1}"  # noqa: E501
-                .format(connector_auth_type, allowed_values)
-            )
-
-        self._connector_auth_type = connector_auth_type
+        self._inbox_id = inbox_id
 
     @property
     def sync_enabled(self):
@@ -288,9 +246,7 @@ class ConnectorDto(object):
         :param sync_schedule_type: The sync_schedule_type of this ConnectorDto.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and sync_schedule_type is None:  # noqa: E501
-            raise ValueError("Invalid value for `sync_schedule_type`, must not be `None`")  # noqa: E501
-        allowed_values = ["INTERVAL"]  # noqa: E501
+        allowed_values = [None,"INTERVAL"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and sync_schedule_type not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `sync_schedule_type` ({0}), must be one of {1}"  # noqa: E501
@@ -321,151 +277,50 @@ class ConnectorDto(object):
         self._sync_interval = sync_interval
 
     @property
-    def imap_host(self):
-        """Gets the imap_host of this ConnectorDto.  # noqa: E501
+    def has_imap_connection(self):
+        """Gets the has_imap_connection of this ConnectorDto.  # noqa: E501
 
 
-        :return: The imap_host of this ConnectorDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._imap_host
-
-    @imap_host.setter
-    def imap_host(self, imap_host):
-        """Sets the imap_host of this ConnectorDto.
-
-
-        :param imap_host: The imap_host of this ConnectorDto.  # noqa: E501
-        :type: str
-        """
-
-        self._imap_host = imap_host
-
-    @property
-    def imap_port(self):
-        """Gets the imap_port of this ConnectorDto.  # noqa: E501
-
-
-        :return: The imap_port of this ConnectorDto.  # noqa: E501
-        :rtype: int
-        """
-        return self._imap_port
-
-    @imap_port.setter
-    def imap_port(self, imap_port):
-        """Sets the imap_port of this ConnectorDto.
-
-
-        :param imap_port: The imap_port of this ConnectorDto.  # noqa: E501
-        :type: int
-        """
-
-        self._imap_port = imap_port
-
-    @property
-    def imap_username(self):
-        """Gets the imap_username of this ConnectorDto.  # noqa: E501
-
-
-        :return: The imap_username of this ConnectorDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._imap_username
-
-    @imap_username.setter
-    def imap_username(self, imap_username):
-        """Sets the imap_username of this ConnectorDto.
-
-
-        :param imap_username: The imap_username of this ConnectorDto.  # noqa: E501
-        :type: str
-        """
-
-        self._imap_username = imap_username
-
-    @property
-    def imap_password(self):
-        """Gets the imap_password of this ConnectorDto.  # noqa: E501
-
-
-        :return: The imap_password of this ConnectorDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._imap_password
-
-    @imap_password.setter
-    def imap_password(self, imap_password):
-        """Sets the imap_password of this ConnectorDto.
-
-
-        :param imap_password: The imap_password of this ConnectorDto.  # noqa: E501
-        :type: str
-        """
-
-        self._imap_password = imap_password
-
-    @property
-    def imap_ssl(self):
-        """Gets the imap_ssl of this ConnectorDto.  # noqa: E501
-
-
-        :return: The imap_ssl of this ConnectorDto.  # noqa: E501
+        :return: The has_imap_connection of this ConnectorDto.  # noqa: E501
         :rtype: bool
         """
-        return self._imap_ssl
+        return self._has_imap_connection
 
-    @imap_ssl.setter
-    def imap_ssl(self, imap_ssl):
-        """Sets the imap_ssl of this ConnectorDto.
+    @has_imap_connection.setter
+    def has_imap_connection(self, has_imap_connection):
+        """Sets the has_imap_connection of this ConnectorDto.
 
 
-        :param imap_ssl: The imap_ssl of this ConnectorDto.  # noqa: E501
+        :param has_imap_connection: The has_imap_connection of this ConnectorDto.  # noqa: E501
         :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and has_imap_connection is None:  # noqa: E501
+            raise ValueError("Invalid value for `has_imap_connection`, must not be `None`")  # noqa: E501
 
-        self._imap_ssl = imap_ssl
-
-    @property
-    def select_folder(self):
-        """Gets the select_folder of this ConnectorDto.  # noqa: E501
-
-
-        :return: The select_folder of this ConnectorDto.  # noqa: E501
-        :rtype: str
-        """
-        return self._select_folder
-
-    @select_folder.setter
-    def select_folder(self, select_folder):
-        """Sets the select_folder of this ConnectorDto.
-
-
-        :param select_folder: The select_folder of this ConnectorDto.  # noqa: E501
-        :type: str
-        """
-
-        self._select_folder = select_folder
+        self._has_imap_connection = has_imap_connection
 
     @property
-    def search_terms(self):
-        """Gets the search_terms of this ConnectorDto.  # noqa: E501
+    def has_smtp_connection(self):
+        """Gets the has_smtp_connection of this ConnectorDto.  # noqa: E501
 
 
-        :return: The search_terms of this ConnectorDto.  # noqa: E501
-        :rtype: str
+        :return: The has_smtp_connection of this ConnectorDto.  # noqa: E501
+        :rtype: bool
         """
-        return self._search_terms
+        return self._has_smtp_connection
 
-    @search_terms.setter
-    def search_terms(self, search_terms):
-        """Sets the search_terms of this ConnectorDto.
+    @has_smtp_connection.setter
+    def has_smtp_connection(self, has_smtp_connection):
+        """Sets the has_smtp_connection of this ConnectorDto.
 
 
-        :param search_terms: The search_terms of this ConnectorDto.  # noqa: E501
-        :type: str
+        :param has_smtp_connection: The has_smtp_connection of this ConnectorDto.  # noqa: E501
+        :type: bool
         """
+        if self.local_vars_configuration.client_side_validation and has_smtp_connection is None:  # noqa: E501
+            raise ValueError("Invalid value for `has_smtp_connection`, must not be `None`")  # noqa: E501
 
-        self._search_terms = search_terms
+        self._has_smtp_connection = has_smtp_connection
 
     @property
     def created_at(self):

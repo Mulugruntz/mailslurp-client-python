@@ -118,7 +118,7 @@ class MatchOption(object):
         &#34;&#34;&#34;
         if self.local_vars_configuration.client_side_validation and field is None:  # noqa: E501
             raise ValueError(&#34;Invalid value for `field`, must not be `None`&#34;)  # noqa: E501
-        allowed_values = [&#34;SUBJECT&#34;, &#34;TO&#34;, &#34;BCC&#34;, &#34;CC&#34;, &#34;FROM&#34;]  # noqa: E501
+        allowed_values = [&#34;SUBJECT&#34;, &#34;TO&#34;, &#34;BCC&#34;, &#34;CC&#34;, &#34;FROM&#34;, &#34;HEADERS&#34;]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and field not in allowed_values:  # noqa: E501
             raise ValueError(
                 &#34;Invalid value for `field` ({0}), must be one of {1}&#34;  # noqa: E501
@@ -149,7 +149,7 @@ class MatchOption(object):
         &#34;&#34;&#34;
         if self.local_vars_configuration.client_side_validation and should is None:  # noqa: E501
             raise ValueError(&#34;Invalid value for `should`, must not be `None`&#34;)  # noqa: E501
-        allowed_values = [&#34;CONTAIN&#34;, &#34;EQUAL&#34;]  # noqa: E501
+        allowed_values = [&#34;MATCH&#34;, &#34;CONTAIN&#34;, &#34;EQUAL&#34;]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and should not in allowed_values:  # noqa: E501
             raise ValueError(
                 &#34;Invalid value for `should` ({0}), must be one of {1}&#34;  # noqa: E501
@@ -315,7 +315,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#34;&#34;&#34;
         if self.local_vars_configuration.client_side_validation and field is None:  # noqa: E501
             raise ValueError(&#34;Invalid value for `field`, must not be `None`&#34;)  # noqa: E501
-        allowed_values = [&#34;SUBJECT&#34;, &#34;TO&#34;, &#34;BCC&#34;, &#34;CC&#34;, &#34;FROM&#34;]  # noqa: E501
+        allowed_values = [&#34;SUBJECT&#34;, &#34;TO&#34;, &#34;BCC&#34;, &#34;CC&#34;, &#34;FROM&#34;, &#34;HEADERS&#34;]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and field not in allowed_values:  # noqa: E501
             raise ValueError(
                 &#34;Invalid value for `field` ({0}), must be one of {1}&#34;  # noqa: E501
@@ -346,7 +346,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#34;&#34;&#34;
         if self.local_vars_configuration.client_side_validation and should is None:  # noqa: E501
             raise ValueError(&#34;Invalid value for `should`, must not be `None`&#34;)  # noqa: E501
-        allowed_values = [&#34;CONTAIN&#34;, &#34;EQUAL&#34;]  # noqa: E501
+        allowed_values = [&#34;MATCH&#34;, &#34;CONTAIN&#34;, &#34;EQUAL&#34;]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and should not in allowed_values:  # noqa: E501
             raise ValueError(
                 &#34;Invalid value for `should` ({0}), must be one of {1}&#34;  # noqa: E501

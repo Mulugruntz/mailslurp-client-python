@@ -82,7 +82,7 @@ class MatchOption(object):
         """
         if self.local_vars_configuration.client_side_validation and field is None:  # noqa: E501
             raise ValueError("Invalid value for `field`, must not be `None`")  # noqa: E501
-        allowed_values = ["SUBJECT", "TO", "BCC", "CC", "FROM"]  # noqa: E501
+        allowed_values = ["SUBJECT", "TO", "BCC", "CC", "FROM", "HEADERS"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and field not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `field` ({0}), must be one of {1}"  # noqa: E501
@@ -113,7 +113,7 @@ class MatchOption(object):
         """
         if self.local_vars_configuration.client_side_validation and should is None:  # noqa: E501
             raise ValueError("Invalid value for `should`, must not be `None`")  # noqa: E501
-        allowed_values = ["CONTAIN", "EQUAL"]  # noqa: E501
+        allowed_values = ["MATCH", "CONTAIN", "EQUAL"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and should not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `should` ({0}), must be one of {1}"  # noqa: E501

@@ -428,6 +428,7 @@ class InboxForwarderControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param int page: Optional page index in inbox forwarder event list pagination
         :param int size: Optional page size in inbox forwarder event list pagination
+        :param str inbox_id: Optional inbox ID to filter for
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -455,6 +456,7 @@ class InboxForwarderControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param int page: Optional page index in inbox forwarder event list pagination
         :param int size: Optional page size in inbox forwarder event list pagination
+        :param str inbox_id: Optional inbox ID to filter for
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -475,6 +477,7 @@ class InboxForwarderControllerApi(object):
         all_params = [
             &#39;page&#39;,
             &#39;size&#39;,
+            &#39;inbox_id&#39;,
             &#39;sort&#39;
         ]
         all_params.extend(
@@ -504,6 +507,8 @@ class InboxForwarderControllerApi(object):
             query_params.append((&#39;page&#39;, local_var_params[&#39;page&#39;]))  # noqa: E501
         if &#39;size&#39; in local_var_params and local_var_params[&#39;size&#39;] is not None:  # noqa: E501
             query_params.append((&#39;size&#39;, local_var_params[&#39;size&#39;]))  # noqa: E501
+        if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
         if &#39;sort&#39; in local_var_params and local_var_params[&#39;sort&#39;] is not None:  # noqa: E501
             query_params.append((&#39;sort&#39;, local_var_params[&#39;sort&#39;]))  # noqa: E501
 
@@ -2044,6 +2049,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param async_req bool: execute request asynchronously
         :param int page: Optional page index in inbox forwarder event list pagination
         :param int size: Optional page size in inbox forwarder event list pagination
+        :param str inbox_id: Optional inbox ID to filter for
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -2071,6 +2077,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param async_req bool: execute request asynchronously
         :param int page: Optional page index in inbox forwarder event list pagination
         :param int size: Optional page size in inbox forwarder event list pagination
+        :param str inbox_id: Optional inbox ID to filter for
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -2091,6 +2098,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         all_params = [
             &#39;page&#39;,
             &#39;size&#39;,
+            &#39;inbox_id&#39;,
             &#39;sort&#39;
         ]
         all_params.extend(
@@ -2120,6 +2128,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             query_params.append((&#39;page&#39;, local_var_params[&#39;page&#39;]))  # noqa: E501
         if &#39;size&#39; in local_var_params and local_var_params[&#39;size&#39;] is not None:  # noqa: E501
             query_params.append((&#39;size&#39;, local_var_params[&#39;size&#39;]))  # noqa: E501
+        if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
         if &#39;sort&#39; in local_var_params and local_var_params[&#39;sort&#39;] is not None:  # noqa: E501
             query_params.append((&#39;sort&#39;, local_var_params[&#39;sort&#39;]))  # noqa: E501
 
@@ -3820,6 +3830,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 <p>:param async_req bool: execute request asynchronously
 :param int page: Optional page index in inbox forwarder event list pagination
 :param int size: Optional page size in inbox forwarder event list pagination
+:param str inbox_id: Optional inbox ID to filter for
 :param str sort: Optional createdAt sort direction ASC or DESC
 :param _preload_content: if False, the urllib3.HTTPResponse object will
 be returned without reading/decoding response
@@ -3847,6 +3858,7 @@ returns the request thread.</p></div>
     :param async_req bool: execute request asynchronously
     :param int page: Optional page index in inbox forwarder event list pagination
     :param int size: Optional page size in inbox forwarder event list pagination
+    :param str inbox_id: Optional inbox ID to filter for
     :param str sort: Optional createdAt sort direction ASC or DESC
     :param _preload_content: if False, the urllib3.HTTPResponse object will
                              be returned without reading/decoding response
@@ -3879,6 +3891,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 <p>:param async_req bool: execute request asynchronously
 :param int page: Optional page index in inbox forwarder event list pagination
 :param int size: Optional page size in inbox forwarder event list pagination
+:param str inbox_id: Optional inbox ID to filter for
 :param str sort: Optional createdAt sort direction ASC or DESC
 :param _return_http_data_only: response data without head status code
 and headers
@@ -3908,6 +3921,7 @@ returns the request thread.</p></div>
     :param async_req bool: execute request asynchronously
     :param int page: Optional page index in inbox forwarder event list pagination
     :param int size: Optional page size in inbox forwarder event list pagination
+    :param str inbox_id: Optional inbox ID to filter for
     :param str sort: Optional createdAt sort direction ASC or DESC
     :param _return_http_data_only: response data without head status code
                                    and headers
@@ -3928,6 +3942,7 @@ returns the request thread.</p></div>
     all_params = [
         &#39;page&#39;,
         &#39;size&#39;,
+        &#39;inbox_id&#39;,
         &#39;sort&#39;
     ]
     all_params.extend(
@@ -3957,6 +3972,8 @@ returns the request thread.</p></div>
         query_params.append((&#39;page&#39;, local_var_params[&#39;page&#39;]))  # noqa: E501
     if &#39;size&#39; in local_var_params and local_var_params[&#39;size&#39;] is not None:  # noqa: E501
         query_params.append((&#39;size&#39;, local_var_params[&#39;size&#39;]))  # noqa: E501
+    if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
     if &#39;sort&#39; in local_var_params and local_var_params[&#39;sort&#39;] is not None:  # noqa: E501
         query_params.append((&#39;sort&#39;, local_var_params[&#39;sort&#39;]))  # noqa: E501
 

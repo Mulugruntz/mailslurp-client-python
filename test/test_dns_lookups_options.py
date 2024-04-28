@@ -17,11 +17,11 @@ import unittest
 import datetime
 
 import mailslurp_client
-from mailslurp_client.models.create_connector_imap_options import CreateConnectorImapOptions  # noqa: E501
+from mailslurp_client.models.dns_lookups_options import DNSLookupsOptions  # noqa: E501
 from mailslurp_client.rest import ApiException
 
-class TestCreateConnectorImapOptions(unittest.TestCase):
-    """CreateConnectorImapOptions unit test stubs"""
+class TestDNSLookupsOptions(unittest.TestCase):
+    """DNSLookupsOptions unit test stubs"""
 
     def setUp(self):
         pass
@@ -30,30 +30,36 @@ class TestCreateConnectorImapOptions(unittest.TestCase):
         pass
 
     def make_instance(self, include_optional):
-        """Test CreateConnectorImapOptions
+        """Test DNSLookupsOptions
             include_option is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # model = mailslurp_client.models.create_connector_imap_options.CreateConnectorImapOptions()  # noqa: E501
+        # model = mailslurp_client.models.dns_lookups_options.DNSLookupsOptions()  # noqa: E501
         if include_optional :
-            return CreateConnectorImapOptions(
-                host = '0', 
-                port = 56, 
-                username = '0', 
-                password = '0', 
-                use_ssl = True
+            return DNSLookupsOptions(
+                lookups = [
+                    mailslurp_client.models.dns_lookup_options.DNSLookupOptions(
+                        hostname = '0', 
+                        record_types = [
+                            'A'
+                            ], 
+                        omit_final_dns_dot = True, )
+                    ]
             )
         else :
-            return CreateConnectorImapOptions(
-                host = '0',
-                port = 56,
-                username = '0',
-                password = '0',
-                use_ssl = True,
+            return DNSLookupsOptions(
+                lookups = [
+                    mailslurp_client.models.dns_lookup_options.DNSLookupOptions(
+                        hostname = '0', 
+                        record_types = [
+                            'A'
+                            ], 
+                        omit_final_dns_dot = True, )
+                    ],
         )
 
-    def testCreateConnectorImapOptions(self):
-        """Test CreateConnectorImapOptions"""
+    def testDNSLookupsOptions(self):
+        """Test DNSLookupsOptions"""
         inst_req_only = self.make_instance(include_optional=False)
         inst_req_and_optional = self.make_instance(include_optional=True)
 

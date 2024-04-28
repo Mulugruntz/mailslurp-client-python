@@ -38,12 +38,14 @@ class TestEmailPreviewUrls(unittest.TestCase):
         if include_optional :
             return EmailPreviewUrls(
                 raw_smtp_message_url = '0', 
-                plain_html_body_url = '0'
+                plain_html_body_url = '0', 
+                origin = '0'
             )
         else :
             return EmailPreviewUrls(
                 raw_smtp_message_url = '0',
                 plain_html_body_url = '0',
+                origin = '0',
         )
 
     def testEmailPreviewUrls(self):

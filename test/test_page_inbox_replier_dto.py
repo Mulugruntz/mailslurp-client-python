@@ -66,8 +66,8 @@ class TestPageInboxReplierDto(unittest.TestCase):
                         sorted = True, 
                         unsorted = True, 
                         empty = True, ), ), 
-                total_pages = 56, 
                 total_elements = 56, 
+                total_pages = 56, 
                 last = True, 
                 number_of_elements = 56, 
                 first = True, 
@@ -81,8 +81,8 @@ class TestPageInboxReplierDto(unittest.TestCase):
             )
         else :
             return PageInboxReplierDto(
-                total_pages = 56,
                 total_elements = 56,
+                total_pages = 56,
         )
 
     def testPageInboxReplierDto(self):

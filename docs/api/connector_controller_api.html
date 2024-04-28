@@ -191,6 +191,260 @@ class ConnectorControllerApi(object):
             _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
             collection_formats=collection_formats)
 
+    def create_connector_imap_connection(self, id, create_connector_imap_connection_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Create an inbox connector IMAP connection  # noqa: E501
+
+        Allows the reading of emails in an external mailbox and syncing to a MailSlurp inbox  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.create_connector_imap_connection(id, create_connector_imap_connection_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: (required)
+        :param CreateConnectorImapConnectionOptions create_connector_imap_connection_options: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: ConnectorImapConnectionDto
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.create_connector_imap_connection_with_http_info(id, create_connector_imap_connection_options, **kwargs)  # noqa: E501
+
+    def create_connector_imap_connection_with_http_info(self, id, create_connector_imap_connection_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Create an inbox connector IMAP connection  # noqa: E501
+
+        Allows the reading of emails in an external mailbox and syncing to a MailSlurp inbox  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.create_connector_imap_connection_with_http_info(id, create_connector_imap_connection_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: (required)
+        :param CreateConnectorImapConnectionOptions create_connector_imap_connection_options: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(ConnectorImapConnectionDto, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;id&#39;,
+            &#39;create_connector_imap_connection_options&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method create_connector_imap_connection&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;id&#39; is set
+        if self.api_client.client_side_validation and (&#39;id&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;id&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `id` when calling `create_connector_imap_connection`&#34;)  # noqa: E501
+        # verify the required parameter &#39;create_connector_imap_connection_options&#39; is set
+        if self.api_client.client_side_validation and (&#39;create_connector_imap_connection_options&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;create_connector_imap_connection_options&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `create_connector_imap_connection_options` when calling `create_connector_imap_connection`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if &#39;id&#39; in local_var_params:
+            path_params[&#39;id&#39;] = local_var_params[&#39;id&#39;]  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if &#39;create_connector_imap_connection_options&#39; in local_var_params:
+            body_params = local_var_params[&#39;create_connector_imap_connection_options&#39;]
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # HTTP header `Content-Type`
+        header_params[&#39;Content-Type&#39;] = self.api_client.select_header_content_type(  # noqa: E501
+            [&#39;application/json&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/connectors/{id}/imap&#39;, &#39;POST&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;ConnectorImapConnectionDto&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def create_connector_smtp_connection(self, id, create_connector_smtp_connection_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Create an inbox connector SMTP connection  # noqa: E501
+
+        Allows sending via connector and email is routed to connected inbox and sent via SMTP  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.create_connector_smtp_connection(id, create_connector_smtp_connection_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: (required)
+        :param CreateConnectorSmtpConnectionOptions create_connector_smtp_connection_options: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: ConnectorSmtpConnectionDto
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.create_connector_smtp_connection_with_http_info(id, create_connector_smtp_connection_options, **kwargs)  # noqa: E501
+
+    def create_connector_smtp_connection_with_http_info(self, id, create_connector_smtp_connection_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Create an inbox connector SMTP connection  # noqa: E501
+
+        Allows sending via connector and email is routed to connected inbox and sent via SMTP  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.create_connector_smtp_connection_with_http_info(id, create_connector_smtp_connection_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: (required)
+        :param CreateConnectorSmtpConnectionOptions create_connector_smtp_connection_options: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(ConnectorSmtpConnectionDto, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;id&#39;,
+            &#39;create_connector_smtp_connection_options&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method create_connector_smtp_connection&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;id&#39; is set
+        if self.api_client.client_side_validation and (&#39;id&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;id&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `id` when calling `create_connector_smtp_connection`&#34;)  # noqa: E501
+        # verify the required parameter &#39;create_connector_smtp_connection_options&#39; is set
+        if self.api_client.client_side_validation and (&#39;create_connector_smtp_connection_options&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;create_connector_smtp_connection_options&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `create_connector_smtp_connection_options` when calling `create_connector_smtp_connection`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if &#39;id&#39; in local_var_params:
+            path_params[&#39;id&#39;] = local_var_params[&#39;id&#39;]  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if &#39;create_connector_smtp_connection_options&#39; in local_var_params:
+            body_params = local_var_params[&#39;create_connector_smtp_connection_options&#39;]
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # HTTP header `Content-Type`
+        header_params[&#39;Content-Type&#39;] = self.api_client.select_header_content_type(  # noqa: E501
+            [&#39;application/json&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/connectors/{id}/smtp&#39;, &#39;POST&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;ConnectorSmtpConnectionDto&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
     def delete_all_connector(self, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Delete all inbox connectors  # noqa: E501
 
@@ -384,6 +638,226 @@ class ConnectorControllerApi(object):
 
         return self.api_client.call_api(
             &#39;/connectors/{id}&#39;, &#39;DELETE&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def delete_connector_imap_connection(self, id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete an inbox connector IMAP connection  # noqa: E501
+
+        Delete IMAP connection for external inbox  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_connector_imap_connection(id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.delete_connector_imap_connection_with_http_info(id, **kwargs)  # noqa: E501
+
+    def delete_connector_imap_connection_with_http_info(self, id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete an inbox connector IMAP connection  # noqa: E501
+
+        Delete IMAP connection for external inbox  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_connector_imap_connection_with_http_info(id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method delete_connector_imap_connection&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;id&#39; is set
+        if self.api_client.client_side_validation and (&#39;id&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;id&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `id` when calling `delete_connector_imap_connection`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if &#39;id&#39; in local_var_params:
+            path_params[&#39;id&#39;] = local_var_params[&#39;id&#39;]  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/connectors/{id}/imap&#39;, &#39;DELETE&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def delete_connector_smtp_connection(self, id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete an inbox connector SMTP connection  # noqa: E501
+
+        Delete SMTP connection for external inbox  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_connector_smtp_connection(id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.delete_connector_smtp_connection_with_http_info(id, **kwargs)  # noqa: E501
+
+    def delete_connector_smtp_connection_with_http_info(self, id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete an inbox connector SMTP connection  # noqa: E501
+
+        Delete SMTP connection for external inbox  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_connector_smtp_connection_with_http_info(id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method delete_connector_smtp_connection&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;id&#39; is set
+        if self.api_client.client_side_validation and (&#39;id&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;id&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `id` when calling `delete_connector_smtp_connection`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if &#39;id&#39; in local_var_params:
+            path_params[&#39;id&#39;] = local_var_params[&#39;id&#39;]  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/connectors/{id}/smtp&#39;, &#39;DELETE&#39;,
             path_params,
             query_params,
             header_params,
@@ -1406,6 +1880,260 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
             collection_formats=collection_formats)
 
+    def create_connector_imap_connection(self, id, create_connector_imap_connection_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Create an inbox connector IMAP connection  # noqa: E501
+
+        Allows the reading of emails in an external mailbox and syncing to a MailSlurp inbox  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.create_connector_imap_connection(id, create_connector_imap_connection_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: (required)
+        :param CreateConnectorImapConnectionOptions create_connector_imap_connection_options: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: ConnectorImapConnectionDto
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.create_connector_imap_connection_with_http_info(id, create_connector_imap_connection_options, **kwargs)  # noqa: E501
+
+    def create_connector_imap_connection_with_http_info(self, id, create_connector_imap_connection_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Create an inbox connector IMAP connection  # noqa: E501
+
+        Allows the reading of emails in an external mailbox and syncing to a MailSlurp inbox  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.create_connector_imap_connection_with_http_info(id, create_connector_imap_connection_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: (required)
+        :param CreateConnectorImapConnectionOptions create_connector_imap_connection_options: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(ConnectorImapConnectionDto, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;id&#39;,
+            &#39;create_connector_imap_connection_options&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method create_connector_imap_connection&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;id&#39; is set
+        if self.api_client.client_side_validation and (&#39;id&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;id&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `id` when calling `create_connector_imap_connection`&#34;)  # noqa: E501
+        # verify the required parameter &#39;create_connector_imap_connection_options&#39; is set
+        if self.api_client.client_side_validation and (&#39;create_connector_imap_connection_options&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;create_connector_imap_connection_options&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `create_connector_imap_connection_options` when calling `create_connector_imap_connection`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if &#39;id&#39; in local_var_params:
+            path_params[&#39;id&#39;] = local_var_params[&#39;id&#39;]  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if &#39;create_connector_imap_connection_options&#39; in local_var_params:
+            body_params = local_var_params[&#39;create_connector_imap_connection_options&#39;]
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # HTTP header `Content-Type`
+        header_params[&#39;Content-Type&#39;] = self.api_client.select_header_content_type(  # noqa: E501
+            [&#39;application/json&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/connectors/{id}/imap&#39;, &#39;POST&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;ConnectorImapConnectionDto&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def create_connector_smtp_connection(self, id, create_connector_smtp_connection_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Create an inbox connector SMTP connection  # noqa: E501
+
+        Allows sending via connector and email is routed to connected inbox and sent via SMTP  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.create_connector_smtp_connection(id, create_connector_smtp_connection_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: (required)
+        :param CreateConnectorSmtpConnectionOptions create_connector_smtp_connection_options: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: ConnectorSmtpConnectionDto
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.create_connector_smtp_connection_with_http_info(id, create_connector_smtp_connection_options, **kwargs)  # noqa: E501
+
+    def create_connector_smtp_connection_with_http_info(self, id, create_connector_smtp_connection_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Create an inbox connector SMTP connection  # noqa: E501
+
+        Allows sending via connector and email is routed to connected inbox and sent via SMTP  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.create_connector_smtp_connection_with_http_info(id, create_connector_smtp_connection_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: (required)
+        :param CreateConnectorSmtpConnectionOptions create_connector_smtp_connection_options: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(ConnectorSmtpConnectionDto, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;id&#39;,
+            &#39;create_connector_smtp_connection_options&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method create_connector_smtp_connection&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;id&#39; is set
+        if self.api_client.client_side_validation and (&#39;id&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;id&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `id` when calling `create_connector_smtp_connection`&#34;)  # noqa: E501
+        # verify the required parameter &#39;create_connector_smtp_connection_options&#39; is set
+        if self.api_client.client_side_validation and (&#39;create_connector_smtp_connection_options&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;create_connector_smtp_connection_options&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `create_connector_smtp_connection_options` when calling `create_connector_smtp_connection`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if &#39;id&#39; in local_var_params:
+            path_params[&#39;id&#39;] = local_var_params[&#39;id&#39;]  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if &#39;create_connector_smtp_connection_options&#39; in local_var_params:
+            body_params = local_var_params[&#39;create_connector_smtp_connection_options&#39;]
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # HTTP header `Content-Type`
+        header_params[&#39;Content-Type&#39;] = self.api_client.select_header_content_type(  # noqa: E501
+            [&#39;application/json&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/connectors/{id}/smtp&#39;, &#39;POST&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;ConnectorSmtpConnectionDto&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
     def delete_all_connector(self, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Delete all inbox connectors  # noqa: E501
 
@@ -1599,6 +2327,226 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
 
         return self.api_client.call_api(
             &#39;/connectors/{id}&#39;, &#39;DELETE&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def delete_connector_imap_connection(self, id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete an inbox connector IMAP connection  # noqa: E501
+
+        Delete IMAP connection for external inbox  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_connector_imap_connection(id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.delete_connector_imap_connection_with_http_info(id, **kwargs)  # noqa: E501
+
+    def delete_connector_imap_connection_with_http_info(self, id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete an inbox connector IMAP connection  # noqa: E501
+
+        Delete IMAP connection for external inbox  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_connector_imap_connection_with_http_info(id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method delete_connector_imap_connection&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;id&#39; is set
+        if self.api_client.client_side_validation and (&#39;id&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;id&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `id` when calling `delete_connector_imap_connection`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if &#39;id&#39; in local_var_params:
+            path_params[&#39;id&#39;] = local_var_params[&#39;id&#39;]  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/connectors/{id}/imap&#39;, &#39;DELETE&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def delete_connector_smtp_connection(self, id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete an inbox connector SMTP connection  # noqa: E501
+
+        Delete SMTP connection for external inbox  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_connector_smtp_connection(id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: (required)
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.delete_connector_smtp_connection_with_http_info(id, **kwargs)  # noqa: E501
+
+    def delete_connector_smtp_connection_with_http_info(self, id, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Delete an inbox connector SMTP connection  # noqa: E501
+
+        Delete SMTP connection for external inbox  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.delete_connector_smtp_connection_with_http_info(id, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str id: (required)
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method delete_connector_smtp_connection&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;id&#39; is set
+        if self.api_client.client_side_validation and (&#39;id&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;id&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `id` when calling `delete_connector_smtp_connection`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if &#39;id&#39; in local_var_params:
+            path_params[&#39;id&#39;] = local_var_params[&#39;id&#39;]  # noqa: E501
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/connectors/{id}/smtp&#39;, &#39;DELETE&#39;,
             path_params,
             query_params,
             header_params,
@@ -2526,6 +3474,388 @@ returns the request thread.</p></div>
     return self.create_connector_with_http_info(create_connector_options, **kwargs)  # noqa: E501</code></pre>
 </details>
 </dd>
+<dt id="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.create_connector_imap_connection"><code class="name flex">
+<span>def <span class="ident">create_connector_imap_connection</span></span>(<span>self, id, create_connector_imap_connection_options, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Create an inbox connector IMAP connection
+# noqa: E501</p>
+<p>Allows the reading of emails in an external mailbox and syncing to a MailSlurp inbox
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.create_connector_imap_connection(id, create_connector_imap_connection_options, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str id: (required)
+:param CreateConnectorImapConnectionOptions create_connector_imap_connection_options: (required)
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: ConnectorImapConnectionDto
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def create_connector_imap_connection(self, id, create_connector_imap_connection_options, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Create an inbox connector IMAP connection  # noqa: E501
+
+    Allows the reading of emails in an external mailbox and syncing to a MailSlurp inbox  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.create_connector_imap_connection(id, create_connector_imap_connection_options, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str id: (required)
+    :param CreateConnectorImapConnectionOptions create_connector_imap_connection_options: (required)
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: ConnectorImapConnectionDto
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.create_connector_imap_connection_with_http_info(id, create_connector_imap_connection_options, **kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.create_connector_imap_connection_with_http_info"><code class="name flex">
+<span>def <span class="ident">create_connector_imap_connection_with_http_info</span></span>(<span>self, id, create_connector_imap_connection_options, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Create an inbox connector IMAP connection
+# noqa: E501</p>
+<p>Allows the reading of emails in an external mailbox and syncing to a MailSlurp inbox
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.create_connector_imap_connection_with_http_info(id, create_connector_imap_connection_options, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str id: (required)
+:param CreateConnectorImapConnectionOptions create_connector_imap_connection_options: (required)
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: tuple(ConnectorImapConnectionDto, status_code(int), headers(HTTPHeaderDict))
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def create_connector_imap_connection_with_http_info(self, id, create_connector_imap_connection_options, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Create an inbox connector IMAP connection  # noqa: E501
+
+    Allows the reading of emails in an external mailbox and syncing to a MailSlurp inbox  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.create_connector_imap_connection_with_http_info(id, create_connector_imap_connection_options, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str id: (required)
+    :param CreateConnectorImapConnectionOptions create_connector_imap_connection_options: (required)
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: tuple(ConnectorImapConnectionDto, status_code(int), headers(HTTPHeaderDict))
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;id&#39;,
+        &#39;create_connector_imap_connection_options&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method create_connector_imap_connection&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+    # verify the required parameter &#39;id&#39; is set
+    if self.api_client.client_side_validation and (&#39;id&#39; not in local_var_params or  # noqa: E501
+                                                    local_var_params[&#39;id&#39;] is None):  # noqa: E501
+        raise ApiValueError(&#34;Missing the required parameter `id` when calling `create_connector_imap_connection`&#34;)  # noqa: E501
+    # verify the required parameter &#39;create_connector_imap_connection_options&#39; is set
+    if self.api_client.client_side_validation and (&#39;create_connector_imap_connection_options&#39; not in local_var_params or  # noqa: E501
+                                                    local_var_params[&#39;create_connector_imap_connection_options&#39;] is None):  # noqa: E501
+        raise ApiValueError(&#34;Missing the required parameter `create_connector_imap_connection_options` when calling `create_connector_imap_connection`&#34;)  # noqa: E501
+
+    collection_formats = {}
+
+    path_params = {}
+    if &#39;id&#39; in local_var_params:
+        path_params[&#39;id&#39;] = local_var_params[&#39;id&#39;]  # noqa: E501
+
+    query_params = []
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    if &#39;create_connector_imap_connection_options&#39; in local_var_params:
+        body_params = local_var_params[&#39;create_connector_imap_connection_options&#39;]
+    # HTTP header `Accept`
+    header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+        [&#39;*/*&#39;])  # noqa: E501
+
+    # HTTP header `Content-Type`
+    header_params[&#39;Content-Type&#39;] = self.api_client.select_header_content_type(  # noqa: E501
+        [&#39;application/json&#39;])  # noqa: E501
+
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/connectors/{id}/imap&#39;, &#39;POST&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=&#39;ConnectorImapConnectionDto&#39;,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.create_connector_smtp_connection"><code class="name flex">
+<span>def <span class="ident">create_connector_smtp_connection</span></span>(<span>self, id, create_connector_smtp_connection_options, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Create an inbox connector SMTP connection
+# noqa: E501</p>
+<p>Allows sending via connector and email is routed to connected inbox and sent via SMTP
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.create_connector_smtp_connection(id, create_connector_smtp_connection_options, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str id: (required)
+:param CreateConnectorSmtpConnectionOptions create_connector_smtp_connection_options: (required)
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: ConnectorSmtpConnectionDto
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def create_connector_smtp_connection(self, id, create_connector_smtp_connection_options, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Create an inbox connector SMTP connection  # noqa: E501
+
+    Allows sending via connector and email is routed to connected inbox and sent via SMTP  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.create_connector_smtp_connection(id, create_connector_smtp_connection_options, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str id: (required)
+    :param CreateConnectorSmtpConnectionOptions create_connector_smtp_connection_options: (required)
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: ConnectorSmtpConnectionDto
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.create_connector_smtp_connection_with_http_info(id, create_connector_smtp_connection_options, **kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.create_connector_smtp_connection_with_http_info"><code class="name flex">
+<span>def <span class="ident">create_connector_smtp_connection_with_http_info</span></span>(<span>self, id, create_connector_smtp_connection_options, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Create an inbox connector SMTP connection
+# noqa: E501</p>
+<p>Allows sending via connector and email is routed to connected inbox and sent via SMTP
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.create_connector_smtp_connection_with_http_info(id, create_connector_smtp_connection_options, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str id: (required)
+:param CreateConnectorSmtpConnectionOptions create_connector_smtp_connection_options: (required)
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: tuple(ConnectorSmtpConnectionDto, status_code(int), headers(HTTPHeaderDict))
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def create_connector_smtp_connection_with_http_info(self, id, create_connector_smtp_connection_options, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Create an inbox connector SMTP connection  # noqa: E501
+
+    Allows sending via connector and email is routed to connected inbox and sent via SMTP  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.create_connector_smtp_connection_with_http_info(id, create_connector_smtp_connection_options, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str id: (required)
+    :param CreateConnectorSmtpConnectionOptions create_connector_smtp_connection_options: (required)
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: tuple(ConnectorSmtpConnectionDto, status_code(int), headers(HTTPHeaderDict))
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;id&#39;,
+        &#39;create_connector_smtp_connection_options&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method create_connector_smtp_connection&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+    # verify the required parameter &#39;id&#39; is set
+    if self.api_client.client_side_validation and (&#39;id&#39; not in local_var_params or  # noqa: E501
+                                                    local_var_params[&#39;id&#39;] is None):  # noqa: E501
+        raise ApiValueError(&#34;Missing the required parameter `id` when calling `create_connector_smtp_connection`&#34;)  # noqa: E501
+    # verify the required parameter &#39;create_connector_smtp_connection_options&#39; is set
+    if self.api_client.client_side_validation and (&#39;create_connector_smtp_connection_options&#39; not in local_var_params or  # noqa: E501
+                                                    local_var_params[&#39;create_connector_smtp_connection_options&#39;] is None):  # noqa: E501
+        raise ApiValueError(&#34;Missing the required parameter `create_connector_smtp_connection_options` when calling `create_connector_smtp_connection`&#34;)  # noqa: E501
+
+    collection_formats = {}
+
+    path_params = {}
+    if &#39;id&#39; in local_var_params:
+        path_params[&#39;id&#39;] = local_var_params[&#39;id&#39;]  # noqa: E501
+
+    query_params = []
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    if &#39;create_connector_smtp_connection_options&#39; in local_var_params:
+        body_params = local_var_params[&#39;create_connector_smtp_connection_options&#39;]
+    # HTTP header `Accept`
+    header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+        [&#39;*/*&#39;])  # noqa: E501
+
+    # HTTP header `Content-Type`
+    header_params[&#39;Content-Type&#39;] = self.api_client.select_header_content_type(  # noqa: E501
+        [&#39;application/json&#39;])  # noqa: E501
+
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/connectors/{id}/smtp&#39;, &#39;POST&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=&#39;ConnectorSmtpConnectionDto&#39;,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
+</details>
+</dd>
 <dt id="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.create_connector_with_http_info"><code class="name flex">
 <span>def <span class="ident">create_connector_with_http_info</span></span>(<span>self, create_connector_options, **kwargs)</span>
 </code></dt>
@@ -2856,6 +4186,350 @@ returns the request thread.</p></div>
     &#34;&#34;&#34;
     kwargs[&#39;_return_http_data_only&#39;] = True
     return self.delete_connector_with_http_info(id, **kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_connector_imap_connection"><code class="name flex">
+<span>def <span class="ident">delete_connector_imap_connection</span></span>(<span>self, id, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Delete an inbox connector IMAP connection
+# noqa: E501</p>
+<p>Delete IMAP connection for external inbox
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.delete_connector_imap_connection(id, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str id: (required)
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: None
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def delete_connector_imap_connection(self, id, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Delete an inbox connector IMAP connection  # noqa: E501
+
+    Delete IMAP connection for external inbox  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.delete_connector_imap_connection(id, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str id: (required)
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: None
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.delete_connector_imap_connection_with_http_info(id, **kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_connector_imap_connection_with_http_info"><code class="name flex">
+<span>def <span class="ident">delete_connector_imap_connection_with_http_info</span></span>(<span>self, id, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Delete an inbox connector IMAP connection
+# noqa: E501</p>
+<p>Delete IMAP connection for external inbox
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.delete_connector_imap_connection_with_http_info(id, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str id: (required)
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: None
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def delete_connector_imap_connection_with_http_info(self, id, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Delete an inbox connector IMAP connection  # noqa: E501
+
+    Delete IMAP connection for external inbox  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.delete_connector_imap_connection_with_http_info(id, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str id: (required)
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: None
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;id&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method delete_connector_imap_connection&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+    # verify the required parameter &#39;id&#39; is set
+    if self.api_client.client_side_validation and (&#39;id&#39; not in local_var_params or  # noqa: E501
+                                                    local_var_params[&#39;id&#39;] is None):  # noqa: E501
+        raise ApiValueError(&#34;Missing the required parameter `id` when calling `delete_connector_imap_connection`&#34;)  # noqa: E501
+
+    collection_formats = {}
+
+    path_params = {}
+    if &#39;id&#39; in local_var_params:
+        path_params[&#39;id&#39;] = local_var_params[&#39;id&#39;]  # noqa: E501
+
+    query_params = []
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/connectors/{id}/imap&#39;, &#39;DELETE&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=None,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_connector_smtp_connection"><code class="name flex">
+<span>def <span class="ident">delete_connector_smtp_connection</span></span>(<span>self, id, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Delete an inbox connector SMTP connection
+# noqa: E501</p>
+<p>Delete SMTP connection for external inbox
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.delete_connector_smtp_connection(id, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str id: (required)
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: None
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def delete_connector_smtp_connection(self, id, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Delete an inbox connector SMTP connection  # noqa: E501
+
+    Delete SMTP connection for external inbox  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.delete_connector_smtp_connection(id, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str id: (required)
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: None
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.delete_connector_smtp_connection_with_http_info(id, **kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_connector_smtp_connection_with_http_info"><code class="name flex">
+<span>def <span class="ident">delete_connector_smtp_connection_with_http_info</span></span>(<span>self, id, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Delete an inbox connector SMTP connection
+# noqa: E501</p>
+<p>Delete SMTP connection for external inbox
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.delete_connector_smtp_connection_with_http_info(id, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str id: (required)
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: None
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def delete_connector_smtp_connection_with_http_info(self, id, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Delete an inbox connector SMTP connection  # noqa: E501
+
+    Delete SMTP connection for external inbox  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.delete_connector_smtp_connection_with_http_info(id, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str id: (required)
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: None
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;id&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method delete_connector_smtp_connection&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+    # verify the required parameter &#39;id&#39; is set
+    if self.api_client.client_side_validation and (&#39;id&#39; not in local_var_params or  # noqa: E501
+                                                    local_var_params[&#39;id&#39;] is None):  # noqa: E501
+        raise ApiValueError(&#34;Missing the required parameter `id` when calling `delete_connector_smtp_connection`&#34;)  # noqa: E501
+
+    collection_formats = {}
+
+    path_params = {}
+    if &#39;id&#39; in local_var_params:
+        path_params[&#39;id&#39;] = local_var_params[&#39;id&#39;]  # noqa: E501
+
+    query_params = []
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/connectors/{id}/smtp&#39;, &#39;DELETE&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=None,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
 </details>
 </dd>
 <dt id="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_connector_with_http_info"><code class="name flex">
@@ -4288,10 +5962,18 @@ returns the request thread.</p></div>
 <h4><code><a title="mailslurp_client.api.connector_controller_api.ConnectorControllerApi" href="#mailslurp_client.api.connector_controller_api.ConnectorControllerApi">ConnectorControllerApi</a></code></h4>
 <ul class="">
 <li><code><a title="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.create_connector" href="#mailslurp_client.api.connector_controller_api.ConnectorControllerApi.create_connector">create_connector</a></code></li>
+<li><code><a title="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.create_connector_imap_connection" href="#mailslurp_client.api.connector_controller_api.ConnectorControllerApi.create_connector_imap_connection">create_connector_imap_connection</a></code></li>
+<li><code><a title="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.create_connector_imap_connection_with_http_info" href="#mailslurp_client.api.connector_controller_api.ConnectorControllerApi.create_connector_imap_connection_with_http_info">create_connector_imap_connection_with_http_info</a></code></li>
+<li><code><a title="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.create_connector_smtp_connection" href="#mailslurp_client.api.connector_controller_api.ConnectorControllerApi.create_connector_smtp_connection">create_connector_smtp_connection</a></code></li>
+<li><code><a title="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.create_connector_smtp_connection_with_http_info" href="#mailslurp_client.api.connector_controller_api.ConnectorControllerApi.create_connector_smtp_connection_with_http_info">create_connector_smtp_connection_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.create_connector_with_http_info" href="#mailslurp_client.api.connector_controller_api.ConnectorControllerApi.create_connector_with_http_info">create_connector_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_all_connector" href="#mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_all_connector">delete_all_connector</a></code></li>
 <li><code><a title="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_all_connector_with_http_info" href="#mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_all_connector_with_http_info">delete_all_connector_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_connector" href="#mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_connector">delete_connector</a></code></li>
+<li><code><a title="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_connector_imap_connection" href="#mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_connector_imap_connection">delete_connector_imap_connection</a></code></li>
+<li><code><a title="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_connector_imap_connection_with_http_info" href="#mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_connector_imap_connection_with_http_info">delete_connector_imap_connection_with_http_info</a></code></li>
+<li><code><a title="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_connector_smtp_connection" href="#mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_connector_smtp_connection">delete_connector_smtp_connection</a></code></li>
+<li><code><a title="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_connector_smtp_connection_with_http_info" href="#mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_connector_smtp_connection_with_http_info">delete_connector_smtp_connection_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_connector_with_http_info" href="#mailslurp_client.api.connector_controller_api.ConnectorControllerApi.delete_connector_with_http_info">delete_connector_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.get_all_connector_sync_events" href="#mailslurp_client.api.connector_controller_api.ConnectorControllerApi.get_all_connector_sync_events">get_all_connector_sync_events</a></code></li>
 <li><code><a title="mailslurp_client.api.connector_controller_api.ConnectorControllerApi.get_all_connector_sync_events_with_http_info" href="#mailslurp_client.api.connector_controller_api.ConnectorControllerApi.get_all_connector_sync_events_with_http_info">get_all_connector_sync_events_with_http_info</a></code></li>

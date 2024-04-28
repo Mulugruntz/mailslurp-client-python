@@ -419,6 +419,116 @@ class DomainControllerApi(object):
             _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
             collection_formats=collection_formats)
 
+    def get_available_domains(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get all usable domains  # noqa: E501
+
+        List all domains available for use with email address creation  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_available_domains(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str inbox_type:
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: DomainGroupsDto
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_available_domains_with_http_info(**kwargs)  # noqa: E501
+
+    def get_available_domains_with_http_info(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get all usable domains  # noqa: E501
+
+        List all domains available for use with email address creation  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_available_domains_with_http_info(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str inbox_type:
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(DomainGroupsDto, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;inbox_type&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_available_domains&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;inbox_type&#39; in local_var_params and local_var_params[&#39;inbox_type&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxType&#39;, local_var_params[&#39;inbox_type&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/domains/available-domains&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;DomainGroupsDto&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
     def get_domain(self, id, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Get a domain  # noqa: E501
 
@@ -855,6 +965,116 @@ class DomainControllerApi(object):
             post_params=form_params,
             files=local_var_files,
             response_type=&#39;list[DomainPreview]&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def get_mail_slurp_domains(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get MailSlurp domains  # noqa: E501
+
+        List all MailSlurp domains used with non-custom email addresses  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_mail_slurp_domains(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str inbox_type:
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: DomainGroupsDto
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_mail_slurp_domains_with_http_info(**kwargs)  # noqa: E501
+
+    def get_mail_slurp_domains_with_http_info(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get MailSlurp domains  # noqa: E501
+
+        List all MailSlurp domains used with non-custom email addresses  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_mail_slurp_domains_with_http_info(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str inbox_type:
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(DomainGroupsDto, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;inbox_type&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_mail_slurp_domains&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;inbox_type&#39; in local_var_params and local_var_params[&#39;inbox_type&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxType&#39;, local_var_params[&#39;inbox_type&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/domains/mailslurp-domains&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;DomainGroupsDto&#39;,  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get(&#39;async_req&#39;),
             _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
@@ -1369,6 +1589,116 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
             collection_formats=collection_formats)
 
+    def get_available_domains(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get all usable domains  # noqa: E501
+
+        List all domains available for use with email address creation  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_available_domains(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str inbox_type:
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: DomainGroupsDto
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_available_domains_with_http_info(**kwargs)  # noqa: E501
+
+    def get_available_domains_with_http_info(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get all usable domains  # noqa: E501
+
+        List all domains available for use with email address creation  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_available_domains_with_http_info(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str inbox_type:
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(DomainGroupsDto, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;inbox_type&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_available_domains&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;inbox_type&#39; in local_var_params and local_var_params[&#39;inbox_type&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxType&#39;, local_var_params[&#39;inbox_type&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/domains/available-domains&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;DomainGroupsDto&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
     def get_domain(self, id, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Get a domain  # noqa: E501
 
@@ -1805,6 +2135,116 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             post_params=form_params,
             files=local_var_files,
             response_type=&#39;list[DomainPreview]&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def get_mail_slurp_domains(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get MailSlurp domains  # noqa: E501
+
+        List all MailSlurp domains used with non-custom email addresses  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_mail_slurp_domains(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str inbox_type:
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: DomainGroupsDto
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_mail_slurp_domains_with_http_info(**kwargs)  # noqa: E501
+
+    def get_mail_slurp_domains_with_http_info(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get MailSlurp domains  # noqa: E501
+
+        List all MailSlurp domains used with non-custom email addresses  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_mail_slurp_domains_with_http_info(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param str inbox_type:
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(DomainGroupsDto, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;inbox_type&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_mail_slurp_domains&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;inbox_type&#39; in local_var_params and local_var_params[&#39;inbox_type&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxType&#39;, local_var_params[&#39;inbox_type&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/domains/mailslurp-domains&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;DomainGroupsDto&#39;,  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get(&#39;async_req&#39;),
             _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
@@ -2465,6 +2905,178 @@ returns the request thread.</p></div>
         post_params=form_params,
         files=local_var_files,
         response_type=&#39;list[str]&#39;,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.domain_controller_api.DomainControllerApi.get_available_domains"><code class="name flex">
+<span>def <span class="ident">get_available_domains</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get all usable domains
+# noqa: E501</p>
+<p>List all domains available for use with email address creation
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_available_domains(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str inbox_type:
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: DomainGroupsDto
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_available_domains(self, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Get all usable domains  # noqa: E501
+
+    List all domains available for use with email address creation  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_available_domains(async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str inbox_type:
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: DomainGroupsDto
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.get_available_domains_with_http_info(**kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.domain_controller_api.DomainControllerApi.get_available_domains_with_http_info"><code class="name flex">
+<span>def <span class="ident">get_available_domains_with_http_info</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get all usable domains
+# noqa: E501</p>
+<p>List all domains available for use with email address creation
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_available_domains_with_http_info(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str inbox_type:
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: tuple(DomainGroupsDto, status_code(int), headers(HTTPHeaderDict))
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_available_domains_with_http_info(self, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Get all usable domains  # noqa: E501
+
+    List all domains available for use with email address creation  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_available_domains_with_http_info(async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str inbox_type:
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: tuple(DomainGroupsDto, status_code(int), headers(HTTPHeaderDict))
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;inbox_type&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method get_available_domains&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+
+    collection_formats = {}
+
+    path_params = {}
+
+    query_params = []
+    if &#39;inbox_type&#39; in local_var_params and local_var_params[&#39;inbox_type&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;inboxType&#39;, local_var_params[&#39;inbox_type&#39;]))  # noqa: E501
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    # HTTP header `Accept`
+    header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+        [&#39;*/*&#39;])  # noqa: E501
+
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/domains/available-domains&#39;, &#39;GET&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=&#39;DomainGroupsDto&#39;,  # noqa: E501
         auth_settings=auth_settings,
         async_req=local_var_params.get(&#39;async_req&#39;),
         _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
@@ -3162,6 +3774,178 @@ returns the request thread.</p></div>
         collection_formats=collection_formats)</code></pre>
 </details>
 </dd>
+<dt id="mailslurp_client.api.domain_controller_api.DomainControllerApi.get_mail_slurp_domains"><code class="name flex">
+<span>def <span class="ident">get_mail_slurp_domains</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get MailSlurp domains
+# noqa: E501</p>
+<p>List all MailSlurp domains used with non-custom email addresses
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_mail_slurp_domains(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str inbox_type:
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: DomainGroupsDto
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_mail_slurp_domains(self, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Get MailSlurp domains  # noqa: E501
+
+    List all MailSlurp domains used with non-custom email addresses  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_mail_slurp_domains(async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str inbox_type:
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: DomainGroupsDto
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.get_mail_slurp_domains_with_http_info(**kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.domain_controller_api.DomainControllerApi.get_mail_slurp_domains_with_http_info"><code class="name flex">
+<span>def <span class="ident">get_mail_slurp_domains_with_http_info</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get MailSlurp domains
+# noqa: E501</p>
+<p>List all MailSlurp domains used with non-custom email addresses
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_mail_slurp_domains_with_http_info(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param str inbox_type:
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: tuple(DomainGroupsDto, status_code(int), headers(HTTPHeaderDict))
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_mail_slurp_domains_with_http_info(self, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Get MailSlurp domains  # noqa: E501
+
+    List all MailSlurp domains used with non-custom email addresses  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_mail_slurp_domains_with_http_info(async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param str inbox_type:
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: tuple(DomainGroupsDto, status_code(int), headers(HTTPHeaderDict))
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;inbox_type&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method get_mail_slurp_domains&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+
+    collection_formats = {}
+
+    path_params = {}
+
+    query_params = []
+    if &#39;inbox_type&#39; in local_var_params and local_var_params[&#39;inbox_type&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;inboxType&#39;, local_var_params[&#39;inbox_type&#39;]))  # noqa: E501
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    # HTTP header `Accept`
+    header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+        [&#39;*/*&#39;])  # noqa: E501
+
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/domains/mailslurp-domains&#39;, &#39;GET&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=&#39;DomainGroupsDto&#39;,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
+</details>
+</dd>
 <dt id="mailslurp_client.api.domain_controller_api.DomainControllerApi.update_domain"><code class="name flex">
 <span>def <span class="ident">update_domain</span></span>(<span>self, id, update_domain_options, **kwargs)</span>
 </code></dt>
@@ -3380,6 +4164,8 @@ returns the request thread.</p></div>
 <li><code><a title="mailslurp_client.api.domain_controller_api.DomainControllerApi.create_domain_with_http_info" href="#mailslurp_client.api.domain_controller_api.DomainControllerApi.create_domain_with_http_info">create_domain_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.domain_controller_api.DomainControllerApi.delete_domain" href="#mailslurp_client.api.domain_controller_api.DomainControllerApi.delete_domain">delete_domain</a></code></li>
 <li><code><a title="mailslurp_client.api.domain_controller_api.DomainControllerApi.delete_domain_with_http_info" href="#mailslurp_client.api.domain_controller_api.DomainControllerApi.delete_domain_with_http_info">delete_domain_with_http_info</a></code></li>
+<li><code><a title="mailslurp_client.api.domain_controller_api.DomainControllerApi.get_available_domains" href="#mailslurp_client.api.domain_controller_api.DomainControllerApi.get_available_domains">get_available_domains</a></code></li>
+<li><code><a title="mailslurp_client.api.domain_controller_api.DomainControllerApi.get_available_domains_with_http_info" href="#mailslurp_client.api.domain_controller_api.DomainControllerApi.get_available_domains_with_http_info">get_available_domains_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.domain_controller_api.DomainControllerApi.get_domain" href="#mailslurp_client.api.domain_controller_api.DomainControllerApi.get_domain">get_domain</a></code></li>
 <li><code><a title="mailslurp_client.api.domain_controller_api.DomainControllerApi.get_domain_issues" href="#mailslurp_client.api.domain_controller_api.DomainControllerApi.get_domain_issues">get_domain_issues</a></code></li>
 <li><code><a title="mailslurp_client.api.domain_controller_api.DomainControllerApi.get_domain_issues_with_http_info" href="#mailslurp_client.api.domain_controller_api.DomainControllerApi.get_domain_issues_with_http_info">get_domain_issues_with_http_info</a></code></li>
@@ -3388,6 +4174,8 @@ returns the request thread.</p></div>
 <li><code><a title="mailslurp_client.api.domain_controller_api.DomainControllerApi.get_domain_with_http_info" href="#mailslurp_client.api.domain_controller_api.DomainControllerApi.get_domain_with_http_info">get_domain_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.domain_controller_api.DomainControllerApi.get_domains" href="#mailslurp_client.api.domain_controller_api.DomainControllerApi.get_domains">get_domains</a></code></li>
 <li><code><a title="mailslurp_client.api.domain_controller_api.DomainControllerApi.get_domains_with_http_info" href="#mailslurp_client.api.domain_controller_api.DomainControllerApi.get_domains_with_http_info">get_domains_with_http_info</a></code></li>
+<li><code><a title="mailslurp_client.api.domain_controller_api.DomainControllerApi.get_mail_slurp_domains" href="#mailslurp_client.api.domain_controller_api.DomainControllerApi.get_mail_slurp_domains">get_mail_slurp_domains</a></code></li>
+<li><code><a title="mailslurp_client.api.domain_controller_api.DomainControllerApi.get_mail_slurp_domains_with_http_info" href="#mailslurp_client.api.domain_controller_api.DomainControllerApi.get_mail_slurp_domains_with_http_info">get_mail_slurp_domains_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.domain_controller_api.DomainControllerApi.update_domain" href="#mailslurp_client.api.domain_controller_api.DomainControllerApi.update_domain">update_domain</a></code></li>
 <li><code><a title="mailslurp_client.api.domain_controller_api.DomainControllerApi.update_domain_with_http_info" href="#mailslurp_client.api.domain_controller_api.DomainControllerApi.update_domain_with_http_info">update_domain_with_http_info</a></code></li>
 </ul>

@@ -37,7 +37,6 @@ class TestContactProjection(unittest.TestCase):
         # model = mailslurp_client.models.contact_projection.ContactProjection()  # noqa: E501
         if include_optional :
             return ContactProjection(
-                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 email_address = '0', 
                 email_addresses = [
                     '0'
@@ -46,6 +45,7 @@ class TestContactProjection(unittest.TestCase):
                 last_name = '0', 
                 company = '0', 
                 opt_out = True, 
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                 id = '0', 
                 group_id = '0'
             )

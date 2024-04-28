@@ -38,13 +38,13 @@ class TestMatchOption(unittest.TestCase):
         if include_optional :
             return MatchOption(
                 field = 'SUBJECT', 
-                should = 'CONTAIN', 
+                should = 'MATCH', 
                 value = '0'
             )
         else :
             return MatchOption(
                 field = 'SUBJECT',
-                should = 'CONTAIN',
+                should = 'MATCH',
                 value = '0',
         )
 

@@ -49,6 +49,7 @@ class TestImapSmtpAccessDetails(unittest.TestCase):
                 imap_server_port = 56, 
                 imap_username = '0', 
                 imap_password = '0', 
+                imap_mailbox = '0', 
                 mail_from_domain = '0'
             )
         else :
@@ -65,6 +66,7 @@ class TestImapSmtpAccessDetails(unittest.TestCase):
                 imap_server_port = 56,
                 imap_username = '0',
                 imap_password = '0',
+                imap_mailbox = '0',
         )
 
     def testImapSmtpAccessDetails(self):

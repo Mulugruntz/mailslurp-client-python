@@ -47,7 +47,7 @@ class TestWaitForSmsConditions(unittest.TestCase):
                 matches = [
                     mailslurp_client.models.sms_match_option.SmsMatchOption(
                         field = 'BODY', 
-                        should = 'CONTAIN', 
+                        should = 'MATCH', 
                         value = '0', )
                     ], 
                 sort_direction = 'ASC', 

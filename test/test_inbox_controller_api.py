@@ -154,6 +154,12 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_imap_access(self):
+        """Test case for get_imap_access
+
+        """
+        pass
+
     def test_get_imap_smtp_access(self):
         """Test case for get_imap_smtp_access
 
@@ -255,6 +261,12 @@ class TestInboxControllerApi(unittest.TestCase):
         """Test case for get_scheduled_jobs_by_inbox_id
 
         Get all scheduled email sending jobs for the inbox  # noqa: E501
+        """
+        pass
+
+    def test_get_smtp_access(self):
+        """Test case for get_smtp_access
+
         """
         pass
 

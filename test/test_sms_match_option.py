@@ -38,13 +38,13 @@ class TestSmsMatchOption(unittest.TestCase):
         if include_optional :
             return SmsMatchOption(
                 field = 'BODY', 
-                should = 'CONTAIN', 
+                should = 'MATCH', 
                 value = '0'
             )
         else :
             return SmsMatchOption(
                 field = 'BODY',
-                should = 'CONTAIN',
+                should = 'MATCH',
                 value = '0',
         )
 

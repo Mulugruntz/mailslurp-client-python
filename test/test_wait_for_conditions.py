@@ -46,7 +46,7 @@ class TestWaitForConditions(unittest.TestCase):
                 matches = [
                     mailslurp_client.models.match_option.MatchOption(
                         field = 'SUBJECT', 
-                        should = 'CONTAIN', 
+                        should = 'MATCH', 
                         value = '0', )
                     ], 
                 sort_direction = 'ASC', 

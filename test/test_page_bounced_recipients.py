@@ -39,11 +39,11 @@ class TestPageBouncedRecipients(unittest.TestCase):
             return PageBouncedRecipients(
                 content = [
                     mailslurp_client.models.bounce_recipient_projection.BounceRecipientProjection(
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         sent_email_id = '0', 
                         recipient = '0', 
-                        bounce_type = '0', 
                         action = '0', 
+                        bounce_type = '0', 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         id = '0', 
                         status = '0', )
                     ], 
@@ -57,8 +57,8 @@ class TestPageBouncedRecipients(unittest.TestCase):
                         sorted = True, 
                         unsorted = True, 
                         empty = True, ), ), 
-                total_pages = 56, 
                 total_elements = 56, 
+                total_pages = 56, 
                 last = True, 
                 number_of_elements = 56, 
                 first = True, 
@@ -72,8 +72,8 @@ class TestPageBouncedRecipients(unittest.TestCase):
             )
         else :
             return PageBouncedRecipients(
-                total_pages = 56,
                 total_elements = 56,
+                total_pages = 56,
         )
 
     def testPageBouncedRecipients(self):

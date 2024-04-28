@@ -59,8 +59,8 @@ class TestPageInboxForwarderDto(unittest.TestCase):
                         sorted = True, 
                         unsorted = True, 
                         empty = True, ), ), 
-                total_pages = 56, 
                 total_elements = 56, 
+                total_pages = 56, 
                 last = True, 
                 number_of_elements = 56, 
                 first = True, 
@@ -74,8 +74,8 @@ class TestPageInboxForwarderDto(unittest.TestCase):
             )
         else :
             return PageInboxForwarderDto(
-                total_pages = 56,
                 total_elements = 56,
+                total_pages = 56,
         )
 
     def testPageInboxForwarderDto(self):

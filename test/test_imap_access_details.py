@@ -17,11 +17,11 @@ import unittest
 import datetime
 
 import mailslurp_client
-from mailslurp_client.models.create_connector_imap_fetch_options import CreateConnectorImapFetchOptions  # noqa: E501
+from mailslurp_client.models.imap_access_details import ImapAccessDetails  # noqa: E501
 from mailslurp_client.rest import ApiException
 
-class TestCreateConnectorImapFetchOptions(unittest.TestCase):
-    """CreateConnectorImapFetchOptions unit test stubs"""
+class TestImapAccessDetails(unittest.TestCase):
+    """ImapAccessDetails unit test stubs"""
 
     def setUp(self):
         pass
@@ -30,22 +30,30 @@ class TestCreateConnectorImapFetchOptions(unittest.TestCase):
         pass
 
     def make_instance(self, include_optional):
-        """Test CreateConnectorImapFetchOptions
+        """Test ImapAccessDetails
             include_option is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # model = mailslurp_client.models.create_connector_imap_fetch_options.CreateConnectorImapFetchOptions()  # noqa: E501
+        # model = mailslurp_client.models.imap_access_details.ImapAccessDetails()  # noqa: E501
         if include_optional :
-            return CreateConnectorImapFetchOptions(
-                select_folder = '0', 
-                search_terms = '0'
+            return ImapAccessDetails(
+                imap_server_host = '0', 
+                imap_server_port = 56, 
+                imap_username = '0', 
+                imap_password = '0', 
+                imap_mailbox = '0'
             )
         else :
-            return CreateConnectorImapFetchOptions(
+            return ImapAccessDetails(
+                imap_server_host = '0',
+                imap_server_port = 56,
+                imap_username = '0',
+                imap_password = '0',
+                imap_mailbox = '0',
         )
 
-    def testCreateConnectorImapFetchOptions(self):
-        """Test CreateConnectorImapFetchOptions"""
+    def testImapAccessDetails(self):
+        """Test ImapAccessDetails"""
         inst_req_only = self.make_instance(include_optional=False)
         inst_req_and_optional = self.make_instance(include_optional=True)
 

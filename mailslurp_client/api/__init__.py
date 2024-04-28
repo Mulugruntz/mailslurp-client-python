@@ -17,6 +17,7 @@ from mailslurp_client.api.expired_controller_api import ExpiredControllerApi
 from mailslurp_client.api.export_controller_api import ExportControllerApi
 from mailslurp_client.api.form_controller_api import FormControllerApi
 from mailslurp_client.api.group_controller_api import GroupControllerApi
+from mailslurp_client.api.imap_controller_api import ImapControllerApi
 from mailslurp_client.api.inbox_controller_api import InboxControllerApi
 from mailslurp_client.api.inbox_forwarder_controller_api import InboxForwarderControllerApi
 from mailslurp_client.api.inbox_replier_controller_api import InboxReplierControllerApi

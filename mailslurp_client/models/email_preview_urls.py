@@ -35,15 +35,17 @@ class EmailPreviewUrls(object):
     """
     openapi_types = {
         'raw_smtp_message_url': 'str',
-        'plain_html_body_url': 'str'
+        'plain_html_body_url': 'str',
+        'origin': 'str'
     }
 
     attribute_map = {
         'raw_smtp_message_url': 'rawSmtpMessageUrl',
-        'plain_html_body_url': 'plainHtmlBodyUrl'
+        'plain_html_body_url': 'plainHtmlBodyUrl',
+        'origin': 'origin'
     }
 
-    def __init__(self, raw_smtp_message_url=None, plain_html_body_url=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, raw_smtp_message_url=None, plain_html_body_url=None, origin=None, local_vars_configuration=None):  # noqa: E501
         """EmailPreviewUrls - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -51,10 +53,12 @@ class EmailPreviewUrls(object):
 
         self._raw_smtp_message_url = None
         self._plain_html_body_url = None
+        self._origin = None
         self.discriminator = None
 
         self.raw_smtp_message_url = raw_smtp_message_url
         self.plain_html_body_url = plain_html_body_url
+        self.origin = origin
 
     @property
     def raw_smtp_message_url(self):
@@ -101,6 +105,29 @@ class EmailPreviewUrls(object):
             raise ValueError("Invalid value for `plain_html_body_url`, must not be `None`")  # noqa: E501
 
         self._plain_html_body_url = plain_html_body_url
+
+    @property
+    def origin(self):
+        """Gets the origin of this EmailPreviewUrls.  # noqa: E501
+
+
+        :return: The origin of this EmailPreviewUrls.  # noqa: E501
+        :rtype: str
+        """
+        return self._origin
+
+    @origin.setter
+    def origin(self, origin):
+        """Sets the origin of this EmailPreviewUrls.
+
+
+        :param origin: The origin of this EmailPreviewUrls.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and origin is None:  # noqa: E501
+            raise ValueError("Invalid value for `origin`, must not be `None`")  # noqa: E501
+
+        self._origin = origin
 
     def to_dict(self):
         """Returns the model properties as a dict"""

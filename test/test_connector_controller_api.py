@@ -36,6 +36,20 @@ class TestConnectorControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_create_connector_imap_connection(self):
+        """Test case for create_connector_imap_connection
+
+        Create an inbox connector IMAP connection  # noqa: E501
+        """
+        pass
+
+    def test_create_connector_smtp_connection(self):
+        """Test case for create_connector_smtp_connection
+
+        Create an inbox connector SMTP connection  # noqa: E501
+        """
+        pass
+
     def test_delete_all_connector(self):
         """Test case for delete_all_connector
 
@@ -47,6 +61,20 @@ class TestConnectorControllerApi(unittest.TestCase):
         """Test case for delete_connector
 
         Delete an inbox connector  # noqa: E501
+        """
+        pass
+
+    def test_delete_connector_imap_connection(self):
+        """Test case for delete_connector_imap_connection
+
+        Delete an inbox connector IMAP connection  # noqa: E501
+        """
+        pass
+
+    def test_delete_connector_smtp_connection(self):
+        """Test case for delete_connector_smtp_connection
+
+        Delete an inbox connector SMTP connection  # noqa: E501
         """
         pass
 

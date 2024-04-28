@@ -392,6 +392,7 @@ class InboxForwarderControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param int page: Optional page index in inbox forwarder event list pagination
         :param int size: Optional page size in inbox forwarder event list pagination
+        :param str inbox_id: Optional inbox ID to filter for
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
@@ -419,6 +420,7 @@ class InboxForwarderControllerApi(object):
         :param async_req bool: execute request asynchronously
         :param int page: Optional page index in inbox forwarder event list pagination
         :param int size: Optional page size in inbox forwarder event list pagination
+        :param str inbox_id: Optional inbox ID to filter for
         :param str sort: Optional createdAt sort direction ASC or DESC
         :param _return_http_data_only: response data without head status code
                                        and headers
@@ -439,6 +441,7 @@ class InboxForwarderControllerApi(object):
         all_params = [
             'page',
             'size',
+            'inbox_id',
             'sort'
         ]
         all_params.extend(
@@ -468,6 +471,8 @@ class InboxForwarderControllerApi(object):
             query_params.append(('page', local_var_params['page']))  # noqa: E501
         if 'size' in local_var_params and local_var_params['size'] is not None:  # noqa: E501
             query_params.append(('size', local_var_params['size']))  # noqa: E501
+        if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
+            query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
         if 'sort' in local_var_params and local_var_params['sort'] is not None:  # noqa: E501
             query_params.append(('sort', local_var_params['sort']))  # noqa: E501
 

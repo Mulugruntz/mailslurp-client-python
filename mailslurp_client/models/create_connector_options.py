@@ -34,160 +34,49 @@ class CreateConnectorOptions(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'connector_type': 'str',
-        'connector_auth_type': 'str',
-        'imap_settings': 'CreateConnectorImapOptions',
-        'inbox_id': 'str',
         'sync_enabled': 'bool',
         'sync_schedule_type': 'str',
         'sync_interval': 'int',
-        'fetch_settings': 'CreateConnectorImapFetchOptions'
+        'name': 'str',
+        'email_address': 'str',
+        'enabled': 'bool'
     }
 
     attribute_map = {
-        'connector_type': 'connectorType',
-        'connector_auth_type': 'connectorAuthType',
-        'imap_settings': 'imapSettings',
-        'inbox_id': 'inboxId',
         'sync_enabled': 'syncEnabled',
         'sync_schedule_type': 'syncScheduleType',
         'sync_interval': 'syncInterval',
-        'fetch_settings': 'fetchSettings'
+        'name': 'name',
+        'email_address': 'emailAddress',
+        'enabled': 'enabled'
     }
 
-    def __init__(self, connector_type=None, connector_auth_type=None, imap_settings=None, inbox_id=None, sync_enabled=None, sync_schedule_type=None, sync_interval=None, fetch_settings=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, sync_enabled=None, sync_schedule_type=None, sync_interval=None, name=None, email_address=None, enabled=None, local_vars_configuration=None):  # noqa: E501
         """CreateConnectorOptions - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._connector_type = None
-        self._connector_auth_type = None
-        self._imap_settings = None
-        self._inbox_id = None
         self._sync_enabled = None
         self._sync_schedule_type = None
         self._sync_interval = None
-        self._fetch_settings = None
+        self._name = None
+        self._email_address = None
+        self._enabled = None
         self.discriminator = None
 
-        self.connector_type = connector_type
-        self.connector_auth_type = connector_auth_type
-        if imap_settings is not None:
-            self.imap_settings = imap_settings
-        if inbox_id is not None:
-            self.inbox_id = inbox_id
         self.sync_enabled = sync_enabled
         self.sync_schedule_type = sync_schedule_type
-        if sync_interval is not None:
-            self.sync_interval = sync_interval
-        if fetch_settings is not None:
-            self.fetch_settings = fetch_settings
-
-    @property
-    def connector_type(self):
-        """Gets the connector_type of this CreateConnectorOptions.  # noqa: E501
-
-
-        :return: The connector_type of this CreateConnectorOptions.  # noqa: E501
-        :rtype: str
-        """
-        return self._connector_type
-
-    @connector_type.setter
-    def connector_type(self, connector_type):
-        """Sets the connector_type of this CreateConnectorOptions.
-
-
-        :param connector_type: The connector_type of this CreateConnectorOptions.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and connector_type is None:  # noqa: E501
-            raise ValueError("Invalid value for `connector_type`, must not be `None`")  # noqa: E501
-        allowed_values = ["IMAP"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and connector_type not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `connector_type` ({0}), must be one of {1}"  # noqa: E501
-                .format(connector_type, allowed_values)
-            )
-
-        self._connector_type = connector_type
-
-    @property
-    def connector_auth_type(self):
-        """Gets the connector_auth_type of this CreateConnectorOptions.  # noqa: E501
-
-
-        :return: The connector_auth_type of this CreateConnectorOptions.  # noqa: E501
-        :rtype: str
-        """
-        return self._connector_auth_type
-
-    @connector_auth_type.setter
-    def connector_auth_type(self, connector_auth_type):
-        """Sets the connector_auth_type of this CreateConnectorOptions.
-
-
-        :param connector_auth_type: The connector_auth_type of this CreateConnectorOptions.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and connector_auth_type is None:  # noqa: E501
-            raise ValueError("Invalid value for `connector_auth_type`, must not be `None`")  # noqa: E501
-        allowed_values = ["PLAIN_TEXT"]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and connector_auth_type not in allowed_values:  # noqa: E501
-            raise ValueError(
-                "Invalid value for `connector_auth_type` ({0}), must be one of {1}"  # noqa: E501
-                .format(connector_auth_type, allowed_values)
-            )
-
-        self._connector_auth_type = connector_auth_type
-
-    @property
-    def imap_settings(self):
-        """Gets the imap_settings of this CreateConnectorOptions.  # noqa: E501
-
-
-        :return: The imap_settings of this CreateConnectorOptions.  # noqa: E501
-        :rtype: CreateConnectorImapOptions
-        """
-        return self._imap_settings
-
-    @imap_settings.setter
-    def imap_settings(self, imap_settings):
-        """Sets the imap_settings of this CreateConnectorOptions.
-
-
-        :param imap_settings: The imap_settings of this CreateConnectorOptions.  # noqa: E501
-        :type: CreateConnectorImapOptions
-        """
-
-        self._imap_settings = imap_settings
-
-    @property
-    def inbox_id(self):
-        """Gets the inbox_id of this CreateConnectorOptions.  # noqa: E501
-
-
-        :return: The inbox_id of this CreateConnectorOptions.  # noqa: E501
-        :rtype: str
-        """
-        return self._inbox_id
-
-    @inbox_id.setter
-    def inbox_id(self, inbox_id):
-        """Sets the inbox_id of this CreateConnectorOptions.
-
-
-        :param inbox_id: The inbox_id of this CreateConnectorOptions.  # noqa: E501
-        :type: str
-        """
-
-        self._inbox_id = inbox_id
+        self.sync_interval = sync_interval
+        self.name = name
+        self.email_address = email_address
+        self.enabled = enabled
 
     @property
     def sync_enabled(self):
         """Gets the sync_enabled of this CreateConnectorOptions.  # noqa: E501
 
+        Enable automatic background sync  # noqa: E501
 
         :return: The sync_enabled of this CreateConnectorOptions.  # noqa: E501
         :rtype: bool
@@ -198,12 +87,11 @@ class CreateConnectorOptions(object):
     def sync_enabled(self, sync_enabled):
         """Sets the sync_enabled of this CreateConnectorOptions.
 
+        Enable automatic background sync  # noqa: E501
 
         :param sync_enabled: The sync_enabled of this CreateConnectorOptions.  # noqa: E501
         :type: bool
         """
-        if self.local_vars_configuration.client_side_validation and sync_enabled is None:  # noqa: E501
-            raise ValueError("Invalid value for `sync_enabled`, must not be `None`")  # noqa: E501
 
         self._sync_enabled = sync_enabled
 
@@ -211,6 +99,7 @@ class CreateConnectorOptions(object):
     def sync_schedule_type(self):
         """Gets the sync_schedule_type of this CreateConnectorOptions.  # noqa: E501
 
+        Sync schedule type  # noqa: E501
 
         :return: The sync_schedule_type of this CreateConnectorOptions.  # noqa: E501
         :rtype: str
@@ -221,13 +110,12 @@ class CreateConnectorOptions(object):
     def sync_schedule_type(self, sync_schedule_type):
         """Sets the sync_schedule_type of this CreateConnectorOptions.
 
+        Sync schedule type  # noqa: E501
 
         :param sync_schedule_type: The sync_schedule_type of this CreateConnectorOptions.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and sync_schedule_type is None:  # noqa: E501
-            raise ValueError("Invalid value for `sync_schedule_type`, must not be `None`")  # noqa: E501
-        allowed_values = ["INTERVAL"]  # noqa: E501
+        allowed_values = [None,"INTERVAL"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and sync_schedule_type not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `sync_schedule_type` ({0}), must be one of {1}"  # noqa: E501
@@ -240,6 +128,7 @@ class CreateConnectorOptions(object):
     def sync_interval(self):
         """Gets the sync_interval of this CreateConnectorOptions.  # noqa: E501
 
+        Sync interval in minutes  # noqa: E501
 
         :return: The sync_interval of this CreateConnectorOptions.  # noqa: E501
         :rtype: int
@@ -250,6 +139,7 @@ class CreateConnectorOptions(object):
     def sync_interval(self, sync_interval):
         """Sets the sync_interval of this CreateConnectorOptions.
 
+        Sync interval in minutes  # noqa: E501
 
         :param sync_interval: The sync_interval of this CreateConnectorOptions.  # noqa: E501
         :type: int
@@ -258,25 +148,73 @@ class CreateConnectorOptions(object):
         self._sync_interval = sync_interval
 
     @property
-    def fetch_settings(self):
-        """Gets the fetch_settings of this CreateConnectorOptions.  # noqa: E501
+    def name(self):
+        """Gets the name of this CreateConnectorOptions.  # noqa: E501
 
+        Name of connector  # noqa: E501
 
-        :return: The fetch_settings of this CreateConnectorOptions.  # noqa: E501
-        :rtype: CreateConnectorImapFetchOptions
+        :return: The name of this CreateConnectorOptions.  # noqa: E501
+        :rtype: str
         """
-        return self._fetch_settings
+        return self._name
 
-    @fetch_settings.setter
-    def fetch_settings(self, fetch_settings):
-        """Sets the fetch_settings of this CreateConnectorOptions.
+    @name.setter
+    def name(self, name):
+        """Sets the name of this CreateConnectorOptions.
 
+        Name of connector  # noqa: E501
 
-        :param fetch_settings: The fetch_settings of this CreateConnectorOptions.  # noqa: E501
-        :type: CreateConnectorImapFetchOptions
+        :param name: The name of this CreateConnectorOptions.  # noqa: E501
+        :type: str
         """
 
-        self._fetch_settings = fetch_settings
+        self._name = name
+
+    @property
+    def email_address(self):
+        """Gets the email_address of this CreateConnectorOptions.  # noqa: E501
+
+        Email address of external inbox  # noqa: E501
+
+        :return: The email_address of this CreateConnectorOptions.  # noqa: E501
+        :rtype: str
+        """
+        return self._email_address
+
+    @email_address.setter
+    def email_address(self, email_address):
+        """Sets the email_address of this CreateConnectorOptions.
+
+        Email address of external inbox  # noqa: E501
+
+        :param email_address: The email_address of this CreateConnectorOptions.  # noqa: E501
+        :type: str
+        """
+
+        self._email_address = email_address
+
+    @property
+    def enabled(self):
+        """Gets the enabled of this CreateConnectorOptions.  # noqa: E501
+
+        Is connector enabled  # noqa: E501
+
+        :return: The enabled of this CreateConnectorOptions.  # noqa: E501
+        :rtype: bool
+        """
+        return self._enabled
+
+    @enabled.setter
+    def enabled(self, enabled):
+        """Sets the enabled of this CreateConnectorOptions.
+
+        Is connector enabled  # noqa: E501
+
+        :param enabled: The enabled of this CreateConnectorOptions.  # noqa: E501
+        :type: bool
+        """
+
+        self._enabled = enabled
 
     def to_dict(self):
         """Returns the model properties as a dict"""
