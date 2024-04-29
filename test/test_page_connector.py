@@ -40,9 +40,9 @@ class TestPageConnector(unittest.TestCase):
                 content = [
                     mailslurp_client.models.connector_projection.ConnectorProjection(
                         enabled = True, 
+                        inbox_id = '0', 
                         email_address = '0', 
                         user_id = '0', 
-                        inbox_id = '0', 
                         sync_enabled = True, 
                         sync_schedule_type = 'INTERVAL', 
                         sync_interval = 56, 

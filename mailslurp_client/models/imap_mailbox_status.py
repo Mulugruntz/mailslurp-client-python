@@ -150,7 +150,7 @@ class ImapMailboxStatus(object):
     def items(self):
         """Gets the items of this ImapMailboxStatus.  # noqa: E501
 
-        The mailbox items that are currently filled in. This map's values should not be used directly, they must only be used by libraries implementing extensions of the IMAP protocol.  # noqa: E501
+        Results map  # noqa: E501
 
         :return: The items of this ImapMailboxStatus.  # noqa: E501
         :rtype: dict(str, object)
@@ -161,7 +161,7 @@ class ImapMailboxStatus(object):
     def items(self, items):
         """Sets the items of this ImapMailboxStatus.
 
-        The mailbox items that are currently filled in. This map's values should not be used directly, they must only be used by libraries implementing extensions of the IMAP protocol.  # noqa: E501
+        Results map  # noqa: E501
 
         :param items: The items of this ImapMailboxStatus.  # noqa: E501
         :type: dict(str, object)

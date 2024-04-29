@@ -34,8 +34,8 @@ class ThreadProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'user_id': 'str',
         'inbox_id': 'str',
+        'user_id': 'str',
         'to': 'list[str]',
         'bcc': 'list[str]',
         'cc': 'list[str]',
@@ -48,8 +48,8 @@ class ThreadProjection(object):
     }
 
     attribute_map = {
-        'user_id': 'userId',
         'inbox_id': 'inboxId',
+        'user_id': 'userId',
         'to': 'to',
         'bcc': 'bcc',
         'cc': 'cc',
@@ -61,14 +61,14 @@ class ThreadProjection(object):
         'id': 'id'
     }
 
-    def __init__(self, user_id=None, inbox_id=None, to=None, bcc=None, cc=None, alias_id=None, created_at=None, updated_at=None, subject=None, name=None, id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, inbox_id=None, user_id=None, to=None, bcc=None, cc=None, alias_id=None, created_at=None, updated_at=None, subject=None, name=None, id=None, local_vars_configuration=None):  # noqa: E501
         """ThreadProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._user_id = None
         self._inbox_id = None
+        self._user_id = None
         self._to = None
         self._bcc = None
         self._cc = None
@@ -80,8 +80,8 @@ class ThreadProjection(object):
         self._id = None
         self.discriminator = None
 
-        self.user_id = user_id
         self.inbox_id = inbox_id
+        self.user_id = user_id
         self.to = to
         if bcc is not None:
             self.bcc = bcc
@@ -95,31 +95,6 @@ class ThreadProjection(object):
         if name is not None:
             self.name = name
         self.id = id
-
-    @property
-    def user_id(self):
-        """Gets the user_id of this ThreadProjection.  # noqa: E501
-
-        User ID  # noqa: E501
-
-        :return: The user_id of this ThreadProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._user_id
-
-    @user_id.setter
-    def user_id(self, user_id):
-        """Sets the user_id of this ThreadProjection.
-
-        User ID  # noqa: E501
-
-        :param user_id: The user_id of this ThreadProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
-
-        self._user_id = user_id
 
     @property
     def inbox_id(self):
@@ -145,6 +120,31 @@ class ThreadProjection(object):
             raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
+
+    @property
+    def user_id(self):
+        """Gets the user_id of this ThreadProjection.  # noqa: E501
+
+        User ID  # noqa: E501
+
+        :return: The user_id of this ThreadProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._user_id
+
+    @user_id.setter
+    def user_id(self, user_id):
+        """Sets the user_id of this ThreadProjection.
+
+        User ID  # noqa: E501
+
+        :param user_id: The user_id of this ThreadProjection.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
+
+        self._user_id = user_id
 
     @property
     def to(self):

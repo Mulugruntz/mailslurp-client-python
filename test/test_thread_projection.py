@@ -37,8 +37,8 @@ class TestThreadProjection(unittest.TestCase):
         # model = mailslurp_client.models.thread_projection.ThreadProjection()  # noqa: E501
         if include_optional :
             return ThreadProjection(
-                user_id = '0', 
                 inbox_id = '0', 
+                user_id = '0', 
                 to = [
                     '0'
                     ], 
@@ -57,8 +57,8 @@ class TestThreadProjection(unittest.TestCase):
             )
         else :
             return ThreadProjection(
-                user_id = '0',
                 inbox_id = '0',
+                user_id = '0',
                 to = [
                     '0'
                     ],
