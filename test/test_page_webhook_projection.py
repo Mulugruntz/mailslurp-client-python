@@ -39,12 +39,12 @@ class TestPageWebhookProjection(unittest.TestCase):
             return PageWebhookProjection(
                 content = [
                     mailslurp_client.models.webhook_projection.WebhookProjection(
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         url = '0', 
                         inbox_id = '0', 
                         event_name = 'EMAIL_RECEIVED', 
                         phone_number_id = '0', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         name = '0', 
                         id = '0', )
                     ], 
@@ -58,8 +58,8 @@ class TestPageWebhookProjection(unittest.TestCase):
                         sorted = True, 
                         unsorted = True, 
                         empty = True, ), ), 
-                total_elements = 56, 
                 total_pages = 56, 
+                total_elements = 56, 
                 last = True, 
                 number_of_elements = 56, 
                 first = True, 
@@ -73,8 +73,8 @@ class TestPageWebhookProjection(unittest.TestCase):
             )
         else :
             return PageWebhookProjection(
-                total_elements = 56,
                 total_pages = 56,
+                total_elements = 56,
         )
 
     def testPageWebhookProjection(self):

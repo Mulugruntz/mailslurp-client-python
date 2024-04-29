@@ -37,12 +37,15 @@ class TestImapEmailProjection(unittest.TestCase):
         # model = mailslurp_client.models.imap_email_projection.ImapEmailProjection()  # noqa: E501
         if include_optional :
             return ImapEmailProjection(
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                read = True, 
                 uid = 56, 
                 seq_num = 56, 
                 id = '0'
             )
         else :
             return ImapEmailProjection(
+                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 uid = 56,
                 seq_num = 56,
                 id = '0',

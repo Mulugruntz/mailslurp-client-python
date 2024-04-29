@@ -34,31 +34,83 @@ class ImapEmailProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'created_at': 'datetime',
+        'read': 'bool',
         'uid': 'int',
         'seq_num': 'int',
         'id': 'str'
     }
 
     attribute_map = {
+        'created_at': 'createdAt',
+        'read': 'read',
         'uid': 'uid',
         'seq_num': 'seqNum',
         'id': 'id'
     }
 
-    def __init__(self, uid=None, seq_num=None, id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, read=None, uid=None, seq_num=None, id=None, local_vars_configuration=None):  # noqa: E501
         """ImapEmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._created_at = None
+        self._read = None
         self._uid = None
         self._seq_num = None
         self._id = None
         self.discriminator = None
 
+        self.created_at = created_at
+        self.read = read
         self.uid = uid
         self.seq_num = seq_num
         self.id = id
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this ImapEmailProjection.  # noqa: E501
+
+
+        :return: The created_at of this ImapEmailProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this ImapEmailProjection.
+
+
+        :param created_at: The created_at of this ImapEmailProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
+
+    @property
+    def read(self):
+        """Gets the read of this ImapEmailProjection.  # noqa: E501
+
+
+        :return: The read of this ImapEmailProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._read
+
+    @read.setter
+    def read(self, read):
+        """Sets the read of this ImapEmailProjection.
+
+
+        :param read: The read of this ImapEmailProjection.  # noqa: E501
+        :type: bool
+        """
+
+        self._read = read
 
     @property
     def uid(self):

@@ -72,8 +72,8 @@ class PageEmailProjection(object):
     openapi_types = {
         &#39;content&#39;: &#39;list[EmailProjection]&#39;,
         &#39;pageable&#39;: &#39;PageableObject&#39;,
-        &#39;total_elements&#39;: &#39;int&#39;,
         &#39;total_pages&#39;: &#39;int&#39;,
+        &#39;total_elements&#39;: &#39;int&#39;,
         &#39;last&#39;: &#39;bool&#39;,
         &#39;number_of_elements&#39;: &#39;int&#39;,
         &#39;first&#39;: &#39;bool&#39;,
@@ -86,8 +86,8 @@ class PageEmailProjection(object):
     attribute_map = {
         &#39;content&#39;: &#39;content&#39;,
         &#39;pageable&#39;: &#39;pageable&#39;,
-        &#39;total_elements&#39;: &#39;totalElements&#39;,
         &#39;total_pages&#39;: &#39;totalPages&#39;,
+        &#39;total_elements&#39;: &#39;totalElements&#39;,
         &#39;last&#39;: &#39;last&#39;,
         &#39;number_of_elements&#39;: &#39;numberOfElements&#39;,
         &#39;first&#39;: &#39;first&#39;,
@@ -97,7 +97,7 @@ class PageEmailProjection(object):
         &#39;empty&#39;: &#39;empty&#39;
     }
 
-    def __init__(self, content=None, pageable=None, total_elements=None, total_pages=None, last=None, number_of_elements=None, first=None, size=None, number=None, sort=None, empty=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content=None, pageable=None, total_pages=None, total_elements=None, last=None, number_of_elements=None, first=None, size=None, number=None, sort=None, empty=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;PageEmailProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -105,8 +105,8 @@ class PageEmailProjection(object):
 
         self._content = None
         self._pageable = None
-        self._total_elements = None
         self._total_pages = None
+        self._total_elements = None
         self._last = None
         self._number_of_elements = None
         self._first = None
@@ -120,8 +120,8 @@ class PageEmailProjection(object):
             self.content = content
         if pageable is not None:
             self.pageable = pageable
-        self.total_elements = total_elements
         self.total_pages = total_pages
+        self.total_elements = total_elements
         if last is not None:
             self.last = last
         if number_of_elements is not None:
@@ -180,29 +180,6 @@ class PageEmailProjection(object):
         self._pageable = pageable
 
     @property
-    def total_elements(self):
-        &#34;&#34;&#34;Gets the total_elements of this PageEmailProjection.  # noqa: E501
-
-
-        :return: The total_elements of this PageEmailProjection.  # noqa: E501
-        :rtype: int
-        &#34;&#34;&#34;
-        return self._total_elements
-
-    @total_elements.setter
-    def total_elements(self, total_elements):
-        &#34;&#34;&#34;Sets the total_elements of this PageEmailProjection.
-
-
-        :param total_elements: The total_elements of this PageEmailProjection.  # noqa: E501
-        :type: int
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and total_elements is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `total_elements`, must not be `None`&#34;)  # noqa: E501
-
-        self._total_elements = total_elements
-
-    @property
     def total_pages(self):
         &#34;&#34;&#34;Gets the total_pages of this PageEmailProjection.  # noqa: E501
 
@@ -224,6 +201,29 @@ class PageEmailProjection(object):
             raise ValueError(&#34;Invalid value for `total_pages`, must not be `None`&#34;)  # noqa: E501
 
         self._total_pages = total_pages
+
+    @property
+    def total_elements(self):
+        &#34;&#34;&#34;Gets the total_elements of this PageEmailProjection.  # noqa: E501
+
+
+        :return: The total_elements of this PageEmailProjection.  # noqa: E501
+        :rtype: int
+        &#34;&#34;&#34;
+        return self._total_elements
+
+    @total_elements.setter
+    def total_elements(self, total_elements):
+        &#34;&#34;&#34;Sets the total_elements of this PageEmailProjection.
+
+
+        :param total_elements: The total_elements of this PageEmailProjection.  # noqa: E501
+        :type: int
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and total_elements is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `total_elements`, must not be `None`&#34;)  # noqa: E501
+
+        self._total_elements = total_elements
 
     @property
     def last(self):
@@ -430,7 +430,7 @@ class PageEmailProjection(object):
 <dl>
 <dt id="mailslurp_client.models.page_email_projection.PageEmailProjection"><code class="flex name class">
 <span>class <span class="ident">PageEmailProjection</span></span>
-<span>(</span><span>content=None, pageable=None, total_elements=None, total_pages=None, last=None, number_of_elements=None, first=None, size=None, number=None, sort=None, empty=None, local_vars_configuration=None)</span>
+<span>(</span><span>content=None, pageable=None, total_pages=None, total_elements=None, last=None, number_of_elements=None, first=None, size=None, number=None, sort=None, empty=None, local_vars_configuration=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>NOTE: This class is auto generated by OpenAPI Generator.
@@ -458,8 +458,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
     openapi_types = {
         &#39;content&#39;: &#39;list[EmailProjection]&#39;,
         &#39;pageable&#39;: &#39;PageableObject&#39;,
-        &#39;total_elements&#39;: &#39;int&#39;,
         &#39;total_pages&#39;: &#39;int&#39;,
+        &#39;total_elements&#39;: &#39;int&#39;,
         &#39;last&#39;: &#39;bool&#39;,
         &#39;number_of_elements&#39;: &#39;int&#39;,
         &#39;first&#39;: &#39;bool&#39;,
@@ -472,8 +472,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
     attribute_map = {
         &#39;content&#39;: &#39;content&#39;,
         &#39;pageable&#39;: &#39;pageable&#39;,
-        &#39;total_elements&#39;: &#39;totalElements&#39;,
         &#39;total_pages&#39;: &#39;totalPages&#39;,
+        &#39;total_elements&#39;: &#39;totalElements&#39;,
         &#39;last&#39;: &#39;last&#39;,
         &#39;number_of_elements&#39;: &#39;numberOfElements&#39;,
         &#39;first&#39;: &#39;first&#39;,
@@ -483,7 +483,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#39;empty&#39;: &#39;empty&#39;
     }
 
-    def __init__(self, content=None, pageable=None, total_elements=None, total_pages=None, last=None, number_of_elements=None, first=None, size=None, number=None, sort=None, empty=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content=None, pageable=None, total_pages=None, total_elements=None, last=None, number_of_elements=None, first=None, size=None, number=None, sort=None, empty=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;PageEmailProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -491,8 +491,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
 
         self._content = None
         self._pageable = None
-        self._total_elements = None
         self._total_pages = None
+        self._total_elements = None
         self._last = None
         self._number_of_elements = None
         self._first = None
@@ -506,8 +506,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             self.content = content
         if pageable is not None:
             self.pageable = pageable
-        self.total_elements = total_elements
         self.total_pages = total_pages
+        self.total_elements = total_elements
         if last is not None:
             self.last = last
         if number_of_elements is not None:
@@ -566,29 +566,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._pageable = pageable
 
     @property
-    def total_elements(self):
-        &#34;&#34;&#34;Gets the total_elements of this PageEmailProjection.  # noqa: E501
-
-
-        :return: The total_elements of this PageEmailProjection.  # noqa: E501
-        :rtype: int
-        &#34;&#34;&#34;
-        return self._total_elements
-
-    @total_elements.setter
-    def total_elements(self, total_elements):
-        &#34;&#34;&#34;Sets the total_elements of this PageEmailProjection.
-
-
-        :param total_elements: The total_elements of this PageEmailProjection.  # noqa: E501
-        :type: int
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and total_elements is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `total_elements`, must not be `None`&#34;)  # noqa: E501
-
-        self._total_elements = total_elements
-
-    @property
     def total_pages(self):
         &#34;&#34;&#34;Gets the total_pages of this PageEmailProjection.  # noqa: E501
 
@@ -610,6 +587,29 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             raise ValueError(&#34;Invalid value for `total_pages`, must not be `None`&#34;)  # noqa: E501
 
         self._total_pages = total_pages
+
+    @property
+    def total_elements(self):
+        &#34;&#34;&#34;Gets the total_elements of this PageEmailProjection.  # noqa: E501
+
+
+        :return: The total_elements of this PageEmailProjection.  # noqa: E501
+        :rtype: int
+        &#34;&#34;&#34;
+        return self._total_elements
+
+    @total_elements.setter
+    def total_elements(self, total_elements):
+        &#34;&#34;&#34;Sets the total_elements of this PageEmailProjection.
+
+
+        :param total_elements: The total_elements of this PageEmailProjection.  # noqa: E501
+        :type: int
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and total_elements is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `total_elements`, must not be `None`&#34;)  # noqa: E501
+
+        self._total_elements = total_elements
 
     @property
     def last(self):

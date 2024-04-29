@@ -64,8 +64,8 @@ class TestPageInboxProjection(unittest.TestCase):
                         sorted = True, 
                         unsorted = True, 
                         empty = True, ), ), 
-                total_elements = 56, 
                 total_pages = 56, 
+                total_elements = 56, 
                 last = True, 
                 number_of_elements = 56, 
                 first = True, 
@@ -79,8 +79,8 @@ class TestPageInboxProjection(unittest.TestCase):
             )
         else :
             return PageInboxProjection(
-                total_elements = 56,
                 total_pages = 56,
+                total_elements = 56,
         )
 
     def testPageInboxProjection(self):

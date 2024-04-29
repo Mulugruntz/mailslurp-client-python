@@ -50,6 +50,13 @@ class TestImapControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_imap_server_status(self):
+        """Test case for imap_server_status
+
+        Get status for mailbox  # noqa: E501
+        """
+        pass
+
     def test_imap_server_update_flags(self):
         """Test case for imap_server_update_flags
 

@@ -39,6 +39,8 @@ class TestImapServerListResult(unittest.TestCase):
             return ImapServerListResult(
                 results = [
                     mailslurp_client.models.imap_email_projection.ImapEmailProjection(
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        read = True, 
                         uid = 56, 
                         seq_num = 56, 
                         id = '0', )
@@ -48,6 +50,8 @@ class TestImapServerListResult(unittest.TestCase):
             return ImapServerListResult(
                 results = [
                     mailslurp_client.models.imap_email_projection.ImapEmailProjection(
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        read = True, 
                         uid = 56, 
                         seq_num = 56, 
                         id = '0', )

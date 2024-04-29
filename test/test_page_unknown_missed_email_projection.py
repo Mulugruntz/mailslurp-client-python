@@ -39,11 +39,11 @@ class TestPageUnknownMissedEmailProjection(unittest.TestCase):
             return PageUnknownMissedEmailProjection(
                 content = [
                     mailslurp_client.models.unknown_missed_email_projection.UnknownMissedEmailProjection(
-                        subject = '0', 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         to = [
                             '0'
                             ], 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        subject = '0', 
                         id = '0', 
                         from = '0', )
                     ], 
@@ -57,8 +57,8 @@ class TestPageUnknownMissedEmailProjection(unittest.TestCase):
                         sorted = True, 
                         unsorted = True, 
                         empty = True, ), ), 
-                total_elements = 56, 
                 total_pages = 56, 
+                total_elements = 56, 
                 last = True, 
                 number_of_elements = 56, 
                 first = True, 
@@ -72,8 +72,8 @@ class TestPageUnknownMissedEmailProjection(unittest.TestCase):
             )
         else :
             return PageUnknownMissedEmailProjection(
-                total_elements = 56,
                 total_pages = 56,
+                total_elements = 56,
         )
 
     def testPageUnknownMissedEmailProjection(self):
