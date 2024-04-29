@@ -70,93 +70,47 @@ class SmsProjection(object):
                             and the value is json key in definition.
     &#34;&#34;&#34;
     openapi_types = {
-        &#39;body&#39;: &#39;str&#39;,
-        &#39;created_at&#39;: &#39;datetime&#39;,
         &#39;user_id&#39;: &#39;str&#39;,
         &#39;phone_number&#39;: &#39;str&#39;,
         &#39;from_number&#39;: &#39;str&#39;,
         &#39;read&#39;: &#39;bool&#39;,
+        &#39;body&#39;: &#39;str&#39;,
+        &#39;created_at&#39;: &#39;datetime&#39;,
         &#39;id&#39;: &#39;str&#39;
     }
 
     attribute_map = {
-        &#39;body&#39;: &#39;body&#39;,
-        &#39;created_at&#39;: &#39;createdAt&#39;,
         &#39;user_id&#39;: &#39;userId&#39;,
         &#39;phone_number&#39;: &#39;phoneNumber&#39;,
         &#39;from_number&#39;: &#39;fromNumber&#39;,
         &#39;read&#39;: &#39;read&#39;,
+        &#39;body&#39;: &#39;body&#39;,
+        &#39;created_at&#39;: &#39;createdAt&#39;,
         &#39;id&#39;: &#39;id&#39;
     }
 
-    def __init__(self, body=None, created_at=None, user_id=None, phone_number=None, from_number=None, read=None, id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, user_id=None, phone_number=None, from_number=None, read=None, body=None, created_at=None, id=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;SmsProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._body = None
-        self._created_at = None
         self._user_id = None
         self._phone_number = None
         self._from_number = None
         self._read = None
+        self._body = None
+        self._created_at = None
         self._id = None
         self.discriminator = None
 
-        self.body = body
-        self.created_at = created_at
         self.user_id = user_id
         self.phone_number = phone_number
         self.from_number = from_number
         self.read = read
+        self.body = body
+        self.created_at = created_at
         self.id = id
-
-    @property
-    def body(self):
-        &#34;&#34;&#34;Gets the body of this SmsProjection.  # noqa: E501
-
-
-        :return: The body of this SmsProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._body
-
-    @body.setter
-    def body(self, body):
-        &#34;&#34;&#34;Sets the body of this SmsProjection.
-
-
-        :param body: The body of this SmsProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and body is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `body`, must not be `None`&#34;)  # noqa: E501
-
-        self._body = body
-
-    @property
-    def created_at(self):
-        &#34;&#34;&#34;Gets the created_at of this SmsProjection.  # noqa: E501
-
-
-        :return: The created_at of this SmsProjection.  # noqa: E501
-        :rtype: datetime
-        &#34;&#34;&#34;
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        &#34;&#34;&#34;Sets the created_at of this SmsProjection.
-
-
-        :param created_at: The created_at of this SmsProjection.  # noqa: E501
-        :type: datetime
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
-
-        self._created_at = created_at
 
     @property
     def user_id(self):
@@ -249,6 +203,52 @@ class SmsProjection(object):
             raise ValueError(&#34;Invalid value for `read`, must not be `None`&#34;)  # noqa: E501
 
         self._read = read
+
+    @property
+    def body(self):
+        &#34;&#34;&#34;Gets the body of this SmsProjection.  # noqa: E501
+
+
+        :return: The body of this SmsProjection.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._body
+
+    @body.setter
+    def body(self, body):
+        &#34;&#34;&#34;Sets the body of this SmsProjection.
+
+
+        :param body: The body of this SmsProjection.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and body is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `body`, must not be `None`&#34;)  # noqa: E501
+
+        self._body = body
+
+    @property
+    def created_at(self):
+        &#34;&#34;&#34;Gets the created_at of this SmsProjection.  # noqa: E501
+
+
+        :return: The created_at of this SmsProjection.  # noqa: E501
+        :rtype: datetime
+        &#34;&#34;&#34;
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        &#34;&#34;&#34;Sets the created_at of this SmsProjection.
+
+
+        :param created_at: The created_at of this SmsProjection.  # noqa: E501
+        :type: datetime
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def id(self):
@@ -331,7 +331,7 @@ class SmsProjection(object):
 <dl>
 <dt id="mailslurp_client.models.sms_projection.SmsProjection"><code class="flex name class">
 <span>class <span class="ident">SmsProjection</span></span>
-<span>(</span><span>body=None, created_at=None, user_id=None, phone_number=None, from_number=None, read=None, id=None, local_vars_configuration=None)</span>
+<span>(</span><span>user_id=None, phone_number=None, from_number=None, read=None, body=None, created_at=None, id=None, local_vars_configuration=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>NOTE: This class is auto generated by OpenAPI Generator.
@@ -357,93 +357,47 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
                             and the value is json key in definition.
     &#34;&#34;&#34;
     openapi_types = {
-        &#39;body&#39;: &#39;str&#39;,
-        &#39;created_at&#39;: &#39;datetime&#39;,
         &#39;user_id&#39;: &#39;str&#39;,
         &#39;phone_number&#39;: &#39;str&#39;,
         &#39;from_number&#39;: &#39;str&#39;,
         &#39;read&#39;: &#39;bool&#39;,
+        &#39;body&#39;: &#39;str&#39;,
+        &#39;created_at&#39;: &#39;datetime&#39;,
         &#39;id&#39;: &#39;str&#39;
     }
 
     attribute_map = {
-        &#39;body&#39;: &#39;body&#39;,
-        &#39;created_at&#39;: &#39;createdAt&#39;,
         &#39;user_id&#39;: &#39;userId&#39;,
         &#39;phone_number&#39;: &#39;phoneNumber&#39;,
         &#39;from_number&#39;: &#39;fromNumber&#39;,
         &#39;read&#39;: &#39;read&#39;,
+        &#39;body&#39;: &#39;body&#39;,
+        &#39;created_at&#39;: &#39;createdAt&#39;,
         &#39;id&#39;: &#39;id&#39;
     }
 
-    def __init__(self, body=None, created_at=None, user_id=None, phone_number=None, from_number=None, read=None, id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, user_id=None, phone_number=None, from_number=None, read=None, body=None, created_at=None, id=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;SmsProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._body = None
-        self._created_at = None
         self._user_id = None
         self._phone_number = None
         self._from_number = None
         self._read = None
+        self._body = None
+        self._created_at = None
         self._id = None
         self.discriminator = None
 
-        self.body = body
-        self.created_at = created_at
         self.user_id = user_id
         self.phone_number = phone_number
         self.from_number = from_number
         self.read = read
+        self.body = body
+        self.created_at = created_at
         self.id = id
-
-    @property
-    def body(self):
-        &#34;&#34;&#34;Gets the body of this SmsProjection.  # noqa: E501
-
-
-        :return: The body of this SmsProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._body
-
-    @body.setter
-    def body(self, body):
-        &#34;&#34;&#34;Sets the body of this SmsProjection.
-
-
-        :param body: The body of this SmsProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and body is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `body`, must not be `None`&#34;)  # noqa: E501
-
-        self._body = body
-
-    @property
-    def created_at(self):
-        &#34;&#34;&#34;Gets the created_at of this SmsProjection.  # noqa: E501
-
-
-        :return: The created_at of this SmsProjection.  # noqa: E501
-        :rtype: datetime
-        &#34;&#34;&#34;
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        &#34;&#34;&#34;Sets the created_at of this SmsProjection.
-
-
-        :param created_at: The created_at of this SmsProjection.  # noqa: E501
-        :type: datetime
-        &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
-
-        self._created_at = created_at
 
     @property
     def user_id(self):
@@ -536,6 +490,52 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             raise ValueError(&#34;Invalid value for `read`, must not be `None`&#34;)  # noqa: E501
 
         self._read = read
+
+    @property
+    def body(self):
+        &#34;&#34;&#34;Gets the body of this SmsProjection.  # noqa: E501
+
+
+        :return: The body of this SmsProjection.  # noqa: E501
+        :rtype: str
+        &#34;&#34;&#34;
+        return self._body
+
+    @body.setter
+    def body(self, body):
+        &#34;&#34;&#34;Sets the body of this SmsProjection.
+
+
+        :param body: The body of this SmsProjection.  # noqa: E501
+        :type: str
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and body is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `body`, must not be `None`&#34;)  # noqa: E501
+
+        self._body = body
+
+    @property
+    def created_at(self):
+        &#34;&#34;&#34;Gets the created_at of this SmsProjection.  # noqa: E501
+
+
+        :return: The created_at of this SmsProjection.  # noqa: E501
+        :rtype: datetime
+        &#34;&#34;&#34;
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        &#34;&#34;&#34;Sets the created_at of this SmsProjection.
+
+
+        :param created_at: The created_at of this SmsProjection.  # noqa: E501
+        :type: datetime
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def id(self):

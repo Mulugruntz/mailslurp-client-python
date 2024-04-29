@@ -34,58 +34,58 @@ class ExpiredInboxRecordProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'created_at': 'datetime',
-        'user_id': 'str',
         'email_address': 'str',
+        'user_id': 'str',
+        'created_at': 'datetime',
         'id': 'str'
     }
 
     attribute_map = {
-        'created_at': 'createdAt',
-        'user_id': 'userId',
         'email_address': 'emailAddress',
+        'user_id': 'userId',
+        'created_at': 'createdAt',
         'id': 'id'
     }
 
-    def __init__(self, created_at=None, user_id=None, email_address=None, id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, email_address=None, user_id=None, created_at=None, id=None, local_vars_configuration=None):  # noqa: E501
         """ExpiredInboxRecordProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._created_at = None
-        self._user_id = None
         self._email_address = None
+        self._user_id = None
+        self._created_at = None
         self._id = None
         self.discriminator = None
 
-        self.created_at = created_at
-        self.user_id = user_id
         self.email_address = email_address
+        self.user_id = user_id
+        self.created_at = created_at
         self.id = id
 
     @property
-    def created_at(self):
-        """Gets the created_at of this ExpiredInboxRecordProjection.  # noqa: E501
+    def email_address(self):
+        """Gets the email_address of this ExpiredInboxRecordProjection.  # noqa: E501
 
 
-        :return: The created_at of this ExpiredInboxRecordProjection.  # noqa: E501
-        :rtype: datetime
+        :return: The email_address of this ExpiredInboxRecordProjection.  # noqa: E501
+        :rtype: str
         """
-        return self._created_at
+        return self._email_address
 
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this ExpiredInboxRecordProjection.
+    @email_address.setter
+    def email_address(self, email_address):
+        """Sets the email_address of this ExpiredInboxRecordProjection.
 
 
-        :param created_at: The created_at of this ExpiredInboxRecordProjection.  # noqa: E501
-        :type: datetime
+        :param email_address: The email_address of this ExpiredInboxRecordProjection.  # noqa: E501
+        :type: str
         """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and email_address is None:  # noqa: E501
+            raise ValueError("Invalid value for `email_address`, must not be `None`")  # noqa: E501
 
-        self._created_at = created_at
+        self._email_address = email_address
 
     @property
     def user_id(self):
@@ -111,27 +111,27 @@ class ExpiredInboxRecordProjection(object):
         self._user_id = user_id
 
     @property
-    def email_address(self):
-        """Gets the email_address of this ExpiredInboxRecordProjection.  # noqa: E501
+    def created_at(self):
+        """Gets the created_at of this ExpiredInboxRecordProjection.  # noqa: E501
 
 
-        :return: The email_address of this ExpiredInboxRecordProjection.  # noqa: E501
-        :rtype: str
+        :return: The created_at of this ExpiredInboxRecordProjection.  # noqa: E501
+        :rtype: datetime
         """
-        return self._email_address
+        return self._created_at
 
-    @email_address.setter
-    def email_address(self, email_address):
-        """Sets the email_address of this ExpiredInboxRecordProjection.
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this ExpiredInboxRecordProjection.
 
 
-        :param email_address: The email_address of this ExpiredInboxRecordProjection.  # noqa: E501
-        :type: str
+        :param created_at: The created_at of this ExpiredInboxRecordProjection.  # noqa: E501
+        :type: datetime
         """
-        if self.local_vars_configuration.client_side_validation and email_address is None:  # noqa: E501
-            raise ValueError("Invalid value for `email_address`, must not be `None`")  # noqa: E501
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
-        self._email_address = email_address
+        self._created_at = created_at
 
     @property
     def id(self):
