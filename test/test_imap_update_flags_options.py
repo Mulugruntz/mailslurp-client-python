@@ -37,7 +37,7 @@ class TestImapUpdateFlagsOptions(unittest.TestCase):
         # model = mailslurp_client.models.imap_update_flags_options.ImapUpdateFlagsOptions()  # noqa: E501
         if include_optional :
             return ImapUpdateFlagsOptions(
-                operation = 'FLAGS', 
+                operation = '0', 
                 flags = [
                     '0'
                     ], 
@@ -46,7 +46,7 @@ class TestImapUpdateFlagsOptions(unittest.TestCase):
             )
         else :
             return ImapUpdateFlagsOptions(
-                operation = 'FLAGS',
+                operation = '0',
         )
 
     def testImapUpdateFlagsOptions(self):

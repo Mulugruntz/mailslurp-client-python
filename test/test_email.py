@@ -107,8 +107,8 @@ class TestEmail(unittest.TestCase):
                 body_part_content_types = [
                     '0'
                     ], 
-                html = True, 
-                xamp_html = True
+                xamp_html = True, 
+                html = True
             )
         else :
             return Email(

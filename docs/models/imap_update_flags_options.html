@@ -120,12 +120,6 @@ class ImapUpdateFlagsOptions(object):
         &#34;&#34;&#34;
         if self.local_vars_configuration.client_side_validation and operation is None:  # noqa: E501
             raise ValueError(&#34;Invalid value for `operation`, must not be `None`&#34;)  # noqa: E501
-        allowed_values = [&#34;FLAGS&#34;, &#34;+FLAGS&#34;, &#34;-FLAGS&#34;]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and operation not in allowed_values:  # noqa: E501
-            raise ValueError(
-                &#34;Invalid value for `operation` ({0}), must be one of {1}&#34;  # noqa: E501
-                .format(operation, allowed_values)
-            )
 
         self._operation = operation
 
@@ -326,12 +320,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#34;&#34;&#34;
         if self.local_vars_configuration.client_side_validation and operation is None:  # noqa: E501
             raise ValueError(&#34;Invalid value for `operation`, must not be `None`&#34;)  # noqa: E501
-        allowed_values = [&#34;FLAGS&#34;, &#34;+FLAGS&#34;, &#34;-FLAGS&#34;]  # noqa: E501
-        if self.local_vars_configuration.client_side_validation and operation not in allowed_values:  # noqa: E501
-            raise ValueError(
-                &#34;Invalid value for `operation` ({0}), must be one of {1}&#34;  # noqa: E501
-                .format(operation, allowed_values)
-            )
 
         self._operation = operation
 

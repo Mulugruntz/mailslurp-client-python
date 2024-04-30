@@ -62,8 +62,8 @@ class Email(object):
         'team_access': 'bool',
         'is_x_amp_html': 'bool',
         'body_part_content_types': 'list[str]',
-        'html': 'bool',
-        'xamp_html': 'bool'
+        'xamp_html': 'bool',
+        'html': 'bool'
     }
 
     attribute_map = {
@@ -95,11 +95,11 @@ class Email(object):
         'team_access': 'teamAccess',
         'is_x_amp_html': 'isXAmpHtml',
         'body_part_content_types': 'bodyPartContentTypes',
-        'html': 'html',
-        'xamp_html': 'xampHtml'
+        'xamp_html': 'xampHtml',
+        'html': 'html'
     }
 
-    def __init__(self, id=None, user_id=None, inbox_id=None, domain_id=None, to=None, _from=None, sender=None, recipients=None, reply_to=None, cc=None, bcc=None, headers=None, headers_map=None, attachments=None, subject=None, body=None, body_excerpt=None, text_excerpt=None, body_md5_hash=None, is_html=None, charset=None, analysis=None, created_at=None, updated_at=None, read=None, team_access=None, is_x_amp_html=None, body_part_content_types=None, html=None, xamp_html=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, user_id=None, inbox_id=None, domain_id=None, to=None, _from=None, sender=None, recipients=None, reply_to=None, cc=None, bcc=None, headers=None, headers_map=None, attachments=None, subject=None, body=None, body_excerpt=None, text_excerpt=None, body_md5_hash=None, is_html=None, charset=None, analysis=None, created_at=None, updated_at=None, read=None, team_access=None, is_x_amp_html=None, body_part_content_types=None, xamp_html=None, html=None, local_vars_configuration=None):  # noqa: E501
         """Email - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -133,8 +133,8 @@ class Email(object):
         self._team_access = None
         self._is_x_amp_html = None
         self._body_part_content_types = None
-        self._html = None
         self._xamp_html = None
+        self._html = None
         self.discriminator = None
 
         self.id = id
@@ -165,10 +165,10 @@ class Email(object):
         self.team_access = team_access
         self.is_x_amp_html = is_x_amp_html
         self.body_part_content_types = body_part_content_types
-        if html is not None:
-            self.html = html
         if xamp_html is not None:
             self.xamp_html = xamp_html
+        if html is not None:
+            self.html = html
 
     @property
     def id(self):
@@ -825,27 +825,6 @@ class Email(object):
         self._body_part_content_types = body_part_content_types
 
     @property
-    def html(self):
-        """Gets the html of this Email.  # noqa: E501
-
-
-        :return: The html of this Email.  # noqa: E501
-        :rtype: bool
-        """
-        return self._html
-
-    @html.setter
-    def html(self, html):
-        """Sets the html of this Email.
-
-
-        :param html: The html of this Email.  # noqa: E501
-        :type: bool
-        """
-
-        self._html = html
-
-    @property
     def xamp_html(self):
         """Gets the xamp_html of this Email.  # noqa: E501
 
@@ -865,6 +844,27 @@ class Email(object):
         """
 
         self._xamp_html = xamp_html
+
+    @property
+    def html(self):
+        """Gets the html of this Email.  # noqa: E501
+
+
+        :return: The html of this Email.  # noqa: E501
+        :rtype: bool
+        """
+        return self._html
+
+    @html.setter
+    def html(self, html):
+        """Sets the html of this Email.
+
+
+        :param html: The html of this Email.  # noqa: E501
+        :type: bool
+        """
+
+        self._html = html
 
     def to_dict(self):
         """Returns the model properties as a dict"""
