@@ -36,7 +36,7 @@ class ImapMailboxStatus(object):
     openapi_types = {
         'name': 'str',
         'read_only': 'bool',
-        'items': 'dict(str, object)',
+        'items': 'object',
         'flags': 'list[str]',
         'permanent_flags': 'list[str]',
         'unseen_seq_num': 'int',
@@ -153,7 +153,7 @@ class ImapMailboxStatus(object):
         Results map  # noqa: E501
 
         :return: The items of this ImapMailboxStatus.  # noqa: E501
-        :rtype: dict(str, object)
+        :rtype: object
         """
         return self._items
 
@@ -164,7 +164,7 @@ class ImapMailboxStatus(object):
         Results map  # noqa: E501
 
         :param items: The items of this ImapMailboxStatus.  # noqa: E501
-        :type: dict(str, object)
+        :type: object
         """
 
         self._items = items

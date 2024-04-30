@@ -39,12 +39,12 @@ class TestPageSmsProjection(unittest.TestCase):
             return PageSmsProjection(
                 content = [
                     mailslurp_client.models.sms_projection.SmsProjection(
+                        body = '0', 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         user_id = '0', 
                         phone_number = '0', 
                         from_number = '0', 
                         read = True, 
-                        body = '0', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         id = '0', )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(

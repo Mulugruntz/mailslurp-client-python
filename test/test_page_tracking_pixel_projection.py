@@ -39,13 +39,13 @@ class TestPageTrackingPixelProjection(unittest.TestCase):
             return PageTrackingPixelProjection(
                 content = [
                     mailslurp_client.models.tracking_pixel_projection.TrackingPixelProjection(
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         inbox_id = '0', 
                         user_id = '0', 
                         sent_email_id = '0', 
                         recipient = '0', 
                         seen = True, 
                         seen_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         name = '0', 
                         id = '0', )
                     ], 

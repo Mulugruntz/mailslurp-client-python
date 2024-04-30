@@ -40,9 +40,7 @@ class TestImapServerStatusResult(unittest.TestCase):
                 result = mailslurp_client.models.imap_mailbox_status.ImapMailboxStatus(
                     name = '0', 
                     read_only = True, 
-                    items = {
-                        'key' : None
-                        }, 
+                    items = mailslurp_client.models.items.items(), 
                     flags = [
                         '0'
                         ], 

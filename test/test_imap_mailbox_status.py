@@ -39,9 +39,7 @@ class TestImapMailboxStatus(unittest.TestCase):
             return ImapMailboxStatus(
                 name = '0', 
                 read_only = True, 
-                items = {
-                    'key' : None
-                    }, 
+                items = None, 
                 flags = [
                     '0'
                     ], 
@@ -60,9 +58,7 @@ class TestImapMailboxStatus(unittest.TestCase):
             return ImapMailboxStatus(
                 name = '0',
                 read_only = True,
-                items = {
-                    'key' : None
-                    },
+                items = None,
                 flags = [
                     '0'
                     ],

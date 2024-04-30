@@ -34,63 +34,42 @@ class UnknownMissedEmailProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'to': 'list[str]',
         'created_at': 'datetime',
+        'to': 'list[str]',
         'subject': 'str',
         'id': 'str',
         '_from': 'str'
     }
 
     attribute_map = {
-        'to': 'to',
         'created_at': 'createdAt',
+        'to': 'to',
         'subject': 'subject',
         'id': 'id',
         '_from': 'from'
     }
 
-    def __init__(self, to=None, created_at=None, subject=None, id=None, _from=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, to=None, subject=None, id=None, _from=None, local_vars_configuration=None):  # noqa: E501
         """UnknownMissedEmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._to = None
         self._created_at = None
+        self._to = None
         self._subject = None
         self._id = None
         self.__from = None
         self.discriminator = None
 
+        self.created_at = created_at
         if to is not None:
             self.to = to
-        self.created_at = created_at
         if subject is not None:
             self.subject = subject
         self.id = id
         if _from is not None:
             self._from = _from
-
-    @property
-    def to(self):
-        """Gets the to of this UnknownMissedEmailProjection.  # noqa: E501
-
-
-        :return: The to of this UnknownMissedEmailProjection.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._to
-
-    @to.setter
-    def to(self, to):
-        """Sets the to of this UnknownMissedEmailProjection.
-
-
-        :param to: The to of this UnknownMissedEmailProjection.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._to = to
 
     @property
     def created_at(self):
@@ -114,6 +93,27 @@ class UnknownMissedEmailProjection(object):
             raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
         self._created_at = created_at
+
+    @property
+    def to(self):
+        """Gets the to of this UnknownMissedEmailProjection.  # noqa: E501
+
+
+        :return: The to of this UnknownMissedEmailProjection.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._to
+
+    @to.setter
+    def to(self, to):
+        """Sets the to of this UnknownMissedEmailProjection.
+
+
+        :param to: The to of this UnknownMissedEmailProjection.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._to = to
 
     @property
     def subject(self):
