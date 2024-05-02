@@ -34,9 +34,8 @@ class EmailProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'created_at': 'datetime',
-        'attachments': 'list[str]',
         'inbox_id': 'str',
+        'attachments': 'list[str]',
         'to': 'list[str]',
         'domain_id': 'str',
         'bcc': 'list[str]',
@@ -46,15 +45,15 @@ class EmailProjection(object):
         'team_access': 'bool',
         'body_md5_hash': 'str',
         'text_excerpt': 'str',
+        'created_at': 'datetime',
         'subject': 'str',
         'id': 'str',
         '_from': 'str'
     }
 
     attribute_map = {
-        'created_at': 'createdAt',
-        'attachments': 'attachments',
         'inbox_id': 'inboxId',
+        'attachments': 'attachments',
         'to': 'to',
         'domain_id': 'domainId',
         'bcc': 'bcc',
@@ -64,20 +63,20 @@ class EmailProjection(object):
         'team_access': 'teamAccess',
         'body_md5_hash': 'bodyMD5Hash',
         'text_excerpt': 'textExcerpt',
+        'created_at': 'createdAt',
         'subject': 'subject',
         'id': 'id',
         '_from': 'from'
     }
 
-    def __init__(self, created_at=None, attachments=None, inbox_id=None, to=None, domain_id=None, bcc=None, cc=None, read=None, body_excerpt=None, team_access=None, body_md5_hash=None, text_excerpt=None, subject=None, id=None, _from=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, inbox_id=None, attachments=None, to=None, domain_id=None, bcc=None, cc=None, read=None, body_excerpt=None, team_access=None, body_md5_hash=None, text_excerpt=None, created_at=None, subject=None, id=None, _from=None, local_vars_configuration=None):  # noqa: E501
         """EmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._created_at = None
-        self._attachments = None
         self._inbox_id = None
+        self._attachments = None
         self._to = None
         self._domain_id = None
         self._bcc = None
@@ -87,14 +86,14 @@ class EmailProjection(object):
         self._team_access = None
         self._body_md5_hash = None
         self._text_excerpt = None
+        self._created_at = None
         self._subject = None
         self._id = None
         self.__from = None
         self.discriminator = None
 
-        self.created_at = created_at
-        self.attachments = attachments
         self.inbox_id = inbox_id
+        self.attachments = attachments
         self.to = to
         self.domain_id = domain_id
         self.bcc = bcc
@@ -104,53 +103,10 @@ class EmailProjection(object):
         self.team_access = team_access
         self.body_md5_hash = body_md5_hash
         self.text_excerpt = text_excerpt
+        self.created_at = created_at
         self.subject = subject
         self.id = id
         self._from = _from
-
-    @property
-    def created_at(self):
-        """Gets the created_at of this EmailProjection.  # noqa: E501
-
-
-        :return: The created_at of this EmailProjection.  # noqa: E501
-        :rtype: datetime
-        """
-        return self._created_at
-
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this EmailProjection.
-
-
-        :param created_at: The created_at of this EmailProjection.  # noqa: E501
-        :type: datetime
-        """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
-
-        self._created_at = created_at
-
-    @property
-    def attachments(self):
-        """Gets the attachments of this EmailProjection.  # noqa: E501
-
-
-        :return: The attachments of this EmailProjection.  # noqa: E501
-        :rtype: list[str]
-        """
-        return self._attachments
-
-    @attachments.setter
-    def attachments(self, attachments):
-        """Sets the attachments of this EmailProjection.
-
-
-        :param attachments: The attachments of this EmailProjection.  # noqa: E501
-        :type: list[str]
-        """
-
-        self._attachments = attachments
 
     @property
     def inbox_id(self):
@@ -174,6 +130,27 @@ class EmailProjection(object):
             raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
+
+    @property
+    def attachments(self):
+        """Gets the attachments of this EmailProjection.  # noqa: E501
+
+
+        :return: The attachments of this EmailProjection.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._attachments
+
+    @attachments.setter
+    def attachments(self, attachments):
+        """Sets the attachments of this EmailProjection.
+
+
+        :param attachments: The attachments of this EmailProjection.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._attachments = attachments
 
     @property
     def to(self):
@@ -369,6 +346,29 @@ class EmailProjection(object):
         """
 
         self._text_excerpt = text_excerpt
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this EmailProjection.  # noqa: E501
+
+
+        :return: The created_at of this EmailProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this EmailProjection.
+
+
+        :param created_at: The created_at of this EmailProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def subject(self):

@@ -39,11 +39,11 @@ class TestPageInboxForwarderEvents(unittest.TestCase):
             return PageInboxForwarderEvents(
                 content = [
                     mailslurp_client.models.inbox_forwarder_event_projection.InboxForwarderEventProjection(
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        user_id = '0', 
                         email_id = '0', 
                         inbox_id = '0', 
-                        user_id = '0', 
                         forwarder_id = '0', 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         message = '0', 
                         id = '0', 
                         status = 'SUCCESS', )
@@ -51,8 +51,8 @@ class TestPageInboxForwarderEvents(unittest.TestCase):
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
                     page_number = 56, 
                     page_size = 56, 
-                    paged = True, 
                     unpaged = True, 
+                    paged = True, 
                     offset = 56, 
                     sort = mailslurp_client.models.sort_object.SortObject(
                         sorted = True, 

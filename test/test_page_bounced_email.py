@@ -39,18 +39,18 @@ class TestPageBouncedEmail(unittest.TestCase):
             return PageBouncedEmail(
                 content = [
                     mailslurp_client.models.bounce_projection.BounceProjection(
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         sender = '0', 
-                        bounce_type = '0', 
                         bounce_mta = '0', 
+                        bounce_type = '0', 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         subject = '0', 
                         id = '0', )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
                     page_number = 56, 
                     page_size = 56, 
-                    paged = True, 
                     unpaged = True, 
+                    paged = True, 
                     offset = 56, 
                     sort = mailslurp_client.models.sort_object.SortObject(
                         sorted = True, 

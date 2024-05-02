@@ -36,6 +36,13 @@ class TestImapControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_imap_server_get(self):
+        """Test case for imap_server_get
+
+        Get a message by email ID  # noqa: E501
+        """
+        pass
+
     def test_imap_server_list(self):
         """Test case for imap_server_list
 
