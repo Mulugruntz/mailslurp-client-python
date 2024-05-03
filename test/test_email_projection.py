@@ -37,10 +37,10 @@ class TestEmailProjection(unittest.TestCase):
         # model = mailslurp_client.models.email_projection.EmailProjection()  # noqa: E501
         if include_optional :
             return EmailProjection(
-                inbox_id = '0', 
                 attachments = [
                     '0'
                     ], 
+                inbox_id = '0', 
                 to = [
                     '0'
                     ], 

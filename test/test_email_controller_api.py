@@ -273,10 +273,17 @@ class TestEmailControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_mark_all_as_read(self):
+        """Test case for mark_all_as_read
+
+        Mark all emails as read or unread  # noqa: E501
+        """
+        pass
+
     def test_mark_as_read(self):
         """Test case for mark_as_read
 
-        Mark an email as read on unread  # noqa: E501
+        Mark an email as read or unread  # noqa: E501
         """
         pass
 

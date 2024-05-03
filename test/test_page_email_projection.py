@@ -39,10 +39,10 @@ class TestPageEmailProjection(unittest.TestCase):
             return PageEmailProjection(
                 content = [
                     mailslurp_client.models.email_projection.EmailProjection(
-                        inbox_id = '0', 
                         attachments = [
                             '0'
                             ], 
+                        inbox_id = '0', 
                         to = [
                             '0'
                             ], 
@@ -66,8 +66,8 @@ class TestPageEmailProjection(unittest.TestCase):
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
                     page_number = 56, 
                     page_size = 56, 
-                    unpaged = True, 
                     paged = True, 
+                    unpaged = True, 
                     offset = 56, 
                     sort = mailslurp_client.models.sort_object.SortObject(
                         sorted = True, 

@@ -4194,6 +4194,7 @@ class EmailControllerApi(object):
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str inbox_id: Optional inbox ID filter
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -4218,6 +4219,7 @@ class EmailControllerApi(object):
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str inbox_id: Optional inbox ID filter
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -4235,6 +4237,7 @@ class EmailControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            &#39;inbox_id&#39;
         ]
         all_params.extend(
             [
@@ -4259,6 +4262,8 @@ class EmailControllerApi(object):
         path_params = {}
 
         query_params = []
+        if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
 
         header_params = {}
 
@@ -4289,8 +4294,119 @@ class EmailControllerApi(object):
             _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
             collection_formats=collection_formats)
 
+    def mark_all_as_read(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Mark all emails as read or unread  # noqa: E501
+
+        Marks all emails as read or unread. Pass boolean read flag to set value. This is useful if you want to read an email but keep it as unread  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.mark_all_as_read(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param bool read: What value to assign to email read property. Default true.
+        :param str inbox_id: Optional inbox ID filter
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.mark_all_as_read_with_http_info(**kwargs)  # noqa: E501
+
+    def mark_all_as_read_with_http_info(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Mark all emails as read or unread  # noqa: E501
+
+        Marks all emails as read or unread. Pass boolean read flag to set value. This is useful if you want to read an email but keep it as unread  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.mark_all_as_read_with_http_info(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param bool read: What value to assign to email read property. Default true.
+        :param str inbox_id: Optional inbox ID filter
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;read&#39;,
+            &#39;inbox_id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method mark_all_as_read&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;read&#39; in local_var_params and local_var_params[&#39;read&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;read&#39;, local_var_params[&#39;read&#39;]))  # noqa: E501
+        if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/emails/read&#39;, &#39;PATCH&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
     def mark_as_read(self, email_id, **kwargs):  # noqa: E501
-        &#34;&#34;&#34;Mark an email as read on unread  # noqa: E501
+        &#34;&#34;&#34;Mark an email as read or unread  # noqa: E501
 
         Marks an email as read or unread. Pass boolean read flag to set value. This is useful if you want to read an email but keep it as unread  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -4316,7 +4432,7 @@ class EmailControllerApi(object):
         return self.mark_as_read_with_http_info(email_id, **kwargs)  # noqa: E501
 
     def mark_as_read_with_http_info(self, email_id, **kwargs):  # noqa: E501
-        &#34;&#34;&#34;Mark an email as read on unread  # noqa: E501
+        &#34;&#34;&#34;Mark an email as read or unread  # noqa: E501
 
         Marks an email as read or unread. Pass boolean read flag to set value. This is useful if you want to read an email but keep it as unread  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -9051,6 +9167,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str inbox_id: Optional inbox ID filter
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -9075,6 +9192,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str inbox_id: Optional inbox ID filter
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -9092,6 +9210,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         local_var_params = locals()
 
         all_params = [
+            &#39;inbox_id&#39;
         ]
         all_params.extend(
             [
@@ -9116,6 +9235,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         path_params = {}
 
         query_params = []
+        if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
 
         header_params = {}
 
@@ -9146,8 +9267,119 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
             collection_formats=collection_formats)
 
+    def mark_all_as_read(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Mark all emails as read or unread  # noqa: E501
+
+        Marks all emails as read or unread. Pass boolean read flag to set value. This is useful if you want to read an email but keep it as unread  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.mark_all_as_read(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param bool read: What value to assign to email read property. Default true.
+        :param str inbox_id: Optional inbox ID filter
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.mark_all_as_read_with_http_info(**kwargs)  # noqa: E501
+
+    def mark_all_as_read_with_http_info(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Mark all emails as read or unread  # noqa: E501
+
+        Marks all emails as read or unread. Pass boolean read flag to set value. This is useful if you want to read an email but keep it as unread  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.mark_all_as_read_with_http_info(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param bool read: What value to assign to email read property. Default true.
+        :param str inbox_id: Optional inbox ID filter
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;read&#39;,
+            &#39;inbox_id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method mark_all_as_read&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;read&#39; in local_var_params and local_var_params[&#39;read&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;read&#39;, local_var_params[&#39;read&#39;]))  # noqa: E501
+        if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/emails/read&#39;, &#39;PATCH&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
     def mark_as_read(self, email_id, **kwargs):  # noqa: E501
-        &#34;&#34;&#34;Mark an email as read on unread  # noqa: E501
+        &#34;&#34;&#34;Mark an email as read or unread  # noqa: E501
 
         Marks an email as read or unread. Pass boolean read flag to set value. This is useful if you want to read an email but keep it as unread  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -9173,7 +9405,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         return self.mark_as_read_with_http_info(email_id, **kwargs)  # noqa: E501
 
     def mark_as_read_with_http_info(self, email_id, **kwargs):  # noqa: E501
-        &#34;&#34;&#34;Mark an email as read on unread  # noqa: E501
+        &#34;&#34;&#34;Mark an email as read or unread  # noqa: E501
 
         Marks an email as read or unread. Pass boolean read flag to set value. This is useful if you want to read an email but keep it as unread  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -16064,6 +16296,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 &gt;&gt;&gt; result = thread.get()
 </code></pre>
 <p>:param async_req bool: execute request asynchronously
+:param str inbox_id: Optional inbox ID filter
 :param _preload_content: if False, the urllib3.HTTPResponse object will
 be returned without reading/decoding response
 data. Default is True.
@@ -16088,6 +16321,7 @@ returns the request thread.</p></div>
     &gt;&gt;&gt; result = thread.get()
 
     :param async_req bool: execute request asynchronously
+    :param str inbox_id: Optional inbox ID filter
     :param _preload_content: if False, the urllib3.HTTPResponse object will
                              be returned without reading/decoding response
                              data. Default is True.
@@ -16117,6 +16351,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 &gt;&gt;&gt; result = thread.get()
 </code></pre>
 <p>:param async_req bool: execute request asynchronously
+:param str inbox_id: Optional inbox ID filter
 :param _return_http_data_only: response data without head status code
 and headers
 :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -16143,6 +16378,7 @@ returns the request thread.</p></div>
     &gt;&gt;&gt; result = thread.get()
 
     :param async_req bool: execute request asynchronously
+    :param str inbox_id: Optional inbox ID filter
     :param _return_http_data_only: response data without head status code
                                    and headers
     :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -16160,6 +16396,7 @@ returns the request thread.</p></div>
     local_var_params = locals()
 
     all_params = [
+        &#39;inbox_id&#39;
     ]
     all_params.extend(
         [
@@ -16184,6 +16421,8 @@ returns the request thread.</p></div>
     path_params = {}
 
     query_params = []
+    if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
 
     header_params = {}
 
@@ -16215,11 +16454,186 @@ returns the request thread.</p></div>
         collection_formats=collection_formats)</code></pre>
 </details>
 </dd>
+<dt id="mailslurp_client.api.email_controller_api.EmailControllerApi.mark_all_as_read"><code class="name flex">
+<span>def <span class="ident">mark_all_as_read</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Mark all emails as read or unread
+# noqa: E501</p>
+<p>Marks all emails as read or unread. Pass boolean read flag to set value. This is useful if you want to read an email but keep it as unread
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.mark_all_as_read(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param bool read: What value to assign to email read property. Default true.
+:param str inbox_id: Optional inbox ID filter
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: None
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def mark_all_as_read(self, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Mark all emails as read or unread  # noqa: E501
+
+    Marks all emails as read or unread. Pass boolean read flag to set value. This is useful if you want to read an email but keep it as unread  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.mark_all_as_read(async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param bool read: What value to assign to email read property. Default true.
+    :param str inbox_id: Optional inbox ID filter
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: None
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.mark_all_as_read_with_http_info(**kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.email_controller_api.EmailControllerApi.mark_all_as_read_with_http_info"><code class="name flex">
+<span>def <span class="ident">mark_all_as_read_with_http_info</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Mark all emails as read or unread
+# noqa: E501</p>
+<p>Marks all emails as read or unread. Pass boolean read flag to set value. This is useful if you want to read an email but keep it as unread
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.mark_all_as_read_with_http_info(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param bool read: What value to assign to email read property. Default true.
+:param str inbox_id: Optional inbox ID filter
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: None
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def mark_all_as_read_with_http_info(self, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;Mark all emails as read or unread  # noqa: E501
+
+    Marks all emails as read or unread. Pass boolean read flag to set value. This is useful if you want to read an email but keep it as unread  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.mark_all_as_read_with_http_info(async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param bool read: What value to assign to email read property. Default true.
+    :param str inbox_id: Optional inbox ID filter
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: None
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;read&#39;,
+        &#39;inbox_id&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method mark_all_as_read&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+
+    collection_formats = {}
+
+    path_params = {}
+
+    query_params = []
+    if &#39;read&#39; in local_var_params and local_var_params[&#39;read&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;read&#39;, local_var_params[&#39;read&#39;]))  # noqa: E501
+    if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/emails/read&#39;, &#39;PATCH&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=None,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
+</details>
+</dd>
 <dt id="mailslurp_client.api.email_controller_api.EmailControllerApi.mark_as_read"><code class="name flex">
 <span>def <span class="ident">mark_as_read</span></span>(<span>self, email_id, **kwargs)</span>
 </code></dt>
 <dd>
-<div class="desc"><p>Mark an email as read on unread
+<div class="desc"><p>Mark an email as read or unread
 # noqa: E501</p>
 <p>Marks an email as read or unread. Pass boolean read flag to set value. This is useful if you want to read an email but keep it as unread
 # noqa: E501
@@ -16246,7 +16660,7 @@ returns the request thread.</p></div>
 <span>Expand source code</span>
 </summary>
 <pre><code class="python">def mark_as_read(self, email_id, **kwargs):  # noqa: E501
-    &#34;&#34;&#34;Mark an email as read on unread  # noqa: E501
+    &#34;&#34;&#34;Mark an email as read or unread  # noqa: E501
 
     Marks an email as read or unread. Pass boolean read flag to set value. This is useful if you want to read an email but keep it as unread  # noqa: E501
     This method makes a synchronous HTTP request by default. To make an
@@ -16276,7 +16690,7 @@ returns the request thread.</p></div>
 <span>def <span class="ident">mark_as_read_with_http_info</span></span>(<span>self, email_id, **kwargs)</span>
 </code></dt>
 <dd>
-<div class="desc"><p>Mark an email as read on unread
+<div class="desc"><p>Mark an email as read or unread
 # noqa: E501</p>
 <p>Marks an email as read or unread. Pass boolean read flag to set value. This is useful if you want to read an email but keep it as unread
 # noqa: E501
@@ -16305,7 +16719,7 @@ returns the request thread.</p></div>
 <span>Expand source code</span>
 </summary>
 <pre><code class="python">def mark_as_read_with_http_info(self, email_id, **kwargs):  # noqa: E501
-    &#34;&#34;&#34;Mark an email as read on unread  # noqa: E501
+    &#34;&#34;&#34;Mark an email as read or unread  # noqa: E501
 
     Marks an email as read or unread. Pass boolean read flag to set value. This is useful if you want to read an email but keep it as unread  # noqa: E501
     This method makes a synchronous HTTP request by default. To make an
@@ -17233,6 +17647,8 @@ returns the request thread.</p></div>
 <li><code><a title="mailslurp_client.api.email_controller_api.EmailControllerApi.get_raw_email_json_with_http_info" href="#mailslurp_client.api.email_controller_api.EmailControllerApi.get_raw_email_json_with_http_info">get_raw_email_json_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.email_controller_api.EmailControllerApi.get_unread_email_count" href="#mailslurp_client.api.email_controller_api.EmailControllerApi.get_unread_email_count">get_unread_email_count</a></code></li>
 <li><code><a title="mailslurp_client.api.email_controller_api.EmailControllerApi.get_unread_email_count_with_http_info" href="#mailslurp_client.api.email_controller_api.EmailControllerApi.get_unread_email_count_with_http_info">get_unread_email_count_with_http_info</a></code></li>
+<li><code><a title="mailslurp_client.api.email_controller_api.EmailControllerApi.mark_all_as_read" href="#mailslurp_client.api.email_controller_api.EmailControllerApi.mark_all_as_read">mark_all_as_read</a></code></li>
+<li><code><a title="mailslurp_client.api.email_controller_api.EmailControllerApi.mark_all_as_read_with_http_info" href="#mailslurp_client.api.email_controller_api.EmailControllerApi.mark_all_as_read_with_http_info">mark_all_as_read_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.email_controller_api.EmailControllerApi.mark_as_read" href="#mailslurp_client.api.email_controller_api.EmailControllerApi.mark_as_read">mark_as_read</a></code></li>
 <li><code><a title="mailslurp_client.api.email_controller_api.EmailControllerApi.mark_as_read_with_http_info" href="#mailslurp_client.api.email_controller_api.EmailControllerApi.mark_as_read_with_http_info">mark_as_read_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.email_controller_api.EmailControllerApi.reply_to_email" href="#mailslurp_client.api.email_controller_api.EmailControllerApi.reply_to_email">reply_to_email</a></code></li>

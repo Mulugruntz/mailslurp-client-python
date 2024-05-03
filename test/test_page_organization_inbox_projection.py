@@ -57,8 +57,8 @@ class TestPageOrganizationInboxProjection(unittest.TestCase):
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
                     page_number = 56, 
                     page_size = 56, 
-                    unpaged = True, 
                     paged = True, 
+                    unpaged = True, 
                     offset = 56, 
                     sort = mailslurp_client.models.sort_object.SortObject(
                         sorted = True, 
