@@ -39,8 +39,8 @@ class TestConnectorProjection(unittest.TestCase):
             return ConnectorProjection(
                 enabled = True, 
                 email_address = '0', 
-                user_id = '0', 
                 inbox_id = '0', 
+                user_id = '0', 
                 sync_enabled = True, 
                 sync_schedule_type = 'INTERVAL', 
                 sync_interval = 56, 
@@ -50,8 +50,8 @@ class TestConnectorProjection(unittest.TestCase):
             )
         else :
             return ConnectorProjection(
-                user_id = '0',
                 inbox_id = '0',
+                user_id = '0',
                 sync_schedule_type = 'INTERVAL',
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )

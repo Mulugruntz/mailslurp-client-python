@@ -42,6 +42,10 @@ class ImapSmtpAccessDetails(object):
         'smtp_server_port': 'int',
         'smtp_username': 'str',
         'smtp_password': 'str',
+        'secure_imap_server_host': 'str',
+        'secure_imap_server_port': 'int',
+        'secure_imap_username': 'str',
+        'secure_imap_password': 'str',
         'imap_server_host': 'str',
         'imap_server_port': 'int',
         'imap_username': 'str',
@@ -59,6 +63,10 @@ class ImapSmtpAccessDetails(object):
         'smtp_server_port': 'smtpServerPort',
         'smtp_username': 'smtpUsername',
         'smtp_password': 'smtpPassword',
+        'secure_imap_server_host': 'secureImapServerHost',
+        'secure_imap_server_port': 'secureImapServerPort',
+        'secure_imap_username': 'secureImapUsername',
+        'secure_imap_password': 'secureImapPassword',
         'imap_server_host': 'imapServerHost',
         'imap_server_port': 'imapServerPort',
         'imap_username': 'imapUsername',
@@ -67,7 +75,7 @@ class ImapSmtpAccessDetails(object):
         'mail_from_domain': 'mailFromDomain'
     }
 
-    def __init__(self, secure_smtp_server_host=None, secure_smtp_server_port=None, secure_smtp_username=None, secure_smtp_password=None, smtp_server_host=None, smtp_server_port=None, smtp_username=None, smtp_password=None, imap_server_host=None, imap_server_port=None, imap_username=None, imap_password=None, imap_mailbox=None, mail_from_domain=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, secure_smtp_server_host=None, secure_smtp_server_port=None, secure_smtp_username=None, secure_smtp_password=None, smtp_server_host=None, smtp_server_port=None, smtp_username=None, smtp_password=None, secure_imap_server_host=None, secure_imap_server_port=None, secure_imap_username=None, secure_imap_password=None, imap_server_host=None, imap_server_port=None, imap_username=None, imap_password=None, imap_mailbox=None, mail_from_domain=None, local_vars_configuration=None):  # noqa: E501
         """ImapSmtpAccessDetails - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -81,6 +89,10 @@ class ImapSmtpAccessDetails(object):
         self._smtp_server_port = None
         self._smtp_username = None
         self._smtp_password = None
+        self._secure_imap_server_host = None
+        self._secure_imap_server_port = None
+        self._secure_imap_username = None
+        self._secure_imap_password = None
         self._imap_server_host = None
         self._imap_server_port = None
         self._imap_username = None
@@ -97,6 +109,10 @@ class ImapSmtpAccessDetails(object):
         self.smtp_server_port = smtp_server_port
         self.smtp_username = smtp_username
         self.smtp_password = smtp_password
+        self.secure_imap_server_host = secure_imap_server_host
+        self.secure_imap_server_port = secure_imap_server_port
+        self.secure_imap_username = secure_imap_username
+        self.secure_imap_password = secure_imap_password
         self.imap_server_host = imap_server_host
         self.imap_server_port = imap_server_port
         self.imap_username = imap_username
@@ -303,6 +319,106 @@ class ImapSmtpAccessDetails(object):
             raise ValueError("Invalid value for `smtp_password`, must not be `None`")  # noqa: E501
 
         self._smtp_password = smtp_password
+
+    @property
+    def secure_imap_server_host(self):
+        """Gets the secure_imap_server_host of this ImapSmtpAccessDetails.  # noqa: E501
+
+        Secure TLS IMAP server host domain  # noqa: E501
+
+        :return: The secure_imap_server_host of this ImapSmtpAccessDetails.  # noqa: E501
+        :rtype: str
+        """
+        return self._secure_imap_server_host
+
+    @secure_imap_server_host.setter
+    def secure_imap_server_host(self, secure_imap_server_host):
+        """Sets the secure_imap_server_host of this ImapSmtpAccessDetails.
+
+        Secure TLS IMAP server host domain  # noqa: E501
+
+        :param secure_imap_server_host: The secure_imap_server_host of this ImapSmtpAccessDetails.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and secure_imap_server_host is None:  # noqa: E501
+            raise ValueError("Invalid value for `secure_imap_server_host`, must not be `None`")  # noqa: E501
+
+        self._secure_imap_server_host = secure_imap_server_host
+
+    @property
+    def secure_imap_server_port(self):
+        """Gets the secure_imap_server_port of this ImapSmtpAccessDetails.  # noqa: E501
+
+        Secure TLS IMAP server host port  # noqa: E501
+
+        :return: The secure_imap_server_port of this ImapSmtpAccessDetails.  # noqa: E501
+        :rtype: int
+        """
+        return self._secure_imap_server_port
+
+    @secure_imap_server_port.setter
+    def secure_imap_server_port(self, secure_imap_server_port):
+        """Sets the secure_imap_server_port of this ImapSmtpAccessDetails.
+
+        Secure TLS IMAP server host port  # noqa: E501
+
+        :param secure_imap_server_port: The secure_imap_server_port of this ImapSmtpAccessDetails.  # noqa: E501
+        :type: int
+        """
+        if self.local_vars_configuration.client_side_validation and secure_imap_server_port is None:  # noqa: E501
+            raise ValueError("Invalid value for `secure_imap_server_port`, must not be `None`")  # noqa: E501
+
+        self._secure_imap_server_port = secure_imap_server_port
+
+    @property
+    def secure_imap_username(self):
+        """Gets the secure_imap_username of this ImapSmtpAccessDetails.  # noqa: E501
+
+        Secure TLS IMAP username for login  # noqa: E501
+
+        :return: The secure_imap_username of this ImapSmtpAccessDetails.  # noqa: E501
+        :rtype: str
+        """
+        return self._secure_imap_username
+
+    @secure_imap_username.setter
+    def secure_imap_username(self, secure_imap_username):
+        """Sets the secure_imap_username of this ImapSmtpAccessDetails.
+
+        Secure TLS IMAP username for login  # noqa: E501
+
+        :param secure_imap_username: The secure_imap_username of this ImapSmtpAccessDetails.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and secure_imap_username is None:  # noqa: E501
+            raise ValueError("Invalid value for `secure_imap_username`, must not be `None`")  # noqa: E501
+
+        self._secure_imap_username = secure_imap_username
+
+    @property
+    def secure_imap_password(self):
+        """Gets the secure_imap_password of this ImapSmtpAccessDetails.  # noqa: E501
+
+        Secure TLS IMAP password for login  # noqa: E501
+
+        :return: The secure_imap_password of this ImapSmtpAccessDetails.  # noqa: E501
+        :rtype: str
+        """
+        return self._secure_imap_password
+
+    @secure_imap_password.setter
+    def secure_imap_password(self, secure_imap_password):
+        """Sets the secure_imap_password of this ImapSmtpAccessDetails.
+
+        Secure TLS IMAP password for login  # noqa: E501
+
+        :param secure_imap_password: The secure_imap_password of this ImapSmtpAccessDetails.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and secure_imap_password is None:  # noqa: E501
+            raise ValueError("Invalid value for `secure_imap_password`, must not be `None`")  # noqa: E501
+
+        self._secure_imap_password = secure_imap_password
 
     @property
     def imap_server_host(self):

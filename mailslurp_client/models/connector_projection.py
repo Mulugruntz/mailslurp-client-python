@@ -36,8 +36,8 @@ class ConnectorProjection(object):
     openapi_types = {
         'enabled': 'bool',
         'email_address': 'str',
-        'user_id': 'str',
         'inbox_id': 'str',
+        'user_id': 'str',
         'sync_enabled': 'bool',
         'sync_schedule_type': 'str',
         'sync_interval': 'int',
@@ -49,8 +49,8 @@ class ConnectorProjection(object):
     attribute_map = {
         'enabled': 'enabled',
         'email_address': 'emailAddress',
-        'user_id': 'userId',
         'inbox_id': 'inboxId',
+        'user_id': 'userId',
         'sync_enabled': 'syncEnabled',
         'sync_schedule_type': 'syncScheduleType',
         'sync_interval': 'syncInterval',
@@ -59,7 +59,7 @@ class ConnectorProjection(object):
         'id': 'id'
     }
 
-    def __init__(self, enabled=None, email_address=None, user_id=None, inbox_id=None, sync_enabled=None, sync_schedule_type=None, sync_interval=None, created_at=None, name=None, id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, enabled=None, email_address=None, inbox_id=None, user_id=None, sync_enabled=None, sync_schedule_type=None, sync_interval=None, created_at=None, name=None, id=None, local_vars_configuration=None):  # noqa: E501
         """ConnectorProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -67,8 +67,8 @@ class ConnectorProjection(object):
 
         self._enabled = None
         self._email_address = None
-        self._user_id = None
         self._inbox_id = None
+        self._user_id = None
         self._sync_enabled = None
         self._sync_schedule_type = None
         self._sync_interval = None
@@ -81,8 +81,8 @@ class ConnectorProjection(object):
             self.enabled = enabled
         if email_address is not None:
             self.email_address = email_address
-        self.user_id = user_id
         self.inbox_id = inbox_id
+        self.user_id = user_id
         if sync_enabled is not None:
             self.sync_enabled = sync_enabled
         self.sync_schedule_type = sync_schedule_type
@@ -137,29 +137,6 @@ class ConnectorProjection(object):
         self._email_address = email_address
 
     @property
-    def user_id(self):
-        """Gets the user_id of this ConnectorProjection.  # noqa: E501
-
-
-        :return: The user_id of this ConnectorProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._user_id
-
-    @user_id.setter
-    def user_id(self, user_id):
-        """Sets the user_id of this ConnectorProjection.
-
-
-        :param user_id: The user_id of this ConnectorProjection.  # noqa: E501
-        :type: str
-        """
-        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
-            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
-
-        self._user_id = user_id
-
-    @property
     def inbox_id(self):
         """Gets the inbox_id of this ConnectorProjection.  # noqa: E501
 
@@ -181,6 +158,29 @@ class ConnectorProjection(object):
             raise ValueError("Invalid value for `inbox_id`, must not be `None`")  # noqa: E501
 
         self._inbox_id = inbox_id
+
+    @property
+    def user_id(self):
+        """Gets the user_id of this ConnectorProjection.  # noqa: E501
+
+
+        :return: The user_id of this ConnectorProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self._user_id
+
+    @user_id.setter
+    def user_id(self, user_id):
+        """Sets the user_id of this ConnectorProjection.
+
+
+        :param user_id: The user_id of this ConnectorProjection.  # noqa: E501
+        :type: str
+        """
+        if self.local_vars_configuration.client_side_validation and user_id is None:  # noqa: E501
+            raise ValueError("Invalid value for `user_id`, must not be `None`")  # noqa: E501
+
+        self._user_id = user_id
 
     @property
     def sync_enabled(self):

@@ -172,6 +172,12 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_get_imap_smtp_access_servers(self):
+        """Test case for get_imap_smtp_access_servers
+
+        """
+        pass
+
     def test_get_inbox(self):
         """Test case for get_inbox
 
@@ -346,10 +352,22 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_update_imap_access(self):
+        """Test case for update_imap_access
+
+        """
+        pass
+
     def test_update_inbox(self):
         """Test case for update_inbox
 
         Update Inbox. Change name and description. Email address is not editable.  # noqa: E501
+        """
+        pass
+
+    def test_update_smtp_access(self):
+        """Test case for update_smtp_access
+
         """
         pass
 

@@ -37,6 +37,10 @@ class TestImapAccessDetails(unittest.TestCase):
         # model = mailslurp_client.models.imap_access_details.ImapAccessDetails()  # noqa: E501
         if include_optional :
             return ImapAccessDetails(
+                secure_imap_server_host = '0', 
+                secure_imap_server_port = 56, 
+                secure_imap_username = '0', 
+                secure_imap_password = '0', 
                 imap_server_host = '0', 
                 imap_server_port = 56, 
                 imap_username = '0', 
@@ -45,6 +49,10 @@ class TestImapAccessDetails(unittest.TestCase):
             )
         else :
             return ImapAccessDetails(
+                secure_imap_server_host = '0',
+                secure_imap_server_port = 56,
+                secure_imap_username = '0',
+                secure_imap_password = '0',
                 imap_server_host = '0',
                 imap_server_port = 56,
                 imap_username = '0',

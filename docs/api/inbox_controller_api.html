@@ -206,7 +206,7 @@ class InboxControllerApi(object):
         :param datetime expires_at: Optional inbox expiration date. If null then this inbox is permanent and the emails in it won&#39;t be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSXXX.
         :param int expires_in: Number of milliseconds that inbox should exist for
         :param bool allow_team_access: DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.
-        :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.
+        :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mxslurp.click`.
         :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
         :param bool use_short_address: Use a shorter email address under 31 characters
         :param str domain_id: ID of custom domain to use for email address.
@@ -245,7 +245,7 @@ class InboxControllerApi(object):
         :param datetime expires_at: Optional inbox expiration date. If null then this inbox is permanent and the emails in it won&#39;t be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSXXX.
         :param int expires_in: Number of milliseconds that inbox should exist for
         :param bool allow_team_access: DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.
-        :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.
+        :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mxslurp.click`.
         :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
         :param bool use_short_address: Use a shorter email address under 31 characters
         :param str domain_id: ID of custom domain to use for email address.
@@ -2681,6 +2681,111 @@ class InboxControllerApi(object):
             post_params=form_params,
             files=local_var_files,
             response_type=&#39;str&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def get_imap_smtp_access_servers(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;get_imap_smtp_access_servers  # noqa: E501
+
+        Get IMAP and SMTP server hosts  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_imap_smtp_access_servers(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: ImapSmtpAccessServers
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_imap_smtp_access_servers_with_http_info(**kwargs)  # noqa: E501
+
+    def get_imap_smtp_access_servers_with_http_info(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;get_imap_smtp_access_servers  # noqa: E501
+
+        Get IMAP and SMTP server hosts  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_imap_smtp_access_servers_with_http_info(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(ImapSmtpAccessServers, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_imap_smtp_access_servers&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/inboxes/imap-smtp-access/servers&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;ImapSmtpAccessServers&#39;,  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get(&#39;async_req&#39;),
             _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
@@ -5785,6 +5890,125 @@ class InboxControllerApi(object):
             _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
             collection_formats=collection_formats)
 
+    def update_imap_access(self, update_imap_access_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;update_imap_access  # noqa: E501
+
+        Update IMAP access usernames and passwords  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.update_imap_access(update_imap_access_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param UpdateImapAccessOptions update_imap_access_options: (required)
+        :param str inbox_id: Inbox ID
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.update_imap_access_with_http_info(update_imap_access_options, **kwargs)  # noqa: E501
+
+    def update_imap_access_with_http_info(self, update_imap_access_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;update_imap_access  # noqa: E501
+
+        Update IMAP access usernames and passwords  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.update_imap_access_with_http_info(update_imap_access_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param UpdateImapAccessOptions update_imap_access_options: (required)
+        :param str inbox_id: Inbox ID
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;update_imap_access_options&#39;,
+            &#39;inbox_id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method update_imap_access&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;update_imap_access_options&#39; is set
+        if self.api_client.client_side_validation and (&#39;update_imap_access_options&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;update_imap_access_options&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `update_imap_access_options` when calling `update_imap_access`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if &#39;update_imap_access_options&#39; in local_var_params:
+            body_params = local_var_params[&#39;update_imap_access_options&#39;]
+        # HTTP header `Content-Type`
+        header_params[&#39;Content-Type&#39;] = self.api_client.select_header_content_type(  # noqa: E501
+            [&#39;application/json&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/inboxes/imap-access&#39;, &#39;PATCH&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
     def update_inbox(self, inbox_id, update_inbox_options, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Update Inbox. Change name and description. Email address is not editable.  # noqa: E501
 
@@ -5905,6 +6129,125 @@ class InboxControllerApi(object):
             post_params=form_params,
             files=local_var_files,
             response_type=&#39;InboxDto&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def update_smtp_access(self, update_smtp_access_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;update_smtp_access  # noqa: E501
+
+        Update SMTP access usernames and passwords  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.update_smtp_access(update_smtp_access_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param UpdateSmtpAccessOptions update_smtp_access_options: (required)
+        :param str inbox_id: Inbox ID
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.update_smtp_access_with_http_info(update_smtp_access_options, **kwargs)  # noqa: E501
+
+    def update_smtp_access_with_http_info(self, update_smtp_access_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;update_smtp_access  # noqa: E501
+
+        Update SMTP access usernames and passwords  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.update_smtp_access_with_http_info(update_smtp_access_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param UpdateSmtpAccessOptions update_smtp_access_options: (required)
+        :param str inbox_id: Inbox ID
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;update_smtp_access_options&#39;,
+            &#39;inbox_id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method update_smtp_access&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;update_smtp_access_options&#39; is set
+        if self.api_client.client_side_validation and (&#39;update_smtp_access_options&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;update_smtp_access_options&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `update_smtp_access_options` when calling `update_smtp_access`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if &#39;update_smtp_access_options&#39; in local_var_params:
+            body_params = local_var_params[&#39;update_smtp_access_options&#39;]
+        # HTTP header `Content-Type`
+        header_params[&#39;Content-Type&#39;] = self.api_client.select_header_content_type(  # noqa: E501
+            [&#39;application/json&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/inboxes/smtp-access&#39;, &#39;PATCH&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get(&#39;async_req&#39;),
             _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
@@ -6079,7 +6422,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param datetime expires_at: Optional inbox expiration date. If null then this inbox is permanent and the emails in it won&#39;t be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSXXX.
         :param int expires_in: Number of milliseconds that inbox should exist for
         :param bool allow_team_access: DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.
-        :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.
+        :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mxslurp.click`.
         :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
         :param bool use_short_address: Use a shorter email address under 31 characters
         :param str domain_id: ID of custom domain to use for email address.
@@ -6118,7 +6461,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param datetime expires_at: Optional inbox expiration date. If null then this inbox is permanent and the emails in it won&#39;t be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSXXX.
         :param int expires_in: Number of milliseconds that inbox should exist for
         :param bool allow_team_access: DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.
-        :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.
+        :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mxslurp.click`.
         :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
         :param bool use_short_address: Use a shorter email address under 31 characters
         :param str domain_id: ID of custom domain to use for email address.
@@ -8554,6 +8897,111 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             post_params=form_params,
             files=local_var_files,
             response_type=&#39;str&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def get_imap_smtp_access_servers(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;get_imap_smtp_access_servers  # noqa: E501
+
+        Get IMAP and SMTP server hosts  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_imap_smtp_access_servers(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: ImapSmtpAccessServers
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_imap_smtp_access_servers_with_http_info(**kwargs)  # noqa: E501
+
+    def get_imap_smtp_access_servers_with_http_info(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;get_imap_smtp_access_servers  # noqa: E501
+
+        Get IMAP and SMTP server hosts  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_imap_smtp_access_servers_with_http_info(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(ImapSmtpAccessServers, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_imap_smtp_access_servers&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/inboxes/imap-smtp-access/servers&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;ImapSmtpAccessServers&#39;,  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get(&#39;async_req&#39;),
             _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
@@ -11658,6 +12106,125 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
             collection_formats=collection_formats)
 
+    def update_imap_access(self, update_imap_access_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;update_imap_access  # noqa: E501
+
+        Update IMAP access usernames and passwords  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.update_imap_access(update_imap_access_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param UpdateImapAccessOptions update_imap_access_options: (required)
+        :param str inbox_id: Inbox ID
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.update_imap_access_with_http_info(update_imap_access_options, **kwargs)  # noqa: E501
+
+    def update_imap_access_with_http_info(self, update_imap_access_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;update_imap_access  # noqa: E501
+
+        Update IMAP access usernames and passwords  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.update_imap_access_with_http_info(update_imap_access_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param UpdateImapAccessOptions update_imap_access_options: (required)
+        :param str inbox_id: Inbox ID
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;update_imap_access_options&#39;,
+            &#39;inbox_id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method update_imap_access&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;update_imap_access_options&#39; is set
+        if self.api_client.client_side_validation and (&#39;update_imap_access_options&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;update_imap_access_options&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `update_imap_access_options` when calling `update_imap_access`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if &#39;update_imap_access_options&#39; in local_var_params:
+            body_params = local_var_params[&#39;update_imap_access_options&#39;]
+        # HTTP header `Content-Type`
+        header_params[&#39;Content-Type&#39;] = self.api_client.select_header_content_type(  # noqa: E501
+            [&#39;application/json&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/inboxes/imap-access&#39;, &#39;PATCH&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
     def update_inbox(self, inbox_id, update_inbox_options, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Update Inbox. Change name and description. Email address is not editable.  # noqa: E501
 
@@ -11778,6 +12345,125 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             post_params=form_params,
             files=local_var_files,
             response_type=&#39;InboxDto&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def update_smtp_access(self, update_smtp_access_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;update_smtp_access  # noqa: E501
+
+        Update SMTP access usernames and passwords  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.update_smtp_access(update_smtp_access_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param UpdateSmtpAccessOptions update_smtp_access_options: (required)
+        :param str inbox_id: Inbox ID
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.update_smtp_access_with_http_info(update_smtp_access_options, **kwargs)  # noqa: E501
+
+    def update_smtp_access_with_http_info(self, update_smtp_access_options, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;update_smtp_access  # noqa: E501
+
+        Update SMTP access usernames and passwords  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.update_smtp_access_with_http_info(update_smtp_access_options, async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param UpdateSmtpAccessOptions update_smtp_access_options: (required)
+        :param str inbox_id: Inbox ID
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: None
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+            &#39;update_smtp_access_options&#39;,
+            &#39;inbox_id&#39;
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method update_smtp_access&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+        # verify the required parameter &#39;update_smtp_access_options&#39; is set
+        if self.api_client.client_side_validation and (&#39;update_smtp_access_options&#39; not in local_var_params or  # noqa: E501
+                                                        local_var_params[&#39;update_smtp_access_options&#39;] is None):  # noqa: E501
+            raise ApiValueError(&#34;Missing the required parameter `update_smtp_access_options` when calling `update_smtp_access`&#34;)  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if &#39;update_smtp_access_options&#39; in local_var_params:
+            body_params = local_var_params[&#39;update_smtp_access_options&#39;]
+        # HTTP header `Content-Type`
+        header_params[&#39;Content-Type&#39;] = self.api_client.select_header_content_type(  # noqa: E501
+            [&#39;application/json&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/inboxes/smtp-access&#39;, &#39;PATCH&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,  # noqa: E501
             auth_settings=auth_settings,
             async_req=local_var_params.get(&#39;async_req&#39;),
             _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
@@ -11986,7 +12672,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param datetime expires_at: Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX.
 :param int expires_in: Number of milliseconds that inbox should exist for
 :param bool allow_team_access: DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.
-:param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at <code>mx.mailslurp.com</code>.
+:param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at <code>mxslurp.click</code>.
 :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
 :param bool use_short_address: Use a shorter email address under 31 characters
 :param str domain_id: ID of custom domain to use for email address.
@@ -12025,7 +12711,7 @@ returns the request thread.</p></div>
     :param datetime expires_at: Optional inbox expiration date. If null then this inbox is permanent and the emails in it won&#39;t be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSXXX.
     :param int expires_in: Number of milliseconds that inbox should exist for
     :param bool allow_team_access: DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.
-    :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.
+    :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mxslurp.click`.
     :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
     :param bool use_short_address: Use a shorter email address under 31 characters
     :param str domain_id: ID of custom domain to use for email address.
@@ -12419,7 +13105,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param datetime expires_at: Optional inbox expiration date. If null then this inbox is permanent and the emails in it won't be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd'T'HH:mm:ss.SSSXXX.
 :param int expires_in: Number of milliseconds that inbox should exist for
 :param bool allow_team_access: DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.
-:param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at <code>mx.mailslurp.com</code>.
+:param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at <code>mxslurp.click</code>.
 :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
 :param bool use_short_address: Use a shorter email address under 31 characters
 :param str domain_id: ID of custom domain to use for email address.
@@ -12460,7 +13146,7 @@ returns the request thread.</p></div>
     :param datetime expires_at: Optional inbox expiration date. If null then this inbox is permanent and the emails in it won&#39;t be deleted. If an expiration date is provided or is required by your plan the inbox will be closed when the expiration time is reached. Expired inboxes still contain their emails but can no longer send or receive emails. An ExpiredInboxRecord is created when an inbox and the email address and inbox ID are recorded. The expiresAt property is a timestamp string in ISO DateTime Format yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSSXXX.
     :param int expires_in: Number of milliseconds that inbox should exist for
     :param bool allow_team_access: DEPRECATED (team access is always true). Grant team access to this inbox and the emails that belong to it for team members of your organization.
-    :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mx.mailslurp.com`.
+    :param str inbox_type: HTTP (default) or SMTP inbox type. HTTP inboxes are default and best solution for most cases. SMTP inboxes are more reliable for public inbound email consumption (but do not support sending emails). When using custom domains the domain type must match the inbox type. HTTP inboxes are processed by AWS SES while SMTP inboxes use a custom mail server running at `mxslurp.click`.
     :param bool virtual_inbox: Virtual inbox prevents any outbound emails from being sent. It creates sent email records but will never send real emails to recipients. Great for testing and faking email sending.
     :param bool use_short_address: Use a shorter email address under 31 characters
     :param str domain_id: ID of custom domain to use for email address.
@@ -15683,6 +16369,171 @@ returns the request thread.</p></div>
         post_params=form_params,
         files=local_var_files,
         response_type=&#39;str&#39;,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_imap_smtp_access_servers"><code class="name flex">
+<span>def <span class="ident">get_imap_smtp_access_servers</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>get_imap_smtp_access_servers
+# noqa: E501</p>
+<p>Get IMAP and SMTP server hosts
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_imap_smtp_access_servers(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: ImapSmtpAccessServers
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_imap_smtp_access_servers(self, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;get_imap_smtp_access_servers  # noqa: E501
+
+    Get IMAP and SMTP server hosts  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_imap_smtp_access_servers(async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: ImapSmtpAccessServers
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.get_imap_smtp_access_servers_with_http_info(**kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_imap_smtp_access_servers_with_http_info"><code class="name flex">
+<span>def <span class="ident">get_imap_smtp_access_servers_with_http_info</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>get_imap_smtp_access_servers
+# noqa: E501</p>
+<p>Get IMAP and SMTP server hosts
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_imap_smtp_access_servers_with_http_info(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: tuple(ImapSmtpAccessServers, status_code(int), headers(HTTPHeaderDict))
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_imap_smtp_access_servers_with_http_info(self, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;get_imap_smtp_access_servers  # noqa: E501
+
+    Get IMAP and SMTP server hosts  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.get_imap_smtp_access_servers_with_http_info(async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: tuple(ImapSmtpAccessServers, status_code(int), headers(HTTPHeaderDict))
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method get_imap_smtp_access_servers&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+
+    collection_formats = {}
+
+    path_params = {}
+
+    query_params = []
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    # HTTP header `Accept`
+    header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+        [&#39;*/*&#39;])  # noqa: E501
+
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/inboxes/imap-smtp-access/servers&#39;, &#39;GET&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=&#39;ImapSmtpAccessServers&#39;,  # noqa: E501
         auth_settings=auth_settings,
         async_req=local_var_params.get(&#39;async_req&#39;),
         _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
@@ -20539,6 +21390,189 @@ returns the request thread.</p></div>
         collection_formats=collection_formats)</code></pre>
 </details>
 </dd>
+<dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.update_imap_access"><code class="name flex">
+<span>def <span class="ident">update_imap_access</span></span>(<span>self, update_imap_access_options, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>update_imap_access
+# noqa: E501</p>
+<p>Update IMAP access usernames and passwords
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.update_imap_access(update_imap_access_options, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param UpdateImapAccessOptions update_imap_access_options: (required)
+:param str inbox_id: Inbox ID
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: None
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def update_imap_access(self, update_imap_access_options, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;update_imap_access  # noqa: E501
+
+    Update IMAP access usernames and passwords  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.update_imap_access(update_imap_access_options, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param UpdateImapAccessOptions update_imap_access_options: (required)
+    :param str inbox_id: Inbox ID
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: None
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.update_imap_access_with_http_info(update_imap_access_options, **kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.update_imap_access_with_http_info"><code class="name flex">
+<span>def <span class="ident">update_imap_access_with_http_info</span></span>(<span>self, update_imap_access_options, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>update_imap_access
+# noqa: E501</p>
+<p>Update IMAP access usernames and passwords
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.update_imap_access_with_http_info(update_imap_access_options, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param UpdateImapAccessOptions update_imap_access_options: (required)
+:param str inbox_id: Inbox ID
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: None
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def update_imap_access_with_http_info(self, update_imap_access_options, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;update_imap_access  # noqa: E501
+
+    Update IMAP access usernames and passwords  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.update_imap_access_with_http_info(update_imap_access_options, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param UpdateImapAccessOptions update_imap_access_options: (required)
+    :param str inbox_id: Inbox ID
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: None
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;update_imap_access_options&#39;,
+        &#39;inbox_id&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method update_imap_access&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+    # verify the required parameter &#39;update_imap_access_options&#39; is set
+    if self.api_client.client_side_validation and (&#39;update_imap_access_options&#39; not in local_var_params or  # noqa: E501
+                                                    local_var_params[&#39;update_imap_access_options&#39;] is None):  # noqa: E501
+        raise ApiValueError(&#34;Missing the required parameter `update_imap_access_options` when calling `update_imap_access`&#34;)  # noqa: E501
+
+    collection_formats = {}
+
+    path_params = {}
+
+    query_params = []
+    if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    if &#39;update_imap_access_options&#39; in local_var_params:
+        body_params = local_var_params[&#39;update_imap_access_options&#39;]
+    # HTTP header `Content-Type`
+    header_params[&#39;Content-Type&#39;] = self.api_client.select_header_content_type(  # noqa: E501
+        [&#39;application/json&#39;])  # noqa: E501
+
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/inboxes/imap-access&#39;, &#39;PATCH&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=None,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
+</details>
+</dd>
 <dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.update_inbox"><code class="name flex">
 <span>def <span class="ident">update_inbox</span></span>(<span>self, inbox_id, update_inbox_options, **kwargs)</span>
 </code></dt>
@@ -20730,6 +21764,189 @@ returns the request thread.</p></div>
         collection_formats=collection_formats)</code></pre>
 </details>
 </dd>
+<dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.update_smtp_access"><code class="name flex">
+<span>def <span class="ident">update_smtp_access</span></span>(<span>self, update_smtp_access_options, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>update_smtp_access
+# noqa: E501</p>
+<p>Update SMTP access usernames and passwords
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.update_smtp_access(update_smtp_access_options, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param UpdateSmtpAccessOptions update_smtp_access_options: (required)
+:param str inbox_id: Inbox ID
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: None
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def update_smtp_access(self, update_smtp_access_options, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;update_smtp_access  # noqa: E501
+
+    Update SMTP access usernames and passwords  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.update_smtp_access(update_smtp_access_options, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param UpdateSmtpAccessOptions update_smtp_access_options: (required)
+    :param str inbox_id: Inbox ID
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: None
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+    kwargs[&#39;_return_http_data_only&#39;] = True
+    return self.update_smtp_access_with_http_info(update_smtp_access_options, **kwargs)  # noqa: E501</code></pre>
+</details>
+</dd>
+<dt id="mailslurp_client.api.inbox_controller_api.InboxControllerApi.update_smtp_access_with_http_info"><code class="name flex">
+<span>def <span class="ident">update_smtp_access_with_http_info</span></span>(<span>self, update_smtp_access_options, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>update_smtp_access
+# noqa: E501</p>
+<p>Update SMTP access usernames and passwords
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.update_smtp_access_with_http_info(update_smtp_access_options, async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param UpdateSmtpAccessOptions update_smtp_access_options: (required)
+:param str inbox_id: Inbox ID
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: None
+If the method is called asynchronously,
+returns the request thread.</p></div>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def update_smtp_access_with_http_info(self, update_smtp_access_options, **kwargs):  # noqa: E501
+    &#34;&#34;&#34;update_smtp_access  # noqa: E501
+
+    Update SMTP access usernames and passwords  # noqa: E501
+    This method makes a synchronous HTTP request by default. To make an
+    asynchronous HTTP request, please pass async_req=True
+    &gt;&gt;&gt; thread = api.update_smtp_access_with_http_info(update_smtp_access_options, async_req=True)
+    &gt;&gt;&gt; result = thread.get()
+
+    :param async_req bool: execute request asynchronously
+    :param UpdateSmtpAccessOptions update_smtp_access_options: (required)
+    :param str inbox_id: Inbox ID
+    :param _return_http_data_only: response data without head status code
+                                   and headers
+    :param _preload_content: if False, the urllib3.HTTPResponse object will
+                             be returned without reading/decoding response
+                             data. Default is True.
+    :param _request_timeout: timeout setting for this request. If one
+                             number provided, it will be total request
+                             timeout. It can also be a pair (tuple) of
+                             (connection, read) timeouts.
+    :return: None
+             If the method is called asynchronously,
+             returns the request thread.
+    &#34;&#34;&#34;
+
+    local_var_params = locals()
+
+    all_params = [
+        &#39;update_smtp_access_options&#39;,
+        &#39;inbox_id&#39;
+    ]
+    all_params.extend(
+        [
+            &#39;async_req&#39;,
+            &#39;_return_http_data_only&#39;,
+            &#39;_preload_content&#39;,
+            &#39;_request_timeout&#39;
+        ]
+    )
+
+    for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+        if key not in all_params:
+            raise ApiTypeError(
+                &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                &#34; to method update_smtp_access&#34; % key
+            )
+        local_var_params[key] = val
+    del local_var_params[&#39;kwargs&#39;]
+    # verify the required parameter &#39;update_smtp_access_options&#39; is set
+    if self.api_client.client_side_validation and (&#39;update_smtp_access_options&#39; not in local_var_params or  # noqa: E501
+                                                    local_var_params[&#39;update_smtp_access_options&#39;] is None):  # noqa: E501
+        raise ApiValueError(&#34;Missing the required parameter `update_smtp_access_options` when calling `update_smtp_access`&#34;)  # noqa: E501
+
+    collection_formats = {}
+
+    path_params = {}
+
+    query_params = []
+    if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
+
+    header_params = {}
+
+    form_params = []
+    local_var_files = {}
+
+    body_params = None
+    if &#39;update_smtp_access_options&#39; in local_var_params:
+        body_params = local_var_params[&#39;update_smtp_access_options&#39;]
+    # HTTP header `Content-Type`
+    header_params[&#39;Content-Type&#39;] = self.api_client.select_header_content_type(  # noqa: E501
+        [&#39;application/json&#39;])  # noqa: E501
+
+    # Authentication setting
+    auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+    return self.api_client.call_api(
+        &#39;/inboxes/smtp-access&#39;, &#39;PATCH&#39;,
+        path_params,
+        query_params,
+        header_params,
+        body=body_params,
+        post_params=form_params,
+        files=local_var_files,
+        response_type=None,  # noqa: E501
+        auth_settings=auth_settings,
+        async_req=local_var_params.get(&#39;async_req&#39;),
+        _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+        _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+        _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+        collection_formats=collection_formats)</code></pre>
+</details>
+</dd>
 </dl>
 </dd>
 </dl>
@@ -20792,6 +22009,8 @@ returns the request thread.</p></div>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_imap_smtp_access" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_imap_smtp_access">get_imap_smtp_access</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_imap_smtp_access_env" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_imap_smtp_access_env">get_imap_smtp_access_env</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_imap_smtp_access_env_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_imap_smtp_access_env_with_http_info">get_imap_smtp_access_env_with_http_info</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_imap_smtp_access_servers" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_imap_smtp_access_servers">get_imap_smtp_access_servers</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_imap_smtp_access_servers_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_imap_smtp_access_servers_with_http_info">get_imap_smtp_access_servers_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_imap_smtp_access_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_imap_smtp_access_with_http_info">get_imap_smtp_access_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_inbox" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_inbox">get_inbox</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_inbox_by_email_address" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.get_inbox_by_email_address">get_inbox_by_email_address</a></code></li>
@@ -20843,8 +22062,12 @@ returns the request thread.</p></div>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.send_with_schedule_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.send_with_schedule_with_http_info">send_with_schedule_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.set_inbox_favourited" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.set_inbox_favourited">set_inbox_favourited</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.set_inbox_favourited_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.set_inbox_favourited_with_http_info">set_inbox_favourited_with_http_info</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.update_imap_access" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.update_imap_access">update_imap_access</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.update_imap_access_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.update_imap_access_with_http_info">update_imap_access_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.update_inbox" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.update_inbox">update_inbox</a></code></li>
 <li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.update_inbox_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.update_inbox_with_http_info">update_inbox_with_http_info</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.update_smtp_access" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.update_smtp_access">update_smtp_access</a></code></li>
+<li><code><a title="mailslurp_client.api.inbox_controller_api.InboxControllerApi.update_smtp_access_with_http_info" href="#mailslurp_client.api.inbox_controller_api.InboxControllerApi.update_smtp_access_with_http_info">update_smtp_access_with_http_info</a></code></li>
 </ul>
 </li>
 </ul>

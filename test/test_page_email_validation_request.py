@@ -60,13 +60,13 @@ class TestPageEmailValidationRequest(unittest.TestCase):
                 total_elements = 56, 
                 last = True, 
                 number_of_elements = 56, 
-                first = True, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort_object.SortObject(
                     sorted = True, 
                     unsorted = True, 
                     empty = True, ), 
+                first = True, 
                 empty = True
             )
         else :

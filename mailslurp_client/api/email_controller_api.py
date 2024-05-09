@@ -2069,6 +2069,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str inbox_id:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -2092,6 +2093,7 @@ class EmailControllerApi(object):
         >>> result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str inbox_id:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -2109,6 +2111,7 @@ class EmailControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            'inbox_id'
         ]
         all_params.extend(
             [
@@ -2133,6 +2136,8 @@ class EmailControllerApi(object):
         path_params = {}
 
         query_params = []
+        if 'inbox_id' in local_var_params and local_var_params['inbox_id'] is not None:  # noqa: E501
+            query_params.append(('inboxId', local_var_params['inbox_id']))  # noqa: E501
 
         header_params = {}
 

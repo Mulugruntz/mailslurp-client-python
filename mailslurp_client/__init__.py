@@ -195,6 +195,7 @@ from mailslurp_client.models.imap_server_search_result import ImapServerSearchRe
 from mailslurp_client.models.imap_server_status_options import ImapServerStatusOptions
 from mailslurp_client.models.imap_server_status_result import ImapServerStatusResult
 from mailslurp_client.models.imap_smtp_access_details import ImapSmtpAccessDetails
+from mailslurp_client.models.imap_smtp_access_servers import ImapSmtpAccessServers
 from mailslurp_client.models.imap_update_flags_options import ImapUpdateFlagsOptions
 from mailslurp_client.models.inbox_by_email_address_result import InboxByEmailAddressResult
 from mailslurp_client.models.inbox_by_name_result import InboxByNameResult
@@ -287,6 +288,7 @@ from mailslurp_client.models.sender import Sender
 from mailslurp_client.models.sent_email_dto import SentEmailDto
 from mailslurp_client.models.sent_email_projection import SentEmailProjection
 from mailslurp_client.models.sent_sms_dto import SentSmsDto
+from mailslurp_client.models.server_endpoints import ServerEndpoints
 from mailslurp_client.models.set_inbox_favourited_options import SetInboxFavouritedOptions
 from mailslurp_client.models.simple_send_email_options import SimpleSendEmailOptions
 from mailslurp_client.models.sms_dto import SmsDto
@@ -317,8 +319,10 @@ from mailslurp_client.models.unseen_error_count_dto import UnseenErrorCountDto
 from mailslurp_client.models.update_alias_options import UpdateAliasOptions
 from mailslurp_client.models.update_domain_options import UpdateDomainOptions
 from mailslurp_client.models.update_group_contacts import UpdateGroupContacts
+from mailslurp_client.models.update_imap_access_options import UpdateImapAccessOptions
 from mailslurp_client.models.update_inbox_options import UpdateInboxOptions
 from mailslurp_client.models.update_inbox_replier_options import UpdateInboxReplierOptions
+from mailslurp_client.models.update_smtp_access_options import UpdateSmtpAccessOptions
 from mailslurp_client.models.upload_attachment_options import UploadAttachmentOptions
 from mailslurp_client.models.user_info_dto import UserInfoDto
 from mailslurp_client.models.validate_email_address_list_options import ValidateEmailAddressListOptions

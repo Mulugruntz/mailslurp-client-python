@@ -42,9 +42,9 @@ class TestPageInboxReplierEvents(unittest.TestCase):
                         recipients = [
                             '0'
                             ], 
-                        user_id = '0', 
                         email_id = '0', 
                         inbox_id = '0', 
+                        user_id = '0', 
                         sent_id = '0', 
                         replier_id = '0', 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
@@ -66,13 +66,13 @@ class TestPageInboxReplierEvents(unittest.TestCase):
                 total_elements = 56, 
                 last = True, 
                 number_of_elements = 56, 
-                first = True, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort_object.SortObject(
                     sorted = True, 
                     unsorted = True, 
                     empty = True, ), 
+                first = True, 
                 empty = True
             )
         else :

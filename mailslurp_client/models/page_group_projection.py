@@ -40,10 +40,10 @@ class PageGroupProjection(object):
         'total_elements': 'int',
         'last': 'bool',
         'number_of_elements': 'int',
-        'first': 'bool',
         'size': 'int',
         'number': 'int',
         'sort': 'SortObject',
+        'first': 'bool',
         'empty': 'bool'
     }
 
@@ -54,14 +54,14 @@ class PageGroupProjection(object):
         'total_elements': 'totalElements',
         'last': 'last',
         'number_of_elements': 'numberOfElements',
-        'first': 'first',
         'size': 'size',
         'number': 'number',
         'sort': 'sort',
+        'first': 'first',
         'empty': 'empty'
     }
 
-    def __init__(self, content=None, pageable=None, total_pages=None, total_elements=None, last=None, number_of_elements=None, first=None, size=None, number=None, sort=None, empty=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, content=None, pageable=None, total_pages=None, total_elements=None, last=None, number_of_elements=None, size=None, number=None, sort=None, first=None, empty=None, local_vars_configuration=None):  # noqa: E501
         """PageGroupProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -73,10 +73,10 @@ class PageGroupProjection(object):
         self._total_elements = None
         self._last = None
         self._number_of_elements = None
-        self._first = None
         self._size = None
         self._number = None
         self._sort = None
+        self._first = None
         self._empty = None
         self.discriminator = None
 
@@ -90,14 +90,14 @@ class PageGroupProjection(object):
             self.last = last
         if number_of_elements is not None:
             self.number_of_elements = number_of_elements
-        if first is not None:
-            self.first = first
         if size is not None:
             self.size = size
         if number is not None:
             self.number = number
         if sort is not None:
             self.sort = sort
+        if first is not None:
+            self.first = first
         if empty is not None:
             self.empty = empty
 
@@ -232,27 +232,6 @@ class PageGroupProjection(object):
         self._number_of_elements = number_of_elements
 
     @property
-    def first(self):
-        """Gets the first of this PageGroupProjection.  # noqa: E501
-
-
-        :return: The first of this PageGroupProjection.  # noqa: E501
-        :rtype: bool
-        """
-        return self._first
-
-    @first.setter
-    def first(self, first):
-        """Sets the first of this PageGroupProjection.
-
-
-        :param first: The first of this PageGroupProjection.  # noqa: E501
-        :type: bool
-        """
-
-        self._first = first
-
-    @property
     def size(self):
         """Gets the size of this PageGroupProjection.  # noqa: E501
 
@@ -314,6 +293,27 @@ class PageGroupProjection(object):
         """
 
         self._sort = sort
+
+    @property
+    def first(self):
+        """Gets the first of this PageGroupProjection.  # noqa: E501
+
+
+        :return: The first of this PageGroupProjection.  # noqa: E501
+        :rtype: bool
+        """
+        return self._first
+
+    @first.setter
+    def first(self, first):
+        """Sets the first of this PageGroupProjection.
+
+
+        :param first: The first of this PageGroupProjection.  # noqa: E501
+        :type: bool
+        """
+
+        self._first = first
 
     @property
     def empty(self):

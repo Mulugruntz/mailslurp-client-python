@@ -2105,6 +2105,7 @@ class EmailControllerApi(object):
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str inbox_id:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -2128,6 +2129,7 @@ class EmailControllerApi(object):
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str inbox_id:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -2145,6 +2147,7 @@ class EmailControllerApi(object):
         local_var_params = locals()
 
         all_params = [
+            &#39;inbox_id&#39;
         ]
         all_params.extend(
             [
@@ -2169,6 +2172,8 @@ class EmailControllerApi(object):
         path_params = {}
 
         query_params = []
+        if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
 
         header_params = {}
 
@@ -7078,6 +7083,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str inbox_id:
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -7101,6 +7107,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
+        :param str inbox_id:
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -7118,6 +7125,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         local_var_params = locals()
 
         all_params = [
+            &#39;inbox_id&#39;
         ]
         all_params.extend(
             [
@@ -7142,6 +7150,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         path_params = {}
 
         query_params = []
+        if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
 
         header_params = {}
 
@@ -12970,6 +12980,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 &gt;&gt;&gt; result = thread.get()
 </code></pre>
 <p>:param async_req bool: execute request asynchronously
+:param str inbox_id:
 :param _preload_content: if False, the urllib3.HTTPResponse object will
 be returned without reading/decoding response
 data. Default is True.
@@ -12993,6 +13004,7 @@ returns the request thread.</p></div>
     &gt;&gt;&gt; result = thread.get()
 
     :param async_req bool: execute request asynchronously
+    :param str inbox_id:
     :param _preload_content: if False, the urllib3.HTTPResponse object will
                              be returned without reading/decoding response
                              data. Default is True.
@@ -13020,6 +13032,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 &gt;&gt;&gt; result = thread.get()
 </code></pre>
 <p>:param async_req bool: execute request asynchronously
+:param str inbox_id:
 :param _return_http_data_only: response data without head status code
 and headers
 :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -13045,6 +13058,7 @@ returns the request thread.</p></div>
     &gt;&gt;&gt; result = thread.get()
 
     :param async_req bool: execute request asynchronously
+    :param str inbox_id:
     :param _return_http_data_only: response data without head status code
                                    and headers
     :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -13062,6 +13076,7 @@ returns the request thread.</p></div>
     local_var_params = locals()
 
     all_params = [
+        &#39;inbox_id&#39;
     ]
     all_params.extend(
         [
@@ -13086,6 +13101,8 @@ returns the request thread.</p></div>
     path_params = {}
 
     query_params = []
+    if &#39;inbox_id&#39; in local_var_params and local_var_params[&#39;inbox_id&#39;] is not None:  # noqa: E501
+        query_params.append((&#39;inboxId&#39;, local_var_params[&#39;inbox_id&#39;]))  # noqa: E501
 
     header_params = {}
 

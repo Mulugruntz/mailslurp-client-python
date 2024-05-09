@@ -34,9 +34,9 @@ class TrackingPixelProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
-        'sent_email_id': 'str',
-        'user_id': 'str',
         'inbox_id': 'str',
+        'user_id': 'str',
+        'sent_email_id': 'str',
         'recipient': 'str',
         'seen': 'bool',
         'seen_at': 'datetime',
@@ -46,9 +46,9 @@ class TrackingPixelProjection(object):
     }
 
     attribute_map = {
-        'sent_email_id': 'sentEmailId',
-        'user_id': 'userId',
         'inbox_id': 'inboxId',
+        'user_id': 'userId',
+        'sent_email_id': 'sentEmailId',
         'recipient': 'recipient',
         'seen': 'seen',
         'seen_at': 'seenAt',
@@ -57,15 +57,15 @@ class TrackingPixelProjection(object):
         'id': 'id'
     }
 
-    def __init__(self, sent_email_id=None, user_id=None, inbox_id=None, recipient=None, seen=None, seen_at=None, created_at=None, name=None, id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, inbox_id=None, user_id=None, sent_email_id=None, recipient=None, seen=None, seen_at=None, created_at=None, name=None, id=None, local_vars_configuration=None):  # noqa: E501
         """TrackingPixelProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._sent_email_id = None
-        self._user_id = None
         self._inbox_id = None
+        self._user_id = None
+        self._sent_email_id = None
         self._recipient = None
         self._seen = None
         self._seen_at = None
@@ -74,11 +74,11 @@ class TrackingPixelProjection(object):
         self._id = None
         self.discriminator = None
 
-        if sent_email_id is not None:
-            self.sent_email_id = sent_email_id
-        self.user_id = user_id
         if inbox_id is not None:
             self.inbox_id = inbox_id
+        self.user_id = user_id
+        if sent_email_id is not None:
+            self.sent_email_id = sent_email_id
         if recipient is not None:
             self.recipient = recipient
         self.seen = seen
@@ -90,25 +90,25 @@ class TrackingPixelProjection(object):
         self.id = id
 
     @property
-    def sent_email_id(self):
-        """Gets the sent_email_id of this TrackingPixelProjection.  # noqa: E501
+    def inbox_id(self):
+        """Gets the inbox_id of this TrackingPixelProjection.  # noqa: E501
 
 
-        :return: The sent_email_id of this TrackingPixelProjection.  # noqa: E501
+        :return: The inbox_id of this TrackingPixelProjection.  # noqa: E501
         :rtype: str
         """
-        return self._sent_email_id
+        return self._inbox_id
 
-    @sent_email_id.setter
-    def sent_email_id(self, sent_email_id):
-        """Sets the sent_email_id of this TrackingPixelProjection.
+    @inbox_id.setter
+    def inbox_id(self, inbox_id):
+        """Sets the inbox_id of this TrackingPixelProjection.
 
 
-        :param sent_email_id: The sent_email_id of this TrackingPixelProjection.  # noqa: E501
+        :param inbox_id: The inbox_id of this TrackingPixelProjection.  # noqa: E501
         :type: str
         """
 
-        self._sent_email_id = sent_email_id
+        self._inbox_id = inbox_id
 
     @property
     def user_id(self):
@@ -134,25 +134,25 @@ class TrackingPixelProjection(object):
         self._user_id = user_id
 
     @property
-    def inbox_id(self):
-        """Gets the inbox_id of this TrackingPixelProjection.  # noqa: E501
+    def sent_email_id(self):
+        """Gets the sent_email_id of this TrackingPixelProjection.  # noqa: E501
 
 
-        :return: The inbox_id of this TrackingPixelProjection.  # noqa: E501
+        :return: The sent_email_id of this TrackingPixelProjection.  # noqa: E501
         :rtype: str
         """
-        return self._inbox_id
+        return self._sent_email_id
 
-    @inbox_id.setter
-    def inbox_id(self, inbox_id):
-        """Sets the inbox_id of this TrackingPixelProjection.
+    @sent_email_id.setter
+    def sent_email_id(self, sent_email_id):
+        """Sets the sent_email_id of this TrackingPixelProjection.
 
 
-        :param inbox_id: The inbox_id of this TrackingPixelProjection.  # noqa: E501
+        :param sent_email_id: The sent_email_id of this TrackingPixelProjection.  # noqa: E501
         :type: str
         """
 
-        self._inbox_id = inbox_id
+        self._sent_email_id = sent_email_id
 
     @property
     def recipient(self):

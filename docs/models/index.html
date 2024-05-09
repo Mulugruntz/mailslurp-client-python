@@ -188,6 +188,7 @@ from mailslurp_client.models.imap_server_search_result import ImapServerSearchRe
 from mailslurp_client.models.imap_server_status_options import ImapServerStatusOptions
 from mailslurp_client.models.imap_server_status_result import ImapServerStatusResult
 from mailslurp_client.models.imap_smtp_access_details import ImapSmtpAccessDetails
+from mailslurp_client.models.imap_smtp_access_servers import ImapSmtpAccessServers
 from mailslurp_client.models.imap_update_flags_options import ImapUpdateFlagsOptions
 from mailslurp_client.models.inbox_by_email_address_result import InboxByEmailAddressResult
 from mailslurp_client.models.inbox_by_name_result import InboxByNameResult
@@ -280,6 +281,7 @@ from mailslurp_client.models.sender import Sender
 from mailslurp_client.models.sent_email_dto import SentEmailDto
 from mailslurp_client.models.sent_email_projection import SentEmailProjection
 from mailslurp_client.models.sent_sms_dto import SentSmsDto
+from mailslurp_client.models.server_endpoints import ServerEndpoints
 from mailslurp_client.models.set_inbox_favourited_options import SetInboxFavouritedOptions
 from mailslurp_client.models.simple_send_email_options import SimpleSendEmailOptions
 from mailslurp_client.models.sms_dto import SmsDto
@@ -310,8 +312,10 @@ from mailslurp_client.models.unseen_error_count_dto import UnseenErrorCountDto
 from mailslurp_client.models.update_alias_options import UpdateAliasOptions
 from mailslurp_client.models.update_domain_options import UpdateDomainOptions
 from mailslurp_client.models.update_group_contacts import UpdateGroupContacts
+from mailslurp_client.models.update_imap_access_options import UpdateImapAccessOptions
 from mailslurp_client.models.update_inbox_options import UpdateInboxOptions
 from mailslurp_client.models.update_inbox_replier_options import UpdateInboxReplierOptions
+from mailslurp_client.models.update_smtp_access_options import UpdateSmtpAccessOptions
 from mailslurp_client.models.upload_attachment_options import UploadAttachmentOptions
 from mailslurp_client.models.user_info_dto import UserInfoDto
 from mailslurp_client.models.validate_email_address_list_options import ValidateEmailAddressListOptions
@@ -892,6 +896,10 @@ from mailslurp_client.models.webhook_test_result import WebhookTestResult</code>
 <dd>
 <div class="desc"><p>MailSlurp API …</p></div>
 </dd>
+<dt><code class="name"><a title="mailslurp_client.models.imap_smtp_access_servers" href="imap_smtp_access_servers.html">mailslurp_client.models.imap_smtp_access_servers</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
 <dt><code class="name"><a title="mailslurp_client.models.imap_update_flags_options" href="imap_update_flags_options.html">mailslurp_client.models.imap_update_flags_options</a></code></dt>
 <dd>
 <div class="desc"><p>MailSlurp API …</p></div>
@@ -1264,6 +1272,10 @@ from mailslurp_client.models.webhook_test_result import WebhookTestResult</code>
 <dd>
 <div class="desc"><p>MailSlurp API …</p></div>
 </dd>
+<dt><code class="name"><a title="mailslurp_client.models.server_endpoints" href="server_endpoints.html">mailslurp_client.models.server_endpoints</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
 <dt><code class="name"><a title="mailslurp_client.models.set_inbox_favourited_options" href="set_inbox_favourited_options.html">mailslurp_client.models.set_inbox_favourited_options</a></code></dt>
 <dd>
 <div class="desc"><p>MailSlurp API …</p></div>
@@ -1384,11 +1396,19 @@ from mailslurp_client.models.webhook_test_result import WebhookTestResult</code>
 <dd>
 <div class="desc"><p>MailSlurp API …</p></div>
 </dd>
+<dt><code class="name"><a title="mailslurp_client.models.update_imap_access_options" href="update_imap_access_options.html">mailslurp_client.models.update_imap_access_options</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
 <dt><code class="name"><a title="mailslurp_client.models.update_inbox_options" href="update_inbox_options.html">mailslurp_client.models.update_inbox_options</a></code></dt>
 <dd>
 <div class="desc"><p>MailSlurp API …</p></div>
 </dd>
 <dt><code class="name"><a title="mailslurp_client.models.update_inbox_replier_options" href="update_inbox_replier_options.html">mailslurp_client.models.update_inbox_replier_options</a></code></dt>
+<dd>
+<div class="desc"><p>MailSlurp API …</p></div>
+</dd>
+<dt><code class="name"><a title="mailslurp_client.models.update_smtp_access_options" href="update_smtp_access_options.html">mailslurp_client.models.update_smtp_access_options</a></code></dt>
 <dd>
 <div class="desc"><p>MailSlurp API …</p></div>
 </dd>
@@ -1674,6 +1694,7 @@ from mailslurp_client.models.webhook_test_result import WebhookTestResult</code>
 <li><code><a title="mailslurp_client.models.imap_server_status_options" href="imap_server_status_options.html">mailslurp_client.models.imap_server_status_options</a></code></li>
 <li><code><a title="mailslurp_client.models.imap_server_status_result" href="imap_server_status_result.html">mailslurp_client.models.imap_server_status_result</a></code></li>
 <li><code><a title="mailslurp_client.models.imap_smtp_access_details" href="imap_smtp_access_details.html">mailslurp_client.models.imap_smtp_access_details</a></code></li>
+<li><code><a title="mailslurp_client.models.imap_smtp_access_servers" href="imap_smtp_access_servers.html">mailslurp_client.models.imap_smtp_access_servers</a></code></li>
 <li><code><a title="mailslurp_client.models.imap_update_flags_options" href="imap_update_flags_options.html">mailslurp_client.models.imap_update_flags_options</a></code></li>
 <li><code><a title="mailslurp_client.models.inbox_by_email_address_result" href="inbox_by_email_address_result.html">mailslurp_client.models.inbox_by_email_address_result</a></code></li>
 <li><code><a title="mailslurp_client.models.inbox_by_name_result" href="inbox_by_name_result.html">mailslurp_client.models.inbox_by_name_result</a></code></li>
@@ -1767,6 +1788,7 @@ from mailslurp_client.models.webhook_test_result import WebhookTestResult</code>
 <li><code><a title="mailslurp_client.models.sent_email_dto" href="sent_email_dto.html">mailslurp_client.models.sent_email_dto</a></code></li>
 <li><code><a title="mailslurp_client.models.sent_email_projection" href="sent_email_projection.html">mailslurp_client.models.sent_email_projection</a></code></li>
 <li><code><a title="mailslurp_client.models.sent_sms_dto" href="sent_sms_dto.html">mailslurp_client.models.sent_sms_dto</a></code></li>
+<li><code><a title="mailslurp_client.models.server_endpoints" href="server_endpoints.html">mailslurp_client.models.server_endpoints</a></code></li>
 <li><code><a title="mailslurp_client.models.set_inbox_favourited_options" href="set_inbox_favourited_options.html">mailslurp_client.models.set_inbox_favourited_options</a></code></li>
 <li><code><a title="mailslurp_client.models.simple_send_email_options" href="simple_send_email_options.html">mailslurp_client.models.simple_send_email_options</a></code></li>
 <li><code><a title="mailslurp_client.models.sms_dto" href="sms_dto.html">mailslurp_client.models.sms_dto</a></code></li>
@@ -1797,8 +1819,10 @@ from mailslurp_client.models.webhook_test_result import WebhookTestResult</code>
 <li><code><a title="mailslurp_client.models.update_alias_options" href="update_alias_options.html">mailslurp_client.models.update_alias_options</a></code></li>
 <li><code><a title="mailslurp_client.models.update_domain_options" href="update_domain_options.html">mailslurp_client.models.update_domain_options</a></code></li>
 <li><code><a title="mailslurp_client.models.update_group_contacts" href="update_group_contacts.html">mailslurp_client.models.update_group_contacts</a></code></li>
+<li><code><a title="mailslurp_client.models.update_imap_access_options" href="update_imap_access_options.html">mailslurp_client.models.update_imap_access_options</a></code></li>
 <li><code><a title="mailslurp_client.models.update_inbox_options" href="update_inbox_options.html">mailslurp_client.models.update_inbox_options</a></code></li>
 <li><code><a title="mailslurp_client.models.update_inbox_replier_options" href="update_inbox_replier_options.html">mailslurp_client.models.update_inbox_replier_options</a></code></li>
+<li><code><a title="mailslurp_client.models.update_smtp_access_options" href="update_smtp_access_options.html">mailslurp_client.models.update_smtp_access_options</a></code></li>
 <li><code><a title="mailslurp_client.models.upload_attachment_options" href="upload_attachment_options.html">mailslurp_client.models.upload_attachment_options</a></code></li>
 <li><code><a title="mailslurp_client.models.user_info_dto" href="user_info_dto.html">mailslurp_client.models.user_info_dto</a></code></li>
 <li><code><a title="mailslurp_client.models.validate_email_address_list_options" href="validate_email_address_list_options.html">mailslurp_client.models.validate_email_address_list_options</a></code></li>
