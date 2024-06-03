@@ -282,6 +282,13 @@ class TestInboxControllerApi(unittest.TestCase):
         """
         pass
 
+    def test_is_email_address_available(self):
+        """Test case for is_email_address_available
+
+        Is email address available  # noqa: E501
+        """
+        pass
+
     def test_list_inbox_rulesets(self):
         """Test case for list_inbox_rulesets
 

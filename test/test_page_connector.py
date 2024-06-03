@@ -39,22 +39,22 @@ class TestPageConnector(unittest.TestCase):
             return PageConnector(
                 content = [
                     mailslurp_client.models.connector_projection.ConnectorProjection(
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         enabled = True, 
-                        email_address = '0', 
                         inbox_id = '0', 
+                        email_address = '0', 
                         user_id = '0', 
                         sync_enabled = True, 
                         sync_schedule_type = 'INTERVAL', 
                         sync_interval = 56, 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         name = '0', 
                         id = '0', )
                     ], 
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
                     page_number = 56, 
                     page_size = 56, 
-                    paged = True, 
                     unpaged = True, 
+                    paged = True, 
                     offset = 56, 
                     sort = mailslurp_client.models.sort_object.SortObject(
                         sorted = True, 
@@ -64,13 +64,13 @@ class TestPageConnector(unittest.TestCase):
                 total_elements = 56, 
                 last = True, 
                 number_of_elements = 56, 
+                first = True, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort_object.SortObject(
                     sorted = True, 
                     unsorted = True, 
                     empty = True, ), 
-                first = True, 
                 empty = True
             )
         else :

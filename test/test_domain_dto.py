@@ -56,7 +56,10 @@ class TestDomainDto(unittest.TestCase):
                         record_entries = [
                             '0'
                             ], 
-                        ttl = 56, )
+                        ttl = 56, 
+                        alternative_record_entries = [
+                            '0'
+                            ], )
                     ], 
                 catch_all_inbox_id = '0', 
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
@@ -83,7 +86,10 @@ class TestDomainDto(unittest.TestCase):
                         record_entries = [
                             '0'
                             ], 
-                        ttl = 56, )
+                        ttl = 56, 
+                        alternative_record_entries = [
+                            '0'
+                            ], )
                     ],
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),

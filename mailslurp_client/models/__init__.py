@@ -84,6 +84,7 @@ from mailslurp_client.models.domain_preview import DomainPreview
 from mailslurp_client.models.download_attachment_dto import DownloadAttachmentDto
 from mailslurp_client.models.email import Email
 from mailslurp_client.models.email_analysis import EmailAnalysis
+from mailslurp_client.models.email_available_result import EmailAvailableResult
 from mailslurp_client.models.email_content_match_result import EmailContentMatchResult
 from mailslurp_client.models.email_content_part_result import EmailContentPartResult
 from mailslurp_client.models.email_feature_category_name import EmailFeatureCategoryName
@@ -147,6 +148,7 @@ from mailslurp_client.models.imap_server_fetch_result import ImapServerFetchResu
 from mailslurp_client.models.imap_server_get_result import ImapServerGetResult
 from mailslurp_client.models.imap_server_list_options import ImapServerListOptions
 from mailslurp_client.models.imap_server_list_result import ImapServerListResult
+from mailslurp_client.models.imap_server_mailbox_result import ImapServerMailboxResult
 from mailslurp_client.models.imap_server_search_options import ImapServerSearchOptions
 from mailslurp_client.models.imap_server_search_result import ImapServerSearchResult
 from mailslurp_client.models.imap_server_status_options import ImapServerStatusOptions

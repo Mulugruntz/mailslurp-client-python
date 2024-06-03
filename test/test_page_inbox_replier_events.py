@@ -39,6 +39,8 @@ class TestPageInboxReplierEvents(unittest.TestCase):
             return PageInboxReplierEvents(
                 content = [
                     mailslurp_client.models.inbox_replier_event_projection.InboxReplierEventProjection(
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        replier_id = '0', 
                         recipients = [
                             '0'
                             ], 
@@ -46,8 +48,6 @@ class TestPageInboxReplierEvents(unittest.TestCase):
                         inbox_id = '0', 
                         user_id = '0', 
                         sent_id = '0', 
-                        replier_id = '0', 
-                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         message = '0', 
                         id = '0', 
                         status = 'SUCCESS', )
@@ -55,8 +55,8 @@ class TestPageInboxReplierEvents(unittest.TestCase):
                 pageable = mailslurp_client.models.pageable_object.PageableObject(
                     page_number = 56, 
                     page_size = 56, 
-                    paged = True, 
                     unpaged = True, 
+                    paged = True, 
                     offset = 56, 
                     sort = mailslurp_client.models.sort_object.SortObject(
                         sorted = True, 
@@ -66,13 +66,13 @@ class TestPageInboxReplierEvents(unittest.TestCase):
                 total_elements = 56, 
                 last = True, 
                 number_of_elements = 56, 
+                first = True, 
                 size = 56, 
                 number = 56, 
                 sort = mailslurp_client.models.sort_object.SortObject(
                     sorted = True, 
                     unsorted = True, 
                     empty = True, ), 
-                first = True, 
                 empty = True
             )
         else :

@@ -44,7 +44,10 @@ class TestDomainNameRecord(unittest.TestCase):
                 record_entries = [
                     '0'
                     ], 
-                ttl = 56
+                ttl = 56, 
+                alternative_record_entries = [
+                    '0'
+                    ]
             )
         else :
             return DomainNameRecord(

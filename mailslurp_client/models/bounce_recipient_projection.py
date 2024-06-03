@@ -34,48 +34,71 @@ class BounceRecipientProjection(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'created_at': 'datetime',
         'sent_email_id': 'str',
         'recipient': 'str',
-        'action': 'str',
         'bounce_type': 'str',
-        'created_at': 'datetime',
+        'action': 'str',
         'id': 'str',
         'status': 'str'
     }
 
     attribute_map = {
+        'created_at': 'createdAt',
         'sent_email_id': 'sentEmailId',
         'recipient': 'recipient',
-        'action': 'action',
         'bounce_type': 'bounceType',
-        'created_at': 'createdAt',
+        'action': 'action',
         'id': 'id',
         'status': 'status'
     }
 
-    def __init__(self, sent_email_id=None, recipient=None, action=None, bounce_type=None, created_at=None, id=None, status=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, sent_email_id=None, recipient=None, bounce_type=None, action=None, id=None, status=None, local_vars_configuration=None):  # noqa: E501
         """BounceRecipientProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
+        self._created_at = None
         self._sent_email_id = None
         self._recipient = None
-        self._action = None
         self._bounce_type = None
-        self._created_at = None
+        self._action = None
         self._id = None
         self._status = None
         self.discriminator = None
 
+        self.created_at = created_at
         self.sent_email_id = sent_email_id
         self.recipient = recipient
-        self.action = action
         self.bounce_type = bounce_type
-        self.created_at = created_at
+        self.action = action
         if id is not None:
             self.id = id
         self.status = status
+
+    @property
+    def created_at(self):
+        """Gets the created_at of this BounceRecipientProjection.  # noqa: E501
+
+
+        :return: The created_at of this BounceRecipientProjection.  # noqa: E501
+        :rtype: datetime
+        """
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        """Sets the created_at of this BounceRecipientProjection.
+
+
+        :param created_at: The created_at of this BounceRecipientProjection.  # noqa: E501
+        :type: datetime
+        """
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def sent_email_id(self):
@@ -122,27 +145,6 @@ class BounceRecipientProjection(object):
         self._recipient = recipient
 
     @property
-    def action(self):
-        """Gets the action of this BounceRecipientProjection.  # noqa: E501
-
-
-        :return: The action of this BounceRecipientProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self._action
-
-    @action.setter
-    def action(self, action):
-        """Sets the action of this BounceRecipientProjection.
-
-
-        :param action: The action of this BounceRecipientProjection.  # noqa: E501
-        :type: str
-        """
-
-        self._action = action
-
-    @property
     def bounce_type(self):
         """Gets the bounce_type of this BounceRecipientProjection.  # noqa: E501
 
@@ -164,27 +166,25 @@ class BounceRecipientProjection(object):
         self._bounce_type = bounce_type
 
     @property
-    def created_at(self):
-        """Gets the created_at of this BounceRecipientProjection.  # noqa: E501
+    def action(self):
+        """Gets the action of this BounceRecipientProjection.  # noqa: E501
 
 
-        :return: The created_at of this BounceRecipientProjection.  # noqa: E501
-        :rtype: datetime
+        :return: The action of this BounceRecipientProjection.  # noqa: E501
+        :rtype: str
         """
-        return self._created_at
+        return self._action
 
-    @created_at.setter
-    def created_at(self, created_at):
-        """Sets the created_at of this BounceRecipientProjection.
+    @action.setter
+    def action(self, action):
+        """Sets the action of this BounceRecipientProjection.
 
 
-        :param created_at: The created_at of this BounceRecipientProjection.  # noqa: E501
-        :type: datetime
+        :param action: The action of this BounceRecipientProjection.  # noqa: E501
+        :type: str
         """
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError("Invalid value for `created_at`, must not be `None`")  # noqa: E501
 
-        self._created_at = created_at
+        self._action = action
 
     @property
     def id(self):

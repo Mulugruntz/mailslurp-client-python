@@ -39,7 +39,8 @@ class DomainNameRecord(object):
         'record_type': 'str',
         'name': 'str',
         'record_entries': 'list[str]',
-        'ttl': 'int'
+        'ttl': 'int',
+        'alternative_record_entries': 'list[str]'
     }
 
     attribute_map = {
@@ -48,10 +49,11 @@ class DomainNameRecord(object):
         'record_type': 'recordType',
         'name': 'name',
         'record_entries': 'recordEntries',
-        'ttl': 'ttl'
+        'ttl': 'ttl',
+        'alternative_record_entries': 'alternativeRecordEntries'
     }
 
-    def __init__(self, label=None, required=None, record_type=None, name=None, record_entries=None, ttl=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, label=None, required=None, record_type=None, name=None, record_entries=None, ttl=None, alternative_record_entries=None, local_vars_configuration=None):  # noqa: E501
         """DomainNameRecord - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -63,6 +65,7 @@ class DomainNameRecord(object):
         self._name = None
         self._record_entries = None
         self._ttl = None
+        self._alternative_record_entries = None
         self.discriminator = None
 
         self.label = label
@@ -71,6 +74,7 @@ class DomainNameRecord(object):
         self.name = name
         self.record_entries = record_entries
         self.ttl = ttl
+        self.alternative_record_entries = alternative_record_entries
 
     @property
     def label(self):
@@ -225,6 +229,27 @@ class DomainNameRecord(object):
             raise ValueError("Invalid value for `ttl`, must not be `None`")  # noqa: E501
 
         self._ttl = ttl
+
+    @property
+    def alternative_record_entries(self):
+        """Gets the alternative_record_entries of this DomainNameRecord.  # noqa: E501
+
+
+        :return: The alternative_record_entries of this DomainNameRecord.  # noqa: E501
+        :rtype: list[str]
+        """
+        return self._alternative_record_entries
+
+    @alternative_record_entries.setter
+    def alternative_record_entries(self, alternative_record_entries):
+        """Sets the alternative_record_entries of this DomainNameRecord.
+
+
+        :param alternative_record_entries: The alternative_record_entries of this DomainNameRecord.  # noqa: E501
+        :type: list[str]
+        """
+
+        self._alternative_record_entries = alternative_record_entries
 
     def to_dict(self):
         """Returns the model properties as a dict"""

@@ -70,44 +70,67 @@ class BounceProjection(object):
                             and the value is json key in definition.
     &#34;&#34;&#34;
     openapi_types = {
-        &#39;sender&#39;: &#39;str&#39;,
-        &#39;bounce_mta&#39;: &#39;str&#39;,
-        &#39;bounce_type&#39;: &#39;str&#39;,
         &#39;created_at&#39;: &#39;datetime&#39;,
+        &#39;sender&#39;: &#39;str&#39;,
+        &#39;bounce_type&#39;: &#39;str&#39;,
+        &#39;bounce_mta&#39;: &#39;str&#39;,
         &#39;subject&#39;: &#39;str&#39;,
         &#39;id&#39;: &#39;str&#39;
     }
 
     attribute_map = {
-        &#39;sender&#39;: &#39;sender&#39;,
-        &#39;bounce_mta&#39;: &#39;bounceMta&#39;,
-        &#39;bounce_type&#39;: &#39;bounceType&#39;,
         &#39;created_at&#39;: &#39;createdAt&#39;,
+        &#39;sender&#39;: &#39;sender&#39;,
+        &#39;bounce_type&#39;: &#39;bounceType&#39;,
+        &#39;bounce_mta&#39;: &#39;bounceMta&#39;,
         &#39;subject&#39;: &#39;subject&#39;,
         &#39;id&#39;: &#39;id&#39;
     }
 
-    def __init__(self, sender=None, bounce_mta=None, bounce_type=None, created_at=None, subject=None, id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, sender=None, bounce_type=None, bounce_mta=None, subject=None, id=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;BounceProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._sender = None
-        self._bounce_mta = None
-        self._bounce_type = None
         self._created_at = None
+        self._sender = None
+        self._bounce_type = None
+        self._bounce_mta = None
         self._subject = None
         self._id = None
         self.discriminator = None
 
-        self.sender = sender
-        self.bounce_mta = bounce_mta
-        self.bounce_type = bounce_type
         self.created_at = created_at
+        self.sender = sender
+        self.bounce_type = bounce_type
+        self.bounce_mta = bounce_mta
         self.subject = subject
         if id is not None:
             self.id = id
+
+    @property
+    def created_at(self):
+        &#34;&#34;&#34;Gets the created_at of this BounceProjection.  # noqa: E501
+
+
+        :return: The created_at of this BounceProjection.  # noqa: E501
+        :rtype: datetime
+        &#34;&#34;&#34;
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        &#34;&#34;&#34;Sets the created_at of this BounceProjection.
+
+
+        :param created_at: The created_at of this BounceProjection.  # noqa: E501
+        :type: datetime
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def sender(self):
@@ -133,27 +156,6 @@ class BounceProjection(object):
         self._sender = sender
 
     @property
-    def bounce_mta(self):
-        &#34;&#34;&#34;Gets the bounce_mta of this BounceProjection.  # noqa: E501
-
-
-        :return: The bounce_mta of this BounceProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._bounce_mta
-
-    @bounce_mta.setter
-    def bounce_mta(self, bounce_mta):
-        &#34;&#34;&#34;Sets the bounce_mta of this BounceProjection.
-
-
-        :param bounce_mta: The bounce_mta of this BounceProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-
-        self._bounce_mta = bounce_mta
-
-    @property
     def bounce_type(self):
         &#34;&#34;&#34;Gets the bounce_type of this BounceProjection.  # noqa: E501
 
@@ -175,27 +177,25 @@ class BounceProjection(object):
         self._bounce_type = bounce_type
 
     @property
-    def created_at(self):
-        &#34;&#34;&#34;Gets the created_at of this BounceProjection.  # noqa: E501
+    def bounce_mta(self):
+        &#34;&#34;&#34;Gets the bounce_mta of this BounceProjection.  # noqa: E501
 
 
-        :return: The created_at of this BounceProjection.  # noqa: E501
-        :rtype: datetime
+        :return: The bounce_mta of this BounceProjection.  # noqa: E501
+        :rtype: str
         &#34;&#34;&#34;
-        return self._created_at
+        return self._bounce_mta
 
-    @created_at.setter
-    def created_at(self, created_at):
-        &#34;&#34;&#34;Sets the created_at of this BounceProjection.
+    @bounce_mta.setter
+    def bounce_mta(self, bounce_mta):
+        &#34;&#34;&#34;Sets the bounce_mta of this BounceProjection.
 
 
-        :param created_at: The created_at of this BounceProjection.  # noqa: E501
-        :type: datetime
+        :param bounce_mta: The bounce_mta of this BounceProjection.  # noqa: E501
+        :type: str
         &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
 
-        self._created_at = created_at
+        self._bounce_mta = bounce_mta
 
     @property
     def subject(self):
@@ -297,7 +297,7 @@ class BounceProjection(object):
 <dl>
 <dt id="mailslurp_client.models.bounce_projection.BounceProjection"><code class="flex name class">
 <span>class <span class="ident">BounceProjection</span></span>
-<span>(</span><span>sender=None, bounce_mta=None, bounce_type=None, created_at=None, subject=None, id=None, local_vars_configuration=None)</span>
+<span>(</span><span>created_at=None, sender=None, bounce_type=None, bounce_mta=None, subject=None, id=None, local_vars_configuration=None)</span>
 </code></dt>
 <dd>
 <div class="desc"><p>NOTE: This class is auto generated by OpenAPI Generator.
@@ -323,44 +323,67 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
                             and the value is json key in definition.
     &#34;&#34;&#34;
     openapi_types = {
-        &#39;sender&#39;: &#39;str&#39;,
-        &#39;bounce_mta&#39;: &#39;str&#39;,
-        &#39;bounce_type&#39;: &#39;str&#39;,
         &#39;created_at&#39;: &#39;datetime&#39;,
+        &#39;sender&#39;: &#39;str&#39;,
+        &#39;bounce_type&#39;: &#39;str&#39;,
+        &#39;bounce_mta&#39;: &#39;str&#39;,
         &#39;subject&#39;: &#39;str&#39;,
         &#39;id&#39;: &#39;str&#39;
     }
 
     attribute_map = {
-        &#39;sender&#39;: &#39;sender&#39;,
-        &#39;bounce_mta&#39;: &#39;bounceMta&#39;,
-        &#39;bounce_type&#39;: &#39;bounceType&#39;,
         &#39;created_at&#39;: &#39;createdAt&#39;,
+        &#39;sender&#39;: &#39;sender&#39;,
+        &#39;bounce_type&#39;: &#39;bounceType&#39;,
+        &#39;bounce_mta&#39;: &#39;bounceMta&#39;,
         &#39;subject&#39;: &#39;subject&#39;,
         &#39;id&#39;: &#39;id&#39;
     }
 
-    def __init__(self, sender=None, bounce_mta=None, bounce_type=None, created_at=None, subject=None, id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, created_at=None, sender=None, bounce_type=None, bounce_mta=None, subject=None, id=None, local_vars_configuration=None):  # noqa: E501
         &#34;&#34;&#34;BounceProjection - a model defined in OpenAPI&#34;&#34;&#34;  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
-        self._sender = None
-        self._bounce_mta = None
-        self._bounce_type = None
         self._created_at = None
+        self._sender = None
+        self._bounce_type = None
+        self._bounce_mta = None
         self._subject = None
         self._id = None
         self.discriminator = None
 
-        self.sender = sender
-        self.bounce_mta = bounce_mta
-        self.bounce_type = bounce_type
         self.created_at = created_at
+        self.sender = sender
+        self.bounce_type = bounce_type
+        self.bounce_mta = bounce_mta
         self.subject = subject
         if id is not None:
             self.id = id
+
+    @property
+    def created_at(self):
+        &#34;&#34;&#34;Gets the created_at of this BounceProjection.  # noqa: E501
+
+
+        :return: The created_at of this BounceProjection.  # noqa: E501
+        :rtype: datetime
+        &#34;&#34;&#34;
+        return self._created_at
+
+    @created_at.setter
+    def created_at(self, created_at):
+        &#34;&#34;&#34;Sets the created_at of this BounceProjection.
+
+
+        :param created_at: The created_at of this BounceProjection.  # noqa: E501
+        :type: datetime
+        &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
+
+        self._created_at = created_at
 
     @property
     def sender(self):
@@ -386,27 +409,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._sender = sender
 
     @property
-    def bounce_mta(self):
-        &#34;&#34;&#34;Gets the bounce_mta of this BounceProjection.  # noqa: E501
-
-
-        :return: The bounce_mta of this BounceProjection.  # noqa: E501
-        :rtype: str
-        &#34;&#34;&#34;
-        return self._bounce_mta
-
-    @bounce_mta.setter
-    def bounce_mta(self, bounce_mta):
-        &#34;&#34;&#34;Sets the bounce_mta of this BounceProjection.
-
-
-        :param bounce_mta: The bounce_mta of this BounceProjection.  # noqa: E501
-        :type: str
-        &#34;&#34;&#34;
-
-        self._bounce_mta = bounce_mta
-
-    @property
     def bounce_type(self):
         &#34;&#34;&#34;Gets the bounce_type of this BounceProjection.  # noqa: E501
 
@@ -428,27 +430,25 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         self._bounce_type = bounce_type
 
     @property
-    def created_at(self):
-        &#34;&#34;&#34;Gets the created_at of this BounceProjection.  # noqa: E501
+    def bounce_mta(self):
+        &#34;&#34;&#34;Gets the bounce_mta of this BounceProjection.  # noqa: E501
 
 
-        :return: The created_at of this BounceProjection.  # noqa: E501
-        :rtype: datetime
+        :return: The bounce_mta of this BounceProjection.  # noqa: E501
+        :rtype: str
         &#34;&#34;&#34;
-        return self._created_at
+        return self._bounce_mta
 
-    @created_at.setter
-    def created_at(self, created_at):
-        &#34;&#34;&#34;Sets the created_at of this BounceProjection.
+    @bounce_mta.setter
+    def bounce_mta(self, bounce_mta):
+        &#34;&#34;&#34;Sets the bounce_mta of this BounceProjection.
 
 
-        :param created_at: The created_at of this BounceProjection.  # noqa: E501
-        :type: datetime
+        :param bounce_mta: The bounce_mta of this BounceProjection.  # noqa: E501
+        :type: str
         &#34;&#34;&#34;
-        if self.local_vars_configuration.client_side_validation and created_at is None:  # noqa: E501
-            raise ValueError(&#34;Invalid value for `created_at`, must not be `None`&#34;)  # noqa: E501
 
-        self._created_at = created_at
+        self._bounce_mta = bounce_mta
 
     @property
     def subject(self):
