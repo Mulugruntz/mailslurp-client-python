@@ -1337,6 +1337,216 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
             collection_formats=collection_formats)
 
+    def get_phone_number_by_name(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get a phone number by name  # noqa: E501
+
+        Get a phone number by name  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_phone_number_by_name(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: PhoneNumberDto
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_phone_number_by_name_with_http_info(**kwargs)  # noqa: E501
+
+    def get_phone_number_by_name_with_http_info(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get a phone number by name  # noqa: E501
+
+        Get a phone number by name  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_phone_number_by_name_with_http_info(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(PhoneNumberDto, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_phone_number_by_name&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/phone/numbers/by-name&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;PhoneNumberDto&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
+    def get_phone_number_by_phone_number(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get a phone number by phone number  # noqa: E501
+
+        Get a phone number by phone number  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_phone_number_by_phone_number(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: PhoneNumberDto
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_phone_number_by_phone_number_with_http_info(**kwargs)  # noqa: E501
+
+    def get_phone_number_by_phone_number_with_http_info(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get a phone number by phone number  # noqa: E501
+
+        Get a phone number by phone number  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_phone_number_by_phone_number_with_http_info(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(PhoneNumberDto, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_phone_number_by_phone_number&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/phone/numbers/by-phone-number&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;PhoneNumberDto&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
     def get_phone_numbers(self, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Get phone numbers  # noqa: E501
 
@@ -3315,6 +3525,110 @@ timeout. It can also be a pair (tuple) of
 If the method is called asynchronously,
 returns the request thread.</p></div>
 </dd>
+<dt id="mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_number_by_name"><code class="name flex">
+<span>def <span class="ident">get_phone_number_by_name</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get a phone number by name
+# noqa: E501</p>
+<p>Get a phone number by name
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_phone_number_by_name(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: PhoneNumberDto
+If the method is called asynchronously,
+returns the request thread.</p></div>
+</dd>
+<dt id="mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_number_by_name_with_http_info"><code class="name flex">
+<span>def <span class="ident">get_phone_number_by_name_with_http_info</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get a phone number by name
+# noqa: E501</p>
+<p>Get a phone number by name
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_phone_number_by_name_with_http_info(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: tuple(PhoneNumberDto, status_code(int), headers(HTTPHeaderDict))
+If the method is called asynchronously,
+returns the request thread.</p></div>
+</dd>
+<dt id="mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_number_by_phone_number"><code class="name flex">
+<span>def <span class="ident">get_phone_number_by_phone_number</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get a phone number by phone number
+# noqa: E501</p>
+<p>Get a phone number by phone number
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_phone_number_by_phone_number(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: PhoneNumberDto
+If the method is called asynchronously,
+returns the request thread.</p></div>
+</dd>
+<dt id="mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_number_by_phone_number_with_http_info"><code class="name flex">
+<span>def <span class="ident">get_phone_number_by_phone_number_with_http_info</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get a phone number by phone number
+# noqa: E501</p>
+<p>Get a phone number by phone number
+# noqa: E501
+This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_phone_number_by_phone_number_with_http_info(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: tuple(PhoneNumberDto, status_code(int), headers(HTTPHeaderDict))
+If the method is called asynchronously,
+returns the request thread.</p></div>
+</dd>
 <dt id="mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_number_with_http_info"><code class="name flex">
 <span>def <span class="ident">get_phone_number_with_http_info</span></span>(<span>self, phone_number_id, **kwargs)</span>
 </code></dt>
@@ -4024,6 +4338,10 @@ returns the request thread.</p></div>
 <li><code><a title="mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_message_threads" href="#mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_message_threads">get_phone_message_threads</a></code></li>
 <li><code><a title="mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_message_threads_with_http_info" href="#mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_message_threads_with_http_info">get_phone_message_threads_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_number" href="#mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_number">get_phone_number</a></code></li>
+<li><code><a title="mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_number_by_name" href="#mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_number_by_name">get_phone_number_by_name</a></code></li>
+<li><code><a title="mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_number_by_name_with_http_info" href="#mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_number_by_name_with_http_info">get_phone_number_by_name_with_http_info</a></code></li>
+<li><code><a title="mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_number_by_phone_number" href="#mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_number_by_phone_number">get_phone_number_by_phone_number</a></code></li>
+<li><code><a title="mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_number_by_phone_number_with_http_info" href="#mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_number_by_phone_number_with_http_info">get_phone_number_by_phone_number_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_number_with_http_info" href="#mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_number_with_http_info">get_phone_number_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_numbers" href="#mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_numbers">get_phone_numbers</a></code></li>
 <li><code><a title="mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_numbers_with_http_info" href="#mailslurp_client.api.phone_controller_api.PhoneControllerApi.get_phone_numbers_with_http_info">get_phone_numbers_with_http_info</a></code></li>
