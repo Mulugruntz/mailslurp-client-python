@@ -16,22 +16,23 @@ from __future__ import absolute_import
 import unittest
 
 import mailslurp_client
-from mailslurp_client.api.sse_controller_api import SseControllerApi  # noqa: E501
+from mailslurp_client.api.ai_controller_api import AIControllerApi  # noqa: E501
 from mailslurp_client.rest import ApiException
 
 
-class TestSseControllerApi(unittest.TestCase):
-    """SseControllerApi unit test stubs"""
+class TestAIControllerApi(unittest.TestCase):
+    """AIControllerApi unit test stubs"""
 
     def setUp(self):
-        self.api = mailslurp_client.api.sse_controller_api.SseControllerApi()  # noqa: E501
+        self.api = mailslurp_client.api.ai_controller_api.AIControllerApi()  # noqa: E501
 
     def tearDown(self):
         pass
 
-    def test_stream_events(self):
-        """Test case for stream_events
+    def test_generate_structured_content_from_email(self):
+        """Test case for generate_structured_content_from_email
 
+        Generate structured content for an email  # noqa: E501
         """
         pass
 

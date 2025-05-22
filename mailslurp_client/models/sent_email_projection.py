@@ -35,10 +35,10 @@ class SentEmailProjection(object):
     """
     openapi_types = {
         'id': 'str',
-        '_from': 'str',
-        'sender': 'Sender',
         'recipients': 'EmailRecipients',
         'subject': 'str',
+        '_from': 'str',
+        'sender': 'Sender',
         'user_id': 'str',
         'attachments': 'list[str]',
         'inbox_id': 'str',
@@ -57,10 +57,10 @@ class SentEmailProjection(object):
 
     attribute_map = {
         'id': 'id',
-        '_from': 'from',
-        'sender': 'sender',
         'recipients': 'recipients',
         'subject': 'subject',
+        '_from': 'from',
+        'sender': 'sender',
         'user_id': 'userId',
         'attachments': 'attachments',
         'inbox_id': 'inboxId',
@@ -77,17 +77,17 @@ class SentEmailProjection(object):
         'thread_id': 'threadId'
     }
 
-    def __init__(self, id=None, _from=None, sender=None, recipients=None, subject=None, user_id=None, attachments=None, inbox_id=None, created_at=None, to=None, cc=None, bcc=None, message_id=None, in_reply_to=None, body_excerpt=None, text_excerpt=None, body_md5_hash=None, virtual_send=None, thread_id=None, local_vars_configuration=None):  # noqa: E501
+    def __init__(self, id=None, recipients=None, subject=None, _from=None, sender=None, user_id=None, attachments=None, inbox_id=None, created_at=None, to=None, cc=None, bcc=None, message_id=None, in_reply_to=None, body_excerpt=None, text_excerpt=None, body_md5_hash=None, virtual_send=None, thread_id=None, local_vars_configuration=None):  # noqa: E501
         """SentEmailProjection - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
         self.local_vars_configuration = local_vars_configuration
 
         self._id = None
-        self.__from = None
-        self._sender = None
         self._recipients = None
         self._subject = None
+        self.__from = None
+        self._sender = None
         self._user_id = None
         self._attachments = None
         self._inbox_id = None
@@ -105,10 +105,10 @@ class SentEmailProjection(object):
         self.discriminator = None
 
         self.id = id
-        self._from = _from
-        self.sender = sender
         self.recipients = recipients
         self.subject = subject
+        self._from = _from
+        self.sender = sender
         self.user_id = user_id
         self.attachments = attachments
         self.inbox_id = inbox_id
@@ -146,48 +146,6 @@ class SentEmailProjection(object):
             raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
 
         self._id = id
-
-    @property
-    def _from(self):
-        """Gets the _from of this SentEmailProjection.  # noqa: E501
-
-
-        :return: The _from of this SentEmailProjection.  # noqa: E501
-        :rtype: str
-        """
-        return self.__from
-
-    @_from.setter
-    def _from(self, _from):
-        """Sets the _from of this SentEmailProjection.
-
-
-        :param _from: The _from of this SentEmailProjection.  # noqa: E501
-        :type: str
-        """
-
-        self.__from = _from
-
-    @property
-    def sender(self):
-        """Gets the sender of this SentEmailProjection.  # noqa: E501
-
-
-        :return: The sender of this SentEmailProjection.  # noqa: E501
-        :rtype: Sender
-        """
-        return self._sender
-
-    @sender.setter
-    def sender(self, sender):
-        """Sets the sender of this SentEmailProjection.
-
-
-        :param sender: The sender of this SentEmailProjection.  # noqa: E501
-        :type: Sender
-        """
-
-        self._sender = sender
 
     @property
     def recipients(self):
@@ -230,6 +188,48 @@ class SentEmailProjection(object):
         """
 
         self._subject = subject
+
+    @property
+    def _from(self):
+        """Gets the _from of this SentEmailProjection.  # noqa: E501
+
+
+        :return: The _from of this SentEmailProjection.  # noqa: E501
+        :rtype: str
+        """
+        return self.__from
+
+    @_from.setter
+    def _from(self, _from):
+        """Sets the _from of this SentEmailProjection.
+
+
+        :param _from: The _from of this SentEmailProjection.  # noqa: E501
+        :type: str
+        """
+
+        self.__from = _from
+
+    @property
+    def sender(self):
+        """Gets the sender of this SentEmailProjection.  # noqa: E501
+
+
+        :return: The sender of this SentEmailProjection.  # noqa: E501
+        :rtype: Sender
+        """
+        return self._sender
+
+    @sender.setter
+    def sender(self, sender):
+        """Sets the sender of this SentEmailProjection.
+
+
+        :param sender: The sender of this SentEmailProjection.  # noqa: E501
+        :type: Sender
+        """
+
+        self._sender = sender
 
     @property
     def user_id(self):
