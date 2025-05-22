@@ -38,6 +38,11 @@ class TestSentEmailProjection(unittest.TestCase):
         if include_optional :
             return SentEmailProjection(
                 id = '0', 
+                _from = '0', 
+                sender = mailslurp_client.models.sender.Sender(
+                    raw_value = '0', 
+                    email_address = '0', 
+                    name = '0', ), 
                 recipients = mailslurp_client.models.email_recipients.EmailRecipients(
                     to = [
                         mailslurp_client.models.recipient.Recipient(
@@ -58,11 +63,6 @@ class TestSentEmailProjection(unittest.TestCase):
                             name = '0', )
                         ], ), 
                 subject = '0', 
-                _from = '0', 
-                sender = mailslurp_client.models.sender.Sender(
-                    raw_value = '0', 
-                    email_address = '0', 
-                    name = '0', ), 
                 user_id = '0', 
                 attachments = [
                     '0'

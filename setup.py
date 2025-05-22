@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="mailslurp-client",
-    version="16.0.2",
+    version="16.0.4",
     description="Official MailSlurp Python SDK Email API",
     author="MailSlurp",
     author_email="contact@mailslurp.dev",

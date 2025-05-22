@@ -113,48 +113,29 @@ class StructuredOutputSchema(object):
         self._type = None
         self.discriminator = None
 
-        if any_of is not None:
-            self.any_of = any_of
+        self.any_of = any_of
         self.default = default
-        if description is not None:
-            self.description = description
-        if enum is not None:
-            self.enum = enum
+        self.description = description
+        self.enum = enum
         self.example = example
-        if format is not None:
-            self.format = format
+        self.format = format
         if items is not None:
             self.items = items
-        if max_items is not None:
-            self.max_items = max_items
-        if min_items is not None:
-            self.min_items = min_items
-        if max_length is not None:
-            self.max_length = max_length
-        if min_length is not None:
-            self.min_length = min_length
-        if pattern is not None:
-            self.pattern = pattern
-        if properties is not None:
-            self.properties = properties
-        if property_ordering is not None:
-            self.property_ordering = property_ordering
-        if required is not None:
-            self.required = required
-        if max_properties is not None:
-            self.max_properties = max_properties
-        if min_properties is not None:
-            self.min_properties = min_properties
-        if maximum is not None:
-            self.maximum = maximum
-        if minimum is not None:
-            self.minimum = minimum
-        if nullable is not None:
-            self.nullable = nullable
-        if title is not None:
-            self.title = title
-        if type is not None:
-            self.type = type
+        self.max_items = max_items
+        self.min_items = min_items
+        self.max_length = max_length
+        self.min_length = min_length
+        self.pattern = pattern
+        self.properties = properties
+        self.property_ordering = property_ordering
+        self.required = required
+        self.max_properties = max_properties
+        self.min_properties = min_properties
+        self.maximum = maximum
+        self.minimum = minimum
+        self.nullable = nullable
+        self.title = title
+        self.type = type
 
     @property
     def any_of(self):
@@ -202,6 +183,7 @@ class StructuredOutputSchema(object):
     def description(self):
         """Gets the description of this StructuredOutputSchema.  # noqa: E501
 
+        Provide a description of the schema to help the AI understand the schema.  # noqa: E501
 
         :return: The description of this StructuredOutputSchema.  # noqa: E501
         :rtype: str
@@ -212,6 +194,7 @@ class StructuredOutputSchema(object):
     def description(self, description):
         """Sets the description of this StructuredOutputSchema.
 
+        Provide a description of the schema to help the AI understand the schema.  # noqa: E501
 
         :param description: The description of this StructuredOutputSchema.  # noqa: E501
         :type: str
@@ -223,6 +206,7 @@ class StructuredOutputSchema(object):
     def enum(self):
         """Gets the enum of this StructuredOutputSchema.  # noqa: E501
 
+        When using type string and format enum pass a collection of enum values here.  # noqa: E501
 
         :return: The enum of this StructuredOutputSchema.  # noqa: E501
         :rtype: list[str]
@@ -233,6 +217,7 @@ class StructuredOutputSchema(object):
     def enum(self, enum):
         """Sets the enum of this StructuredOutputSchema.
 
+        When using type string and format enum pass a collection of enum values here.  # noqa: E501
 
         :param enum: The enum of this StructuredOutputSchema.  # noqa: E501
         :type: list[str]
@@ -265,6 +250,7 @@ class StructuredOutputSchema(object):
     def format(self):
         """Gets the format of this StructuredOutputSchema.  # noqa: E501
 
+        Format for string types. Can be null, date-time or enum.  # noqa: E501
 
         :return: The format of this StructuredOutputSchema.  # noqa: E501
         :rtype: str
@@ -275,6 +261,7 @@ class StructuredOutputSchema(object):
     def format(self, format):
         """Sets the format of this StructuredOutputSchema.
 
+        Format for string types. Can be null, date-time or enum.  # noqa: E501
 
         :param format: The format of this StructuredOutputSchema.  # noqa: E501
         :type: str
@@ -424,6 +411,7 @@ class StructuredOutputSchema(object):
     def properties(self):
         """Gets the properties of this StructuredOutputSchema.  # noqa: E501
 
+        Properties of an OBJECT schema. These are key value pairs where the key is the property name and the value is the schema for that property.  # noqa: E501
 
         :return: The properties of this StructuredOutputSchema.  # noqa: E501
         :rtype: dict(str, StructuredOutputSchema)
@@ -434,6 +422,7 @@ class StructuredOutputSchema(object):
     def properties(self, properties):
         """Sets the properties of this StructuredOutputSchema.
 
+        Properties of an OBJECT schema. These are key value pairs where the key is the property name and the value is the schema for that property.  # noqa: E501
 
         :param properties: The properties of this StructuredOutputSchema.  # noqa: E501
         :type: dict(str, StructuredOutputSchema)
@@ -445,6 +434,7 @@ class StructuredOutputSchema(object):
     def property_ordering(self):
         """Gets the property_ordering of this StructuredOutputSchema.  # noqa: E501
 
+        Pass an array of property names to specify the order of properties in the generated JSON object if required.  # noqa: E501
 
         :return: The property_ordering of this StructuredOutputSchema.  # noqa: E501
         :rtype: list[str]
@@ -455,6 +445,7 @@ class StructuredOutputSchema(object):
     def property_ordering(self, property_ordering):
         """Sets the property_ordering of this StructuredOutputSchema.
 
+        Pass an array of property names to specify the order of properties in the generated JSON object if required.  # noqa: E501
 
         :param property_ordering: The property_ordering of this StructuredOutputSchema.  # noqa: E501
         :type: list[str]
@@ -635,7 +626,7 @@ class StructuredOutputSchema(object):
         :param type: The type of this StructuredOutputSchema.  # noqa: E501
         :type: str
         """
-        allowed_values = ["string", "number", "integer", "boolean", "object", "array", "null"]  # noqa: E501
+        allowed_values = [None,"string", "number", "integer", "boolean", "object", "array", "null"]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and type not in allowed_values:  # noqa: E501
             raise ValueError(
                 "Invalid value for `type` ({0}), must be one of {1}"  # noqa: E501
