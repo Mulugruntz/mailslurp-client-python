@@ -17,11 +17,11 @@ import unittest
 import datetime
 
 import mailslurp_client
-from mailslurp_client.models.structured_content_result import StructuredContentResult  # noqa: E501
+from mailslurp_client.models.ai_transform_mapping_projection import AITransformMappingProjection  # noqa: E501
 from mailslurp_client.rest import ApiException
 
-class TestStructuredContentResult(unittest.TestCase):
-    """StructuredContentResult unit test stubs"""
+class TestAITransformMappingProjection(unittest.TestCase):
+    """AITransformMappingProjection unit test stubs"""
 
     def setUp(self):
         pass
@@ -30,22 +30,33 @@ class TestStructuredContentResult(unittest.TestCase):
         pass
 
     def make_instance(self, include_optional):
-        """Test StructuredContentResult
+        """Test AITransformMappingProjection
             include_option is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # model = mailslurp_client.models.structured_content_result.StructuredContentResult()  # noqa: E501
+        # model = mailslurp_client.models.ai_transform_mapping_projection.AITransformMappingProjection()  # noqa: E501
         if include_optional :
-            return StructuredContentResult(
-                result = None
+            return AITransformMappingProjection(
+                user_id = '0', 
+                ai_transform_id = '0', 
+                entity_id = '0', 
+                entity_type = 'INBOX', 
+                content_selector = 'RAW', 
+                trigger_selector = 'PER_MESSAGE', 
+                name = '0', 
+                id = '0'
             )
         else :
-            return StructuredContentResult(
-                result = None,
+            return AITransformMappingProjection(
+                user_id = '0',
+                ai_transform_id = '0',
+                entity_id = '0',
+                entity_type = 'INBOX',
+                id = '0',
         )
 
-    def testStructuredContentResult(self):
-        """Test StructuredContentResult"""
+    def testAITransformMappingProjection(self):
+        """Test AITransformMappingProjection"""
         inst_req_only = self.make_instance(include_optional=False)
         inst_req_and_optional = self.make_instance(include_optional=True)
 
