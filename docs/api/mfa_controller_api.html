@@ -547,8 +547,9 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id: (required)
-        :param datetime at:
+        :param str id: ID of the TOTP device to get the code for (required)
+        :param datetime at: Optional time to get code for. If not provided, current time is used.
+        :param int min_seconds_until_expire: Optional minimum time until code expires. Will hold thread open until period reached.
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -573,8 +574,9 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &gt;&gt;&gt; result = thread.get()
 
         :param async_req bool: execute request asynchronously
-        :param str id: (required)
-        :param datetime at:
+        :param str id: ID of the TOTP device to get the code for (required)
+        :param datetime at: Optional time to get code for. If not provided, current time is used.
+        :param int min_seconds_until_expire: Optional minimum time until code expires. Will hold thread open until period reached.
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -593,7 +595,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
 
         all_params = [
             &#39;id&#39;,
-            &#39;at&#39;
+            &#39;at&#39;,
+            &#39;min_seconds_until_expire&#39;
         ]
         all_params.extend(
             [
@@ -617,6 +620,10 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
                                                         local_var_params[&#39;id&#39;] is None):  # noqa: E501
             raise ApiValueError(&#34;Missing the required parameter `id` when calling `get_totp_device_code`&#34;)  # noqa: E501
 
+        if self.api_client.client_side_validation and &#39;min_seconds_until_expire&#39; in local_var_params and local_var_params[&#39;min_seconds_until_expire&#39;] &gt; 30:  # noqa: E501
+            raise ApiValueError(&#34;Invalid value for parameter `min_seconds_until_expire` when calling `get_totp_device_code`, must be a value less than or equal to `30`&#34;)  # noqa: E501
+        if self.api_client.client_side_validation and &#39;min_seconds_until_expire&#39; in local_var_params and local_var_params[&#39;min_seconds_until_expire&#39;] &lt; 1:  # noqa: E501
+            raise ApiValueError(&#34;Invalid value for parameter `min_seconds_until_expire` when calling `get_totp_device_code`, must be a value greater than or equal to `1`&#34;)  # noqa: E501
         collection_formats = {}
 
         path_params = {}
@@ -626,6 +633,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         query_params = []
         if &#39;at&#39; in local_var_params and local_var_params[&#39;at&#39;] is not None:  # noqa: E501
             query_params.append((&#39;at&#39;, local_var_params[&#39;at&#39;]))  # noqa: E501
+        if &#39;min_seconds_until_expire&#39; in local_var_params and local_var_params[&#39;min_seconds_until_expire&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;minSecondsUntilExpire&#39;, local_var_params[&#39;min_seconds_until_expire&#39;]))  # noqa: E501
 
         header_params = {}
 
@@ -864,8 +873,9 @@ asynchronous HTTP request, please pass async_req=True</p>
 &gt;&gt;&gt; result = thread.get()
 </code></pre>
 <p>:param async_req bool: execute request asynchronously
-:param str id: (required)
-:param datetime at:
+:param str id: ID of the TOTP device to get the code for (required)
+:param datetime at: Optional time to get code for. If not provided, current time is used.
+:param int min_seconds_until_expire: Optional minimum time until code expires. Will hold thread open until period reached.
 :param _preload_content: if False, the urllib3.HTTPResponse object will
 be returned without reading/decoding response
 data. Default is True.
@@ -891,8 +901,9 @@ asynchronous HTTP request, please pass async_req=True</p>
 &gt;&gt;&gt; result = thread.get()
 </code></pre>
 <p>:param async_req bool: execute request asynchronously
-:param str id: (required)
-:param datetime at:
+:param str id: ID of the TOTP device to get the code for (required)
+:param datetime at: Optional time to get code for. If not provided, current time is used.
+:param int min_seconds_until_expire: Optional minimum time until code expires. Will hold thread open until period reached.
 :param _return_http_data_only: response data without head status code
 and headers
 :param _preload_content: if False, the urllib3.HTTPResponse object will
