@@ -17,11 +17,11 @@ import unittest
 import datetime
 
 import mailslurp_client
-from mailslurp_client.models.ai_transform_result_projection import AITransformResultProjection  # noqa: E501
+from mailslurp_client.models.inline_object1 import InlineObject1  # noqa: E501
 from mailslurp_client.rest import ApiException
 
-class TestAITransformResultProjection(unittest.TestCase):
-    """AITransformResultProjection unit test stubs"""
+class TestInlineObject1(unittest.TestCase):
+    """InlineObject1 unit test stubs"""
 
     def setUp(self):
         pass
@@ -30,33 +30,22 @@ class TestAITransformResultProjection(unittest.TestCase):
         pass
 
     def make_instance(self, include_optional):
-        """Test AITransformResultProjection
+        """Test InlineObject1
             include_option is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # model = mailslurp_client.models.ai_transform_result_projection.AITransformResultProjection()  # noqa: E501
+        # model = mailslurp_client.models.inline_object1.InlineObject1()  # noqa: E501
         if include_optional :
-            return AITransformResultProjection(
-                user_id = '0', 
-                ai_transform_id = '0', 
-                entity_id = '0', 
-                entity_type = 'INBOX', 
-                ai_transform_mapping_id = '0', 
-                value = '0', 
-                id = '0'
+            return InlineObject1(
+                file = bytes(b'blah')
             )
         else :
-            return AITransformResultProjection(
-                user_id = '0',
-                ai_transform_id = '0',
-                entity_id = '0',
-                entity_type = 'INBOX',
-                ai_transform_mapping_id = '0',
-                id = '0',
+            return InlineObject1(
+                file = bytes(b'blah'),
         )
 
-    def testAITransformResultProjection(self):
-        """Test AITransformResultProjection"""
+    def testInlineObject1(self):
+        """Test InlineObject1"""
         inst_req_only = self.make_instance(include_optional=False)
         inst_req_and_optional = self.make_instance(include_optional=True)
 

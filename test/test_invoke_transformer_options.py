@@ -17,11 +17,11 @@ import unittest
 import datetime
 
 import mailslurp_client
-from mailslurp_client.models.ai_tranform_create_options import AITranformCreateOptions  # noqa: E501
+from mailslurp_client.models.invoke_transformer_options import InvokeTransformerOptions  # noqa: E501
 from mailslurp_client.rest import ApiException
 
-class TestAITranformCreateOptions(unittest.TestCase):
-    """AITranformCreateOptions unit test stubs"""
+class TestInvokeTransformerOptions(unittest.TestCase):
+    """InvokeTransformerOptions unit test stubs"""
 
     def setUp(self):
         pass
@@ -30,32 +30,38 @@ class TestAITranformCreateOptions(unittest.TestCase):
         pass
 
     def make_instance(self, include_optional):
-        """Test AITranformCreateOptions
+        """Test InvokeTransformerOptions
             include_option is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # model = mailslurp_client.models.ai_tranform_create_options.AITranformCreateOptions()  # noqa: E501
+        # model = mailslurp_client.models.invoke_transformer_options.InvokeTransformerOptions()  # noqa: E501
         if include_optional :
-            return AITranformCreateOptions(
-                name = '0', 
-                conditions = [
+            return InvokeTransformerOptions(
+                ai_transform_id = '0', 
+                ai_transform_mapping_id = '0', 
+                raw_input = '0', 
+                entity_id = '0', 
+                entity_type = 'EMAIL', 
+                raw_conditions = [
                     '0'
                     ], 
-                instructions = [
+                raw_instructions = [
                     '0'
                     ], 
-                output_schema = mailslurp_client.models.structured_output_schema.StructuredOutputSchema(
+                raw_output_schema = mailslurp_client.models.structured_output_schema.StructuredOutputSchema(
                     any_of = [
                         mailslurp_client.models.structured_output_schema.StructuredOutputSchema(
                             default = mailslurp_client.models.meta_data.metaData(), 
                             description = '0', 
-                            enum = [
+                            enum_values = [
                                 '0'
                                 ], 
                             example = mailslurp_client.models.meta_data.metaData(), 
                             format = '0', 
                             items = mailslurp_client.models.structured_output_schema.StructuredOutputSchema(
+                                default = mailslurp_client.models.meta_data.metaData(), 
                                 description = '0', 
+                                example = mailslurp_client.models.meta_data.metaData(), 
                                 format = '0', 
                                 max_items = 0, 
                                 min_items = 0, 
@@ -64,7 +70,9 @@ class TestAITranformCreateOptions(unittest.TestCase):
                                 pattern = '0', 
                                 properties = {
                                     'key' : mailslurp_client.models.structured_output_schema.StructuredOutputSchema(
+                                        default = mailslurp_client.models.meta_data.metaData(), 
                                         description = '0', 
+                                        example = mailslurp_client.models.meta_data.metaData(), 
                                         format = '0', 
                                         max_items = 0, 
                                         min_items = 0, 
@@ -105,7 +113,9 @@ class TestAITranformCreateOptions(unittest.TestCase):
                             pattern = '0', 
                             properties = {
                                 'key' : mailslurp_client.models.structured_output_schema.StructuredOutputSchema(
+                                    default = mailslurp_client.models.meta_data.metaData(), 
                                     description = '0', 
+                                    example = mailslurp_client.models.meta_data.metaData(), 
                                     format = '0', 
                                     max_items = 0, 
                                     min_items = 0, 
@@ -136,13 +146,15 @@ class TestAITranformCreateOptions(unittest.TestCase):
                         ], 
                     default = mailslurp_client.models.meta_data.metaData(), 
                     description = '0', 
-                    enum = [
+                    enum_values = [
                         '0'
                         ], 
                     example = mailslurp_client.models.meta_data.metaData(), 
                     format = '0', 
                     items = mailslurp_client.models.structured_output_schema.StructuredOutputSchema(
+                        default = mailslurp_client.models.meta_data.metaData(), 
                         description = '0', 
+                        example = mailslurp_client.models.meta_data.metaData(), 
                         format = '0', 
                         max_items = 0, 
                         min_items = 0, 
@@ -163,7 +175,9 @@ class TestAITranformCreateOptions(unittest.TestCase):
                     pattern = '0', 
                     properties = {
                         'key' : mailslurp_client.models.structured_output_schema.StructuredOutputSchema(
+                            default = mailslurp_client.models.meta_data.metaData(), 
                             description = '0', 
+                            example = mailslurp_client.models.meta_data.metaData(), 
                             format = '0', 
                             max_items = 0, 
                             min_items = 0, 
@@ -190,14 +204,15 @@ class TestAITranformCreateOptions(unittest.TestCase):
                     minimum = 1.337, 
                     nullable = True, 
                     title = '0', 
-                    type = 'string', )
+                    type = 'string', ), 
+                content_selector = 'RAW'
             )
         else :
-            return AITranformCreateOptions(
+            return InvokeTransformerOptions(
         )
 
-    def testAITranformCreateOptions(self):
-        """Test AITranformCreateOptions"""
+    def testInvokeTransformerOptions(self):
+        """Test InvokeTransformerOptions"""
         inst_req_only = self.make_instance(include_optional=False)
         inst_req_and_optional = self.make_instance(include_optional=True)
 

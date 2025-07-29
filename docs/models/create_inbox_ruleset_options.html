@@ -150,7 +150,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         &#34;&#34;&#34;
         if self.local_vars_configuration.client_side_validation and action is None:  # noqa: E501
             raise ValueError(&#34;Invalid value for `action`, must not be `None`&#34;)  # noqa: E501
-        allowed_values = [&#34;BLOCK&#34;, &#34;ALLOW&#34;, &#34;FILTER_REMOVE&#34;]  # noqa: E501
+        allowed_values = [&#34;BLOCK&#34;, &#34;ALLOW&#34;, &#34;FILTER_REMOVE&#34;, &#34;BOUNCE_SOFT&#34;, &#34;BOUNCE_HARD&#34;]  # noqa: E501
         if self.local_vars_configuration.client_side_validation and action not in allowed_values:  # noqa: E501
             raise ValueError(
                 &#34;Invalid value for `action` ({0}), must be one of {1}&#34;  # noqa: E501

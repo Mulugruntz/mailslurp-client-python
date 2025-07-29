@@ -3819,6 +3819,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param bool favourited: Optional filter emails that are favourited
         :param bool sync_connectors: Sync connectors
         :param str plus_address_id: Optional plus address ID filter
+        :param list[str] include: Optional list of IDs to include in result
         :param _preload_content: if False, the urllib3.HTTPResponse object will
                                  be returned without reading/decoding response
                                  data. Default is True.
@@ -3854,6 +3855,7 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param bool favourited: Optional filter emails that are favourited
         :param bool sync_connectors: Sync connectors
         :param str plus_address_id: Optional plus address ID filter
+        :param list[str] include: Optional list of IDs to include in result
         :param _return_http_data_only: response data without head status code
                                        and headers
         :param _preload_content: if False, the urllib3.HTTPResponse object will
@@ -3881,7 +3883,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             &#39;before&#39;,
             &#39;favourited&#39;,
             &#39;sync_connectors&#39;,
-            &#39;plus_address_id&#39;
+            &#39;plus_address_id&#39;,
+            &#39;include&#39;
         ]
         all_params.extend(
             [
@@ -3931,6 +3934,9 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             query_params.append((&#39;syncConnectors&#39;, local_var_params[&#39;sync_connectors&#39;]))  # noqa: E501
         if &#39;plus_address_id&#39; in local_var_params and local_var_params[&#39;plus_address_id&#39;] is not None:  # noqa: E501
             query_params.append((&#39;plusAddressId&#39;, local_var_params[&#39;plus_address_id&#39;]))  # noqa: E501
+        if &#39;include&#39; in local_var_params and local_var_params[&#39;include&#39;] is not None:  # noqa: E501
+            query_params.append((&#39;include&#39;, local_var_params[&#39;include&#39;]))  # noqa: E501
+            collection_formats[&#39;include&#39;] = &#39;multi&#39;  # noqa: E501
 
         header_params = {}
 
@@ -7574,6 +7580,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param bool favourited: Optional filter emails that are favourited
 :param bool sync_connectors: Sync connectors
 :param str plus_address_id: Optional plus address ID filter
+:param list[str] include: Optional list of IDs to include in result
 :param _preload_content: if False, the urllib3.HTTPResponse object will
 be returned without reading/decoding response
 data. Default is True.
@@ -7610,6 +7617,7 @@ asynchronous HTTP request, please pass async_req=True</p>
 :param bool favourited: Optional filter emails that are favourited
 :param bool sync_connectors: Sync connectors
 :param str plus_address_id: Optional plus address ID filter
+:param list[str] include: Optional list of IDs to include in result
 :param _return_http_data_only: response data without head status code
 and headers
 :param _preload_content: if False, the urllib3.HTTPResponse object will

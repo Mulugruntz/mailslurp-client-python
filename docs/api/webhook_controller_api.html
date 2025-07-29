@@ -2714,6 +2714,109 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
             _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
             collection_formats=collection_formats)
 
+    def get_test_webhook_payload_new_ai_transform_result(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get webhook test payload for new ai transform result event  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_test_webhook_payload_new_ai_transform_result(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: WebhookNewAITransformResultPayload
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+        kwargs[&#39;_return_http_data_only&#39;] = True
+        return self.get_test_webhook_payload_new_ai_transform_result_with_http_info(**kwargs)  # noqa: E501
+
+    def get_test_webhook_payload_new_ai_transform_result_with_http_info(self, **kwargs):  # noqa: E501
+        &#34;&#34;&#34;Get webhook test payload for new ai transform result event  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+        &gt;&gt;&gt; thread = api.get_test_webhook_payload_new_ai_transform_result_with_http_info(async_req=True)
+        &gt;&gt;&gt; result = thread.get()
+
+        :param async_req bool: execute request asynchronously
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: tuple(WebhookNewAITransformResultPayload, status_code(int), headers(HTTPHeaderDict))
+                 If the method is called asynchronously,
+                 returns the request thread.
+        &#34;&#34;&#34;
+
+        local_var_params = locals()
+
+        all_params = [
+        ]
+        all_params.extend(
+            [
+                &#39;async_req&#39;,
+                &#39;_return_http_data_only&#39;,
+                &#39;_preload_content&#39;,
+                &#39;_request_timeout&#39;
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params[&#39;kwargs&#39;]):
+            if key not in all_params:
+                raise ApiTypeError(
+                    &#34;Got an unexpected keyword argument &#39;%s&#39;&#34;
+                    &#34; to method get_test_webhook_payload_new_ai_transform_result&#34; % key
+                )
+            local_var_params[key] = val
+        del local_var_params[&#39;kwargs&#39;]
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
+            [&#39;*/*&#39;])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
+
+        return self.api_client.call_api(
+            &#39;/webhooks/test/new-ai-transform-result-payload&#39;, &#39;GET&#39;,
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=&#39;WebhookNewAITransformResultPayload&#39;,  # noqa: E501
+            auth_settings=auth_settings,
+            async_req=local_var_params.get(&#39;async_req&#39;),
+            _return_http_data_only=local_var_params.get(&#39;_return_http_data_only&#39;),  # noqa: E501
+            _preload_content=local_var_params.get(&#39;_preload_content&#39;, True),
+            _request_timeout=local_var_params.get(&#39;_request_timeout&#39;),
+            collection_formats=collection_formats)
+
     def get_test_webhook_payload_new_attachment(self, **kwargs):  # noqa: E501
         &#34;&#34;&#34;Get webhook test payload for new attachment event  # noqa: E501
 
@@ -5924,6 +6027,54 @@ timeout. It can also be a pair (tuple) of
 If the method is called asynchronously,
 returns the request thread.</p></div>
 </dd>
+<dt id="mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_new_ai_transform_result"><code class="name flex">
+<span>def <span class="ident">get_test_webhook_payload_new_ai_transform_result</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get webhook test payload for new ai transform result event
+# noqa: E501</p>
+<p>This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_test_webhook_payload_new_ai_transform_result(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: WebhookNewAITransformResultPayload
+If the method is called asynchronously,
+returns the request thread.</p></div>
+</dd>
+<dt id="mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_new_ai_transform_result_with_http_info"><code class="name flex">
+<span>def <span class="ident">get_test_webhook_payload_new_ai_transform_result_with_http_info</span></span>(<span>self, **kwargs)</span>
+</code></dt>
+<dd>
+<div class="desc"><p>Get webhook test payload for new ai transform result event
+# noqa: E501</p>
+<p>This method makes a synchronous HTTP request by default. To make an
+asynchronous HTTP request, please pass async_req=True</p>
+<pre><code class="language-python-repl">&gt;&gt;&gt; thread = api.get_test_webhook_payload_new_ai_transform_result_with_http_info(async_req=True)
+&gt;&gt;&gt; result = thread.get()
+</code></pre>
+<p>:param async_req bool: execute request asynchronously
+:param _return_http_data_only: response data without head status code
+and headers
+:param _preload_content: if False, the urllib3.HTTPResponse object will
+be returned without reading/decoding response
+data. Default is True.
+:param _request_timeout: timeout setting for this request. If one
+number provided, it will be total request
+timeout. It can also be a pair (tuple) of
+(connection, read) timeouts.
+:return: tuple(WebhookNewAITransformResultPayload, status_code(int), headers(HTTPHeaderDict))
+If the method is called asynchronously,
+returns the request thread.</p></div>
+</dd>
 <dt id="mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_new_attachment"><code class="name flex">
 <span>def <span class="ident">get_test_webhook_payload_new_attachment</span></span>(<span>self, **kwargs)</span>
 </code></dt>
@@ -6915,6 +7066,8 @@ returns the request thread.</p></div>
 <li><code><a title="mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_email_read_with_http_info" href="#mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_email_read_with_http_info">get_test_webhook_payload_email_read_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_for_webhook" href="#mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_for_webhook">get_test_webhook_payload_for_webhook</a></code></li>
 <li><code><a title="mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_for_webhook_with_http_info" href="#mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_for_webhook_with_http_info">get_test_webhook_payload_for_webhook_with_http_info</a></code></li>
+<li><code><a title="mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_new_ai_transform_result" href="#mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_new_ai_transform_result">get_test_webhook_payload_new_ai_transform_result</a></code></li>
+<li><code><a title="mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_new_ai_transform_result_with_http_info" href="#mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_new_ai_transform_result_with_http_info">get_test_webhook_payload_new_ai_transform_result_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_new_attachment" href="#mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_new_attachment">get_test_webhook_payload_new_attachment</a></code></li>
 <li><code><a title="mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_new_attachment_with_http_info" href="#mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_new_attachment_with_http_info">get_test_webhook_payload_new_attachment_with_http_info</a></code></li>
 <li><code><a title="mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_new_contact" href="#mailslurp_client.api.webhook_controller_api.WebhookControllerApi.get_test_webhook_payload_new_contact">get_test_webhook_payload_new_contact</a></code></li>

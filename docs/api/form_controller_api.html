@@ -79,7 +79,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param async_req bool: execute request asynchronously
         :param str to: The email address that submitted form should be sent to.
         :param str subject: Optional subject of the email that will be sent.
-        :param str redirect_to: Optional URL to redirect form submitter to after submission. If not present user will see a success message.
         :param str email_address: Email address of the submitting user. Include this if you wish to record the submitters email address and reply to it later.
         :param str success_message: Optional success message to display if no _redirectTo present.
         :param str spam_check: Optional but recommended field that catches spammers out. Include as a hidden form field but LEAVE EMPTY. Spam-bots will usually fill every field. If the _spamCheck field is filled the form submission will be ignored.
@@ -110,7 +109,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param async_req bool: execute request asynchronously
         :param str to: The email address that submitted form should be sent to.
         :param str subject: Optional subject of the email that will be sent.
-        :param str redirect_to: Optional URL to redirect form submitter to after submission. If not present user will see a success message.
         :param str email_address: Email address of the submitting user. Include this if you wish to record the submitters email address and reply to it later.
         :param str success_message: Optional success message to display if no _redirectTo present.
         :param str spam_check: Optional but recommended field that catches spammers out. Include as a hidden form field but LEAVE EMPTY. Spam-bots will usually fill every field. If the _spamCheck field is filled the form submission will be ignored.
@@ -134,7 +132,6 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         all_params = [
             &#39;to&#39;,
             &#39;subject&#39;,
-            &#39;redirect_to&#39;,
             &#39;email_address&#39;,
             &#39;success_message&#39;,
             &#39;spam_check&#39;,
@@ -163,30 +160,32 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         path_params = {}
 
         query_params = []
-        if &#39;to&#39; in local_var_params and local_var_params[&#39;to&#39;] is not None:  # noqa: E501
-            query_params.append((&#39;_to&#39;, local_var_params[&#39;to&#39;]))  # noqa: E501
-        if &#39;subject&#39; in local_var_params and local_var_params[&#39;subject&#39;] is not None:  # noqa: E501
-            query_params.append((&#39;_subject&#39;, local_var_params[&#39;subject&#39;]))  # noqa: E501
-        if &#39;redirect_to&#39; in local_var_params and local_var_params[&#39;redirect_to&#39;] is not None:  # noqa: E501
-            query_params.append((&#39;_redirectTo&#39;, local_var_params[&#39;redirect_to&#39;]))  # noqa: E501
-        if &#39;email_address&#39; in local_var_params and local_var_params[&#39;email_address&#39;] is not None:  # noqa: E501
-            query_params.append((&#39;_emailAddress&#39;, local_var_params[&#39;email_address&#39;]))  # noqa: E501
-        if &#39;success_message&#39; in local_var_params and local_var_params[&#39;success_message&#39;] is not None:  # noqa: E501
-            query_params.append((&#39;_successMessage&#39;, local_var_params[&#39;success_message&#39;]))  # noqa: E501
-        if &#39;spam_check&#39; in local_var_params and local_var_params[&#39;spam_check&#39;] is not None:  # noqa: E501
-            query_params.append((&#39;_spamCheck&#39;, local_var_params[&#39;spam_check&#39;]))  # noqa: E501
-        if &#39;other_parameters&#39; in local_var_params and local_var_params[&#39;other_parameters&#39;] is not None:  # noqa: E501
-            query_params.append((&#39;otherParameters&#39;, local_var_params[&#39;other_parameters&#39;]))  # noqa: E501
 
         header_params = {}
 
         form_params = []
         local_var_files = {}
+        if &#39;to&#39; in local_var_params:
+            form_params.append((&#39;_to&#39;, local_var_params[&#39;to&#39;]))  # noqa: E501
+        if &#39;subject&#39; in local_var_params:
+            form_params.append((&#39;_subject&#39;, local_var_params[&#39;subject&#39;]))  # noqa: E501
+        if &#39;email_address&#39; in local_var_params:
+            form_params.append((&#39;_emailAddress&#39;, local_var_params[&#39;email_address&#39;]))  # noqa: E501
+        if &#39;success_message&#39; in local_var_params:
+            form_params.append((&#39;_successMessage&#39;, local_var_params[&#39;success_message&#39;]))  # noqa: E501
+        if &#39;spam_check&#39; in local_var_params:
+            form_params.append((&#39;_spamCheck&#39;, local_var_params[&#39;spam_check&#39;]))  # noqa: E501
+        if &#39;other_parameters&#39; in local_var_params:
+            form_params.append((&#39;otherParameters&#39;, local_var_params[&#39;other_parameters&#39;]))  # noqa: E501
 
         body_params = None
         # HTTP header `Accept`
         header_params[&#39;Accept&#39;] = self.api_client.select_header_accept(
             [&#39;*/*&#39;])  # noqa: E501
+
+        # HTTP header `Content-Type`
+        header_params[&#39;Content-Type&#39;] = self.api_client.select_header_content_type(  # noqa: E501
+            [&#39;application/x-www-form-urlencoded&#39;, &#39;multipart/form-data&#39;])  # noqa: E501
 
         # Authentication setting
         auth_settings = [&#39;API_KEY&#39;]  # noqa: E501
@@ -243,7 +242,6 @@ asynchronous HTTP request, please pass async_req=True</p>
 <p>:param async_req bool: execute request asynchronously
 :param str to: The email address that submitted form should be sent to.
 :param str subject: Optional subject of the email that will be sent.
-:param str redirect_to: Optional URL to redirect form submitter to after submission. If not present user will see a success message.
 :param str email_address: Email address of the submitting user. Include this if you wish to record the submitters email address and reply to it later.
 :param str success_message: Optional success message to display if no _redirectTo present.
 :param str spam_check: Optional but recommended field that catches spammers out. Include as a hidden form field but LEAVE EMPTY. Spam-bots will usually fill every field. If the _spamCheck field is filled the form submission will be ignored.
@@ -293,7 +291,6 @@ asynchronous HTTP request, please pass async_req=True</p>
 <p>:param async_req bool: execute request asynchronously
 :param str to: The email address that submitted form should be sent to.
 :param str subject: Optional subject of the email that will be sent.
-:param str redirect_to: Optional URL to redirect form submitter to after submission. If not present user will see a success message.
 :param str email_address: Email address of the submitting user. Include this if you wish to record the submitters email address and reply to it later.
 :param str success_message: Optional success message to display if no _redirectTo present.
 :param str spam_check: Optional but recommended field that catches spammers out. Include as a hidden form field but LEAVE EMPTY. Spam-bots will usually fill every field. If the _spamCheck field is filled the form submission will be ignored.

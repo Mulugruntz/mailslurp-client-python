@@ -231,6 +231,8 @@ Ref: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a>
         :param value: The value of this AITransformResultDto.  # noqa: E501
         :type: object
         &#34;&#34;&#34;
+        if self.local_vars_configuration.client_side_validation and value is None:  # noqa: E501
+            raise ValueError(&#34;Invalid value for `value`, must not be `None`&#34;)  # noqa: E501
 
         self._value = value
 
